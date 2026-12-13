@@ -40,7 +40,7 @@ Mit einem eigenen API-Schlüssel von https://console.anthropic.com kann die App 
 
 ## Sicherung
 
-Unter **Einstellungen → Sicherung speichern** entsteht eine JSON-Datei mit allen Platten und Covern. Diese Datei regelmäßig z. B. in iCloud Drive ablegen. Mit **Sicherung laden** kommen die Platten zurück (vorhandene werden nicht doppelt angelegt).
+Unter **Einstellungen → Sicherung speichern** öffnet sich das Teilen-Menü: **„In Dateien sichern“** wählen, z. B. iCloud Drive. Die Datei heißt immer `Vinylium-Sicherung.json` – die alte einfach ersetzen. Vinylium erinnert in der Liste an eine neue Sicherung (nach 7 Tagen oder 10 Änderungen). Ganz automatisch geht es nicht: iOS erlaubt Web-Apps nicht, selbstständig in iCloud zu schreiben. Mit **Sicherung laden** kommen die Platten zurück (vorhandene werden nicht doppelt angelegt).
 
 ## Veröffentlichen mit GitHub Pages
 
