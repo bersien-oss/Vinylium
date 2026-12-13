@@ -222,6 +222,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
     <button class="mi" id="vP" aria-pressed="false">Polnische Platten</button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
+    <button class="mi" id="srchB">Suchen</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="manB">Von Hand eintragen</button>
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
@@ -256,7 +257,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 </div></div>
 
 <!-- Bearbeiten -->
-<div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="eT"><div class="panel">
+<div class="sheet" id="edit" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="eT"><div class="panel">
   <div class="ph"><h2 id="eT">Neue Platte</h2><button class="btn" id="eX">Abbrechen</button></div>
   <form id="form" autocomplete="off">
     <div class="photo"><div class="cov" id="fCov"></div>
@@ -284,7 +285,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 </div></div>
 
 <!-- Detail -->
-<div class="sheet" id="view" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="panel">
+<div class="sheet" id="view" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="panel">
   <div class="ph"><h2>Jetzt im Regal</h2><button class="btn" id="dX">‹ Zurück</button></div>
   <div class="det">
     <div class="np"><div class="cov" id="dCov"></div></div>
@@ -307,7 +308,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 </div></div>
 
 <!-- Interpret -->
-<div class="sheet" id="artS" role="dialog" aria-modal="true" aria-labelledby="iN"><div class="panel">
+<div class="sheet" id="artS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="iN"><div class="panel">
   <div class="ph"><h2 id="iN"></h2><button class="btn" id="iX">‹ Zurück</button></div>
   <p class="note" id="iCnt"></p>
   <p class="txt" id="iInfo"></p><div class="src" id="iSrc"></div>
@@ -317,7 +318,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 </div></div>
 
 <!-- Einstellungen -->
-<div class="sheet" id="setS" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
+<div class="sheet" id="setS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
   <div class="ph"><h2 id="sT">Einstellungen</h2><button class="btn" id="sX">‹ Zurück</button></div>
   <div class="card2"><h4>Discogs (für Barcode und Suche)</h4>
     <p class="note">Kostenlos: bei <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.</p>
@@ -336,7 +337,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="Klassisch"><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></optgroup><optgroup label="iPhone 18 Pro"><option value="glacier">Glacier-Blau</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro"><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone 17"><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option><option value="white">Weiß</option></optgroup><optgroup label="iPhone Air"><option value="sky">Himmelblau</option><option value="lightgold">Hellgold</option></optgroup></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 22 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 23 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -962,7 +963,9 @@ const topSheet=()=>[...document.querySelectorAll('.sheet.open')].sort((a,b)=>(+a
 const visible=el=>el.getClientRects().length>0;
 function itemsIn(sh){
   return [...sh.querySelectorAll('.panel button,.panel a[href],.panel label.btn,.panel .mi,.panel input:not([type=file]):not([type=hidden]),.panel select,.panel textarea')]
-    .filter(el=>visible(el)&&!el.closest('.ph')&&!el.disabled&&!(el.tagName==='SELECT'&&el.closest('.mi')));
+    .filter(el=>visible(el)&&!el.closest('.ph')&&!el.disabled&&!(el.tagName==='SELECT'&&el.closest('.mi')))
+    .map(el=>el.matches('input[type=checkbox],input[type=radio]')&&el.closest('label')||el)
+    .filter((el,i,a)=>a.indexOf(el)===i);
 }
 function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
@@ -1011,7 +1014,24 @@ function sheetChanged(id){
 }
 function nav(d){
   const sh=topSheet();
-  if(sh&&sh.dataset.nav!=='items'){const pn=sh.querySelector('.panel');const before=pn.scrollTop;pn.scrollTop+=d*60;if(pn.scrollTop!==before)tick();return}
+  const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea'))ae.blur();
+  if(sh&&sh.dataset.nav==='mixed'){
+    /* Lange Seiten: Rad springt zum nächsten Bedienelement, liegt keins in Sicht, wird weitergescrollt */
+    const pn=sh.querySelector('.panel'),list=itemsIn(sh);
+    const ph=pn.querySelector(':scope > .ph'),b=pn.getBoundingClientRect(),top=b.top+(ph?ph.offsetHeight:0),bot=b.bottom;
+    const seen=el=>{const r=el.getBoundingClientRect();return r.bottom>top+8&&r.top<bot-8};
+    let cur=navIdx.has(sh.id)?navIdx.get(sh.id):-1;
+    if(!list[cur]||!seen(list[cur])){
+      if(d>0){cur=-1;list.forEach((el,k)=>{if(el.getBoundingClientRect().bottom<=top+8)cur=k})}
+      else{cur=list.length;for(let k=list.length-1;k>=0;k--)if(list[k].getBoundingClientRect().top>=bot-8)cur=k}
+    }
+    const j=cur+d,cand=list[j];
+    if(cand&&seen(cand)){navIdx.set(sh.id,j);hl(list,j);reveal(cand);tick();return}
+    const before=pn.scrollTop;pn.scrollTop+=d*70;
+    if(cand&&seen(cand)){navIdx.set(sh.id,j);hl(list,j);reveal(cand)}
+    else if(cand||!list[cur]||!seen(list[cur])){list.forEach(el=>el.classList.remove('wsel'));navIdx.set(sh.id,cur)}
+    if(pn.scrollTop!==before||cand)tick();return;
+  }
   const list=sh?itemsIn(sh):listItems();if(!list.length)return;
   const cur=sh?(navIdx.has(sh.id)?navIdx.get(sh.id):-1):sel;
   const i=Math.max(0,Math.min(list.length-1,cur+d));
@@ -1020,10 +1040,9 @@ function nav(d){
 }
 function choose(){
   const sh=topSheet();
-  if(sh&&sh.dataset.nav!=='items')return;
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
-  if(!el){if(sh)nav(1);return}
+  if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
   const se=el.tagName==='SELECT'?el:el.classList.contains('mi')?el.querySelector('select'):null;
   if(se){openPicker(se);return}
   if(el.matches('input,textarea')){el.focus();return}
@@ -1054,6 +1073,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('input,textarea,a,button')&&!e.target.closest('select'))return;
   e.preventDefault();e.stopPropagation();openPicker(se);
 },true);
+$('srchB').onclick=()=>{close('menuS');if(isFull()){vmode='list';LS.set('vin_vmode',vmode);applyMode();render()}$('q').focus()};
 function menuBtn(){const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
   const sh=topSheet();
