@@ -191,14 +191,14 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 <div class="sheet" id="addS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="panel">
   <div class="ph"><h2 id="aT">Platte hinzufügen</h2><button class="btn" id="aX">‹ Zurück</button></div>
   <div id="aStart">
-    <p class="note" id="aNoTok" hidden>Für Barcode und Suche brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href="#" id="aTokL">Einstellungen</a>.</p>
+    <p class="note" id="aNoTok" hidden>Damit Vinylium die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href="#" id="aTokL">Einstellungen</a>.</p>
+    <p class="note" id="aNoKey" hidden>Fotos vom <b>Cover</b> erkennt Vinylium mit Claude – dafür einmal einen API-Schlüssel in den <a href="#" id="aKeyL">Einstellungen</a> eintragen. Fotos der <b>Rückseite mit Barcode</b> klappen auch ohne.</p>
     <div class="opt">
-      <button class="btn pink" id="oScan">Barcode scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
-      <label class="btn" style="flex-direction:row;color:var(--ink);font-size:17px;justify-content:flex-start;min-height:56px;border-radius:14px">Foto vom Barcode wählen<input type="file" id="oBcFile" accept="image/*" hidden></label>
+      <label class="btn pink" id="oPhL">Foto von der Platte<small>Cover oder Rückseite fotografieren – Vinylium holt die Infos</small><input type="file" id="oPhoto" accept="image/*" multiple hidden></label>
+      <button class="btn" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
       <div class="card2"><h4>Suchen</h4>
         <div class="row"><input class="in" id="oQ" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search"><button class="btn pri" id="oQB">Suchen</button></div>
       </div>
-      <label class="btn" id="oAiL" style="flex-direction:row;color:var(--ink);font-size:17px;justify-content:flex-start;min-height:56px;border-radius:14px" hidden>Cover-Foto erkennen (Claude)<input type="file" id="oAiFile" accept="image/*" multiple hidden></label>
       <button class="btn" id="oMan">Von Hand eintragen</button>
     </div>
   </div>
@@ -276,7 +276,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note">Kostenlos: bei <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.</p>
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div>
   </div>
-  <div class="card2" style="margin-top:12px"><h4>Claude (optional, Cover-Foto erkennen)</h4>
+  <div class="card2" style="margin-top:12px"><h4>Claude (für Fotos vom Cover)</h4>
     <p class="note">Eigener API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.</p>
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
   </div>
@@ -660,7 +660,7 @@ async function finishAdd(rec,imgUrl,blob){
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
   $('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
-  $('aNoTok').hidden=!!token();$('oAiL').hidden=!LS.get('vin_key');$('oQ').value='';
+  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value='';
   open('addS');
 }
 $('addB').onclick=openAdd;
@@ -668,6 +668,7 @@ $('aBackB').onclick=openAdd;
 $('aManB').onclick=()=>{close('addS');openEdit(null)};
 $('oMan').onclick=()=>{close('addS');openEdit(null)};
 $('aTokL').onclick=e=>{e.preventDefault();close('addS');openSettings()};
+$('aKeyL').onclick=e=>{e.preventDefault();close('addS');openSettings();setTimeout(()=>$('key').scrollIntoView({block:'center'}),50)};
 async function runSearch(qs){
   qs=(qs||'').trim();if(!qs)return;
   const bc=/^\d{8,14}$/.test(qs.replace(/\s/g,''));
@@ -691,25 +692,34 @@ function stopCam(){if(reader){try{reader.reset()}catch(e){}reader=null}$('aCam')
 $('camStop').onclick=()=>{stopCam();openAdd()};
 $('oScan').onclick=async()=>{
   if(!token()){toast('Bitte zuerst den Discogs-Token eintragen.');close('addS');openSettings();return}
-  if(!zxReady()||!navigator.mediaDevices){toast('Die Kamera ist hier nicht verfügbar – nimm „Foto vom Barcode wählen“.');return}
+  if(!zxReady()||!navigator.mediaDevices){toast('Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.');return}
   $('aStart').hidden=true;$('aCam').hidden=false;msg('');
   reader=newReader();let done=false;
   try{
     await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('vid'),(res)=>{
       if(res&&!done){done=true;const code=res.getText();if(navigator.vibrate)navigator.vibrate(80);stopCam();runSearch(code)}
     });
-  }catch(e){stopCam();$('aStart').hidden=false;toast('Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto vom Barcode wählen“.')}
+  }catch(e){stopCam();$('aStart').hidden=false;toast('Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.')}
 };
-$('oBcFile').addEventListener('change',async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!token()){toast('Bitte zuerst den Discogs-Token eintragen.');close('addS');openSettings();return}
-  if(!zxReady()){toast('Barcode-Erkennung nicht geladen – bitte mit Internet neu öffnen.');return}
-  $('aStart').hidden=true;$('aBack').hidden=false;msg('Lese den Barcode …',true);
+async function readBarcode(f){
+  if(!zxReady())return '';
   const blob=await toJpeg(f,1600,false).catch(()=>null);
   const u=URL.createObjectURL(blob||f);
-  try{const res=await newReader().decodeFromImageUrl(u);runSearch(res.getText())}
-  catch(err){msg('Kein Barcode erkannt. Fotografiere den Strichcode möglichst gerade und scharf – oder tippe die Ziffern in die Suche.')}
+  try{const res=await newReader().decodeFromImageUrl(u);return res.getText()}catch(e){return ''}
   finally{URL.revokeObjectURL(u)}
+}
+
+/* Foto von der Platte: erst Barcode suchen, sonst Cover mit Claude erkennen */
+$('oPhoto').addEventListener('change',async e=>{
+  const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
+  $('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg('Sehe mir das Foto an …',true);
+  let code='';for(const f of files){code=await readBarcode(f);if(code)break}
+  if(code){
+    if(token()){runSearch(code);return}
+    msg('Barcode '+code+' erkannt. Für die Infos dazu fehlt noch der kostenlose Discogs-Zugang (Einstellungen).');return;
+  }
+  if(LS.get('vin_key')){aiRecognize(files);return}
+  msg('Auf dem Foto ist kein Barcode zu erkennen. Fotografiere die Rückseite mit dem Strichcode – oder trag in den Einstellungen einen Claude-Schlüssel ein, dann erkennt Vinylium auch das Cover.');
 });
 
 /* Cover-Foto erkennen mit Claude (eigener API-Schlüssel) */
@@ -717,9 +727,8 @@ let sdkP=null;
 const loadSdk=()=>sdkP||(sdkP=import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm'));
 const SCHEMA={type:'object',additionalProperties:false,required:['found','artist','title','year','label','cat','genre'],properties:{
   found:{type:'boolean'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
-$('oAiFile').addEventListener('change',async e=>{
-  const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
-  $('aStart').hidden=true;$('aBack').hidden=false;msg('Claude sieht sich das Foto an …',true);
+async function aiRecognize(files){
+  msg('Claude erkennt das Cover …',true);
   try{
     const imgs=[];for(const f of files){const b=await toJpeg(f,1568,false);const d=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});imgs.push(d.split(',')[1])}
     const {default:Anthropic}=await loadSdk();
@@ -747,7 +756,7 @@ $('oAiFile').addEventListener('change',async e=>{
     const st=err&&err.status;
     msg(st===401?'Der Claude-API-Schlüssel ist ungültig (Einstellungen).':st===429?'Zu viele Anfragen – bitte kurz warten.':st===400&&/credit/i.test(err.message||'')?'Das Guthaben im Anthropic-Konto ist aufgebraucht.':'Erkennung fehlgeschlagen: '+((err&&err.message)||'unbekannter Fehler'));
   }
-});
+}
 
 /* ================= Einstellungen, Sicherung ================= */
 function openSettings(){
