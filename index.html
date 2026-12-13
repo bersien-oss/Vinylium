@@ -179,6 +179,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2 id="mT">Vinylium</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
+    <button class="mi" id="vP" aria-pressed="false">Polnische Platten</button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="manB">Von Hand eintragen</button>
@@ -233,6 +234,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="f">Gekauft bei<input id="f_shop" placeholder="Laden, Flohmarkt, Online …"></label>
     <label class="f">Bewertung<div class="rate" id="fRate"></div></label>
     <label class="f">Notizen<textarea id="f_notes" placeholder="Titelliste, Matrix-Nummer, Signatur …"></textarea></label>
+    <label class="chk f"><input type="checkbox" id="f_pl"> Polnische Platte (Rubrik „Polnische Platten“)</label>
     <label class="chk f"><input type="checkbox" id="f_wish"> Auf die Wunschliste (noch nicht in der Sammlung)</label>
     <div class="acts f" style="grid-column:1/-1"><button class="btn pri" type="submit" id="fSave">Speichern</button></div>
   </form>
@@ -319,6 +321,12 @@ const COND=['','M (Mint)','NM (Near Mint)','VG+ (Very Good Plus)','VG (Very Good
 const FIELDS=['artist','title','year','format','label','cat','genre','country','media','sleeve','shop','notes'];
 const FORMATS=['LP','Doppel-LP','12" Maxi','10"','7" Single','Box-Set'];
 for(const s of ['f_media','f_sleeve'])$(s).innerHTML=COND.map(c=>`<option value="${esc(c.split(' ')[0])}">${esc(c||'–')}</option>`).join('');
+const PL_LABEL=/polskie nagrania|\bmuza\b|pronit|tonpress|wifon|veriton|polton|savitor|poljazz|polskie radio|kamiling|arston|zic zac|polmark|pomaton|for tune|gad records|polskie stowarzyszenie/i;
+const PL_CHARS=/[ąćęłńśźżĄĆĘŁŃŚŹŻ]/;
+const isPl=r=>typeof r.pl==='boolean'?r.pl:/\b(poland|polen|pl)\b/i.test(r.country||'')||PL_LABEL.test(r.label||'')||PL_CHARS.test((r.artist||'')+(r.title||''));
+let plTouched=false;
+const plGuess=()=>{if(plTouched)return;$('f_pl').checked=isPl({artist:$('f_artist').value,title:$('f_title').value,label:$('f_label').value,country:$('f_country').value})};
+const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='p'||isPl(r));
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -354,7 +362,7 @@ async function save(r){
 const card=r=>`<button class="rec" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||'Ohne Titel')}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">Wunsch</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
 function render(){
   const q=$('q').value.trim().toLowerCase(),g=$('genre').value,s=$('sort').value;
-  let list=recs.filter(r=>!!r.wish===(view==='w'));
+  let list=recs.filter(r=>inView(r,view));
   if(g)list=list.filter(r=>(r.genre||'')===g);
   if(q)list=list.filter(r=>[r.artist,r.title,r.label,r.cat,r.genre,r.year,r.notes,r.barcode].join(' ').toLowerCase().includes(q));
   const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
@@ -362,7 +370,7 @@ function render(){
   $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
-  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>!!r.wish===(view==='w'))?'<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.':view==='w'?'<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.':'<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.')}
+  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?'<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.':view==='p'?'<b>Noch keine polnischen Platten</b>Platten von Discogs mit Land „Poland“ oder polnischem Label (z. B. Polskie Nagrania, Pronit, Tonpress) landen automatisch hier. Sonst beim Bearbeiten „Polnische Platte“ ankreuzen.':view==='w'?'<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.':'<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.')}
   const own=recs.filter(r=>!r.wish);
   $('sN').textContent=own.length;
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
@@ -374,8 +382,9 @@ function render(){
   hlMain();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
-const setView=v=>{view=v;sel=0;$('barT').textContent=v==='w'?'Wunschliste':'Sammlung';$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');render()};
-$('vC').onclick=()=>setView('c');$('vW').onclick=()=>setView('w');
+const VNAME={c:'Sammlung',p:'Polnische Platten',w:'Wunschliste'};
+const setView=v=>{view=v;sel=0;$('barT').textContent=VNAME[v];$('vC').setAttribute('aria-pressed',v==='c');$('vP').setAttribute('aria-pressed',v==='p');$('vW').setAttribute('aria-pressed',v==='w');render()};
+$('vC').onclick=()=>setView('c');$('vP').onclick=()=>setView('p');$('vW').onclick=()=>setView('w');
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
 
 /* ================= Sheets ================= */
@@ -411,7 +420,7 @@ function openView(id){
   $('dY').innerHTML=r.year?esc(r.year):'<button class="yrmiss" id="dYm">Erscheinungsjahr fehlt – eintragen</button>';
   if(!r.year)$('dYm').onclick=()=>{close('view');openEdit(r.id);setTimeout(()=>$('f_year').focus(),80)};
   $('dT').textContent=r.title||'Ohne Titel';$('dA').textContent=r.artist||'';
-  const rows=[['Format',r.format],['Label',r.label],['Kat.-Nr.',r.cat],['Genre',r.genre],['Pressung',r.country],['Barcode',r.barcode],['Platte',r.media],['Hülle',r.sleeve],['Gekauft bei',r.shop],['Bewertung',r.rating?'★'.repeat(r.rating):'']].filter(x=>x[1]);
+  const rows=[['Rubrik',isPl(r)?'Polnische Platte':''],['Format',r.format],['Label',r.label],['Kat.-Nr.',r.cat],['Genre',r.genre],['Pressung',r.country],['Barcode',r.barcode],['Platte',r.media],['Hülle',r.sleeve],['Gekauft bei',r.shop],['Bewertung',r.rating?'★'.repeat(r.rating):'']].filter(x=>x[1]);
   $('dL').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('dN').hidden=!r.notes;$('dN').textContent=r.notes||'';
   showStory(r);
@@ -544,10 +553,10 @@ function checkFormDup(){
 ['f_artist','f_title'].forEach(id=>$(id).addEventListener('input',()=>{dupOk=null;checkFormDup()}));
 function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
-  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',...(preset&&preset.rec||{})};
+  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',pl:view==='p',...(preset&&preset.rec||{})};
   $('eT').textContent=id?'Platte bearbeiten':'Neue Platte';
   for(const f of FIELDS)$('f_'+f).value=r[f]??($('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
-  $('f_wish').checked=!!r.wish;rating=r.rating||0;drawRate();
+  $('f_wish').checked=!!r.wish;$('f_pl').checked=isPl(r);plTouched=typeof r.pl==='boolean'&&(!!id||r.pl);rating=r.rating||0;drawRate();
   $('fCov').innerHTML=pendingBlob?`<img src="${URL.createObjectURL(pendingBlob)}" alt="">`:coverHTML(r);
   checkFormDup();open('edit');
   if(!id)setTimeout(()=>$('f_artist').focus(),50);
@@ -574,12 +583,12 @@ $('form').addEventListener('submit',async e=>{
   const old=editing?recs.find(x=>x.id===editing)||{}:{};
   const r={...old,id:editing||uid(),added:old.added||Date.now()};
   for(const f of FIELDS)r[f]=$('f_'+f).value.trim();
-  r.rating=rating;r.wish=$('f_wish').checked;
+  r.rating=rating;r.wish=$('f_wish').checked;r.pl=$('f_pl').checked;
   if(editing)delete r.srcNote;
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
     await save(r);close('edit');toast(editing?'Gespeichert':`„${r.title}“ ins Regal gestellt`);
-    if(r.wish!==(view==='w'))setView(r.wish?'w':'c');
+    if(!inView(r,view))setView(r.wish?'w':isPl(r)&&view==='p'?'p':'c');
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
 
@@ -630,7 +639,7 @@ async function pickRelease(x){
       artist:clean(r.artists_sort)||(r.artists||[]).map(a=>clean(a.name)).join(', '),title:r.title||'',year,
       format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
-      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',
+      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',pl:r.country==='Poland'||PL_LABEL.test(lab.name||'')||view==='p',
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
       srcNote:'Daten von Discogs. Erscheinungsjahr = erste Veröffentlichung des Albums.'};
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
@@ -647,7 +656,7 @@ async function finishAdd(rec,imgUrl,blob){
       catch(e){rec.coverUrl=imgUrl}
     }
     await save(rec);close('addS');
-    if(rec.wish!==(view==='w'))setView(rec.wish?'w':'c');
+    if(!inView(rec,view))setView(rec.wish?'w':'c');
     openView(rec.id);toast(`„${rec.title}“ gespeichert`);
   };
   if(!d)return go();
@@ -749,8 +758,8 @@ $('oPhoto').addEventListener('change',async e=>{
 /* Cover-Foto erkennen mit Claude (eigener API-Schlüssel) */
 let sdkP=null;
 const loadSdk=()=>sdkP||(sdkP=import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm'));
-const SCHEMA={type:'object',additionalProperties:false,required:['found','barcode','artist','title','year','label','cat','genre'],properties:{
-  found:{type:'boolean'},barcode:{type:'string'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
+const SCHEMA={type:'object',additionalProperties:false,required:['found','barcode','polish','artist','title','year','label','cat','genre'],properties:{
+  found:{type:'boolean'},barcode:{type:'string'},polish:{type:'boolean'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
 function validEan(d){
   if(!/^(\d{8}|\d{12}|\d{13})$/.test(d))return false;
   const n=d.padStart(13,'0'),a=[...n].map(Number);let sum=0;for(let i=0;i<12;i++)sum+=a[i]*(i%2?3:1);
@@ -767,7 +776,7 @@ async function aiRecognize(files){
       betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
       output_config:{effort:'low',format:{type:'json_schema',schema:SCHEMA}},
       messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),
-        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. barcode = die Ziffern unter einem Strichcode (EAN/UPC), nur wenn sie vollständig und sicher lesbar sind, ohne Leerzeichen, sonst leer. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
+        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. barcode = die Ziffern unter einem Strichcode (EAN/UPC), nur wenn sie vollständig und sicher lesbar sind, ohne Leerzeichen, sonst leer. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. polish = true, wenn es eine polnische Platte ist (polnischer Interpret, polnisches Label oder in Polen gepresst). Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
     });
     if(m.stop_reason==='refusal')throw new Error('Claude hat dieses Foto abgelehnt.');
     const txt=(m.content.find(c=>c.type==='text')||{}).text||'';
@@ -785,7 +794,7 @@ async function aiRecognize(files){
       const list=await searchDiscogs(res.artist+' '+res.title,false).catch(()=>[]);
       if(list.length){showResults(list,`Claude hat „${res.title}“ von ${res.artist} erkannt. Tippe auf deine Pressung:`);return}
     }
-    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
+    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',pl:!!res.polish||view==='p',srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
     await finishAdd(rec,null,cover);
   }catch(err){
     const st=err&&err.status;
@@ -821,7 +830,8 @@ $('bkI').addEventListener('change',async e=>{
     let n=0,skip=0;
     for(const raw of list){
       if(!raw||typeof raw!=='object'||!(raw.title||raw.artist))continue;
-      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote'])if(raw[k]!==undefined)r[k]=raw[k];
+      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl'])if(raw[k]!==undefined)r[k]=raw[k];
+      if(typeof r.pl!=='boolean')delete r.pl;
       for(const k of FIELDS)r[k]=r[k]==null?'':String(r[k]);
       r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;r.added=+r.added||Date.now();
       if(!Array.isArray(r.sources))delete r.sources;else r.sources=r.sources.filter(s=>s&&safeUrl(s.u)).map(s=>({t:String(s.t||''),u:s.u}));
@@ -834,11 +844,14 @@ $('bkI').addEventListener('change',async e=>{
   }catch(err){$('bkMsg').textContent='Diese Datei konnte nicht gelesen werden: '+err.message}
 });
 $('csvE').onclick=()=>{
-  const H=['Interpret','Titel','Erscheinungsjahr','Format','Label','Katalognummer','Genre','Land/Pressung','Barcode','Zustand Platte','Zustand Hülle','Gekauft bei','Bewertung','Wunschliste','Notizen'];
+  const H=['Interpret','Titel','Erscheinungsjahr','Format','Label','Katalognummer','Genre','Land/Pressung','Barcode','Zustand Platte','Zustand Hülle','Gekauft bei','Bewertung','Wunschliste','Polnisch','Notizen'];
   const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const rows=[...recs].sort((a,b)=>(a.artist||'').localeCompare(b.artist||'','de')).map(r=>[r.artist,r.title,r.year,r.format,r.label,r.cat,r.genre,r.country,r.barcode,r.media,r.sleeve,r.shop,r.rating||'',r.wish?'ja':'',r.notes]);
+  const rows=[...recs].sort((a,b)=>(a.artist||'').localeCompare(b.artist||'','de')).map(r=>[r.artist,r.title,r.year,r.format,r.label,r.cat,r.genre,r.country,r.barcode,r.media,r.sleeve,r.shop,r.rating||'',r.wish?'ja':'',isPl(r)?'ja':'',r.notes]);
   download('Vinylium-'+today()+'.csv','﻿'+[H,...rows].map(x=>x.map(q).join(';')).join('\r\n'),'text/csv');
 };
+
+['f_artist','f_title','f_label','f_country'].forEach(id=>$(id).addEventListener('input',plGuess));
+$('f_pl').addEventListener('change',()=>{plTouched=true});
 
 /* ================= Plattenrad ================= */
 let sel=0,ac=null;
@@ -888,7 +901,7 @@ function sheetChanged(id){
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
-    if(id==='menuS'){const it=itemsIn(sh);const i=Math.max(0,it.indexOf(view==='w'?$('vW'):$('vC')));navIdx.set(id,i);hl(it,i)}}
+    if(id==='menuS'){const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',p:'vP',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 function nav(d){
   const sh=topSheet();
@@ -920,7 +933,7 @@ function skip(d){
     sel=j;hlMain(true);openView(ids[j]);$('view').querySelector('.panel').scrollTop=0;return;
   }
   if(sh){nav(d);return}
-  setView(view==='c'?'w':'c');
+  const order=['c','p','w'];setView(order[(order.indexOf(view)+(d>0?1:2))%3]);
 }
 function plus(){const sh=topSheet();if(sh&&sh.id==='addS')return;document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
 $('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};

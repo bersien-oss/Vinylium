@@ -8,7 +8,7 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 - **Foto vom Barcode hochladen** (aus der Mediathek oder neu aufgenommen, auch schräg oder gedreht), Barcode live mit der Kamera scannen oder nach Interpret und Titel suchen.
 - Bedienung wie ein klassischer MP3-Player: Die Schallplatte unten ist das Drehrad (drehen = blättern, Mitte = auswählen, MENU = zurück).
 - Von Hand eintragen.
-- Sammlung und Wunschliste (mit Links zu Discogs, eBay, Kleinanzeigen, Amazon), Spotify-Link für vorhandene Platten.
+- Rubriken Sammlung, **Polnische Platten** (automatisch bei Land Polen, polnischem Label oder polnischen Buchstaben, sonst per Häkchen) und Wunschliste (mit Links zu Discogs, eBay, Kleinanzeigen, Amazon), Spotify-Link für vorhandene Platten.
 - **Entstehungsgeschichte** des Albums und Infos zu Interpreten aus Wikipedia – immer mit Quellenangabe.
 - Rote, pulsierende Warnung, wenn eine Platte schon vorhanden ist.
 - Suche, Filter nach Genre, Sortierung, Bewertung.
