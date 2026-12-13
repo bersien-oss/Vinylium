@@ -119,6 +119,9 @@ button.mi[aria-pressed=true]::after{content:"✓";color:var(--acc);font-size:18p
 select{pointer-events:none}
 .pgh{margin:12px 12px 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 #pL .mi{justify-content:flex-start}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
+.rng{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:400;color:var(--ink)}
+.rng input{width:100%;height:30px;accent-color:var(--acc);padding:0;border:0;background:none}
+.rng.adj{outline:3px solid var(--acc)!important;border-radius:8px}
 .mi.wsel,.mi:active{background:var(--hl);color:#fff}.mi.wsel::after,.mi.wsel select{color:#fff!important}
 .wsel:not(.rec):not(.mi){outline:3px solid #6f8bff;outline-offset:2px}
 .note{font-size:13px;color:var(--mut);margin:0 0 12px}
@@ -334,10 +337,20 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
-    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="Klassisch"><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></optgroup><optgroup label="iPhone 18 Pro"><option value="glacier">Glacier-Blau</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro"><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone 17"><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option><option value="white">Weiß</option></optgroup><optgroup label="iPhone Air"><option value="sky">Himmelblau</option><option value="lightgold">Hellgold</option></optgroup></select></label>
+    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="Meine Farben"><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></optgroup><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Selbst gestalten"><option value="custom">Eigene Farbe …</option></optgroup></select></label>
+    <div id="cuBox" hidden>
+      <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
+      <label class="rng">Farbton<input type="range" id="cuH" min="0" max="359" step="3"></label>
+      <label class="rng">Sättigung<input type="range" id="cuS" min="0" max="100" step="2"></label>
+      <label class="rng">Helligkeit<input type="range" id="cuL" min="5" max="95" step="2"></label>
+      <label class="chk"><input type="checkbox" id="cuG"> Farbverlauf</label>
+      <label class="rng" id="cuH2L">Zweiter Farbton<input type="range" id="cuH2" min="0" max="359" step="3"></label>
+      <label class="chk"><input type="checkbox" id="cuR"> Lichtreflexe</label>
+      <label class="chk"><input type="checkbox" id="cuT"> Gebürstete Metall-Struktur</label>
+    </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 23 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 24 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1005,14 +1018,22 @@ function tick(){
 }
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wakeAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&ac.state==='running')ac.suspend().catch(()=>{})});
+let adj=null;
 function sheetChanged(id){
+  if(adj)setAdj(null);
   const top=topSheet();
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
     if(id==='menuS'){const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',p:'vP',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
+/* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
+function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
+  if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
+  if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
+    if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
+    if(v!==+adj.value){adj.value=v;adj.dispatchEvent(new Event('input',{bubbles:true}));tick()}return}
   const sh=topSheet();
   const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea'))ae.blur();
   if(sh&&sh.dataset.nav==='mixed'){
@@ -1045,6 +1066,7 @@ function choose(){
   if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
   const se=el.tagName==='SELECT'?el:el.classList.contains('mi')?el.querySelector('select'):null;
   if(se){openPicker(se);return}
+  if(el.matches('input[type=range]')){setAdj(adj===el?null:el);return}
   if(el.matches('input,textarea')){el.focus();return}
   el.click();
 }
@@ -1074,8 +1096,9 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopPropagation();openPicker(se);
 },true);
 $('srchB').onclick=()=>{close('menuS');if(isFull()){vmode='list';LS.set('vin_vmode',vmode);applyMode();render()}$('q').focus()};
-function menuBtn(){const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
+function menuBtn(){if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
+  if(adj){nav(d);return}
   const sh=topSheet();
   if(sh&&sh.id==='view'){
     const ids=listItems().map(e=>e.dataset.id);const i=ids.indexOf(current);
@@ -1089,10 +1112,41 @@ function skip(d){
 function plus(){const sh=topSheet();if(sh&&sh.id==='addS')return;document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
 $('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 $('menu').addEventListener('click',e=>{if(e.target.closest('button.mi')&&$('menuS').classList.contains('open'))close('menuS')});
+/* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
+const CSS_SHELLS=['silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
+  tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
+const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=a=>'#'+a.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+const shade=(h,f)=>rgb2hex(hex2rgb(h).map(x=>f<0?x*(1+f):x+(255-x)*f));
+const mixc=(a,b,t)=>{const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A.map((x,i)=>x+(B[i]-x)*t))};
+const lum=h=>{const [r,g,b]=hex2rgb(h);return (.2126*r+.7152*g+.0722*b)/255};
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return rgb2hex([f(0)*255,f(8)*255,f(4)*255])}
+function shellVars(base,o={}){
+  const b2=o.b2||base,dark=lum(base)<.3;
+  const P=[[0,-.16],[20,.30],[38,-.08],[55,.18],[78,-.2],[100,0]];
+  const g='linear-gradient(115deg,'+P.map(([q,f])=>shade(mixc(base,b2,q/100),dark?f*.7:f)+' '+q+'%').join(',')+')';
+  const a=dark?[.22,.12]:[.55,.28];
+  const sheen=o.sheen===false?NONE:`linear-gradient(172deg,rgba(255,255,255,${a[0]}) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,${a[1]}) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%)`;
+  return {shell:(o.tex===false?NONE:NOISE)+','+sheen+','+g,shellc:mixc(base,b2,1),edge:shade(base,-.5),meta:shade(mixc(base,b2,.5),.08)};
+}
+let cu={h:205,s:45,l:62,g:false,h2:330,r:true,t:true};try{Object.assign(cu,JSON.parse(LS.get('vin_custom')||'{}'))}catch(e){}
 function applyShell(v){
   const h=document.documentElement;if(v)h.dataset.shell=v;else delete h.dataset.shell;
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=/dark/.test(m.media);m.content={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'}[v]||(dark?'#2a2b30':'#c9ccd1')});
+  let meta=SHELL_META[v],sv=null;
+  if(v==='custom')sv=shellVars(hsl2hex(cu.h,cu.s,cu.l),{b2:cu.g?hsl2hex(cu.h2,cu.s,cu.l):null,sheen:cu.r,tex:cu.t});
+  else if(SHELL_BASE[v])sv=shellVars(SHELL_BASE[v]);
+  if(sv){h.style.setProperty('--shell',sv.shell);h.style.setProperty('--shellc',sv.shellc);h.style.setProperty('--edge',sv.edge);meta=sv.meta}
+  else ['--shell','--shellc','--edge'].forEach(k=>h.style.removeProperty(k));
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=/dark/.test(m.media);m.content=meta||(dark?'#2a2b30':'#c9ccd1')});
+  $('cuBox').hidden=v!=='custom';$('cuH2L').hidden=!cu.g;
 }
+{const F={cuH:'h',cuS:'s',cuL:'l',cuH2:'h2'},C={cuG:'g',cuR:'r',cuT:'t'};
+ const sync=()=>{for(const id in F)$(id).value=cu[F[id]];for(const id in C)$(id).checked=!!cu[C[id]]};sync();
+ const upd=()=>{for(const id in F)cu[F[id]]=+$(id).value;for(const id in C)cu[C[id]]=$(id).checked;LS.set('vin_custom',JSON.stringify(cu));applyShell('custom')};
+ [...Object.keys(F),...Object.keys(C)].forEach(id=>{$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});}
 $('shell').value=LS.get('vin_shell');applyShell(LS.get('vin_shell'));
 $('shell').onchange=()=>{LS.set('vin_shell',$('shell').value);applyShell($('shell').value)};
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
