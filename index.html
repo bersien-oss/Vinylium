@@ -32,6 +32,8 @@ html{background:var(--shell);background-color:var(--shellc);background-size:500p
 
 html[data-shell=silver]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#9a9ea5 78%,#bcbfc4 100%);--shellc:#bcbfc4;--edge:#7d8189;}
 html[data-shell=black]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#2a2b30 0%,#3a3b41 22%,#1d1e22 45%,#2c2d32 62%,#141417 100%);--shellc:#141417;--edge:#000;}
+html[data-shell=gold]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#a8862f 0%,#ecd07a 20%,#b8933a 38%,#e0c068 55%,#9c782b 78%,#cfac55 100%);--shellc:#cfac55;--edge:#6f541a}
+html[data-shell=copper]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#8f4f2c 0%,#e09468 20%,#a35a33 38%,#d0845a 55%,#84462a 78%,#bd7349 100%);--shellc:#bd7349;--edge:#5e321c}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -297,10 +299,10 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
-    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="silver">Silber</option><option value="black">Schwarz</option></select></label>
+    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 14 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 15 · 14.12.2026</p>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
@@ -949,7 +951,7 @@ $('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()
 $('menu').addEventListener('click',e=>{if(e.target.closest('button.mi')&&$('menuS').classList.contains('open'))close('menuS')});
 function applyShell(v){
   const h=document.documentElement;if(v)h.dataset.shell=v;else delete h.dataset.shell;
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=/dark/.test(m.media);m.content=v==='silver'?'#e4e5e9':v==='black'?'#2a2b30':dark?'#2a2b30':'#e4e5e9'});
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=/dark/.test(m.media);m.content={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52'}[v]||(dark?'#2a2b30':'#c9ccd1')});
 }
 $('shell').value=LS.get('vin_shell');applyShell(LS.get('vin_shell'));
 $('shell').onchange=()=>{LS.set('vin_shell',$('shell').value);applyShell($('shell').value)};
