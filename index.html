@@ -861,12 +861,28 @@ function reveal(el,first){
   else if(r.bottom>botLimit)box.scrollTop+=r.bottom-botLimit;
 }
 function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.max(0,Math.min(sel,l.length-1));hl(l,sel,scroll)}
-function tick(){
-  if(LS.get('vin_click')==='0')return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=2200;
-    g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.012);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.015)}catch(e){}
+/* Klickgeräusch: iOS legt Audio nach einiger Zeit schlafen – bei jeder Berührung wieder wecken */
+const clickOn=()=>LS.get('vin_click')!=='0';
+function wakeAudio(){
+  if(!clickOn())return;
+  try{
+    if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state!=='running'){
+      ac.resume().catch(()=>{});
+      const src=ac.createBufferSource();src.buffer=ac.createBuffer(1,1,22050);src.connect(ac.destination);src.start(0);
+    }
+  }catch(e){ac=null}
 }
+function tick(){
+  if(!clickOn()||!ac)return;
+  try{
+    if(ac.state!=='running'){ac.resume().catch(()=>{});return}
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=2200;
+    g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.012);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.015);
+  }catch(e){ac=null}
+}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wakeAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&ac.state==='running')ac.suspend().catch(()=>{})});
 function sheetChanged(id){
   const top=topSheet();
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
