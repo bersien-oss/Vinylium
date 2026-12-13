@@ -1,1 +1,54 @@
 # Vinylium
+
+Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt auf dem iPhone, ohne Claude und ohne App Store.
+
+## Was die App kann
+
+- **Platte +**: Barcode auf der Rückseite scannen (Kamera) oder ein Foto davon wählen – die Daten kommen von [Discogs](https://www.discogs.com): Interpret, Titel, **Erscheinungsjahr der Erstveröffentlichung**, Label, Katalognummer, Genre, Titelliste, Cover.
+- Suche nach Interpret und Titel, falls kein Barcode vorhanden ist.
+- Optional: Cover-Foto erkennen lassen (mit eigenem Anthropic-API-Schlüssel).
+- Von Hand eintragen.
+- Sammlung und Wunschliste (mit Links zu Discogs, eBay, Kleinanzeigen, Amazon), Spotify-Link für vorhandene Platten.
+- **Entstehungsgeschichte** des Albums und Infos zu Interpreten aus Wikipedia – immer mit Quellenangabe.
+- Rote, pulsierende Warnung, wenn eine Platte schon vorhanden ist.
+- Suche, Filter nach Genre, Sortierung, Bewertung.
+- Sicherung als Datei speichern und wieder laden, CSV-Export.
+
+Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Konto.
+
+## Auf dem iPhone installieren
+
+1. Die App-Adresse in **Safari** öffnen (siehe unten, GitHub Pages).
+2. Teilen-Symbol → **Zum Home-Bildschirm**.
+3. Vinylium vom Home-Bildschirm starten – sie läuft dann wie eine normale App, auch ohne Internet (nur die Suche braucht Netz).
+
+Wichtig: Die installierte App hat ihren eigenen Speicher, getrennt vom Safari-Tab. Platten also in der App vom Home-Bildschirm eintragen.
+
+## Discogs-Zugang (einmalig, kostenlos)
+
+Für Barcode und Suche braucht die App einen persönlichen Discogs-Token:
+
+1. Bei discogs.com kostenlos registrieren.
+2. Einstellungen → Entwickler (https://www.discogs.com/settings/developers) → **Neuen Token erstellen**.
+3. Token kopieren und in Vinylium unter **Einstellungen** einfügen.
+
+Der Token wird nur auf dem Gerät gespeichert.
+
+## Cover-Erkennung mit Claude (optional)
+
+Mit einem eigenen API-Schlüssel von https://console.anthropic.com kann die App eine Platte am Cover-Foto erkennen. Der Schlüssel bleibt auf dem Gerät; jede Erkennung kostet ein paar Cent über das eigene Anthropic-Konto. Ohne Schlüssel funktioniert alles andere ganz normal.
+
+## Sicherung
+
+Unter **Einstellungen → Sicherung speichern** entsteht eine JSON-Datei mit allen Platten und Covern. Diese Datei regelmäßig z. B. in iCloud Drive ablegen. Mit **Sicherung laden** kommen die Platten zurück (vorhandene werden nicht doppelt angelegt).
+
+## Veröffentlichen mit GitHub Pages
+
+Repository → **Settings → Pages** → Source: *Deploy from a branch* → Branch **main**, Ordner **/ (root)** → Save.
+Nach ein bis zwei Minuten ist die App unter `https://<benutzername>.github.io/Vinylium/` erreichbar.
+
+## Lizenzen
+
+- Barcode-Erkennung: [ZXing for JS](https://github.com/zxing-js/library), Apache License 2.0 (`vendor/zxing-LICENSE.txt`).
+- Texte aus Wikipedia stehen unter CC BY-SA 4.0; die App zeigt jeweils den Quellartikel an.
+- Daten von Discogs gemäß den Discogs-API-Bedingungen.
