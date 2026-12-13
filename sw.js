@@ -1,5 +1,5 @@
 // Vinylium – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'vinylium-v12';
+const CACHE = 'vinylium-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'];
 
