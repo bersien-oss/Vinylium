@@ -25,11 +25,11 @@
 @media(prefers-color-scheme:dark){:root{--shell:linear-gradient(165deg,#34353b 0%,#1d1e22 45%,#0e0e11 100%);--edge:#000}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-html{background:var(--shell);background-color:#c4c7cd}
+html{background:var(--shell);background-color:#c4c7cd;background-attachment:fixed;background-size:100% 100%;min-height:100%}
 @media(prefers-color-scheme:dark){html{background-color:#0e0e11}}
 html[data-shell=silver]{--shell:linear-gradient(165deg,#f6f7f9 0%,#dcdee3 40%,#c4c7cd 100%);--edge:#a9acb4;background-color:#c4c7cd}
 html[data-shell=black]{--shell:linear-gradient(165deg,#34353b 0%,#1d1e22 45%,#0e0e11 100%);--edge:#000;background-color:#0e0e11}
-body{margin:0;background:var(--shell);background-attachment:fixed;color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--link)}
@@ -297,7 +297,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="silver">Silber</option><option value="black">Schwarz</option></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 9 · 13.12.2026</p>
+  <p class="note">Vinylium-Version 10 · 14.12.2026</p>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
