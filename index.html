@@ -21,14 +21,14 @@
 :root{color-scheme:dark;--bg:#0b0c14;--ink:#eef0ff;--mut:#a0a3bb;--line:#272b42;--card:#171a2c;--main:#2b30d9;--link:#a8acff;--acc:#ff3d7f;--red:#ff5a6e;--redbg:#3a1014;--disc:#121215;
 --hl:linear-gradient(180deg,#6f8bff,#2b30d9);
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
---shell:linear-gradient(165deg,#f6f7f9 0%,#dcdee3 40%,#c4c7cd 100%);--edge:#a9acb4;--lbl:#eceef4}
-@media(prefers-color-scheme:dark){:root{--shell:linear-gradient(165deg,#34353b 0%,#1d1e22 45%,#0e0e11 100%);--edge:#000}}
+--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(0,0,0,.10) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#8e9299 78%,#b2b5bb 100%);--edge:#7d8189;--lbl:#eceef4}
+@media(prefers-color-scheme:dark){:root{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#2a2b30 0%,#3a3b41 22%,#1d1e22 45%,#2c2d32 62%,#121215 100%);--edge:#000}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-html{background:var(--shell);background-color:#c4c7cd;background-attachment:fixed;background-size:100% 100%;min-height:100%}
+html{background:var(--shell);background-color:#b4b7bd;background-attachment:fixed;background-size:500px 200px,100% 100%,100% 100%;background-blend-mode:overlay,soft-light,normal;min-height:100%}
 @media(prefers-color-scheme:dark){html{background-color:#0e0e11}}
-html[data-shell=silver]{--shell:linear-gradient(165deg,#f6f7f9 0%,#dcdee3 40%,#c4c7cd 100%);--edge:#a9acb4;background-color:#c4c7cd}
-html[data-shell=black]{--shell:linear-gradient(165deg,#34353b 0%,#1d1e22 45%,#0e0e11 100%);--edge:#000;background-color:#0e0e11}
+html[data-shell=silver]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(0,0,0,.10) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#8e9299 78%,#b2b5bb 100%);--edge:#7d8189;background-color:#b4b7bd}
+html[data-shell=black]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#2a2b30 0%,#3a3b41 22%,#1d1e22 45%,#2c2d32 62%,#121215 100%);--edge:#000;background-color:#0e0e11}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -297,7 +297,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="silver">Silber</option><option value="black">Schwarz</option></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 10 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 11 · 14.12.2026</p>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
