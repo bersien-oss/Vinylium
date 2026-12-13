@@ -727,7 +727,8 @@ $('oBcPh').addEventListener('change',async e=>{
   if(!zxReady()){toast('Barcode-Erkennung nicht geladen – bitte mit Internet neu öffnen.');return}
   $('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg('Lese den Barcode …',true);
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
-  if(!code){msg('Kein Barcode erkannt. Tipp: Strichcode groß, gerade und scharf fotografieren, ohne Spiegelung – oder die Ziffern unter dem Strichcode in die Suche tippen.');return}
+  if(!code&&LS.get('vin_key')){aiRecognize(files);return}
+  if(!code){msg('Kein Barcode erkannt – das Foto ist wahrscheinlich zu unscharf. Tipp: nah ran, kurz auf den Strichcode tippen zum Scharfstellen, nicht zoomen, ohne Spiegelung. Oder die Ziffern unter dem Strichcode in die Suche tippen.');return}
   if(token()){runSearch(code);return}
   msg('Barcode '+code+' erkannt. Für die Infos dazu fehlt noch der kostenlose Discogs-Zugang (Einstellungen).');
 });
@@ -748,10 +749,15 @@ $('oPhoto').addEventListener('change',async e=>{
 /* Cover-Foto erkennen mit Claude (eigener API-Schlüssel) */
 let sdkP=null;
 const loadSdk=()=>sdkP||(sdkP=import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm'));
-const SCHEMA={type:'object',additionalProperties:false,required:['found','artist','title','year','label','cat','genre'],properties:{
-  found:{type:'boolean'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
+const SCHEMA={type:'object',additionalProperties:false,required:['found','barcode','artist','title','year','label','cat','genre'],properties:{
+  found:{type:'boolean'},barcode:{type:'string'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
+function validEan(d){
+  if(!/^(\d{8}|\d{12}|\d{13})$/.test(d))return false;
+  const n=d.padStart(13,'0'),a=[...n].map(Number);let sum=0;for(let i=0;i<12;i++)sum+=a[i]*(i%2?3:1);
+  return (10-sum%10)%10===a[12];
+}
 async function aiRecognize(files){
-  msg('Claude erkennt das Cover …',true);
+  msg('Claude sieht sich das Foto an …',true);
   try{
     const imgs=[];for(const f of files){const b=await toJpeg(f,1568,false);const d=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});imgs.push(d.split(',')[1])}
     const {default:Anthropic}=await loadSdk();
@@ -761,12 +767,18 @@ async function aiRecognize(files){
       betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
       output_config:{effort:'low',format:{type:'json_schema',schema:SCHEMA}},
       messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),
-        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
+        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. barcode = die Ziffern unter einem Strichcode (EAN/UPC), nur wenn sie vollständig und sicher lesbar sind, ohne Leerzeichen, sonst leer. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
     });
     if(m.stop_reason==='refusal')throw new Error('Claude hat dieses Foto abgelehnt.');
     const txt=(m.content.find(c=>c.type==='text')||{}).text||'';
     const res=JSON.parse(txt);
-    if(!res.found||!(res.title||res.artist)){msg('Keine Schallplatte erkannt. Probier ein schärferes Foto oder die Suche.');return}
+    const bcd=String(res.barcode||'').replace(/\D/g,'');
+    if(validEan(bcd)&&token()){
+      msg('Claude hat den Barcode '+bcd+' gelesen. Suche bei Discogs …',true);
+      const l=await searchDiscogs(bcd,true).catch(()=>[]);
+      if(l.length){showResults(l,'Barcode '+bcd+' gefunden – tippe auf deine Pressung:');return}
+    }
+    if(!res.found||!(res.title||res.artist)){msg(bcd?'Claude hat die Ziffern '+bcd+' gelesen, aber Discogs kennt sie nicht. Prüf die Ziffern und tipp sie in die Suche.':'Keine Schallplatte erkannt. Probier ein schärferes Foto oder die Suche.');return}
     const cover=await toJpeg(files[0],900,true).catch(()=>null);
     if(token()){
       msg('Erkannt: '+res.artist+' – '+res.title+'. Suche die Pressung bei Discogs …',true);
