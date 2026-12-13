@@ -5,7 +5,7 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 ## Was die App kann
 
 - **Foto von der Platte**: Cover oder Rückseite fotografieren – Vinylium sucht im Bild zuerst einen Barcode, sonst erkennt Claude das Cover (eigener Anthropic-API-Schlüssel nötig). Die Daten kommen dann von [Discogs](https://www.discogs.com): Interpret, Titel, **Erscheinungsjahr der Erstveröffentlichung**, Label, Katalognummer, Genre, Titelliste, Cover.
-- Barcode live mit der Kamera scannen oder nach Interpret und Titel suchen.
+- **Foto vom Barcode hochladen** (aus der Mediathek oder neu aufgenommen, auch schräg oder gedreht), Barcode live mit der Kamera scannen oder nach Interpret und Titel suchen.
 - Bedienung wie ein klassischer MP3-Player: Die Schallplatte unten ist das Drehrad (drehen = blättern, Mitte = auswählen, MENU = zurück).
 - Von Hand eintragen.
 - Sammlung und Wunschliste (mit Links zu Discogs, eBay, Kleinanzeigen, Amazon), Spotify-Link für vorhandene Platten.

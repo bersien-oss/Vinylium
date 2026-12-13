@@ -197,6 +197,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note" id="aNoKey" hidden>Fotos vom <b>Cover</b> erkennt Vinylium mit Claude – dafür einmal einen API-Schlüssel in den <a href="#" id="aKeyL">Einstellungen</a> eintragen. Fotos der <b>Rückseite mit Barcode</b> klappen auch ohne.</p>
     <div class="opt">
       <label class="btn pink" id="oPhL">Foto von der Platte<small>Cover oder Rückseite fotografieren – Vinylium holt die Infos</small><input type="file" id="oPhoto" accept="image/*" multiple hidden></label>
+      <label class="btn" id="oBcL">Foto vom Barcode hochladen<small>Bild aus der Mediathek oder neues Foto vom Strichcode</small><input type="file" id="oBcPh" accept="image/*" multiple hidden></label>
       <button class="btn" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
       <div class="card2"><h4>Suchen</h4>
         <div class="row"><input class="in" id="oQ" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search"><button class="btn pri" id="oQB">Suchen</button></div>
@@ -705,11 +706,31 @@ $('oScan').onclick=async()=>{
 };
 async function readBarcode(f){
   if(!zxReady())return '';
-  const blob=await toJpeg(f,1600,false).catch(()=>null);
-  const u=URL.createObjectURL(blob||f);
-  try{const res=await newReader().decodeFromImageUrl(u);return res.getText()}catch(e){return ''}
-  finally{URL.revokeObjectURL(u)}
+  const u=URL.createObjectURL(f);let img;
+  try{img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}catch(e){URL.revokeObjectURL(u);return ''}
+  URL.revokeObjectURL(u);
+  const W=img.naturalWidth,H=img.naturalHeight;
+  const tries=[[1600,0],[1000,0],[1600,90],[2400,0],[1000,90]];
+  for(const [max,rot] of tries){
+    const k=Math.min(1,max/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),c=document.createElement('canvas');
+    c.width=rot?h:w;c.height=rot?w:h;const g=c.getContext('2d');
+    if(rot){g.translate(h,0);g.rotate(Math.PI/2)}
+    g.drawImage(img,0,0,w,h);
+    try{const res=await newReader().decodeFromImageUrl(c.toDataURL('image/jpeg',.92));const t=res&&res.getText();if(t)return t}catch(e){}
+  }
+  return '';
 }
+
+/* Foto vom Barcode (nur Barcode, ohne Claude) */
+$('oBcPh').addEventListener('change',async e=>{
+  const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
+  if(!zxReady()){toast('Barcode-Erkennung nicht geladen – bitte mit Internet neu öffnen.');return}
+  $('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg('Lese den Barcode …',true);
+  let code='';for(const f of files){code=await readBarcode(f);if(code)break}
+  if(!code){msg('Kein Barcode erkannt. Tipp: Strichcode groß, gerade und scharf fotografieren, ohne Spiegelung – oder die Ziffern unter dem Strichcode in die Suche tippen.');return}
+  if(token()){runSearch(code);return}
+  msg('Barcode '+code+' erkannt. Für die Infos dazu fehlt noch der kostenlose Discogs-Zugang (Einstellungen).');
+});
 
 /* Foto von der Platte: erst Barcode suchen, sonst Cover mit Claude erkennen */
 $('oPhoto').addEventListener('change',async e=>{
