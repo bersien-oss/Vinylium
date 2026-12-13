@@ -77,6 +77,24 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .empty .big{width:min(130px,40%);aspect-ratio:1;margin:0 auto 14px;position:relative}
 .empty .big .disc{inset:0}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+/* ---------- Ansichten: Raster und Vollbild ---------- */
+#barPos{font-weight:600;font-size:13px;margin-left:8px;opacity:.75}
+.grid.m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+.grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
+.grid.m-grid .rec .cov{width:100%}
+.grid.m-grid .rec h3{font-size:13px}.grid.m-grid .rec p{font-size:11px}
+.grid.m-grid .chev{display:none}
+main.m-full{overflow:hidden;display:flex;flex-direction:column}
+main.m-full>#bkHint{flex:none;margin-bottom:0}
+main.m-full .hint{display:none}
+.grid.m-full{flex:1 1 auto;min-height:0;container-type:size;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.grid.m-full::-webkit-scrollbar{display:none}
+.grid.m-full .rec{flex:0 0 100%;height:100%;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:8px 16px;border:0;scroll-snap-align:center;scroll-snap-stop:always;background:none!important;color:var(--ink)!important}
+.grid.m-full .rec .cov{width:min(86cqw,calc(100cqh - 128px));border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.grid.m-full .rec .rt{flex:none;width:100%;text-align:center}
+.grid.m-full .rec h3{font-size:17px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.grid.m-full .rec p{font-size:15px;color:var(--mut)!important}.grid.m-full .rec .yr{color:var(--acc)!important}
+.grid.m-full .chev{display:none}
 /* ---------- Bildschirme (Sheets) ---------- */
 .sheet{position:absolute;inset:0;z-index:20;display:none;background:var(--bg)}
 .sheet.open{display:block}
@@ -181,8 +199,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 <body>
 <div class="ipod">
 <div class="screen" id="screen">
-<div class="bar"><span id="barT">Sammlung</span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
-<div class="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
+<div class="bar"><span><span id="barT">Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
+<div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>. Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen.</div><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
 
 <!-- Menü -->
@@ -194,6 +212,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="manB">Von Hand eintragen</button>
+    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
     <label class="mi">Sortieren<select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option></select></label>
     <label class="mi">Genre<select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></label>
     <button class="mi" id="setB">Einstellungen</button>
@@ -305,7 +324,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option><option value="glacier">Glacier-Blau</option></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 17 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 18 · 14.12.2026</p>
 </div></div>
 
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
@@ -395,9 +414,20 @@ function render(){
   $('genre').innerHTML='<option value="">Alle Genres</option>'+gs.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
   $('genres').innerHTML=gs.map(x=>`<option value="${esc(x)}">`).join('');
   hlMain();
+  if(isFull()){const g=$('grid');g.scrollLeft=sel*g.clientWidth}
+  updPos();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 const VNAME={c:'Sammlung',p:'Polnische Platten',w:'Wunschliste'};
+let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
+const isFull=()=>vmode==='full';
+function applyMode(){
+  $('grid').className='grid'+(vmode==='list'?'':' m-'+vmode);
+  $('main').classList.toggle('m-full',isFull());
+  $('tools').hidden=isFull();
+  $('vmode').value=vmode;
+}
+function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:''}
 const setView=v=>{view=v;sel=0;$('barT').textContent=VNAME[v];$('vC').setAttribute('aria-pressed',v==='c');$('vP').setAttribute('aria-pressed',v==='p');$('vW').setAttribute('aria-pressed',v==='w');render()};
 $('vC').onclick=()=>setView('c');$('vP').onclick=()=>setView('p');$('vW').onclick=()=>setView('w');
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
@@ -904,6 +934,10 @@ $('csvE').onclick=()=>{
 ['f_artist','f_title','f_label','f_country'].forEach(id=>$(id).addEventListener('input',plGuess));
 $('f_pl').addEventListener('change',()=>{plTouched=true});
 
+$('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
+{let t;$('grid').addEventListener('scroll',()=>{if(!isFull())return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
+addEventListener('resize',()=>{if(isFull()){const g=$('grid');g.scrollLeft=sel*g.clientWidth}});
+
 /* ================= Plattenrad ================= */
 let sel=0,ac=null;
 const navIdx=new Map();
@@ -914,7 +948,12 @@ function itemsIn(sh){
   return [...sh.querySelectorAll('.panel button,.panel a[href],.panel label.btn,.panel .mi,.panel input:not([type=file]):not([type=hidden]),.panel select,.panel textarea')]
     .filter(el=>visible(el)&&!el.closest('.ph')&&!el.disabled&&!(el.tagName==='SELECT'&&el.closest('.mi')));
 }
-function hl(list,i,scroll){list.forEach((el,k)=>el.classList.toggle('wsel',k===i));if(scroll&&list[i])reveal(list[i],i===0)}
+function hl(list,i,scroll){
+  list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
+  const el=list[i];if(!scroll||!el)return;
+  if(isFull()&&el.classList.contains('rec')&&el.parentNode===$('grid')){const g=$('grid');g.scrollTo({left:i*g.clientWidth,behavior:'smooth'});updPos();return}
+  reveal(el,i===0);if(el.classList.contains('rec'))updPos();
+}
 function reveal(el,first){
   const box=el.closest('.panel,main');if(!box)return;
   if(first){box.scrollTop=0;return}
@@ -1038,7 +1077,7 @@ $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_cli
     idb=await openDB();
     recs=await dbAll();
     await Promise.all(recs.map(loadCover));
-    render();bkCheck();
+    applyMode();render();bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
     $('empty').hidden=false;$('empty').innerHTML='<b>Speicher nicht verfügbar</b>Im privaten Surfmodus kann Vinylium nichts speichern. Bitte normal öffnen.';
