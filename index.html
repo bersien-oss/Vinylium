@@ -116,6 +116,9 @@ main.m-full .hint{display:none}
 button.mi::after{content:"›";font-size:22px;color:var(--mut)}
 button.mi[aria-pressed=true]::after{content:"✓";color:var(--acc);font-size:18px}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
+select{pointer-events:none}
+.pgh{margin:12px 12px 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#pL .mi{justify-content:flex-start}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
 .mi.wsel,.mi:active{background:var(--hl);color:#fff}.mi.wsel::after,.mi.wsel select{color:#fff!important}
 .wsel:not(.rec):not(.mi){outline:3px solid #6f8bff;outline-offset:2px}
 .note{font-size:13px;color:var(--mut);margin:0 0 12px}
@@ -333,9 +336,13 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="Klassisch"><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></optgroup><optgroup label="iPhone 18 Pro"><option value="glacier">Glacier-Blau</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro"><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone 17"><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option><option value="white">Weiß</option></optgroup><optgroup label="iPhone Air"><option value="sky">Himmelblau</option><option value="lightgold">Hellgold</option></optgroup></select></label>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 21 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 22 · 14.12.2026</p>
 </div></div>
 
+<div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
+  <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
+  <div class="menu" id="pL"></div>
+</div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
 <div class="wheelwrap">
@@ -447,7 +454,7 @@ const open=id=>{const el=$(id);el.style.zIndex=++zTop;el.classList.add('open');s
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();sheetChanged()};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();if(s)close(s.id)}});
-[['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
+[['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
 function toast(msg,undo){
@@ -1018,10 +1025,35 @@ function choose(){
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
   if(!el){if(sh)nav(1);return}
   const se=el.tagName==='SELECT'?el:el.classList.contains('mi')?el.querySelector('select'):null;
-  if(se){try{se.showPicker()}catch(e){se.focus()}return}
+  if(se){openPicker(se);return}
   if(el.matches('input,textarea')){el.focus();return}
   el.click();
 }
+/* Eigene Auswahlliste statt iOS-Rädchen: so bleibt das Plattenrad bedienbar */
+function openPicker(se){
+  const lab=se.closest('label');
+  $('pT').textContent=lab?([...lab.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim()||'Auswahl'):'Auswahl';
+  const L=$('pL');L.innerHTML='';let cur=null;
+  for(const node of se.children){
+    const opts=node.tagName==='OPTGROUP'?[...node.children]:[node];
+    if(node.tagName==='OPTGROUP'){const h=document.createElement('p');h.className='pgh';h.textContent=node.label;L.appendChild(h)}
+    for(const o of opts){
+      const b=document.createElement('button');b.type='button';b.className='mi';
+      const t=document.createElement('span');t.textContent=o.textContent||'–';b.appendChild(t);
+      if(o.selected){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k);cur=b}
+      b.onclick=()=>{close('pickS');if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
+      L.appendChild(b);
+    }
+  }
+  open('pickS');
+  const it=itemsIn($('pickS'));const i=Math.max(0,it.indexOf(cur));navIdx.set('pickS',i);hl(it,i,true);
+}
+document.addEventListener('click',e=>{
+  const lab=e.target.closest('label');if(!lab)return;
+  const se=lab.querySelector('select');if(!se)return;
+  if(e.target.closest('input,textarea,a,button')&&!e.target.closest('select'))return;
+  e.preventDefault();e.stopPropagation();openPicker(se);
+},true);
 function menuBtn(){const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
   const sh=topSheet();
