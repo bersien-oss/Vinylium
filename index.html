@@ -24,6 +24,8 @@
 @media(prefers-color-scheme:dark){:root{--shell:linear-gradient(165deg,#34353b 0%,#1d1e22 45%,#0e0e11 100%);--edge:#000}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{background:var(--shell);background-color:#c4c7cd}
+@media(prefers-color-scheme:dark){html{background-color:#0e0e11}}
 body{margin:0;background:var(--shell);background-attachment:fixed;color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -815,7 +817,16 @@ function itemsIn(sh){
   return [...sh.querySelectorAll('.panel button,.panel a[href],.panel label.btn,.panel .mi,.panel input:not([type=file]):not([type=hidden]),.panel select,.panel textarea')]
     .filter(el=>visible(el)&&!el.closest('.ph')&&!el.disabled&&!(el.tagName==='SELECT'&&el.closest('.mi')));
 }
-function hl(list,i,scroll){list.forEach((el,k)=>el.classList.toggle('wsel',k===i));if(scroll&&list[i])list[i].scrollIntoView({block:'nearest'})}
+function hl(list,i,scroll){list.forEach((el,k)=>el.classList.toggle('wsel',k===i));if(scroll&&list[i])reveal(list[i],i===0)}
+function reveal(el,first){
+  const box=el.closest('.panel,main');if(!box)return;
+  if(first){box.scrollTop=0;return}
+  const ph=box.querySelector(':scope > .ph');const head=ph?ph.offsetHeight:0;
+  const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const topLimit=b.top+head+6,botLimit=b.bottom-6;
+  if(r.top<topLimit)box.scrollTop-=topLimit-r.top;
+  else if(r.bottom>botLimit)box.scrollTop+=r.bottom-botLimit;
+}
 function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.max(0,Math.min(sel,l.length-1));hl(l,sel,scroll)}
 function tick(){
   if(LS.get('vin_click')==='0')return;
