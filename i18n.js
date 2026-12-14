@@ -297,7 +297,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Albums by {0} ({1}):",
 "Name der Künstler*in": "Artist name",
 "Albumtitel": "Album title",
-"Das Album wurde hinzugefügt": "The album has been added"
+"Das Album wurde hinzugefügt": "The album has been added",
+"Eingabe löschen": "Clear"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -596,7 +597,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Albumy: {0} ({1}):",
 "Name der Künstler*in": "Nazwa wykonawcy",
 "Albumtitel": "Tytuł albumu",
-"Das Album wurde hinzugefügt": "Album został dodany"
+"Das Album wurde hinzugefügt": "Album został dodany",
+"Eingabe löschen": "Wyczyść"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -895,7 +897,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Álbumes de {0} ({1}):",
 "Name der Künstler*in": "Nombre del artista",
 "Albumtitel": "Título del álbum",
-"Das Album wurde hinzugefügt": "Se ha añadido el álbum"
+"Das Album wurde hinzugefügt": "Se ha añadido el álbum",
+"Eingabe löschen": "Borrar"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1194,7 +1197,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Album di {0} ({1}):",
 "Name der Künstler*in": "Nome dell'artista",
 "Albumtitel": "Titolo dell'album",
-"Das Album wurde hinzugefügt": "L'album è stato aggiunto"
+"Das Album wurde hinzugefügt": "L'album è stato aggiunto",
+"Eingabe löschen": "Cancella"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1493,7 +1497,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Albums de {0} ({1}) :",
 "Name der Künstler*in": "Nom de l'artiste",
 "Albumtitel": "Titre de l'album",
-"Das Album wurde hinzugefügt": "L'album a été ajouté"
+"Das Album wurde hinzugefügt": "L'album a été ajouté",
+"Eingabe löschen": "Effacer"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1792,7 +1797,8 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Álbuns de {0} ({1}):",
 "Name der Künstler*in": "Nome do artista",
 "Albumtitel": "Título do álbum",
-"Das Album wurde hinzugefügt": "O álbum foi adicionado"
+"Das Album wurde hinzugefügt": "O álbum foi adicionado",
+"Eingabe löschen": "Limpar"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2091,6 +2097,7 @@ window.VIN_I18N={
 "Alben von {0} ({1}):": "Альбоми: {0} ({1}):",
 "Name der Künstler*in": "Імʼя виконавця",
 "Albumtitel": "Назва альбому",
-"Das Album wurde hinzugefügt": "Альбом додано"
+"Das Album wurde hinzugefügt": "Альбом додано",
+"Eingabe löschen": "Очистити"
 }
 };

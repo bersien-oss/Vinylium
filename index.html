@@ -148,6 +148,12 @@ select{pointer-events:none}
 .btn[disabled]{opacity:.5}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .row{display:flex;gap:8px;margin-top:8px}.row input{flex:1}
+/* x zum Leeren im Suchfeld */
+.clr{position:relative;display:block;flex:1;min-width:0}.clr>input{width:100%;padding-right:40px}
+.clr>.clrB{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:17px;line-height:28px;padding:0;cursor:pointer;opacity:.85}
+.clr>.clrB[hidden]{display:none}
+.tools .clr>.clrB{width:24px;height:24px;line-height:24px;font-size:15px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .opt{display:grid;gap:8px}
 .opt>.btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding-top:7px;padding-bottom:7px;min-height:52px;border-radius:14px;font-size:17px;text-align:start}
 .opt small{display:block;font-weight:400;font-size:13px;line-height:1.3;opacity:.8}
@@ -409,7 +415,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 61 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 62 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1447,6 +1453,13 @@ document.addEventListener('click',e=>{
 // Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
 let srchFromFull=false;
 $('srchB').onclick=()=>{close('menuS');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
+// x im Suchfeld: alles löschen, Fokus bleibt im Feld
+['q','oQ','aQ'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='clr';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  const x=document.createElement('button');x.type='button';x.className='clrB';x.textContent='×';x.hidden=!i.value;x.setAttribute('aria-label',t('Eingabe löschen'));w.appendChild(x);
+  const upd=()=>{x.hidden=!i.value};i.addEventListener('input',upd);
+  const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(i,'value',{get(){return d.get.call(i)},set(v){d.set.call(i,v);upd()},configurable:true});
+  x.addEventListener('pointerdown',e=>e.preventDefault());
+  x.addEventListener('click',e=>{e.stopPropagation();i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()})});
 function endSearch(){if(!srchFromFull)return false;srchFromFull=false;
   const cur=listItems()[sel],id=cur&&cur.dataset.id;$('q').value='';vmode='full';applyMode();render();
   if(id){const i=listItems().findIndex(e=>e.dataset.id===id);if(i>=0&&i!==sel){sel=i;render()}}return true}
