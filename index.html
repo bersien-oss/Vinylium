@@ -21,7 +21,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0c14;--ink:#eef0ff;--mut:#a0a3bb;--line:#272b42;--card:#171a2c;--main:#2b30d9;--link:#a8acff;--acc:#ff3d7f;--red:#ff5a6e;--redbg:#3a1014;--disc:#121215;
 --hl:linear-gradient(180deg,#6f8bff,#2b30d9);
---st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
 --shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#9a9ea5 78%,#bcbfc4 100%);--shellc:#bcbfc4;--edge:#7d8189;--lbl:#eceef4}
 @media(prefers-color-scheme:dark){:root{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#2a2b30 0%,#3a3b41 22%,#1d1e22 45%,#2c2d32 62%,#141417 100%);--shellc:#141417;--edge:#000}}
 *{box-sizing:border-box;min-width:0}
@@ -234,6 +234,15 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 /* ---------- Plattenrad ---------- */
 /* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
 html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
+/* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
+  .ipod>.screen{flex:1 1 0;min-width:0}
+  .ipod>.wheelwrap{padding-top:0;flex:none}
+  .wheelwrap .wheel{--w:min(calc(100dvh - 24px - var(--st) - var(--sb)),46vw)}
+  html.lefty .wheelwrap{order:-1}
+  html.kb .ipod{flex-direction:column}
+}
 html.kb .wheelwrap{display:none}
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
 .wheel{--w:min(76vw,300px,39dvh);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
@@ -413,9 +422,10 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="cuSave">Farbe speichern</button><button class="btn del" id="cuDel" hidden>Diese Farbe löschen</button></div>
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label>
-    <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label></div>
+    <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
+    <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 72 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 73 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1160,7 +1170,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -1238,7 +1248,7 @@ $('bkI').addEventListener('change',async e=>{
       try{const sv=JSON.parse(LS.get('vin_customs')||'[]');saved=Array.isArray(sv)?sv.filter(x=>x&&x.id&&x.name&&x.c):[]}catch(e){saved=[]}
       buildSpecial();setShell(LS.get('vin_shell'));
       if(['list','grid','full'].includes(LS.get('vin_vmode')))vmode=LS.get('vin_vmode');applyMode();
-      $('clk').checked=LS.get('vin_click')!=='0';$('hap').checked=hapOn();applyCorner();extra+=' '+t('Einstellungen und eigene Farben übernommen.');
+      $('clk').checked=LS.get('vin_click')!=='0';$('hap').checked=hapOn();applyHand();applyCorner();extra+=' '+t('Einstellungen und eigene Farben übernommen.');
     }
     if(data&&data.keys&&typeof data.keys==='object'){
       let k=0;for(const key of SECRET_KEYS){const v=data.keys[key];if(typeof v==='string'&&v&&v.length<500){LS.set(key,v.trim());k++}}
@@ -1590,6 +1600,8 @@ $('corner').onchange=()=>{LS.set('vin_corner',$('corner').value);if($('corner').
 $('crR').addEventListener('input',()=>{LS.set('vin_cornerr',$('crR').value);applyCorner()});
 applyCorner();
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
+function applyHand(){document.documentElement.classList.toggle('lefty',LS.get('vin_lefty')==='1');$('lefty').checked=LS.get('vin_lefty')==='1'}
+applyHand();$('lefty').onchange=()=>{LS.set('vin_lefty',$('lefty').checked?'1':'0');applyHand()};
 $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checked?'1':'0');if($('hap').checked)haptic(10,true)};
 {
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;

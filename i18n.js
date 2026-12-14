@@ -299,7 +299,8 @@ window.VIN_I18N={
 "Albumtitel": "Album title",
 "Das Album wurde hinzugefügt": "The album has been added",
 "Eingabe löschen": "Clear",
-"Haptisches Feedback am Plattenrad": "Haptic feedback on the wheel"
+"Haptisches Feedback am Plattenrad": "Haptic feedback on the wheel",
+"Im Querformat Rad links (Linkshänder)": "Wheel on the left in landscape (left-handed)"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -600,7 +601,8 @@ window.VIN_I18N={
 "Albumtitel": "Tytuł albumu",
 "Das Album wurde hinzugefügt": "Album został dodany",
 "Eingabe löschen": "Wyczyść",
-"Haptisches Feedback am Plattenrad": "Haptyka pokrętła"
+"Haptisches Feedback am Plattenrad": "Haptyka pokrętła",
+"Im Querformat Rad links (Linkshänder)": "W poziomie pokrętło po lewej (dla leworęcznych)"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -901,7 +903,8 @@ window.VIN_I18N={
 "Albumtitel": "Título del álbum",
 "Das Album wurde hinzugefügt": "Se ha añadido el álbum",
 "Eingabe löschen": "Borrar",
-"Haptisches Feedback am Plattenrad": "Respuesta háptica en la rueda"
+"Haptisches Feedback am Plattenrad": "Respuesta háptica en la rueda",
+"Im Querformat Rad links (Linkshänder)": "Rueda a la izquierda en horizontal (zurdos)"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1202,7 +1205,8 @@ window.VIN_I18N={
 "Albumtitel": "Titolo dell'album",
 "Das Album wurde hinzugefügt": "L'album è stato aggiunto",
 "Eingabe löschen": "Cancella",
-"Haptisches Feedback am Plattenrad": "Feedback aptico sulla rotella"
+"Haptisches Feedback am Plattenrad": "Feedback aptico sulla rotella",
+"Im Querformat Rad links (Linkshänder)": "Rotella a sinistra in orizzontale (mancini)"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1503,7 +1507,8 @@ window.VIN_I18N={
 "Albumtitel": "Titre de l'album",
 "Das Album wurde hinzugefügt": "L'album a été ajouté",
 "Eingabe löschen": "Effacer",
-"Haptisches Feedback am Plattenrad": "Retour haptique sur la molette"
+"Haptisches Feedback am Plattenrad": "Retour haptique sur la molette",
+"Im Querformat Rad links (Linkshänder)": "Molette à gauche en paysage (gauchers)"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1804,7 +1809,8 @@ window.VIN_I18N={
 "Albumtitel": "Título do álbum",
 "Das Album wurde hinzugefügt": "O álbum foi adicionado",
 "Eingabe löschen": "Limpar",
-"Haptisches Feedback am Plattenrad": "Feedback háptico na roda"
+"Haptisches Feedback am Plattenrad": "Feedback háptico na roda",
+"Im Querformat Rad links (Linkshänder)": "Roda à esquerda na horizontal (canhotos)"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2105,6 +2111,7 @@ window.VIN_I18N={
 "Albumtitel": "Назва альбому",
 "Das Album wurde hinzugefügt": "Альбом додано",
 "Eingabe löschen": "Очистити",
-"Haptisches Feedback am Plattenrad": "Тактильний відгук колеса"
+"Haptisches Feedback am Plattenrad": "Тактильний відгук колеса",
+"Im Querformat Rad links (Linkshänder)": "Колесо ліворуч у горизонтальному режимі (для лівшів)"
 }
 };
