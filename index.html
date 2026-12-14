@@ -172,6 +172,10 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri img,.ri .ph0{width:64px;height:64px;border-radius:6px;object-fit:cover;flex:none;background:var(--line)}
 .ri b{display:block;line-height:1.25}.ri span{display:block;font-size:13px;color:var(--mut)}
 .ri.wsel{background:var(--hl);outline:0;color:#fff}.ri.wsel span{color:#fff}
+/* Plus rechts: Album bzw. Pressung hinzufügen */
+.ri.add>span:not(.ph0){flex:1;min-width:0}
+.ri.add::after{content:"+";flex:none;width:34px;height:34px;margin:0 4px 0 auto;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:600;line-height:33px;text-align:center}
+.ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
 /* ---------- Jetzt im Regal (Detail) ---------- */
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}
@@ -405,7 +409,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 56 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 57 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -896,7 +900,7 @@ function showAlbums(list,q,head,up){
     const [ar,...ti]=String(x.title||'').split(' - ');const title=ti.length?ti.join(' - '):ar,artist=ti.length?ar:'';
     const th=safeUrl(x.thumb);
     const meta=x.kind==='r'?[artist,x.year,(x.label||[])[0],(x.format||[]).slice(0,2).join(', ')]:[artist,x.year];
-    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc(meta.filter(Boolean).join(' · '))}</span></span></button>`}).join('');
+    return `<button class="ri add" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc(meta.filter(Boolean).join(' · '))}</span></span></button>`}).join('');
   $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(!b)return;const x=list[+b.dataset.i];const back=()=>showAlbums(list,q,head,up);
     if(x.kind==='r'){addBack=back;pickRelease(x)}else loadVersions(x,back)};
   sheetChanged('addS');
@@ -918,7 +922,7 @@ function showResults(list,info){
   $('aRes').innerHTML=list.map((x,i)=>{
     const meta=[x.year,(x.label||[])[0],x.catno,x.country,(x.format||[]).slice(0,3).join(', ')].filter(Boolean).join(' · ');
     const th=safeUrl(x.thumb);
-    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(x.title)}</b><span>${esc(meta)}</span></span></button>`}).join('');
+    return `<button class="ri add" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(x.title)}</b><span>${esc(meta)}</span></span></button>`}).join('');
   $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(b)pickRelease(list[+b.dataset.i])};
 }
 function msg(t,spin){$('aMsg').hidden=!t;$('aMsg').textContent=t||'';$('aMsg').className='status'+(spin?' spin':'')}
