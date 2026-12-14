@@ -220,7 +220,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .np.npplay::before,.np.npplay::after{left:50%}
 @keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 @keyframes dspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
@@ -288,7 +288,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 /* Lichtreflex, der beim Abspielen über die Rillen wandert: man sieht, dass sich die Platte dreht */
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%)}
 html.sp-play .wheel::before{opacity:1}
-@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:dspin 1.8s linear infinite}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:dspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
 /* beim Spulen folgen Lichtreflex und Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen */
 html.sp-scrub .wheel::before{animation:none!important;opacity:1;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out,opacity .3s}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
@@ -479,7 +479,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 113 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 114 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -905,7 +905,10 @@ const spPos=()=>{const s=spSt;if(!s||!s.item)return 0;return Math.min(s.item.dur
 async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spSt.item.duration_ms-1000,Math.round(ms)));
   spSt.progress_ms=ms;spSt.at=Date.now();spDraw();
   try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
-function scrubSet(on){scrubOn=on;document.documentElement.classList.toggle('sp-scrub',on);clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
+function scrubSet(on){scrubOn=on;
+  // beim Weiterdrehen genau dort ansetzen, wo der Reflex beim Spulen stehen geblieben ist
+  if(!on){const g=((glA%360)+360)%360;document.documentElement.style.setProperty('--gld',(-g/360*1.8).toFixed(3)+'s')}
+  document.documentElement.classList.toggle('sp-scrub',on);clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
   document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
 let scrubLast=0,glA=0;
 // je schneller gedreht wird, desto größer der Sprung: langsam ~2 s, normal ~5 s, schnell bis 30 s pro Rad-Schritt
@@ -913,7 +916,7 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
   const step=Math.max(2000,Math.min(30000,5000*150/dt));
   scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*step));
   glA+=d*Math.min(120,12+step/1000*3);document.documentElement.style.setProperty('--gl',glA+'deg');spDraw();
-  clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos)},500);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
+  clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
   spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
