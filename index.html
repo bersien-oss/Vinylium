@@ -369,7 +369,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 40 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 41 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1118,8 +1118,9 @@ function itemsIn(sh){
     .filter((el,i,a)=>a.indexOf(el)===i);
 }
 /* Vollbild: eigene, weiche Animation statt scrollTo('smooth') – schnelle Raddrehungen lenken das Ziel einfach um, ohne Ruckeln */
-let fsA=null;
+let fsA=null,fsDrag=false;
 function preloadAround(i){const l=listItems();for(let k=i-2;k<=i+3;k++){const im=l[k]&&l[k].querySelector('img[loading=lazy]');if(im)im.loading='eager'}}
+function fullFollow(f){const g=$('grid');preloadAround(Math.round(f));if(!fsA){fsA={pos:g.scrollLeft,v:0,t:performance.now()};g.style.scrollSnapType='none';requestAnimationFrame(fsStep)}fsA.target=f*g.clientWidth}
 function fullTo(i){
   const g=$('grid');preloadAround(i);
   const target=i*g.clientWidth;
@@ -1133,10 +1134,10 @@ function fsStep(now){
   // gedämpfte Feder: folgt dem Ziel mit Schwung, schießt nicht über
   const k=380,d=2*Math.sqrt(k);
   fsA.v+=((fsA.target-fsA.pos)*k-fsA.v*d)*dt;fsA.pos+=fsA.v*dt;
-  if(Math.abs(fsA.target-fsA.pos)<0.5&&Math.abs(fsA.v)<20){g.scrollLeft=fsA.target;fsA=null;requestAnimationFrame(()=>{if(!fsA)g.style.scrollSnapType=''});return}
+  if(Math.abs(fsA.target-fsA.pos)<0.5&&Math.abs(fsA.v)<20){g.scrollLeft=fsA.target;fsA=null;requestAnimationFrame(()=>{if(!fsA&&!fsDrag)g.style.scrollSnapType=''});return}
   g.scrollLeft=fsA.pos;requestAnimationFrame(fsStep);
 }
-function fsStop(){if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
+function fsStop(){fsDrag=false;if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
 function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
   const el=list[i];if(!scroll||!el)return;
@@ -1380,13 +1381,18 @@ $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_cli
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
     if(Math.hypot(e.clientX-dr.cx,e.clientY-dr.cy)<dr.R*.18){dr.a=a;return}
     dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg');
-    // Vollbild: größere Drehung pro Platte, damit die Cover nicht vorbeirauschen
-    const st=isFull()&&!topSheet()&&!adj?STEP_FULL:STEP;
-    while(dr.acc>st){nav(1);dr.acc-=st}
-    while(dr.acc<-st){nav(-1);dr.acc+=st}
+    // Vollbild: das Cover folgt dem Rad stufenlos; beim Loslassen rastet es auf dem nächsten Album ein
+    if(isFull()&&!topSheet()&&!adj){const l=listItems();if(!l.length)return;
+      if(dr.f==null){dr.f=sel;fsDrag=true}
+      dr.f=Math.max(0,Math.min(l.length-1,dr.f+d/STEP_FULL));
+      const i=Math.round(dr.f);if(i!==sel){sel=i;hl(l,i,false);updPos();tick()}
+      fullFollow(dr.f);return}
+    while(dr.acc>STEP){nav(1);dr.acc-=STEP}
+    while(dr.acc<-STEP){nav(-1);dr.acc+=STEP}
   });
   const end=e=>{
     if(!dr)return;const t=dr;dr=null;
+    if(t.f!=null){fsDrag=false;fullTo(sel);return}
     if(e.type!=='pointerup'||t.moved>.12||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
     const dx=e.clientX-t.cx,dy=e.clientY-t.cy;if(Math.hypot(dx,dy)<t.R*.34)return;
     const deg=Math.atan2(dy,dx)*180/Math.PI;
