@@ -18,6 +18,10 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 
 Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Konto.
 
+## Sprachen
+
+Deutsch, Englisch, Polnisch, Spanisch, Italienisch, Französisch, Portugiesisch und Ukrainisch. Die Sprache stellst du unter **Einstellungen → Aussehen → Sprache · Language** ein. „Automatisch“ folgt der Sprache des Telefons. Ländernamen werden in der gewählten Sprache angezeigt. Wikipedia-Geschichten kommen zuerst aus der Wikipedia der gewählten Sprache, sonst aus der englischen oder deutschen. Schon gespeicherte Texte wie Geschichten oder Genres bleiben, wie sie sind. Die Übersetzungen stehen in `i18n.js`; ihr Schlüssel ist jeweils der deutsche Text.
+
 ## Installieren
 
 **iPhone:**

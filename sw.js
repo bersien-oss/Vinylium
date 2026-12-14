@@ -1,7 +1,7 @@
 // Vinylium – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'vinylium-v31';
+const CACHE = 'vinylium-v32';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'];
+  './i18n.js', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png'];
 
 self.addEventListener('install', e => {
   // cache:'reload' umgeht den Browser-Cache, damit wirklich die neue Version gespeichert wird
