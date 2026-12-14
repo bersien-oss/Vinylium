@@ -300,7 +300,7 @@ html.kb .wheelwrap{display:none}
   .ipod>.wheelwrap .wheel{--w:var(--tw)}
   .tt{display:block;position:absolute;inset:0;pointer-events:none}
   .arm{position:absolute;left:calc(14px + var(--tw)*1.07);top:calc(14px + var(--tw)*.04);width:calc(var(--tw)*.06);height:calc(var(--tw)*.78);transform-origin:50% 3.85%;transform:rotate(3deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.5))}
-  html.sp-play .arm{transform:rotate(26deg)}
+  html.sp-play .arm{transform:rotate(var(--arm,19deg))}
   .lamp{position:absolute;left:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
   html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
   .tt::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
@@ -513,7 +513,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 125 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 126 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -939,7 +939,14 @@ function spDraw(){const s=spSt,it=s&&s.item;
   $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
   const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
   if($('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
+  armSet(it,sp);
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
+/* Tonarm folgt dem Fortschritt des ganzen Albums: außen beim ersten Titel, innen am Etikett beim letzten */
+function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);let f=0;
+  if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
+    const tot=tkList.reduce((a,x)=>a+(x.duration_ms||0),0);if(ci>=0&&tot){let b=0;for(let i=0;i<ci;i++)b+=tkList[i].duration_ms||0;f=(b+pos)/tot}}
+  else if(it.duration_ms)f=pos/it.duration_ms;
+  f=Math.max(0,Math.min(1,f));document.documentElement.style.setProperty('--arm',(18.5+f*17).toFixed(2)+'deg')}
 function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 /* Spulen: auf der Vorderseite am Rad drehen oder auf den Balken tippen */
