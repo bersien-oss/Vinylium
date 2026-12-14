@@ -316,7 +316,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Really delete 1 album?",
 "{0} Alben wirklich löschen?": "Really delete {0} albums?",
 "1 Album gelöscht": "1 album deleted",
-"{0} Alben gelöscht": "{0} albums deleted"
+"{0} Alben gelöscht": "{0} albums deleted",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Preferred pressings – shown at the top of search results:",
+"Europa": "Europe",
+"Großbritannien": "United Kingdom",
+"USA": "USA",
+"Neue Pressungen zuerst": "Newest pressings first",
+"Deutschland": "Germany",
+"Polen": "Poland"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -634,7 +641,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Na pewno usunąć 1 album?",
 "{0} Alben wirklich löschen?": "Na pewno usunąć albumy ({0})?",
 "1 Album gelöscht": "Usunięto 1 album",
-"{0} Alben gelöscht": "Usunięto albumy: {0}"
+"{0} Alben gelöscht": "Usunięto albumy: {0}",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Preferowane wydania – na górze wyników wyszukiwania:",
+"Europa": "Europa",
+"Großbritannien": "Wielka Brytania",
+"USA": "USA",
+"Neue Pressungen zuerst": "Najpierw nowe wydania",
+"Deutschland": "Niemcy",
+"Polen": "Polska"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -952,7 +966,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "¿Eliminar 1 álbum?",
 "{0} Alben wirklich löschen?": "¿Eliminar {0} álbumes?",
 "1 Album gelöscht": "1 álbum eliminado",
-"{0} Alben gelöscht": "{0} álbumes eliminados"
+"{0} Alben gelöscht": "{0} álbumes eliminados",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Ediciones preferidas: aparecen arriba en la búsqueda:",
+"Europa": "Europa",
+"Großbritannien": "Reino Unido",
+"USA": "EE. UU.",
+"Neue Pressungen zuerst": "Primero las ediciones nuevas",
+"Deutschland": "Alemania",
+"Polen": "Polonia"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1270,7 +1291,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Eliminare davvero 1 album?",
 "{0} Alben wirklich löschen?": "Eliminare davvero {0} album?",
 "1 Album gelöscht": "1 album eliminato",
-"{0} Alben gelöscht": "{0} album eliminati"
+"{0} Alben gelöscht": "{0} album eliminati",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Stampe preferite – in cima ai risultati:",
+"Europa": "Europa",
+"Großbritannien": "Regno Unito",
+"USA": "USA",
+"Neue Pressungen zuerst": "Prima le stampe nuove",
+"Deutschland": "Germania",
+"Polen": "Polonia"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1588,7 +1616,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Vraiment supprimer 1 album ?",
 "{0} Alben wirklich löschen?": "Vraiment supprimer {0} albums ?",
 "1 Album gelöscht": "1 album supprimé",
-"{0} Alben gelöscht": "{0} albums supprimés"
+"{0} Alben gelöscht": "{0} albums supprimés",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Pressages préférés – en tête des résultats :",
+"Europa": "Europe",
+"Großbritannien": "Royaume-Uni",
+"USA": "États-Unis",
+"Neue Pressungen zuerst": "Nouveaux pressages d’abord",
+"Deutschland": "Allemagne",
+"Polen": "Pologne"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1906,7 +1941,14 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Eliminar mesmo 1 álbum?",
 "{0} Alben wirklich löschen?": "Eliminar mesmo {0} álbuns?",
 "1 Album gelöscht": "1 álbum eliminado",
-"{0} Alben gelöscht": "{0} álbuns eliminados"
+"{0} Alben gelöscht": "{0} álbuns eliminados",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Prensagens preferidas – no topo da pesquisa:",
+"Europa": "Europa",
+"Großbritannien": "Reino Unido",
+"USA": "EUA",
+"Neue Pressungen zuerst": "Prensagens novas primeiro",
+"Deutschland": "Alemanha",
+"Polen": "Polónia"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2224,6 +2266,13 @@ window.VIN_I18N={
 "1 Album wirklich löschen?": "Справді видалити 1 альбом?",
 "{0} Alben wirklich löschen?": "Справді видалити альбоми ({0})?",
 "1 Album gelöscht": "Видалено 1 альбом",
-"{0} Alben gelöscht": "Видалено альбоми: {0}"
+"{0} Alben gelöscht": "Видалено альбоми: {0}",
+"Bevorzugte Pressungen – stehen in der Suche ganz oben:": "Бажані видання – вгорі результатів пошуку:",
+"Europa": "Європа",
+"Großbritannien": "Велика Британія",
+"USA": "США",
+"Neue Pressungen zuerst": "Спочатку нові видання",
+"Deutschland": "Німеччина",
+"Polen": "Польща"
 }
 };
