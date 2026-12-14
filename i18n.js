@@ -600,7 +600,7 @@ window.VIN_I18N={
 "Albumtitel": "Tytuł albumu",
 "Das Album wurde hinzugefügt": "Album został dodany",
 "Eingabe löschen": "Wyczyść",
-"Haptisches Feedback am Plattenrad": "Wibracje (haptyka) pokrętła"
+"Haptisches Feedback am Plattenrad": "Haptyka pokrętła"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
