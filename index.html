@@ -487,7 +487,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 117 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 118 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -877,8 +877,9 @@ async function spPlay(r){
     const uri=await spFindAlbum(r);
     if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden – ich öffne die Suche.');setTimeout(()=>{location.href='spotify:search:'+encodeURIComponent([r.artist,r.title].filter(Boolean).join(' '))},700);return}
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
-    const d=ds.find(x=>x.is_active)||ds.find(x=>/smartphone/i.test(x.type))||ds[0];
-    if(!d){npForce=0;spPlayUi();toast('Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
+    // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
+    const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
+    if(!d){npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
     await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(d.id),{context_uri:uri});
     // erst die Platte herausgleiten lassen, dann „Jetzt läuft“ öffnen
     const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
