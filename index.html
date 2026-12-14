@@ -51,8 +51,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--link)}
 /* ---------- Gehäuse ---------- */
-.ipod{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + var(--st)) 14px calc(14px + var(--sb))}
-.screen{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 1px 0 1px rgba(255,255,255,.55)}
+.ipod{--ww:min(78vw,330px,40dvh);height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:calc(10px + var(--st)) 14px calc(14px + var(--sb))}
+/* Bildschirm quadratisch wie ein Plattencover: so breit wie möglich, aber nie höher als der Platz über dem Rad */
+.screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 1px 0 1px rgba(255,255,255,.55)}
 .screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.075) 0 30%,transparent 30.3%)}
 .bar,.ph{background:linear-gradient(#f3f4f8,#c3c6cf);color:#14151b;border-bottom:1px solid #000}
 .bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px var(--bar-pad,var(--scr-pad,10px));font-weight:800;font-size:15px;line-height:1.3}
@@ -223,8 +224,8 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 @keyframes nbigIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}#nowS:has(.nflip.on.ly) #nLy{display:block;color:var(--acc);background:var(--bg)}
 .nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
-#nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
-.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
+#nTr{font-size:18px;margin:8px 0 0;line-height:1.2}#nAr{margin:2px 0 0;font-weight:600;font-size:15px}#nAl{font-size:13px!important;margin-top:0!important}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
+.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:6px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}.dplay{display:flex;margin:-4px auto 14px;min-width:min(150px,44%);min-height:38px;padding:6px 18px;font-size:16px;justify-content:center;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.dplay[hidden],.shops a[hidden]{display:none!important}
 .np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
@@ -285,13 +286,14 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 /* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
-  .ipod>.screen{flex:1 1 0;min-width:0}
+  .ipod>.screen{flex:none;width:auto;height:100%;aspect-ratio:1;min-width:0}
+  .ipod{justify-content:center}
   .ipod>.wheelwrap{padding-top:0;flex:none}
   .wheelwrap .wheel{--w:min(calc(100dvh - 24px - var(--st) - var(--sb)),46vw)}
   html.lefty .wheelwrap{order:-1}
   html.kb .ipod{flex-direction:column}
 }
-html.kb .wheelwrap{display:none}
+html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto}
 /* Plattenspieler-Teile: nur im Querformat */
 .tt{display:none}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
@@ -310,7 +312,7 @@ html.kb .wheelwrap{display:none}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
 }
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
-.wheel{--w:min(76vw,300px,39dvh);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
+.wheel{--w:var(--ww);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
 background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 28deg,rgba(255,255,255,0) 62deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 208deg,rgba(255,255,255,0) 242deg),repeating-radial-gradient(circle,#1a1a1f 0 1px,#0a0a0c 1px 2.6px);
 box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
 .wheel:active{cursor:grabbing}
@@ -343,7 +345,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,110,.6)}50%{box-shadow:0 0 0 8px rgba(255,90,110,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes r{to{transform:rotate(360deg)}}
-@media(max-height:620px){.wheel{--w:min(70vw,300px,36dvh)}}
+@media(max-height:620px){.ipod{--ww:min(70vw,300px,36dvh)}}
 </style>
 </head>
 <body>
@@ -515,7 +517,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 128 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 129 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
