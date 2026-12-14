@@ -393,7 +393,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 46 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 47 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -816,12 +816,19 @@ async function searchDiscogs(query,isBarcode){
    So gehen Alben nicht unter, wenn ein Interpret sehr viele Pressungen hat. */
 let addBack=null;
 async function searchAlbums(q){
-  const [a,b]=await Promise.all([
-    dgs('/database/search',{type:'master',artist:q,format:'Vinyl',per_page:'100'}).catch(()=>({})),
-    dgs('/database/search',{q,type:'master',format:'Vinyl',per_page:'50'}).catch(()=>({}))]);
+  // Kein Formatfilter bei Alben: Discogs prüft dort nur die Hauptausgabe (oft CD) – sonst fehlen Alben
+  const [a,b,c]=await Promise.all([
+    dgs('/database/search',{type:'master',artist:q,per_page:'100'}).catch(()=>({})),
+    dgs('/database/search',{q,type:'master',per_page:'50'}).catch(()=>({})),
+    dgs('/database/search',{q,type:'release',format:'Vinyl',per_page:'50'}).catch(()=>({}))]);
   const A=(a.results||[]).slice().sort((x,y)=>(+x.year||9999)-(+y.year||9999));
   const seen=new Set(),out=[];
-  for(const x of [...A,...(b.results||[])])if(!seen.has(x.id)){seen.add(x.id);out.push(x)}
+  for(const x of [...A,...(b.results||[])])if(!seen.has(x.id)){seen.add(x.id);out.push({...x,kind:'m'})}
+  // Pressungs-Treffer, deren Album oben noch nicht steht: als Album nachtragen bzw. (ohne Album) direkt als Pressung
+  for(const r of (c.results||[])){
+    if(r.master_id){if(!seen.has(r.master_id)){seen.add(r.master_id);out.push({id:r.master_id,title:r.title,year:r.year,thumb:r.thumb,kind:'m'})}}
+    else out.push({...r,kind:'r'});
+  }
   return out;
 }
 function showAlbums(list,q){
@@ -830,8 +837,10 @@ function showAlbums(list,q){
   $('aRes').innerHTML=list.map((x,i)=>{
     const [ar,...ti]=String(x.title||'').split(' - ');const title=ti.length?ti.join(' - '):ar,artist=ti.length?ar:'';
     const th=safeUrl(x.thumb);
-    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc([artist,x.year].filter(Boolean).join(' · '))}</span></span></button>`}).join('');
-  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(b)loadVersions(list[+b.dataset.i],()=>showAlbums(list,q))};
+    const meta=x.kind==='r'?[artist,x.year,(x.label||[])[0],(x.format||[]).slice(0,2).join(', ')]:[artist,x.year];
+    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc(meta.filter(Boolean).join(' · '))}</span></span></button>`}).join('');
+  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(!b)return;const x=list[+b.dataset.i];const back=()=>showAlbums(list,q);
+    if(x.kind==='r'){addBack=back;pickRelease(x)}else loadVersions(x,back)};
   sheetChanged('addS');
 }
 async function loadVersions(m,back){
