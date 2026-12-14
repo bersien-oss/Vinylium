@@ -199,6 +199,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .lyr p.cur{color:var(--acc);opacity:1;transform:scale(1.04)}
 .lyr.plain p{opacity:1;color:var(--ink);font-weight:500;font-size:17px;padding:2px 4px}
 .lyr p.gap{height:14px;padding:0}
+.lyed textarea{width:100%;min-height:220px;font-size:16px;line-height:1.4}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.ncov{width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
@@ -461,7 +462,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 95 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 96 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -471,7 +472,11 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <div class="nbar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div>
     <p class="note" style="margin-top:12px">⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück</p>
     <div class="acts" style="justify-content:center;margin-top:4px"><button class="btn" id="nLike">♥ Zu Lieblingssongs</button></div></div>
-  <div class="nface nback"><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div><p class="lysrc">Liedtext: lrclib.net</p></div>
+  <div class="nface nback"><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
+    <div class="lyed" id="lyEd" hidden><textarea class="in" id="lyTx" rows="12" placeholder="Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit."></textarea>
+      <div class="acts" style="margin-top:8px"><button class="btn pri" id="lySv">Speichern</button><button class="btn" id="lyCa">Abbrechen</button><button class="btn del" id="lyDl" hidden>Eigenen Text löschen</button></div></div>
+    <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
+    <p class="lysrc" id="lySrc"></p></div>
   </div></div>
 </div></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -883,25 +888,45 @@ async function spCmd(c){if(!spOn())return;
 const lyCache=new Map();let lyId='',lyLines=[],lyUser=0,lyCur=-1;
 const lyOn=()=>$('nFlip').classList.contains('on');
 function lyFlip(on){on=on===undefined?!lyOn():on;$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?'Liedtext':'Jetzt läuft');if(on){lyCur=-1;lyUser=0;spDraw()}}
-$('nFlip').addEventListener('click',e=>{if(e.target.closest('button'))return;lyFlip()});
+$('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;lyFlip()});
 function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
   for(const m of ts)out.push({t:(+m[1]*60+ +m[2])*1000,x:tx})}return out.sort((a,b)=>a.t-b.t)}
+const lyOwnKey=it=>'vin_ly_'+String(it.id||it.uri||'').replace(/[^\w:-]/g,'');
+function lyFromText(tx,own){const sync=/\[\d+:\d+(?:\.\d+)?\]/.test(tx)?lyParse(tx):null;return {sync:sync&&sync.length?sync:null,plain:sync&&sync.length?'':tx,instr:false,own}}
 async function lyLoad(it){const key=it.id||it.uri;if(lyCache.has(key))return lyCache.get(key);
+  const mine=LS.get(lyOwnKey(it));if(mine){const v=lyFromText(mine,true);lyCache.set(key,v);return v}
   const ar=(it.artists||[])[0]?.name||'',al=it.album?.name||'',du=Math.round((it.duration_ms||0)/1000);let d=null;
   try{const r=await fetch('https://lrclib.net/api/get?'+new URLSearchParams({artist_name:ar,track_name:it.name,album_name:al,duration:du}));if(r.ok)d=await r.json()}catch(e){}
   if(!d||(!d.syncedLyrics&&!d.plainLyrics&&!d.instrumental)){try{const r=await fetch('https://lrclib.net/api/search?'+new URLSearchParams({track_name:it.name,artist_name:ar}));
     if(r.ok){const l=await r.json();d=(l||[]).find(x=>x.syncedLyrics&&Math.abs((x.duration||du)-du)<4)||(l||[]).find(x=>x.syncedLyrics)||(l||[]).find(x=>x.plainLyrics)||d}}catch(e){}}
-  const v=d?{sync:d.syncedLyrics?lyParse(d.syncedLyrics):null,plain:d.plainLyrics||'',instr:!!d.instrumental}:{sync:null,plain:'',instr:false};
+  const v=d?{sync:d.syncedLyrics?lyParse(d.syncedLyrics):null,plain:d.plainLyrics||'',instr:!!d.instrumental,own:false}:{sync:null,plain:'',instr:false,own:false};
   lyCache.set(key,v);return v}
-async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyId=id;lyLines=[];lyCur=-1;const L=$('lyr');L.className='lyr';
+let lyIt=null;
+async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyId=id;lyIt=it||null;lyLines=[];lyCur=-1;const L=$('lyr');L.className='lyr';lyEdit(false);$('lyActs').hidden=!it;$('lySrc').textContent='';
   if(!it){L.innerHTML='';$('lyH').textContent='';return}
   $('lyH').textContent=it.name+' – '+(it.artists||[]).map(a=>a.name).join(', ');L.innerHTML='<p>'+esc(t('Lade den Liedtext …'))+'</p>';
   const v=await lyLoad(it);if(lyId!==id)return;
   if(v.sync&&v.sync.length){lyLines=v.sync;L.innerHTML=v.sync.map(l=>l.x?`<p>${esc(l.x)}</p>`:'<p class="gap"></p>').join('')}
   else if(v.plain){L.classList.add('plain');L.innerHTML=v.plain.split(/\r?\n/).map(x=>x.trim()?`<p>${esc(x)}</p>`:'<p class="gap"></p>').join('')}
   else L.innerHTML='<p>'+esc(t(v.instr?'Instrumental – ohne Text.':'Kein Liedtext gefunden.'))+'</p>';
+  const has=!!((v.sync&&v.sync.length)||v.plain);
+  $('lyEdB').textContent=t(v.own?'✎ Eigenen Liedtext bearbeiten':has?'✎ Liedtext korrigieren':'✎ Liedtext selbst eintragen');
+  $('lySrc').textContent=has?t(v.own?'Eigener Liedtext':'Liedtext: lrclib.net'):'';
   L.parentElement.scrollTop=0}
-function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length)return;
+/* Liedtext selbst eintragen oder korrigieren (bleibt auf dem Gerät und kommt mit in die Sicherung) */
+function lyEdit(on){$('lyEd').hidden=!on;$('lyr').hidden=on;$('lyActs').hidden=on||!lyIt;
+  if(on&&lyIt){const mine=LS.get(lyOwnKey(lyIt)),v=lyCache.get(lyIt.id||lyIt.uri);
+    $('lyTx').value=mine||(v?(v.sync?v.sync.map(l=>'['+String(Math.floor(l.t/60000)).padStart(2,'0')+':'+((l.t%60000)/1000).toFixed(2).padStart(5,'0')+'] '+l.x).join('\n'):v.plain):'');
+    $('lyDl').hidden=!mine;$('lyEd').parentElement.scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
+function lyReload(){if(!lyIt)return;const it=lyIt;lyCache.delete(it.id||it.uri);lyId='';lyShow(it)}
+$('lyEdB').onclick=e=>{e.stopPropagation();lyEdit(true)};
+$('lyCa').onclick=e=>{e.stopPropagation();lyEdit(false)};
+$('lySv').onclick=e=>{e.stopPropagation();if(!lyIt)return;const tx=$('lyTx').value.trim();
+  if(tx)LS.set(lyOwnKey(lyIt),tx);else localStorage.removeItem(lyOwnKey(lyIt));
+  bkChanged();lyReload();toast(tx?'Liedtext gespeichert.':'Eigener Liedtext gelöscht.')};
+$('lyDl').onclick=e=>{e.stopPropagation();if(!lyIt||!confirm(t('Eigenen Liedtext löschen?')))return;localStorage.removeItem(lyOwnKey(lyIt));bkChanged();lyReload();toast('Eigener Liedtext gelöscht.')};
+$('lyEd').addEventListener('click',e=>e.stopPropagation());
+function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyEd').hidden)return;
   let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos+250)i=k;else break}
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');
@@ -1469,6 +1494,7 @@ function prepareBackup(){
     const out=[];for(const r of recs){const o={...r};if(r.hasCover){const b=await covGet(r.id).catch(()=>null);if(b)o.coverData=await b2d(b)}out.push(o)}
     const settings={};for(const k of SET_KEYS){const v=LS.get(k);if(v)settings[k]=v}
     const data={app:'iNyl',version:2,exported:new Date().toISOString(),settings,records:out};
+    {const ly={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('vin_ly_'))ly[k]=localStorage.getItem(k)}if(Object.keys(ly).length)data.lyrics=ly}
     if(LS.get('vin_bkkeys')==='1'){data.keys={};for(const k of SECRET_KEYS){const v=LS.get(k);if(v)data.keys[k]=v}}
     const js=JSON.stringify(data);let f=new File([js],BK_NAME,{type:'application/json'});
     // Chrome auf Android teilt keine .json-Dateien – dann als .txt, so erscheint Google Drive & Co. im Teilen-Menü
@@ -1531,6 +1557,7 @@ $('bkI').addEventListener('change',async e=>{
       await dbPut(r);recs.push(r);n++;
     }
     let extra='';
+    if(data&&data.lyrics&&typeof data.lyrics==='object'){for(const [k,v] of Object.entries(data.lyrics))if(/^vin_ly_[\w:-]+$/.test(k)&&typeof v==='string'&&v.length<60000)LS.set(k,v)}
     if(data&&data.settings&&typeof data.settings==='object'){
       for(const k of SET_KEYS){const v=data.settings[k];if(typeof v==='string'&&v.length<20000)LS.set(k,v)}
       try{cu=Object.assign(cu,JSON.parse(LS.get('vin_custom')||'{}'))}catch(e){}
@@ -1820,7 +1847,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(topSheet()?.id==='nowS'&&lyOn()){lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(topSheet()?.id==='nowS'&&lyOn()){if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}

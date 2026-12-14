@@ -356,7 +356,16 @@ window.VIN_I18N={
 "Instrumental – ohne Text.": "Instrumental – no lyrics.",
 "Kein Liedtext gefunden.": "No lyrics found.",
 "Liedtext: lrclib.net": "Lyrics: lrclib.net",
-"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ track · centre pause/play · Platte + lyrics · MENU back"
+"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ track · centre pause/play · Platte + lyrics · MENU back",
+"Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit.": "Paste the lyrics here – one line per line. With timestamps like [01:23.45] they scroll along.",
+"Eigenen Text löschen": "Delete my lyrics",
+"✎ Liedtext selbst eintragen": "✎ Add lyrics yourself",
+"✎ Eigenen Liedtext bearbeiten": "✎ Edit my lyrics",
+"✎ Liedtext korrigieren": "✎ Correct lyrics",
+"Eigener Liedtext": "My own lyrics",
+"Liedtext gespeichert.": "Lyrics saved.",
+"Eigener Liedtext gelöscht.": "Own lyrics deleted.",
+"Eigenen Liedtext löschen?": "Delete your own lyrics?"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -714,7 +723,16 @@ window.VIN_I18N={
 "Instrumental – ohne Text.": "Instrumentalny – bez tekstu.",
 "Kein Liedtext gefunden.": "Nie znaleziono tekstu.",
 "Liedtext: lrclib.net": "Tekst: lrclib.net",
-"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ utwór · środek pauza/odtwarzaj · Platte + tekst · MENU wstecz"
+"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ utwór · środek pauza/odtwarzaj · Platte + tekst · MENU wstecz",
+"Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit.": "Wklej tu tekst – jedna linijka na wiersz. Ze znacznikami czasu jak [01:23.45] tekst przewija się z muzyką.",
+"Eigenen Text löschen": "Usuń własny tekst",
+"✎ Liedtext selbst eintragen": "✎ Dodaj tekst samodzielnie",
+"✎ Eigenen Liedtext bearbeiten": "✎ Edytuj własny tekst",
+"✎ Liedtext korrigieren": "✎ Popraw tekst",
+"Eigener Liedtext": "Własny tekst",
+"Liedtext gespeichert.": "Zapisano tekst.",
+"Eigener Liedtext gelöscht.": "Usunięto własny tekst.",
+"Eigenen Liedtext löschen?": "Usunąć własny tekst?"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
