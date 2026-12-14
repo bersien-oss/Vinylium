@@ -301,7 +301,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Haptic feedback on the wheel",
 "Im Querformat Rad links (Linkshänder)": "Wheel on the left in landscape (left-handed)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No records from this country</b>Pick another country via MENU → Sort. You can set the country of origin when editing a record.",
-"Genre": "Genre"
+"Genre": "Genre",
+"Sammlung durchsuchen": "Search collection"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -604,7 +605,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Haptyka pokrętła",
 "Im Querformat Rad links (Linkshänder)": "W poziomie pokrętło po lewej (dla leworęcznych)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Brak płyt z tego kraju</b>Wybierz inny kraj przez MENU → Sortuj. Kraj pochodzenia ustawisz, edytując płytę.",
-"Genre": "Gatunek"
+"Genre": "Gatunek",
+"Sammlung durchsuchen": "Przeszukaj kolekcję"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -907,7 +909,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Respuesta háptica en la rueda",
 "Im Querformat Rad links (Linkshänder)": "Rueda a la izquierda en horizontal (zurdos)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No hay discos de este país</b>Elige otro país en MENU → Ordenar. El país de origen se puede ajustar al editar un disco.",
-"Genre": "Género"
+"Genre": "Género",
+"Sammlung durchsuchen": "Buscar en la colección"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1210,7 +1213,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Feedback aptico sulla rotella",
 "Im Querformat Rad links (Linkshänder)": "Rotella a sinistra in orizzontale (mancini)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nessun disco da questo paese</b>Da MENU → Ordina scegli un altro paese. Il paese d'origine si imposta modificando un disco.",
-"Genre": "Genere"
+"Genre": "Genere",
+"Sammlung durchsuchen": "Cerca nella collezione"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1513,7 +1517,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Retour haptique sur la molette",
 "Im Querformat Rad links (Linkshänder)": "Molette à gauche en paysage (gauchers)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Aucun disque de ce pays</b>Choisis un autre pays via MENU → Trier. Le pays d’origine se règle en modifiant un disque.",
-"Genre": "Genre"
+"Genre": "Genre",
+"Sammlung durchsuchen": "Rechercher dans la collection"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1816,7 +1821,8 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Feedback háptico na roda",
 "Im Querformat Rad links (Linkshänder)": "Roda à esquerda na horizontal (canhotos)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nenhum disco deste país</b>Escolhe outro país em MENU → Ordenar. Podes definir o país de origem ao editar um disco.",
-"Genre": "Gênero"
+"Genre": "Gênero",
+"Sammlung durchsuchen": "Pesquisar na coleção"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2119,6 +2125,7 @@ window.VIN_I18N={
 "Haptisches Feedback am Plattenrad": "Тактильний відгук колеса",
 "Im Querformat Rad links (Linkshänder)": "Колесо ліворуч у горизонтальному режимі (для лівшів)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Немає платівок із цієї країни</b>Вибери іншу країну через MENU → Сортувати. Країну походження можна вказати, редагуючи платівку.",
-"Genre": "Жанр"
+"Genre": "Жанр",
+"Sammlung durchsuchen": "Пошук у колекції"
 }
 };
