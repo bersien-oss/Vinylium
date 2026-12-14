@@ -279,7 +279,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "The camera isn't available here – use “Photo of the record”.",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "No camera access. Allow the camera or use “Photo of the record”.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "“Save backup” opens the share menu: choose e.g. <b>“Save to Drive”</b>. If sharing doesn’t work, the file goes to the <b>Downloads</b> folder. To restore, tap “Load backup” and pick the newest file.",
-"Auf Discogs suchen": "Search on Discogs"
+"Auf Discogs suchen": "Search on Discogs",
+"In deine Sammlung aufgenommen": "Added to your collection",
+"Auf deine Wunschliste gesetzt": "Added to your wishlist",
+"Platte Nr. {0} in deiner Sammlung": "Record no. {0} in your collection",
+"Wunsch Nr. {0} auf deiner Liste": "Wish no. {0} on your list"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -560,7 +564,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Aparat jest tu niedostępny – użyj „Zdjęcie płyty”.",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Brak dostępu do aparatu. Zezwól na dostęp lub użyj „Zdjęcie płyty”.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "„Zapisz kopię” otwiera menu udostępniania: wybierz np. <b>„Zapisz na Dysku”</b>. Jeśli udostępnianie nie zadziała, plik trafi do folderu <b>Pobrane</b>. Aby przywrócić dane, stuknij „Wczytaj kopię” i wybierz najnowszy plik.",
-"Auf Discogs suchen": "Szukaj w Discogs"
+"Auf Discogs suchen": "Szukaj w Discogs",
+"In deine Sammlung aufgenommen": "Dodano do kolekcji",
+"Auf deine Wunschliste gesetzt": "Dodano do listy życzeń",
+"Platte Nr. {0} in deiner Sammlung": "Płyta nr {0} w twojej kolekcji",
+"Wunsch Nr. {0} auf deiner Liste": "Życzenie nr {0} na twojej liście"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -841,7 +849,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La cámara no está disponible aquí: usa «Foto del disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sin acceso a la cámara. Permite la cámara o usa «Foto del disco».",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar copia» abre el menú de compartir: elige, por ejemplo, <b>«Guardar en Drive»</b>. Si no se puede compartir, el archivo va a la carpeta <b>Descargas</b>. Para restaurar, toca «Cargar copia» y elige el archivo más reciente.",
-"Auf Discogs suchen": "Buscar en Discogs"
+"Auf Discogs suchen": "Buscar en Discogs",
+"In deine Sammlung aufgenommen": "Añadido a tu colección",
+"Auf deine Wunschliste gesetzt": "Añadido a tu lista de deseos",
+"Platte Nr. {0} in deiner Sammlung": "Disco n.º {0} de tu colección",
+"Wunsch Nr. {0} auf deiner Liste": "Deseo n.º {0} de tu lista"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1122,7 +1134,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La fotocamera qui non è disponibile – usa «Foto del disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Nessun accesso alla fotocamera. Consenti l’accesso o usa «Foto del disco».",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Salva backup» apre il menu di condivisione: scegli ad es. <b>«Salva su Drive»</b>. Se la condivisione non funziona, il file finisce nella cartella <b>Download</b>. Per ripristinare, tocca «Carica backup» e scegli il file più recente.",
-"Auf Discogs suchen": "Cerca su Discogs"
+"Auf Discogs suchen": "Cerca su Discogs",
+"In deine Sammlung aufgenommen": "Aggiunto alla tua collezione",
+"Auf deine Wunschliste gesetzt": "Aggiunto alla lista dei desideri",
+"Platte Nr. {0} in deiner Sammlung": "Disco n. {0} della tua collezione",
+"Wunsch Nr. {0} auf deiner Liste": "Desiderio n. {0} della tua lista"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1403,7 +1419,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "L’appareil photo n’est pas disponible ici – utilise « Photo du disque ».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Pas d’accès à l’appareil photo. Autorise-le ou utilise « Photo du disque ».",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "« Enregistrer la sauvegarde » ouvre le menu de partage : choisis par ex. <b>« Enregistrer dans Drive »</b>. Si le partage ne fonctionne pas, le fichier va dans le dossier <b>Téléchargements</b>. Pour restaurer, touche « Charger une sauvegarde » et choisis le fichier le plus récent.",
-"Auf Discogs suchen": "Chercher sur Discogs"
+"Auf Discogs suchen": "Chercher sur Discogs",
+"In deine Sammlung aufgenommen": "Ajouté à ta collection",
+"Auf deine Wunschliste gesetzt": "Ajouté à ta liste d’envies",
+"Platte Nr. {0} in deiner Sammlung": "Disque nº {0} de ta collection",
+"Wunsch Nr. {0} auf deiner Liste": "Envie nº {0} de ta liste"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1684,7 +1704,11 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "A câmara não está disponível aqui – usa «Foto do disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sem acesso à câmara. Permite a câmara ou usa «Foto do disco».",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar cópia» abre o menu de partilha: escolhe, por exemplo, <b>«Guardar no Drive»</b>. Se a partilha não funcionar, o ficheiro vai para a pasta <b>Transferências</b>. Para restaurar, toca em «Carregar cópia» e escolhe o ficheiro mais recente.",
-"Auf Discogs suchen": "Pesquisar no Discogs"
+"Auf Discogs suchen": "Pesquisar no Discogs",
+"In deine Sammlung aufgenommen": "Adicionado à tua coleção",
+"Auf deine Wunschliste gesetzt": "Adicionado à tua lista de desejos",
+"Platte Nr. {0} in deiner Sammlung": "Disco n.º {0} da tua coleção",
+"Wunsch Nr. {0} auf deiner Liste": "Desejo n.º {0} da tua lista"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -1965,6 +1989,10 @@ window.VIN_I18N={
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Камера тут недоступна – вибери «Фото платівки».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Немає доступу до камери. Дозволь камеру або вибери «Фото платівки».",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Зберегти копію» відкриває меню «Поділитися»: вибери, наприклад, <b>«Зберегти на Диску»</b>. Якщо поділитися не вдається, файл потрапить у папку <b>Завантаження</b>. Щоб відновити, торкнися «Завантажити копію» і вибери найновіший файл.",
-"Auf Discogs suchen": "Шукати на Discogs"
+"Auf Discogs suchen": "Шукати на Discogs",
+"In deine Sammlung aufgenommen": "Додано до колекції",
+"Auf deine Wunschliste gesetzt": "Додано до списку бажань",
+"Platte Nr. {0} in deiner Sammlung": "Платівка № {0} у твоїй колекції",
+"Wunsch Nr. {0} auf deiner Liste": "Бажання № {0} у твоєму списку"
 }
 };

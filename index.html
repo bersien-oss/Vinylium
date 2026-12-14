@@ -198,6 +198,20 @@ dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 form .dup{grid-column:1/-1}
 .dup b{color:var(--red);font-weight:800}
 video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+/* Deutliche Bestätigung beim Hinzufügen */
+.addok{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(5,6,12,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:aoF .18s ease-out}
+.addok .aoc{width:min(84%,300px);background:var(--card);border:2px solid #34c759;border-radius:24px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:aoP .34s cubic-bezier(.2,1.4,.4,1)}
+.addok .aoi{position:relative;width:118px;margin:0 auto 12px}
+.addok .cov{width:118px;aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.addok .cov img{width:100%;height:100%;object-fit:cover;display:block}
+.addok .aochk{position:absolute;right:-14px;bottom:-12px;width:46px;height:46px;border-radius:50%;background:#34c759;color:#fff;font-size:28px;font-weight:900;line-height:46px;border:3px solid var(--card);animation:aoP .42s .12s cubic-bezier(.2,1.6,.4,1) both}
+.addok em{display:block;font-style:normal;font-weight:800;font-size:18px;color:#34c759;margin-bottom:6px}
+.addok b{display:block;font-size:17px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.addok #aoA{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.addok small{display:block;color:var(--mut);font-size:12px;margin-top:10px}
+.addok.wish .aoc{border-color:var(--acc)}.addok.wish .aochk{background:var(--acc)}.addok.wish em{color:var(--acc)}
+@keyframes aoF{from{opacity:0}}@keyframes aoP{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.addok,.addok .aoc,.addok .aochk{animation:none}}
 .toast{position:absolute;left:var(--scr-pad,8px);right:var(--scr-pad,8px);bottom:max(8px,calc(var(--scr-pad,8px)*.6));z-index:50;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:18px;display:none;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .toast.on{display:flex}
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
@@ -379,13 +393,14 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 44 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 45 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
 </div></div>
+<div class="addok" id="addOk" hidden role="alert"><div class="aoc"><div class="aoi"><div class="cov" id="aoCov"></div><span class="aochk" aria-hidden="true">✓</span></div><em id="aoM"></em><b id="aoT"></b><span id="aoA"></span><small id="aoN"></small></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
 <div class="wheelwrap">
@@ -767,7 +782,7 @@ $('form').addEventListener('submit',async e=>{
   if(editing)delete r.srcNote;
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
-    await save(r);close('edit');toMain();toast(editing?t('Gespeichert'):t('„{0}“ ins Regal gestellt',r.title));
+    await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
     if(!inView(r,view)){if(!r.wish&&view==='l'&&r.origin){land=r.origin;setView('l')}else setView(r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
@@ -837,14 +852,14 @@ async function finishAdd(rec,imgUrl,blob){
     }
     await save(rec);close('addS');toMain();
     if(!inView(rec,view))setView(rec.wish?'w':'c');
-    openView(rec.id);toast(`„${rec.title}“ gespeichert`);
+    openView(rec.id);showAdded(rec);
   };
   if(!d)return go();
   msg('');$('aRes').innerHTML='';
   const promote=d.wish&&!rec.wish;
   $('aDup').hidden=false;
   $('aDup').innerHTML=`<b>${t('Schon vorhanden')}</b><span>${esc(dupText(d))} ${t('Trotzdem noch einmal hinzufügen?')}</span><div class="acts" style="margin-top:4px">${promote?'<button class="btn pri" id="dpP">'+t('Von der Wunschliste in die Sammlung')+'</button>':''}<button class="btn${promote?'':' pri'}" id="dpO">${t('Vorhandene ansehen')}</button><button class="btn" id="dpA">${t('Trotzdem hinzufügen')}</button></div>`;
-  if(promote)$('dpP').onclick=async()=>{await save({...d,wish:false});close('addS');toMain();openView(d.id);toast(t('In die Sammlung übernommen'))};
+  if(promote)$('dpP').onclick=async()=>{await save({...d,wish:false});close('addS');toMain();openView(d.id);showAdded({...d,wish:false},true)};
   $('dpO').onclick=()=>{close('addS');toMain();openView(d.id)};
   $('dpA').onclick=()=>{$('aDup').hidden=true;go()};
 }
@@ -1188,6 +1203,20 @@ function wakeAudio(){
     }
   }catch(e){ac=null}
 }
+/* Bestätigung „hinzugefügt“: groß in der Bildschirmmitte, mit Ton bzw. Vibration */
+let aoTm=null;
+function showAdded(r,promoted){
+  const o=$('addOk'),own=recs.filter(x=>!x.wish).length,wl=recs.length-own;
+  o.classList.toggle('wish',!!r.wish);
+  $('aoCov').innerHTML=coverHTML(r).replace(' loading="lazy"','');
+  $('aoM').textContent=r.wish?t('Auf deine Wunschliste gesetzt'):promoted?t('In die Sammlung übernommen'):t('In deine Sammlung aufgenommen');
+  $('aoT').textContent=r.title||t('Ohne Titel');$('aoA').textContent=r.artist||'';
+  $('aoN').textContent=r.wish?t('Wunsch Nr. {0} auf deiner Liste',wl):t('Platte Nr. {0} in deiner Sammlung',own);
+  o.hidden=false;clearTimeout(aoTm);aoTm=setTimeout(aoHide,3200);
+  if(navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate([25,60,40])}catch(e){}}
+  if(clickOn()&&ac&&ac.state==='running'){try{const t0=ac.currentTime;[[880,0],[1320,.11]].forEach(([f,d])=>{const os=ac.createOscillator(),g=ac.createGain();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.12,t0+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);os.connect(g).connect(ac.destination);os.start(t0+d);os.stop(t0+d+.25)})}catch(e){}}
+}
+function aoHide(){const o=$('addOk');if(!o||o.hidden)return false;o.hidden=true;clearTimeout(aoTm);return true}
 function tick(){
   if(clickOn()&&navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(4)}catch(e){}}
   if(!clickOn()||!ac)return;
@@ -1211,6 +1240,7 @@ function sheetChanged(id){
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
+  if(aoHide())return;
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
@@ -1241,6 +1271,7 @@ function nav(d){
   hl(list,i,true);if(i!==cur)tick();
 }
 function choose(){
+  if(aoHide())return;
   const sh=topSheet();
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
@@ -1287,8 +1318,9 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
+function menuBtn(){if(aoHide())return;if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
+  if(aoHide())return;
   if(adj){nav(d);return}
   const sh=topSheet();
   if(sh&&sh.id==='view'){
@@ -1304,7 +1336,7 @@ function skip(d){
   if(d<0&&L.length){land=L[L.length-1];setView('l')}else setView('c');
 }
 function plus(){const sh=topSheet();if(sh&&sh.id==='addS')return;document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
-$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
+$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
