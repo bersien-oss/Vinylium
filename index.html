@@ -138,7 +138,7 @@ select{pointer-events:none}
 .pgh.sec{display:flex;align-items:baseline;gap:10px}.pgh.sec .cur{margin-left:auto;color:var(--acc);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pL .mi.on{background:color-mix(in srgb,var(--acc) 20%,transparent);box-shadow:inset 5px 0 0 var(--acc);color:var(--ink)}#pL .mi.on .ok{font-size:20px}#pL .mi.on.wsel{background:var(--hl);color:#fff}
 .mi .mv{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pL .mi{justify-content:flex-start}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
+#pL .mi{justify-content:flex-start}#pL .mi.delact{color:#e5484d;font-weight:800}#pL .mi.delact.dim{opacity:.45}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
 .rng{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:400;color:var(--ink)}
 .rng input{width:100%;height:30px;accent-color:var(--acc);padding:0;border:0;background:none}
 .rng.adj{outline:3px solid var(--acc)!important;border-radius:8px}
@@ -289,6 +289,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
+    <button class="mi" id="delB">Mehrere löschen</button>
     <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
@@ -426,7 +427,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 88 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 89 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -637,6 +638,33 @@ function openSortPick(){
     if(keep)pn.scrollTop=st;navIdx.set('pickS',i);hl(it,i,!keep)};
   open('pickS');build(null);
 }
+/* Mehrere löschen: Alben der aktuellen Liste abhaken, dann gemeinsam löschen (mit Rückgängig) */
+function openDelPick(){
+  close('menuS');
+  $('pickS').dataset.kind='del';const L=$('pL'),pk=new Set();
+  const ids=listItems().map(e=>e.dataset.id),list=ids.map(id=>recs.find(x=>x.id===id)).filter(Boolean);
+  const head=()=>{$('pT').textContent=pk.size?t('{0} ausgewählt',pk.size):t('Mehrere löschen');
+    actB.querySelector('span').textContent=pk.size===1?t('1 Album löschen'):t('{0} Alben löschen',pk.size);actB.classList.toggle('dim',!pk.size);
+    allB.querySelector('span').textContent=pk.size===list.length&&list.length?t('Auswahl aufheben'):t('Alle auswählen')};
+  const mark=(b,on)=>{b.classList.toggle('on',on);let k=b.querySelector('.ok');if(on&&!k){k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k)}if(!on&&k)k.remove()};
+  L.innerHTML='';
+  const mk=(txt,cls)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(cls?' '+cls:'');const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);L.appendChild(b);return b};
+  const actB=mk('','delact'),allB=mk('');
+  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):t('Alben');L.appendChild(h);
+  const rows=list.map(x=>{const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
+    b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};return b});
+  allB.onclick=()=>{const on=pk.size!==list.length;pk.clear();if(on)list.forEach(x=>pk.add(x.id));rows.forEach((b,i)=>mark(b,pk.has(list[i].id)));head()};
+  actB.onclick=async()=>{if(!pk.size)return;
+    const n=pk.size;if(!confirm(n===1?t('1 Album wirklich löschen?'):t('{0} Alben wirklich löschen?',n)))return;
+    const gone=recs.filter(x=>pk.has(x.id)),blobs=new Map();
+    for(const x of gone){if(x.hasCover){try{blobs.set(x.id,await covGet(x.id))}catch(e){}}await dbDel(x.id);await covDel(x.id).catch(()=>{});covURL.delete(x.id)}
+    recs=recs.filter(x=>!pk.has(x.id));sel=Math.min(sel,Math.max(0,recs.length-1));close('pickS');render();updBar();
+    toast(n===1?t('1 Album gelöscht'):t('{0} Alben gelöscht',n),async()=>{
+      for(const x of gone){const b=blobs.get(x.id);if(b)await covPut(x.id,b).catch(()=>{});await dbPut(x);if(!recs.some(y=>y.id===x.id))recs.push(x);await loadCover(x).catch(()=>{})}
+      render();updBar()})};
+  head();open('pickS');const it=itemsIn($('pickS'));navIdx.set('pickS',2<it.length?2:0);hl(it,navIdx.get('pickS'),true);$('pickS').querySelector('.panel').scrollTop=0;
+}
+$('delB').onclick=openDelPick;
 $('vC').onclick=()=>{land=ALL;LS.set('vin_land',land);setView('c')};$('vW').onclick=()=>setView('w');$('sortB').onclick=openSortPick;
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
 

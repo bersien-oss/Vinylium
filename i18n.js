@@ -305,7 +305,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Search collection",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nothing detected yet: hold the record about 15–20 cm away, in good light, barcode horizontal.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "The camera could not start ({0}). Use “Upload barcode photo”.",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "For the click sound, tap the grooves of the wheel once – the iPhone only allows sound after a tap."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "For the click sound, tap the grooves of the wheel once – the iPhone only allows sound after a tap.",
+"Mehrere löschen": "Delete several",
+"{0} ausgewählt": "{0} selected",
+"1 Album löschen": "Delete 1 album",
+"{0} Alben löschen": "Delete {0} albums",
+"Auswahl aufheben": "Deselect all",
+"Alle auswählen": "Select all",
+"Alben": "Albums",
+"1 Album wirklich löschen?": "Really delete 1 album?",
+"{0} Alben wirklich löschen?": "Really delete {0} albums?",
+"1 Album gelöscht": "1 album deleted",
+"{0} Alben gelöscht": "{0} albums deleted"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -612,7 +623,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Przeszukaj kolekcję",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nic jeszcze nie rozpoznano: trzymaj płytę ok. 15–20 cm od aparatu, w dobrym świetle, kod kreskowy poziomo.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Nie udało się uruchomić aparatu ({0}). Użyj „Wgraj zdjęcie kodu kreskowego”.",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Aby usłyszeć klikanie, stuknij raz w rowki pokrętła – iPhone włącza dźwięk dopiero po stuknięciu."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Aby usłyszeć klikanie, stuknij raz w rowki pokrętła – iPhone włącza dźwięk dopiero po stuknięciu.",
+"Mehrere löschen": "Usuń kilka",
+"{0} ausgewählt": "Wybrano: {0}",
+"1 Album löschen": "Usuń 1 album",
+"{0} Alben löschen": "Usuń albumy ({0})",
+"Auswahl aufheben": "Odznacz wszystko",
+"Alle auswählen": "Zaznacz wszystko",
+"Alben": "Albumy",
+"1 Album wirklich löschen?": "Na pewno usunąć 1 album?",
+"{0} Alben wirklich löschen?": "Na pewno usunąć albumy ({0})?",
+"1 Album gelöscht": "Usunięto 1 album",
+"{0} Alben gelöscht": "Usunięto albumy: {0}"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -919,7 +941,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Buscar en la colección",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Aún no se detecta nada: sostén el disco a unos 15–20 cm, con buena luz y el código en horizontal.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "No se pudo iniciar la cámara ({0}). Usa «Subir foto del código».",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para oír el clic, toca una vez los surcos de la rueda: el iPhone solo activa el sonido tras un toque."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para oír el clic, toca una vez los surcos de la rueda: el iPhone solo activa el sonido tras un toque.",
+"Mehrere löschen": "Eliminar varios",
+"{0} ausgewählt": "{0} seleccionados",
+"1 Album löschen": "Eliminar 1 álbum",
+"{0} Alben löschen": "Eliminar {0} álbumes",
+"Auswahl aufheben": "Quitar selección",
+"Alle auswählen": "Seleccionar todo",
+"Alben": "Álbumes",
+"1 Album wirklich löschen?": "¿Eliminar 1 álbum?",
+"{0} Alben wirklich löschen?": "¿Eliminar {0} álbumes?",
+"1 Album gelöscht": "1 álbum eliminado",
+"{0} Alben gelöscht": "{0} álbumes eliminados"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1226,7 +1259,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Cerca nella collezione",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ancora nulla: tieni il disco a circa 15–20 cm, con buona luce e il codice in orizzontale.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossibile avviare la fotocamera ({0}). Usa «Carica foto del codice».",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Per il clic, tocca una volta i solchi della ghiera: l’iPhone attiva il suono solo dopo un tocco."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Per il clic, tocca una volta i solchi della ghiera: l’iPhone attiva il suono solo dopo un tocco.",
+"Mehrere löschen": "Elimina più album",
+"{0} ausgewählt": "{0} selezionati",
+"1 Album löschen": "Elimina 1 album",
+"{0} Alben löschen": "Elimina {0} album",
+"Auswahl aufheben": "Deseleziona tutto",
+"Alle auswählen": "Seleziona tutto",
+"Alben": "Album",
+"1 Album wirklich löschen?": "Eliminare davvero 1 album?",
+"{0} Alben wirklich löschen?": "Eliminare davvero {0} album?",
+"1 Album gelöscht": "1 album eliminato",
+"{0} Alben gelöscht": "{0} album eliminati"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1533,7 +1577,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Rechercher dans la collection",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Rien détecté : tiens le disque à 15–20 cm environ, bien éclairé, code-barres à l’horizontale.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossible de démarrer la caméra ({0}). Utilise « Importer une photo du code-barres ».",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Pour le clic, touche une fois les sillons de la molette – l’iPhone n’active le son qu’après un toucher."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Pour le clic, touche une fois les sillons de la molette – l’iPhone n’active le son qu’après un toucher.",
+"Mehrere löschen": "Supprimer plusieurs",
+"{0} ausgewählt": "{0} sélectionnés",
+"1 Album löschen": "Supprimer 1 album",
+"{0} Alben löschen": "Supprimer {0} albums",
+"Auswahl aufheben": "Tout désélectionner",
+"Alle auswählen": "Tout sélectionner",
+"Alben": "Albums",
+"1 Album wirklich löschen?": "Vraiment supprimer 1 album ?",
+"{0} Alben wirklich löschen?": "Vraiment supprimer {0} albums ?",
+"1 Album gelöscht": "1 album supprimé",
+"{0} Alben gelöscht": "{0} albums supprimés"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1840,7 +1895,18 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Pesquisar na coleção",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ainda nada: segura o disco a cerca de 15–20 cm, com boa luz e o código na horizontal.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Não foi possível iniciar a câmara ({0}). Usa «Carregar foto do código».",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para ouvir o clique, toca uma vez nos sulcos da roda – o iPhone só ativa o som após um toque."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para ouvir o clique, toca uma vez nos sulcos da roda – o iPhone só ativa o som após um toque.",
+"Mehrere löschen": "Eliminar vários",
+"{0} ausgewählt": "{0} selecionados",
+"1 Album löschen": "Eliminar 1 álbum",
+"{0} Alben löschen": "Eliminar {0} álbuns",
+"Auswahl aufheben": "Desmarcar tudo",
+"Alle auswählen": "Selecionar tudo",
+"Alben": "Álbuns",
+"1 Album wirklich löschen?": "Eliminar mesmo 1 álbum?",
+"{0} Alben wirklich löschen?": "Eliminar mesmo {0} álbuns?",
+"1 Album gelöscht": "1 álbum eliminado",
+"{0} Alben gelöscht": "{0} álbuns eliminados"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2147,6 +2213,17 @@ window.VIN_I18N={
 "Sammlung durchsuchen": "Пошук у колекції",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ще нічого не знайдено: тримай платівку на відстані 15–20 см, при доброму світлі, штрихкод горизонтально.",
 "Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Не вдалося запустити камеру ({0}). Скористайся «Завантажити фото штрихкоду».",
-"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Щоб чути клацання, торкнися один раз борозенок колеса – iPhone вмикає звук лише після дотику."
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Щоб чути клацання, торкнися один раз борозенок колеса – iPhone вмикає звук лише після дотику.",
+"Mehrere löschen": "Видалити кілька",
+"{0} ausgewählt": "Вибрано: {0}",
+"1 Album löschen": "Видалити 1 альбом",
+"{0} Alben löschen": "Видалити альбоми ({0})",
+"Auswahl aufheben": "Зняти вибір",
+"Alle auswählen": "Вибрати все",
+"Alben": "Альбоми",
+"1 Album wirklich löschen?": "Справді видалити 1 альбом?",
+"{0} Alben wirklich löschen?": "Справді видалити альбоми ({0})?",
+"1 Album gelöscht": "Видалено 1 альбом",
+"{0} Alben gelöscht": "Видалено альбоми: {0}"
 }
 };
