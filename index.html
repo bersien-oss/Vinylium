@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="iNyl">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{var v=localStorage.getItem('vin_shell');if(v)document.documentElement.dataset.shell=v}catch(e){}
-(function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);document.documentElement.dataset.os=ios?'ios':(/Android/.test(navigator.userAgent)?'android':'other');if(!ios)return;function f(){document.documentElement.style.setProperty('--fullh',Math.max(screen.height||0,innerHeight)+'px')}f();addEventListener('resize',f)})();</script>
+(function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);document.documentElement.dataset.os=ios?'ios':(/Android/.test(navigator.userAgent)?'android':'other');if(!ios)return;function f(){/* iOS meldet screen.height immer im Hochformat: im Querformat die kurze Seite nehmen */var a=screen.width||0,b=screen.height||0,sh=innerWidth>innerHeight?Math.min(a,b):Math.max(a,b);document.documentElement.style.setProperty('--fullh',Math.max(sh,innerHeight)+'px');scrollTo(0,0)}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)})})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=10">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=10">
@@ -515,7 +515,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 127 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 128 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
