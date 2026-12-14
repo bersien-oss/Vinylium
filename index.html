@@ -220,6 +220,9 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
 details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
+/* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
+html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
+html.kb .wheelwrap{display:none}
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
 .wheel{--w:min(76vw,300px,39dvh);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
 background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 28deg,rgba(255,255,255,0) 62deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 208deg,rgba(255,255,255,0) 242deg),repeating-radial-gradient(circle,#1a1a1f 0 1px,#0a0a0c 1px 2.6px);
@@ -398,7 +401,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 48 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 49 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1276,6 +1279,19 @@ function showAdded(r,promoted){
   if(clickOn()&&ac&&ac.state==='running'){try{const t0=ac.currentTime;[[880,0],[1320,.11]].forEach(([f,d])=>{const os=ac.createOscillator(),g=ac.createGain();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.12,t0+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);os.connect(g).connect(ac.destination);os.start(t0+d);os.stop(t0+d+.25)})}catch(e){}}
 }
 function aoHide(){const o=$('addOk');if(!o||o.hidden)return false;o.hidden=true;clearTimeout(aoTm);return true}
+/* Tastatur erkennen (sichtbarer Bereich schrumpft, während ein Textfeld aktiv ist) */
+{const vv=window.visualViewport;let maxH=vv?vv.height:innerHeight;
+ const isText=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),textarea');
+ function upd(){if(!vv)return;const h=vv.height,R=document.documentElement;
+   if(!isText(document.activeElement))maxH=Math.max(maxH,h);
+   const on=isText(document.activeElement)&&h<maxH-120;
+   R.style.setProperty('--vvh',h+'px');R.style.setProperty('--vvt',vv.offsetTop+'px');
+   if(on!==R.classList.contains('kb')){R.classList.toggle('kb',on);if(on){const el=document.activeElement;setTimeout(()=>{try{el.scrollIntoView({block:'center'})}catch(e){}},60)}}
+ }
+ if(vv){vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd)}
+ document.addEventListener('focusin',()=>setTimeout(upd,50));
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!isText(document.activeElement))document.documentElement.classList.remove('kb');upd()},80));
+}
 function tick(){
   if(clickOn()&&navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(4)}catch(e){}}
   if(!clickOn()||!ac)return;
