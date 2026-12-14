@@ -202,7 +202,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .lyed textarea{width:100%;min-height:220px;font-size:16px;line-height:1.4}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
-.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
+.nowp>*{flex-shrink:0}.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
 .nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:22px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:34px;height:34px;line-height:30px;bottom:max(11px,calc(var(--scr-pad,10px)*.6 + 5px))}
 .nheart.nly{margin-left:5px}
@@ -212,9 +212,9 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
 .tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
-.ncov{flex:none;width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
-#nTr{font-size:19px;margin:14px 0 2px}#nAr{margin:0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
-.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:14px;overflow:hidden}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
+.ncov{flex:none;width:min(38%,170px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
+#nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
+.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}
 .np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
@@ -472,15 +472,15 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 99 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 100 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
   <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button></div>
   <div class="nflip" id="nFlip"><div class="ncard">
-  <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3><p id="nAr"></p><p id="nAl"></p>
-    <div class="nbar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div>
-    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext</p></div>
+  <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3>
+    <div class="nbar" id="nBar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div><p id="nAr"></p><p id="nAl"></p>
+    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · 2× Mitte Spulen · Platte + Titelliste · L Liedtext</p></div>
   <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
     <div id="tkV"><p class="lyh" id="tkH"></p><div class="tkl" id="tkl"></div></div>
     <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
@@ -884,11 +884,26 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const img=it&&it.album&&(it.album.images||[])[0],src=img?safeUrl(img.url):'';
   if($('nCov').dataset.src!==src){$('nCov').dataset.src=src;$('nCov').innerHTML=src?`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">`:''}
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
-  $('nPr').style.width=$('nPr2').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
-  $('nSt').textContent=s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name?' '+s.device.name:''):'';
+  const sp=scrubOn&&dur?Math.min(dur,Math.max(0,scrubPos)):pos;
+  $('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
+  $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚'):'';
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
+/* Spulen: zweimal die Mitte drücken, dann am Rad drehen; oder auf den Balken tippen */
+let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0,okT=0;
+const spPos=()=>{const s=spSt;if(!s||!s.item)return 0;return Math.min(s.item.duration_ms,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0))};
+async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spSt.item.duration_ms-1000,Math.round(ms)));
+  spSt.progress_ms=ms;spSt.at=Date.now();spDraw();
+  try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
+function scrubSet(on){scrubOn=on;clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),4000)}
+  document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
+function scrubNav(d){if(!spSt||!spSt.item)return;scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*5000));spDraw();
+  clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos)},500);scrubEnd=setTimeout(()=>scrubSet(false),4000)}
+function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
+  if(okT){clearTimeout(okT);okT=0;scrubSet(true);return}
+  okT=setTimeout(()=>{okT=0;spCmd('toggle')},300)}
+$('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
 async function spCmd(c){if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
@@ -901,7 +916,7 @@ const lyCache=new Map();let lyId='',lyLines=[],lyUser=0,lyCur=-1;
 let nMode='tk';
 const backOn=()=>$('nFlip').classList.contains('on');
 const lyOn=()=>backOn()&&nMode==='ly';
-function lyFlip(on,mode){if(mode)nMode=mode;on=on===undefined?!backOn():on;
+function lyFlip(on,mode){if(scrubOn)scrubSet(false);if(mode)nMode=mode;on=on===undefined?!backOn():on;
   $('tkV').hidden=nMode!=='tk';$('lyV').hidden=nMode!=='ly';
   $('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':'Titelliste'):'Jetzt läuft');
   if(on){lyCur=-1;lyUser=0;tkSel=-1;tkScrolled=false;tkDraw();spDraw();$('nFlip').querySelector('.nback').scrollTop=0}}
@@ -1795,7 +1810,7 @@ function sheetChanged(id){
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
+  if(topSheet()?.id==='nowS'){if(scrubOn&&!backOn()){scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
@@ -1827,7 +1842,7 @@ function nav(d){
 }
 function choose(){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}spCmd('toggle');return}
+  if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
@@ -1893,7 +1908,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}
