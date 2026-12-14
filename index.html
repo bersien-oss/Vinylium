@@ -204,8 +204,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp>*{flex-shrink:0}.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
-.nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:22px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:34px;height:34px;line-height:30px;bottom:max(11px,calc(var(--scr-pad,10px)*.6 + 5px))}
-.nheart.nly{margin-left:5px}
+.nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:14px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:24px;height:24px;line-height:20px;bottom:max(16px,calc(var(--scr-pad,10px)*.6 + 10px));margin-left:10px}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
 .tkl .tk{display:grid;grid-template-columns:1.8em 1fr auto;align-items:center;gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid rgba(127,127,127,.15);background:none;color:var(--ink);text-align:left;font:inherit;font-size:16px;position:relative;cursor:pointer;border-radius:8px}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
@@ -472,7 +471,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 100 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 101 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -886,7 +885,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
   const sp=scrubOn&&dur?Math.min(dur,Math.max(0,scrubPos)):pos;
   $('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
-  $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚'):'';
+  $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
