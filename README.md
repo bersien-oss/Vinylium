@@ -30,7 +30,7 @@ Deutsch, Englisch, Polnisch, Spanisch, Italienisch, Französisch, Portugiesisch 
 2. Teilen-Symbol → **Zum Home-Bildschirm**.
 3. iNyl vom Home-Bildschirm starten – sie läuft dann wie eine normale App, auch ohne Internet (nur die Suche braucht Netz).
 
-**Android:** Die App-Adresse in **Chrome** öffnen → Menü **⋮** → **„App installieren“** (oder „Zum Startbildschirm hinzufügen“). iNyl zeigt dafür auch einen Button „Jetzt installieren“. Die Zurück-Taste bzw. -Geste wirkt wie MENU; auf der Startseite verlässt sie die App. Das Rad gibt beim Drehen ein kurzes Vibrations-Feedback (mit dem Klickgeräusch abschaltbar). Sicherungen landen im Ordner **Downloads** (am besten nach Google Drive kopieren).
+**Android:** Die App-Adresse in **Chrome** öffnen → Menü **⋮** → **„App installieren“** (oder „Zum Startbildschirm hinzufügen“). iNyl zeigt dafür auch einen Button „Jetzt installieren“. Die Zurück-Taste bzw. -Geste wirkt wie MENU; auf der Startseite verlässt sie die App. Das Rad gibt beim Drehen ein kurzes Vibrations-Feedback (mit dem Klickgeräusch abschaltbar). „Sicherung speichern“ öffnet das Teilen-Menü, z. B. **„In Drive speichern“** (die Datei heißt dort `iNyl-Sicherung.txt`, weil Chrome keine .json-Dateien teilt; „Sicherung laden“ nimmt beide). Klappt das Teilen nicht, landet sie im Ordner **Downloads**.
 
 Wichtig: Die installierte App hat ihren eigenen Speicher, getrennt vom Safari-Tab. Platten also in der App vom Home-Bildschirm eintragen.
 

@@ -345,8 +345,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Sicherung</h4>
-    <p class="note">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only" data-i18n>„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> iNyl erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
-    <div class="acts" style="margin-top:0"><button class="btn pri" id="bkE">Sicherung speichern</button><label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung laden<input type="file" id="bkI" accept=".json,application/json" hidden></label><button class="btn" id="csvE">CSV-Tabelle</button></div>
+    <p class="note">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> iNyl erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
+    <div class="acts" style="margin-top:0"><button class="btn pri" id="bkE">Sicherung speichern</button><label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung laden<input type="file" id="bkI" accept=".json,.txt,application/json,text/plain" hidden></label><button class="btn" id="csvE">CSV-Tabelle</button></div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="bkKeys"> Discogs-Token und Claude-Schlüssel mitsichern</label>
     <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur anhaken, wenn die Datei privat bleibt (z. B. dein iCloud Drive oder Google Drive).</p>
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
@@ -369,7 +369,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 34 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 35 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1014,7 +1014,9 @@ function prepareBackup(){
     const settings={};for(const k of SET_KEYS){const v=LS.get(k);if(v)settings[k]=v}
     const data={app:'iNyl',version:2,exported:new Date().toISOString(),settings,records:out};
     if(LS.get('vin_bkkeys')==='1'){data.keys={};for(const k of SECRET_KEYS){const v=LS.get(k);if(v)data.keys[k]=v}}
-    const f=new File([JSON.stringify(data)],BK_NAME,{type:'application/json'});
+    const js=JSON.stringify(data);let f=new File([js],BK_NAME,{type:'application/json'});
+    // Chrome auf Android teilt keine .json-Dateien – dann als .txt, so erscheint Google Drive & Co. im Teilen-Menü
+    if(!(navigator.canShare&&navigator.canShare({files:[f]}))&&document.documentElement.dataset.os==='android'){const tx=new File([js],BK_NAME.replace(/json$/,'txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[tx]}))f=tx}
     bkFile=f;bkBusy=null;return f;
   })();
   return bkBusy;

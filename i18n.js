@@ -8,7 +8,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Free: sign in at <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Settings → Developers</a> and tap “Generate new token”. Paste the token here.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "Your own API key from <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Stored only on this device and sent only to Anthropic. Cost per photo: a few cents.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "“Save backup” opens the share menu: choose <b>“Save to Files”</b> there, e.g. iCloud Drive. The file always has the same name – just <b>replace</b> the old one.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "“Save backup” puts the file <b>iNyl-Sicherung.json</b> in the <b>Downloads</b> folder. Best copy it from there to Google Drive; to restore, tap “Load backup” and pick the newest file.",
 "Sammlung": "Collection",
 "Platten ·": "records ·",
 "Wünsche": "wishes",
@@ -278,7 +277,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "Backup is ready – please tap once more.",
 "Farbe gelöscht": "Colour deleted",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "The camera isn't available here – use “Photo of the record”.",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "No camera access. Allow the camera or use “Photo of the record”."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "No camera access. Allow the camera or use “Photo of the record”.",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "“Save backup” opens the share menu: choose e.g. <b>“Save to Drive”</b>. If sharing doesn’t work, the file goes to the <b>Downloads</b> folder. To restore, tap “Load backup” and pick the newest file."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -288,7 +288,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Za darmo: zaloguj się na <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Ustawienia → Deweloperzy</a> i stuknij „Wygeneruj nowy token”. Wklej token tutaj.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "Twój własny klucz API z <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Zapisywany tylko na tym urządzeniu i wysyłany tylko do Anthropic. Koszt za zdjęcie: kilka groszy.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "„Zapisz kopię” otwiera menu udostępniania: wybierz tam <b>„Zachowaj w Plikach”</b>, np. iCloud Drive. Plik zawsze ma tę samą nazwę – stary po prostu <b>zastąp</b>.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "„Zapisz kopię” zapisuje plik <b>iNyl-Sicherung.json</b> w folderze <b>Pobrane</b>. Najlepiej skopiuj go stamtąd na Google Drive; aby przywrócić, wybierz „Wczytaj kopię” i najnowszy plik.",
 "Sammlung": "Kolekcja",
 "Platten ·": "płyt ·",
 "Wünsche": "życzeń",
@@ -558,7 +557,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "Kopia zapasowa gotowa – stuknij jeszcze raz.",
 "Farbe gelöscht": "Usunięto kolor",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Aparat jest tu niedostępny – użyj „Zdjęcie płyty”.",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Brak dostępu do aparatu. Zezwól na dostęp lub użyj „Zdjęcie płyty”."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Brak dostępu do aparatu. Zezwól na dostęp lub użyj „Zdjęcie płyty”.",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "„Zapisz kopię” otwiera menu udostępniania: wybierz np. <b>„Zapisz na Dysku”</b>. Jeśli udostępnianie nie zadziała, plik trafi do folderu <b>Pobrane</b>. Aby przywrócić dane, stuknij „Wczytaj kopię” i wybierz najnowszy plik."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -568,7 +568,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Gratis: inicia sesión en <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Ajustes → Desarrolladores</a> y toca «Generar nuevo token». Pega el token aquí.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "Tu propia clave API de <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Solo se guarda en este dispositivo y solo se envía a Anthropic. Coste por foto: unos céntimos.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "«Guardar copia» abre el menú Compartir: elige <b>«Guardar en Archivos»</b>, p. ej. iCloud Drive. El archivo siempre se llama igual: simplemente <b>sustituye</b> el anterior.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar copia» deja el archivo <b>iNyl-Sicherung.json</b> en la carpeta <b>Descargas</b>. Lo mejor es copiarlo de ahí a Google Drive; para restaurar, toca «Cargar copia» y elige el archivo más reciente.",
 "Sammlung": "Colección",
 "Platten ·": "discos ·",
 "Wünsche": "deseos",
@@ -838,7 +837,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "La copia está lista: toca otra vez.",
 "Farbe gelöscht": "Color eliminado",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La cámara no está disponible aquí: usa «Foto del disco».",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sin acceso a la cámara. Permite la cámara o usa «Foto del disco»."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sin acceso a la cámara. Permite la cámara o usa «Foto del disco».",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar copia» abre el menú de compartir: elige, por ejemplo, <b>«Guardar en Drive»</b>. Si no se puede compartir, el archivo va a la carpeta <b>Descargas</b>. Para restaurar, toca «Cargar copia» y elige el archivo más reciente."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -848,7 +848,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Gratis: accedi su <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Impostazioni → Sviluppatori</a> e tocca «Genera nuovo token». Incolla qui il token.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "La tua chiave API da <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Viene salvata solo su questo dispositivo e inviata solo ad Anthropic. Costo per foto: pochi centesimi.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "«Salva backup» apre il menu Condividi: lì scegli <b>«Salva su File»</b>, ad es. iCloud Drive. Il file ha sempre lo stesso nome – basta <b>sostituire</b> quello vecchio.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Salva backup» mette il file <b>iNyl-Sicherung.json</b> nella cartella <b>Download</b>. Meglio copiarlo da lì su Google Drive; per ripristinare, «Carica backup» e scegli il file più recente.",
 "Sammlung": "Collezione",
 "Platten ·": "dischi ·",
 "Wünsche": "desideri",
@@ -1118,7 +1117,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "Il backup è pronto – tocca ancora una volta.",
 "Farbe gelöscht": "Colore eliminato",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La fotocamera qui non è disponibile – usa «Foto del disco».",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Nessun accesso alla fotocamera. Consenti l’accesso o usa «Foto del disco»."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Nessun accesso alla fotocamera. Consenti l’accesso o usa «Foto del disco».",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Salva backup» apre il menu di condivisione: scegli ad es. <b>«Salva su Drive»</b>. Se la condivisione non funziona, il file finisce nella cartella <b>Download</b>. Per ripristinare, tocca «Carica backup» e scegli il file più recente."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1128,7 +1128,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Gratuit : connecte-toi sur <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Paramètres → Développeurs</a> et touche « Générer un nouveau token ». Colle le token ici.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "Ta propre clé API de <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Enregistrée uniquement sur cet appareil et envoyée seulement à Anthropic. Coût par photo : quelques centimes.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "« Enregistrer la sauvegarde » ouvre le menu Partager : choisis <b>« Enregistrer dans Fichiers »</b>, p. ex. iCloud Drive. Le fichier a toujours le même nom – <b>remplace</b> simplement l’ancien.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "« Enregistrer la sauvegarde » place le fichier <b>iNyl-Sicherung.json</b> dans le dossier <b>Téléchargements</b>. Le mieux : le copier de là vers Google Drive ; pour restaurer, « Charger une sauvegarde » et choisir le fichier le plus récent.",
 "Sammlung": "Collection",
 "Platten ·": "disques ·",
 "Wünsche": "envies",
@@ -1398,7 +1397,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "La sauvegarde est prête – touche encore une fois.",
 "Farbe gelöscht": "Couleur supprimée",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "L’appareil photo n’est pas disponible ici – utilise « Photo du disque ».",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Pas d’accès à l’appareil photo. Autorise-le ou utilise « Photo du disque »."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Pas d’accès à l’appareil photo. Autorise-le ou utilise « Photo du disque ».",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "« Enregistrer la sauvegarde » ouvre le menu de partage : choisis par ex. <b>« Enregistrer dans Drive »</b>. Si le partage ne fonctionne pas, le fichier va dans le dossier <b>Téléchargements</b>. Pour restaurer, touche « Charger une sauvegarde » et choisis le fichier le plus récent."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1408,7 +1408,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Grátis: inicia sessão em <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Settings → Developers</a> e toca em «Generate new token». Cola o token aqui.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "A tua própria chave de API de <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Só é guardada neste dispositivo e só é enviada à Anthropic. Custo por foto: poucos cêntimos.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "«Guardar cópia» abre o menu Partilhar: escolhe aí <b>«Guardar em Ficheiros»</b>, p. ex. iCloud Drive. O ficheiro tem sempre o mesmo nome – basta <b>substituir</b> o antigo.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar cópia» coloca o ficheiro <b>iNyl-Sicherung.json</b> na pasta <b>Transferências</b>. O ideal é copiá-lo daí para o Google Drive; para restaurar, usa «Carregar cópia» e escolhe o ficheiro mais recente.",
 "Sammlung": "Coleção",
 "Platten ·": "discos ·",
 "Wünsche": "desejos",
@@ -1678,7 +1677,8 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "A cópia está pronta – toca mais uma vez.",
 "Farbe gelöscht": "Cor eliminada",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "A câmara não está disponível aqui – usa «Foto do disco».",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sem acesso à câmara. Permite a câmara ou usa «Foto do disco»."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sem acesso à câmara. Permite a câmara ou usa «Foto do disco».",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar cópia» abre o menu de partilha: escolhe, por exemplo, <b>«Guardar no Drive»</b>. Se a partilha não funcionar, o ficheiro vai para a pasta <b>Transferências</b>. Para restaurar, toca em «Carregar cópia» e escolhe o ficheiro mais recente."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -1688,7 +1688,6 @@ window.VIN_I18N={
 "Kostenlos: bei <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.": "Безкоштовно: увійди на <a href=\"https://www.discogs.com/settings/developers\" target=\"_blank\" rel=\"noopener\">discogs.com → Settings → Developers</a> і торкнися «Generate new token». Встав токен сюди.",
 "Eigener API-Schlüssel von <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.": "Твій власний API-ключ з <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a>. Зберігається лише на цьому пристрої й надсилається лише в Anthropic. Ціна за фото: кілька центів.",
 "„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.": "«Зберегти копію» відкриває меню «Поділитися»: там вибери <b>«Зберегти у Файли»</b>, напр. iCloud Drive. Файл завжди має ту саму назву – стару просто <b>заміни</b>.",
-"„Sicherung speichern“ legt die Datei <b>iNyl-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Зберегти копію» кладе файл <b>iNyl-Sicherung.json</b> у папку <b>Завантаження</b>. Найкраще скопіюй його звідти на Google Drive; для відновлення – «Завантажити копію» і вибери найновіший файл.",
 "Sammlung": "Колекція",
 "Platten ·": "платівок ·",
 "Wünsche": "бажань",
@@ -1958,6 +1957,7 @@ window.VIN_I18N={
 "Sicherung ist vorbereitet – bitte noch einmal tippen.": "Резервна копія готова – торкнися ще раз.",
 "Farbe gelöscht": "Колір видалено",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Камера тут недоступна – вибери «Фото платівки».",
-"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Немає доступу до камери. Дозволь камеру або вибери «Фото платівки»."
+"Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Немає доступу до камери. Дозволь камеру або вибери «Фото платівки».",
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Зберегти копію» відкриває меню «Поділитися»: вибери, наприклад, <b>«Зберегти на Диску»</b>. Якщо поділитися не вдається, файл потрапить у папку <b>Завантаження</b>. Щоб відновити, торкнися «Завантажити копію» і вибери найновіший файл."
 }
 };
