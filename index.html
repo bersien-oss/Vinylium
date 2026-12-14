@@ -215,14 +215,14 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}.dplay{display:flex;margin:-4px auto 14px;min-width:min(150px,44%);min-height:38px;padding:6px 18px;font-size:16px;justify-content:center;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.dplay[hidden],.shops a[hidden]{display:none!important}
-.np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
-.np::before{transition:left .8s cubic-bezier(.3,.7,.2,1)}
-.np.npplay::before,.np.npplay::after{left:62%}.np.npplay::after{opacity:1}
+.np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
+.np::before{transition:left 1s cubic-bezier(.3,.7,.2,1)}
+.np.npplay::before,.np.npplay::after{left:50%}
 @keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 @keyframes dspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite}.np.npplay::before,.np.npplay::after{animation:dspin 1.8s linear infinite}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
-.np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
@@ -471,7 +471,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 107 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 108 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -839,7 +839,7 @@ function spUi(){
   $('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
   if($('view').classList.contains('open'))spViewBtn()}
 function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn()}
-$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(r)spPlay(r)};
+$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();document.querySelector('#view .np')?.classList.add('npplay');spPlay(r)};
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
 $('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null;spPlayUi();spUi();toast('Spotify getrennt.')};
@@ -858,19 +858,21 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
 async function spPlay(r){
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
-    if(!uri){toast('Album auf Spotify nicht gefunden – ich öffne die Suche.');setTimeout(()=>{location.href='spotify:search:'+encodeURIComponent([r.artist,r.title].filter(Boolean).join(' '))},700);return}
+    if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden – ich öffne die Suche.');setTimeout(()=>{location.href='spotify:search:'+encodeURIComponent([r.artist,r.title].filter(Boolean).join(' '))},700);return}
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
     const d=ds.find(x=>x.is_active)||ds.find(x=>/smartphone/i.test(x.type))||ds[0];
-    if(!d){toast('Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
+    if(!d){npForce=0;spPlayUi();toast('Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
     await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(d.id),{context_uri:uri});
-    spNowOpen(true)}
-  catch(e){spErr(e)}}
+    // erst die Platte herausgleiten lassen, dann „Jetzt läuft“ öffnen
+    const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
+  catch(e){npForce=0;spPlayUi();spErr(e)}}
 // Jetzt läuft
 let spSt=null,spPoll=0;
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
 function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
-  const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au))}
+  const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
+let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
 setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
