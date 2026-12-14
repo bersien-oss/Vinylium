@@ -278,7 +278,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Colour deleted",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "The camera isn't available here – use “Photo of the record”.",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "No camera access. Allow the camera or use “Photo of the record”.",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "“Save backup” opens the share menu: choose e.g. <b>“Save to Drive”</b>. If sharing doesn’t work, the file goes to the <b>Downloads</b> folder. To restore, tap “Load backup” and pick the newest file."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "“Save backup” opens the share menu: choose e.g. <b>“Save to Drive”</b>. If sharing doesn’t work, the file goes to the <b>Downloads</b> folder. To restore, tap “Load backup” and pick the newest file.",
+"Auf Discogs suchen": "Search on Discogs"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -558,7 +559,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Usunięto kolor",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Aparat jest tu niedostępny – użyj „Zdjęcie płyty”.",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Brak dostępu do aparatu. Zezwól na dostęp lub użyj „Zdjęcie płyty”.",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "„Zapisz kopię” otwiera menu udostępniania: wybierz np. <b>„Zapisz na Dysku”</b>. Jeśli udostępnianie nie zadziała, plik trafi do folderu <b>Pobrane</b>. Aby przywrócić dane, stuknij „Wczytaj kopię” i wybierz najnowszy plik."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "„Zapisz kopię” otwiera menu udostępniania: wybierz np. <b>„Zapisz na Dysku”</b>. Jeśli udostępnianie nie zadziała, plik trafi do folderu <b>Pobrane</b>. Aby przywrócić dane, stuknij „Wczytaj kopię” i wybierz najnowszy plik.",
+"Auf Discogs suchen": "Szukaj w Discogs"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -838,7 +840,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Color eliminado",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La cámara no está disponible aquí: usa «Foto del disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sin acceso a la cámara. Permite la cámara o usa «Foto del disco».",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar copia» abre el menú de compartir: elige, por ejemplo, <b>«Guardar en Drive»</b>. Si no se puede compartir, el archivo va a la carpeta <b>Descargas</b>. Para restaurar, toca «Cargar copia» y elige el archivo más reciente."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar copia» abre el menú de compartir: elige, por ejemplo, <b>«Guardar en Drive»</b>. Si no se puede compartir, el archivo va a la carpeta <b>Descargas</b>. Para restaurar, toca «Cargar copia» y elige el archivo más reciente.",
+"Auf Discogs suchen": "Buscar en Discogs"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1118,7 +1121,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Colore eliminato",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "La fotocamera qui non è disponibile – usa «Foto del disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Nessun accesso alla fotocamera. Consenti l’accesso o usa «Foto del disco».",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Salva backup» apre il menu di condivisione: scegli ad es. <b>«Salva su Drive»</b>. Se la condivisione non funziona, il file finisce nella cartella <b>Download</b>. Per ripristinare, tocca «Carica backup» e scegli il file più recente."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Salva backup» apre il menu di condivisione: scegli ad es. <b>«Salva su Drive»</b>. Se la condivisione non funziona, il file finisce nella cartella <b>Download</b>. Per ripristinare, tocca «Carica backup» e scegli il file più recente.",
+"Auf Discogs suchen": "Cerca su Discogs"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1398,7 +1402,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Couleur supprimée",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "L’appareil photo n’est pas disponible ici – utilise « Photo du disque ».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Pas d’accès à l’appareil photo. Autorise-le ou utilise « Photo du disque ».",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "« Enregistrer la sauvegarde » ouvre le menu de partage : choisis par ex. <b>« Enregistrer dans Drive »</b>. Si le partage ne fonctionne pas, le fichier va dans le dossier <b>Téléchargements</b>. Pour restaurer, touche « Charger une sauvegarde » et choisis le fichier le plus récent."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "« Enregistrer la sauvegarde » ouvre le menu de partage : choisis par ex. <b>« Enregistrer dans Drive »</b>. Si le partage ne fonctionne pas, le fichier va dans le dossier <b>Téléchargements</b>. Pour restaurer, touche « Charger une sauvegarde » et choisis le fichier le plus récent.",
+"Auf Discogs suchen": "Chercher sur Discogs"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1678,7 +1683,8 @@ window.VIN_I18N={
 "Farbe gelöscht": "Cor eliminada",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "A câmara não está disponível aqui – usa «Foto do disco».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Sem acesso à câmara. Permite a câmara ou usa «Foto do disco».",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar cópia» abre o menu de partilha: escolhe, por exemplo, <b>«Guardar no Drive»</b>. Se a partilha não funcionar, o ficheiro vai para a pasta <b>Transferências</b>. Para restaurar, toca em «Carregar cópia» e escolhe o ficheiro mais recente."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Guardar cópia» abre o menu de partilha: escolhe, por exemplo, <b>«Guardar no Drive»</b>. Se a partilha não funcionar, o ficheiro vai para a pasta <b>Transferências</b>. Para restaurar, toca em «Carregar cópia» e escolhe o ficheiro mais recente.",
+"Auf Discogs suchen": "Pesquisar no Discogs"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -1958,6 +1964,7 @@ window.VIN_I18N={
 "Farbe gelöscht": "Колір видалено",
 "Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.": "Камера тут недоступна – вибери «Фото платівки».",
 "Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.": "Немає доступу до камери. Дозволь камеру або вибери «Фото платівки».",
-"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Зберегти копію» відкриває меню «Поділитися»: вибери, наприклад, <b>«Зберегти на Диску»</b>. Якщо поділитися не вдається, файл потрапить у папку <b>Завантаження</b>. Щоб відновити, торкнися «Завантажити копію» і вибери найновіший файл."
+"„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.": "«Зберегти копію» відкриває меню «Поділитися»: вибери, наприклад, <b>«Зберегти на Диску»</b>. Якщо поділитися не вдається, файл потрапить у папку <b>Завантаження</b>. Щоб відновити, торкнися «Завантажити копію» і вибери найновіший файл.",
+"Auf Discogs suchen": "Шукати на Discogs"
 }
 };
