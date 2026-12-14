@@ -90,9 +90,19 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 /* ---------- Ansichten: Raster und Vollbild ---------- */
 #barPos{font-weight:600;font-size:13px;margin-left:8px;opacity:.75}
-.grid.m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+/* Raster: Seiten mit 6 Alben (3 × 2), weitere Seiten rechts daneben */
+.grid.m-grid{flex:1 1 auto;min-height:0;container-type:size;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.grid.m-grid::-webkit-scrollbar{display:none}
+.grid.m-grid .pg{flex:0 0 100%;height:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;padding:8px;scroll-snap-align:start;scroll-snap-stop:always}
+main.m-grid{overflow:hidden;display:flex;flex-direction:column}
+main.m-grid>#bkHint{flex:none;margin-bottom:0}
+main.m-grid .hint{display:none}
+#pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
 .grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
-.grid.m-grid .rec .cov{width:100%}
+.grid.m-grid .rec{justify-content:center}
+.grid.m-grid .rec .cov{width:min(100%,calc(50cqh - 54px));margin:0 auto}
+.grid.m-grid .rec{gap:3px;padding:3px}.grid.m-grid .rec .rt{text-align:center}.grid.m-grid .rec h3,.grid.m-grid .rec p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.m-grid .pg{gap:4px 6px;padding:6px 8px}
 .grid.m-grid .rec h3{font-size:13px}.grid.m-grid .rec p{font-size:11px}
 .grid.m-grid .chev{display:none}
 .grid .lh{grid-column:1/-1;padding:7px 14px 5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#8a8f9c);background:rgba(127,127,127,.08)}
@@ -222,7 +232,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 <div class="screen" id="screen">
 <div class="bar"><span><span id="barT">Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
-<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
+<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div></main>
 
 <!-- Menü -->
 <div class="sheet" id="menuS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="panel">
@@ -369,7 +379,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 41 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 42 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -503,7 +513,10 @@ function render(){
   if(q)list=list.filter(r=>[r.artist,r.title,r.label,r.cat,r.genre,r.year,r.notes,r.barcode].join(' ').toLowerCase().includes(q));
   const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
   list.sort(by[s]);
-  if(view==='l'&&land===ALL){
+  if(vmode==='grid'){
+    const P=GRID_PG,pg=[];for(let k=0;k<list.length;k+=P)pg.push('<div class="pg">'+list.slice(k,k+P).map(card).join('')+'</div>');
+    $('grid').innerHTML=pg.join('');
+  }else if(view==='l'&&land===ALL){
     // Alle Länder: nach Land gruppiert, innerhalb des Landes nach der gewählten Sortierung
     const ord=new Map(landsList().map((x,i)=>[x[0],i]));const k=r=>ord.get(landOf(r)||UNK)??1e9;
     list.sort((a,b)=>k(a)-k(b));let prev=null;
@@ -522,6 +535,7 @@ function render(){
   $('genres').innerHTML=gs.map(x=>`<option value="${esc(x)}">`).join('');
   hlMain();
   if(isFull()){fsStop();const g=$('grid');g.scrollLeft=sel*g.clientWidth;preloadAround(sel)}
+  else if(vmode==='grid'){fsStop();const g=$('grid');const pg=Math.floor(sel/GRID_PG);g.scrollLeft=pg*g.clientWidth;preloadPage(pg)}
   updPos();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
@@ -531,10 +545,14 @@ const isFull=()=>vmode==='full';
 function applyMode(){
   $('grid').className='grid'+(vmode==='list'?'':' m-'+vmode);
   $('main').classList.toggle('m-full',isFull());
+  $('main').classList.toggle('m-grid',vmode==='grid');
   $('tools').hidden=isFull();
   $('vmode').value=vmode;
 }
-function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:''}
+function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
+  // Raster: Seitenpunkte unter den Alben
+  const pages=vmode==='grid'?Math.ceil(n/GRID_PG):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
+const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 const setView=v=>{
   if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(land!==ALL&&!L.some(x=>x[0]===land))land=L[0][0]}
@@ -1103,7 +1121,9 @@ $('f_origin').addEventListener('change',()=>{originTouched=true;if($('f_origin')
 $('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
 $('grid').addEventListener('touchstart',fsStop,{passive:true});
 {let t;$('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
-addEventListener('resize',()=>{if(isFull()){const g=$('grid');g.scrollLeft=sel*g.clientWidth}});
+addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
+// Raster: beim Wischen auf eine andere Seite springt die Auswahl auf deren erstes Album
+{let t2;$('grid').addEventListener('scroll',()=>{if(vmode!=='grid'||fsA)return;clearTimeout(t2);t2=setTimeout(()=>{const g=$('grid');const pg=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));preloadPage(pg);if(Math.floor(sel/GRID_PG)!==pg){const l=listItems();if(l[pg*GRID_PG]){sel=pg*GRID_PG;l.forEach((e,k)=>e.classList.toggle('wsel',k===sel));updPos()}}},90)},{passive:true})}
 
 /* ================= Plattenrad ================= */
 let sel=0,ac=null;
@@ -1121,8 +1141,9 @@ function itemsIn(sh){
 let fsA=null,fsDrag=false;
 function preloadAround(i){const l=listItems();for(let k=i-2;k<=i+3;k++){const im=l[k]&&l[k].querySelector('img[loading=lazy]');if(im)im.loading='eager'}}
 function fullFollow(f){const g=$('grid');preloadAround(Math.round(f));if(!fsA){fsA={pos:g.scrollLeft,v:0,t:performance.now()};g.style.scrollSnapType='none';requestAnimationFrame(fsStep)}fsA.target=f*g.clientWidth}
-function fullTo(i){
-  const g=$('grid');preloadAround(i);
+function preloadPage(pg){const l=listItems();for(let k=(pg-1)*GRID_PG;k<(pg+2)*GRID_PG;k++){const im=l[k]&&l[k].querySelector('img[loading=lazy]');if(im)im.loading='eager'}}
+function fullTo(i,page){
+  const g=$('grid');if(!page)preloadAround(i);
   const target=i*g.clientWidth;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){g.scrollLeft=target;return}
   if(!fsA){fsA={pos:g.scrollLeft,v:0,t:performance.now()};g.style.scrollSnapType='none';requestAnimationFrame(fsStep)}
@@ -1142,6 +1163,7 @@ function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
   const el=list[i];if(!scroll||!el)return;
   if(isFull()&&el.classList.contains('rec')&&el.parentNode===$('grid')){fullTo(i);updPos();return}
+  if(vmode==='grid'&&el.classList.contains('rec')&&el.closest('#grid')){const pg=Math.floor(i/GRID_PG);preloadPage(pg);fullTo(pg,true);updPos();return}
   reveal(el,i===0);if(el.classList.contains('rec'))updPos();
 }
 function reveal(el,first){
