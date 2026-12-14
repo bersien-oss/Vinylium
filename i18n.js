@@ -374,7 +374,7 @@ window.VIN_I18N={
 "Lade die Titelliste …": "Loading tracks …",
 "Keine Titelliste gefunden.": "No track list found.",
 "Titelliste nicht verfügbar: {0}": "Track list not available: {0}",
-"⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · 2× Mitte Spulen · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Track · Centre pause/play · 2× centre seek · Platte + track list · L lyrics"
+"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Track · Turn to seek · Centre pause/play · Platte + track list · L lyrics"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -750,7 +750,7 @@ window.VIN_I18N={
 "Lade die Titelliste …": "Wczytuję listę utworów …",
 "Keine Titelliste gefunden.": "Nie znaleziono listy utworów.",
 "Titelliste nicht verfügbar: {0}": "Lista utworów niedostępna: {0}",
-"⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · 2× Mitte Spulen · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Utwór · Środek pauza/start · 2× środek przewijanie · Platte + lista utworów · L tekst"
+"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Utwór · Obrót przewija · Środek pauza/start · Platte + lista utworów · L tekst"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",

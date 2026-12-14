@@ -471,7 +471,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 101 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 102 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -479,7 +479,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="nflip" id="nFlip"><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3>
     <div class="nbar" id="nBar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div><p id="nAr"></p><p id="nAl"></p>
-    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · 2× Mitte Spulen · Platte + Titelliste · L Liedtext</p></div>
+    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext</p></div>
   <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
     <div id="tkV"><p class="lyh" id="tkH"></p><div class="tkl" id="tkl"></div></div>
     <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
@@ -889,19 +889,18 @@ function spDraw(){const s=spSt,it=s&&s.item;
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
-/* Spulen: zweimal die Mitte drücken, dann am Rad drehen; oder auf den Balken tippen */
-let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0,okT=0;
+/* Spulen: auf der Vorderseite am Rad drehen oder auf den Balken tippen */
+let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0;
 const spPos=()=>{const s=spSt;if(!s||!s.item)return 0;return Math.min(s.item.duration_ms,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0))};
 async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spSt.item.duration_ms-1000,Math.round(ms)));
   spSt.progress_ms=ms;spSt.at=Date.now();spDraw();
   try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
-function scrubSet(on){scrubOn=on;clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),4000)}
+function scrubSet(on){scrubOn=on;clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
   document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
 function scrubNav(d){if(!spSt||!spSt.item)return;scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*5000));spDraw();
-  clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos)},500);scrubEnd=setTimeout(()=>scrubSet(false),4000)}
+  clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos)},500);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
-  if(okT){clearTimeout(okT);okT=0;scrubSet(true);return}
-  okT=setTimeout(()=>{okT=0;spCmd('toggle')},300)}
+  spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
 async function spCmd(c){if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
@@ -1809,7 +1808,7 @@ function sheetChanged(id){
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){if(scrubOn&&!backOn()){scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
+  if(topSheet()?.id==='nowS'){if(!backOn()){if(!scrubOn)scrubSet(true);scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
