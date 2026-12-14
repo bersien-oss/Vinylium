@@ -51,7 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--link)}
 /* ---------- Gehäuse ---------- */
-.ipod{--ww:min(78vw,330px,40dvh);height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:calc(10px + var(--st)) 14px calc(14px + var(--sb))}
+.ipod{--ww:min(78vw,330px,40dvh);height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + var(--st)) 14px calc(22px + var(--sb))}
 /* Bildschirm quadratisch wie ein Plattencover: so breit wie möglich, aber nie höher als der Platz über dem Rad */
 .screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 1px 0 1px rgba(255,255,255,.55)}
 .screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.075) 0 30%,transparent 30.3%)}
@@ -517,7 +517,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 129 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 130 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
