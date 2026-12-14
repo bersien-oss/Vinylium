@@ -206,6 +206,12 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:14px;overflow:hidden}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}
+.np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
+.np::before{transition:left .8s cubic-bezier(.3,.7,.2,1)}
+.np.npplay::before,.np.npplay::after{left:62%}.np.npplay::after{opacity:1}
+@keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes dspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite}.np.npplay::before,.np.npplay::after{animation:dspin 1.8s linear infinite}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
@@ -455,7 +461,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 94 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 95 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -746,7 +752,7 @@ function openView(id){setTimeout(saveSpot,0);
   const q=[r.artist,r.title].filter(Boolean).join(' ');const e=encodeURIComponent;
   $('dWk').href='https://de.wikipedia.org/w/index.php?search='+e([r.title,r.artist].filter(Boolean).join(' '));
   $('dOwn').hidden=!!r.wish;
-  $('dSpot').href='https://open.spotify.com/search/'+e(q);spViewBtn();
+  $('dSpot').href='https://open.spotify.com/search/'+e(q);spViewBtn();setTimeout(spPlayUi,0);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dBuy').hidden=!r.wish;
@@ -821,7 +827,7 @@ function spUi(){
 function spViewBtn(){const b=$('dSpot');b.innerHTML=spOn()?esc(t('▶ Abspielen'))+'<small>Spotify</small>':'Spotify<small>'+esc(t('anhören'))+'</small>'}
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
-$('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spUi();toast('Spotify getrennt.')};
+$('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null;spPlayUi();spUi();toast('Spotify getrennt.')};
 $('dSpot').addEventListener('click',e=>{if(!spOn())return;e.preventDefault();const r=recs.find(x=>x.id===current);if(r)spPlay(r)});
 $('nowB').onclick=()=>spNowOpen();
 // Album auf Spotify finden (Treffer wird beim Album gemerkt)
@@ -846,6 +852,13 @@ async function spPlay(r){
   catch(e){spErr(e)}}
 // Jetzt läuft
 let spSt=null,spPoll=0;
+/* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);
+  const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
+  const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au))}
+// auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
+setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
 const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 async function spRefresh(){try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 function spDraw(){const s=spSt,it=s&&s.item;
@@ -857,7 +870,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
   $('nPr').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
   $('nSt').textContent=s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name?' '+s.device.name:''):'';
-  lySync(it,pos)}
+  lySync(it,pos);spPlayUi()}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 async function spCmd(c){if(!spOn())return;
@@ -1981,7 +1994,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='w'?'w':'c')}
     restoreSpot();
-    spUi();spCallback();
+    spUi();spCallback();if(spOn())spRefresh();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
