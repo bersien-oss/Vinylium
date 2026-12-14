@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 85 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 86 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -560,7 +560,7 @@ function render(){
   let list=recs.filter(r=>inView(r,view));
   if(g)list=list.filter(r=>(r.genre||'')===g);
   if(q)list=list.filter(r=>[r.artist,r.title,r.label,r.cat,r.genre,r.year,r.notes,r.barcode].join(' ').toLowerCase().includes(q));
-  const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
+  const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>artKey(a.artist).localeCompare(artKey(b.artist),'de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
   by.land=by.artist;list.sort(by[s]);
   if(vmode==='grid'){
     const P=GRID_PG,pg=[];for(let k=0;k<list.length;k+=P)pg.push('<div class="pg">'+list.slice(k,k+P).map(card).join('')+'</div>');
@@ -856,6 +856,14 @@ async function dgs(path,params={}){
   return r.json();
 }
 const clean=s=>String(s||'').replace(/\s\(\d+\)$/,'').replace(/\*$/,'').trim();
+// Discogs-Sortiername „Beatles, The“ wieder lesbar machen: „The Beatles“
+const ART_RX=/^(.+?),\s*(The|Die|Der|Das|Les|Los|Las|La|Le|Il|El)$/;
+const flipArt=s=>{s=String(s||'').trim();const m=s.match(ART_RX);return m?m[2]+' '+m[1]:s};
+// beim Sortieren nach Künstler*in „The“ am Anfang überspringen (The Beatles unter B)
+const artKey=s=>String(s||'').replace(/^the\s+/i,'');
+// Künstlernamen aus Discogs mit Verbindungen („&“, „Feat.“ …) zusammensetzen
+const dgsArtists=r=>{const a=r.artists||[];if(!a.length)return flipArt(clean(r.artists_sort));
+  return a.map((x,i)=>clean(x.anv||x.name)+(i<a.length-1?(x.join&&x.join!==','?' '+x.join.trim()+' ':', '):'')).join('').trim()};
 function mapFormat(fs){
   const f=(fs||[]).find(x=>/vinyl/i.test(x.name))||(fs||[])[0];if(!f)return 'LP';
   const d=(f.descriptions||[]).join(' ');const qty=+f.qty||1;
@@ -977,7 +985,7 @@ async function pickRelease(x){
     const tracks=(r.tracklist||[]).filter(t=>!t.type_||t.type_==='track').map(t=>(t.position?t.position+' ':'')+t.title).join(' · ');
     const lab=(r.labels||[])[0]||{};
     const rec={id:uid(),added:Date.now(),
-      artist:clean(r.artists_sort)||(r.artists||[]).map(a=>clean(a.name)).join(', '),title:r.title||'',year,
+      artist:dgsArtists(r),title:r.title||'',year,
       format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
       media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
@@ -1746,6 +1754,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   try{
     idb=await openDB();
     recs=await dbAll();
+    // ältere Einträge „Beatles, The“ → „The Beatles“
+    for(const x of recs){const f=flipArt(x.artist);if(f!==x.artist){x.artist=f;try{await dbPut(x)}catch(e){}}}
     await Promise.all(recs.map(loadCover));
     // gemerkte Sortierung, Genre und Ansicht (Sammlung / Nach Land / Wunschliste) wiederherstellen
     {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
