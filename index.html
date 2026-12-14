@@ -148,10 +148,10 @@ select{pointer-events:none}
 .btn[disabled]{opacity:.5}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .row{display:flex;gap:8px;margin-top:8px}.row input{flex:1}
-.opt{display:grid;gap:10px}
-.opt>.btn{flex-direction:column;align-items:flex-start;justify-content:center;padding-top:8px;padding-bottom:8px;min-height:56px;border-radius:14px;font-size:17px;text-align:start}
-.opt small{display:block;font-weight:400;font-size:13px;opacity:.8}
-.card2{background:var(--card);border-radius:14px;padding:12px}
+.opt{display:grid;gap:8px}
+.opt>.btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding-top:7px;padding-bottom:7px;min-height:52px;border-radius:14px;font-size:17px;text-align:start}
+.opt small{display:block;font-weight:400;font-size:13px;line-height:1.3;opacity:.8}
+.card2{background:var(--card);border-radius:14px;padding:10px 12px 12px}
 .card2 h4{margin:0 0 6px;font-size:16px}
 input.in{height:44px;border-radius:10px;border:1px solid var(--line);background:#0f111d;padding:0 12px;font-size:16px;width:100%}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -279,7 +279,6 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2 id="aT">Platte hinzufügen</h2><button class="btn" id="aX">‹ Zurück</button></div>
   <div id="aStart">
     <p class="note" id="aNoTok" hidden data-i18n>Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href="#" id="aTokL">Einstellungen</a>.</p>
-    <p class="note" id="aNoKey" hidden data-i18n>Fotos vom <b>Cover</b> erkennt iNyl mit Claude – dafür einmal einen API-Schlüssel in den <a href="#" id="aKeyL">Einstellungen</a> eintragen. Fotos der <b>Rückseite mit Barcode</b> klappen auch ohne.</p>
     <div class="opt">
       <button class="btn pink" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
       <label class="btn" id="oBcL">Foto vom Barcode hochladen<small>Bild aus der Mediathek oder neues Foto vom Strichcode</small><input type="file" id="oBcPh" accept="image/*" multiple hidden></label>
@@ -291,6 +290,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <label class="btn" id="oPhL">Foto von der Platte<small>Cover oder Rückseite fotografieren – iNyl holt die Infos</small><input type="file" id="oPhoto" accept="image/*" multiple hidden></label>
       <button class="btn" id="oMan">Von Hand eintragen</button>
     </div>
+    <p class="note" style="margin:12px 0 0" id="aNoKey" hidden data-i18n>Fotos vom <b>Cover</b> erkennt iNyl mit Claude – dafür einmal einen API-Schlüssel in den <a href="#" id="aKeyL">Einstellungen</a> eintragen. Fotos der <b>Rückseite mit Barcode</b> klappen auch ohne.</p>
   </div>
   <div id="aCam" hidden><video id="vid" playsinline muted></video><p class="status">Halte den Strichcode ruhig in die Mitte des Bildes.</p><div class="acts"><button class="btn" id="camStop">Abbrechen</button></div></div>
   <div id="aSrchW" hidden><div class="seg" role="radiogroup" aria-label="Suchart"><button type="button" data-m="all">Alles</button><button type="button" data-m="artist">Künstler*in</button><button type="button" data-m="album">Album</button></div></div>
@@ -403,7 +403,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 51 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 52 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1333,8 +1333,15 @@ function aoHide(){const o=$('addOk');if(!o||o.hidden)return false;o.hidden=true;
    if(!isText(document.activeElement))maxH=Math.max(maxH,h);
    const on=isText(document.activeElement)&&h<maxH-120;
    R.style.setProperty('--vvh',h+'px');R.style.setProperty('--vvt',vv.offsetTop+'px');
-   if(on!==R.classList.contains('kb')){R.classList.toggle('kb',on);if(on){const el=document.activeElement;setTimeout(()=>{try{el.scrollIntoView({block:'center'})}catch(e){}},60)}}
+   if(on!==R.classList.contains('kb')){R.classList.toggle('kb',on);if(on){const el=document.activeElement;[40,200,450,800].forEach(d=>setTimeout(()=>keepVis(el),d))}}
+   else if(on)requestAnimationFrame(()=>keepVis(document.activeElement));
  }
+ // Aktives Feld im verkleinerten Bildschirm sichtbar halten (eigene Rechnung – scrollIntoView verschiebt auf iOS sonst die ganze Seite)
+ function keepVis(el){if(!el||el!==document.activeElement)return;let c=el.parentElement;
+   while(c&&!(c.scrollHeight>c.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(c).overflowY)))c=c.parentElement;if(!c)return;
+   const cr=c.getBoundingClientRect(),er=el.getBoundingClientRect(),top=er.top-cr.top;
+   if(top<8||er.bottom>cr.bottom-8)c.scrollTop+=top-Math.max(8,(c.clientHeight-er.height)*.3)}
+ document.addEventListener('focusin',e=>{if(isText(e.target))[300,700].forEach(d=>setTimeout(()=>keepVis(e.target),d))});
  if(vv){vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd)}
  document.addEventListener('focusin',()=>setTimeout(upd,50));
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isText(document.activeElement))document.documentElement.classList.remove('kb');upd()},80));
