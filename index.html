@@ -479,7 +479,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 112 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 113 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -877,7 +877,7 @@ async function spPlay(r){
 // Jetzt läuft
 let spSt=null,spPoll=0;
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
-function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
@@ -2044,6 +2044,7 @@ $('newF').onchange=()=>LS.set('vin_newf',$('newF').checked?'1':'0');
 $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checked?'1':'0');if($('hap').checked)haptic(10,true)};
 {
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;
+  window.labReset=()=>{if(rot){rot=0;L.style.setProperty('--rot','0deg')}};
   const STEP=Math.PI/10,STEP_FULL=Math.PI/4;
   W.addEventListener('pointerdown',e=>{
     if(e.target.closest('.hub'))return;
@@ -2056,7 +2057,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const a=Math.atan2(e.clientY-dr.cy,e.clientX-dr.cx);let d=a-dr.a;
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
     if(Math.hypot(e.clientX-dr.cx,e.clientY-dr.cy)<dr.R*.18){dr.a=a;return}
-    dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg');
+    dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
     // Vollbild: das Cover folgt dem Rad stufenlos; beim Loslassen rastet es auf dem nächsten Album ein
     if(isFull()&&!topSheet()&&!adj){const l=listItems();if(!l.length)return;
       if(dr.f==null){dr.f=sel;fsDrag=true}
