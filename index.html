@@ -231,6 +231,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
     <label class="mi">Sortieren<select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option></select></label>
     <label class="mi">Genre<select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></label>
+    <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
   <p class="note" style="margin-top:14px"><span id="sA">0</span> Interpreten in der Sammlung. Am Rad drehen zum Blättern, Mitte zum Auswählen, MENU für zurück.</p>
@@ -334,6 +335,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="card2" style="margin-top:12px"><h4>Sicherung</h4>
     <p class="note">Deine Platten liegen nur auf diesem Gerät. „Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>. Vinylium erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
     <div class="acts" style="margin-top:0"><button class="btn pri" id="bkE">Sicherung speichern</button><label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung laden<input type="file" id="bkI" accept=".json,application/json" hidden></label><button class="btn" id="csvE">CSV-Tabelle</button></div>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="bkKeys"> Discogs-Token und Claude-Schlüssel mitsichern</label>
+    <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur anhaken, wenn die Datei privat bleibt (z. B. dein iCloud Drive).</p>
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
@@ -351,7 +354,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 26 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 27 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -391,7 +394,7 @@ const isPl=r=>typeof r.pl==='boolean'?r.pl:/\b(poland|polen|pl)\b/i.test(r.count
 let plTouched=false;
 const plGuess=()=>{if(plTouched)return;$('f_pl').checked=isPl({artist:$('f_artist').value,title:$('f_title').value,label:$('f_label').value,country:$('f_country').value})};
 const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='p'||isPl(r));
-const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
 let idb=null;
@@ -894,13 +897,19 @@ function download(name,data,type){
 const b2d=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
 /* Sicherung: Datei wird vorbereitet, damit das Teilen-Menü sofort aufgeht (iOS verlangt das direkt nach dem Tippen) */
 let bkFile=null,bkBusy=null;
+/* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
+const SET_KEYS=['vin_shell','vin_custom','vin_customs','vin_vmode','vin_click'],SECRET_KEYS=['vin_dgs','vin_key'];
+LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='Vinylium-Sicherung.json';
 function prepareBackup(){
   if(bkFile)return Promise.resolve(bkFile);
   if(bkBusy)return bkBusy;
   bkBusy=(async()=>{
     const out=[];for(const r of recs){const o={...r};if(r.hasCover){const b=await covGet(r.id).catch(()=>null);if(b)o.coverData=await b2d(b)}out.push(o)}
-    const f=new File([JSON.stringify({app:'Vinylium',version:1,exported:new Date().toISOString(),records:out})],BK_NAME,{type:'application/json'});
+    const settings={};for(const k of SET_KEYS){const v=LS.get(k);if(v)settings[k]=v}
+    const data={app:'Vinylium',version:2,exported:new Date().toISOString(),settings,records:out};
+    if(LS.get('vin_bkkeys')==='1'){data.keys={};for(const k of SECRET_KEYS){const v=LS.get(k);if(v)data.keys[k]=v}}
+    const f=new File([JSON.stringify(data)],BK_NAME,{type:'application/json'});
     bkFile=f;bkBusy=null;return f;
   })();
   return bkBusy;
@@ -932,7 +941,9 @@ function bkCheck(){
     if(days===0)$('bkHintT').textContent=`${chg} Änderungen seit der letzten Sicherung`;
     prepareBackup().catch(()=>{});}
 }
+$('bkKeys').checked=LS.get('vin_bkkeys')==='1';$('bkKeys').onchange=()=>{LS.set('vin_bkkeys',$('bkKeys').checked?'1':'0');prepareBackup().catch(()=>{})};
 $('bkE').onclick=()=>{bkStatus('Wird vorbereitet …');runBackup().catch(e=>bkStatus('Sicherung fehlgeschlagen: '+e.message))};
+$('bkM').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkHintB').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkI').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -952,7 +963,20 @@ $('bkI').addEventListener('change',async e=>{
       if(typeof raw.coverData==='string'&&/^data:image\//.test(raw.coverData)){const b=await (await fetch(raw.coverData)).blob();await covPut(r.id,b);r.hasCover=true;covURL.set(r.id,URL.createObjectURL(b))}
       await dbPut(r);recs.push(r);n++;
     }
-    render();$('bkMsg').textContent=`${n} Platten übernommen`+(skip?`, ${skip} waren schon vorhanden.`:'.');
+    let extra='';
+    if(data&&data.settings&&typeof data.settings==='object'){
+      for(const k of SET_KEYS){const v=data.settings[k];if(typeof v==='string'&&v.length<20000)LS.set(k,v)}
+      try{cu=Object.assign(cu,JSON.parse(LS.get('vin_custom')||'{}'))}catch(e){}
+      try{const sv=JSON.parse(LS.get('vin_customs')||'[]');saved=Array.isArray(sv)?sv.filter(x=>x&&x.id&&x.name&&x.c):[]}catch(e){saved=[]}
+      buildSpecial();setShell(LS.get('vin_shell'));
+      if(['list','grid','full'].includes(LS.get('vin_vmode')))vmode=LS.get('vin_vmode');applyMode();
+      $('clk').checked=LS.get('vin_click')!=='0';extra+=' Einstellungen und eigene Farben übernommen.';
+    }
+    if(data&&data.keys&&typeof data.keys==='object'){
+      let k=0;for(const key of SECRET_KEYS){const v=data.keys[key];if(typeof v==='string'&&v&&v.length<500){LS.set(key,v.trim());k++}}
+      if(k){$('tok').value=token();$('key').value=LS.get('vin_key');extra+=' Zugangsschlüssel übernommen.'}
+    }
+    render();$('bkMsg').textContent=`${n} Platten übernommen`+(skip?`, ${skip} waren schon vorhanden.`:'.')+extra;
   }catch(err){$('bkMsg').textContent='Diese Datei konnte nicht gelesen werden: '+err.message}
 });
 $('csvE').onclick=()=>{
@@ -1026,7 +1050,7 @@ function sheetChanged(id){
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
-    if(id==='menuS'){const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',p:'vP',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
+    if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',p:'vP',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}

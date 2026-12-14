@@ -6,13 +6,15 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 
 - **Foto von der Platte**: Cover oder Rückseite fotografieren – Vinylium sucht im Bild zuerst einen Barcode, sonst erkennt Claude das Cover (eigener Anthropic-API-Schlüssel nötig). Die Daten kommen dann von [Discogs](https://www.discogs.com): Interpret, Titel, **Erscheinungsjahr der Erstveröffentlichung**, Label, Katalognummer, Genre, Titelliste, Cover.
 - **Foto vom Barcode hochladen** (aus der Mediathek oder neu aufgenommen, auch schräg oder gedreht), Barcode live mit der Kamera scannen oder nach Interpret und Titel suchen.
-- Bedienung wie ein klassischer MP3-Player: Die Schallplatte unten ist das Drehrad (drehen = blättern, Mitte = auswählen, MENU = zurück).
+- **Bedienung komplett mit dem Rad**, wie bei einem klassischen MP3-Player ohne Touchscreen: Die Schallplatte unten ist das Drehrad. Drehen = zum nächsten Eintrag, Button oder Feld; Mitte = auswählen; MENU = eine Ebene zurück; ⏮ ⏭ = Rubrik bzw. Platte wechseln. Das gilt für alle Menüs und Unterseiten, auch für Auswahllisten (eigene Liste statt iOS-Auswahlrad) und Schieberegler (Mitte drücken, dann drehen). Lange Seiten scrollt das Rad durch. Antippen geht natürlich trotzdem; nur zum Tippen von Text braucht es die Tastatur.
+- **Drei Ansichten** (MENU → Ansicht): Liste, Raster mit Covern und **Vollbild** – ein großes Cover pro Seite, mit dem Rad blättern, die Mitte öffnet das Album.
 - Von Hand eintragen.
 - Rubriken Sammlung, **Polnische Platten** (automatisch bei Land Polen, polnischem Label oder polnischen Buchstaben, sonst per Häkchen) und Wunschliste (mit Links zu Discogs, eBay, Kleinanzeigen, Amazon), Spotify-Link für vorhandene Platten.
 - **Entstehungsgeschichte** des Albums und Infos zu Interpreten aus Wikipedia – immer mit Quellenangabe.
 - Rote, pulsierende Warnung, wenn eine Platte schon vorhanden ist.
 - Suche, Filter nach Genre, Sortierung, Bewertung.
-- Sicherung als Datei speichern und wieder laden, CSV-Export.
+- Sicherung als Datei speichern und wieder laden (inkl. Einstellungen und eigener Farben), CSV-Export.
+- **Gehäusefarben** (Einstellungen → Aussehen): alle Farben der iPhones 16, 16 Plus, 16 Pro/Pro Max, 16e, 17, 17 Pro/Pro Max, 17e, Air und 18 Pro/Pro Max; dazu unter **Special** Gold, Kupfer und **Eigene Farbe** mit Farbton, Sättigung, Helligkeit, optionalem Farbverlauf, Lichtreflexen und gebürsteter Metall-Struktur. Eigene Farben lassen sich unter einem Namen speichern. Die iPhone-Farbtöne sind nach Fotos nachempfunden, Apple veröffentlicht keine exakten Werte.
 
 Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Konto.
 
@@ -23,6 +25,10 @@ Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Ko
 3. Vinylium vom Home-Bildschirm starten – sie läuft dann wie eine normale App, auch ohne Internet (nur die Suche braucht Netz).
 
 Wichtig: Die installierte App hat ihren eigenen Speicher, getrennt vom Safari-Tab. Platten also in der App vom Home-Bildschirm eintragen.
+
+**Updates** kommen von selbst: App ganz schließen und neu öffnen. Die aktuelle Version steht unten in den Einstellungen.
+
+**Neues App-Icon**: Ein schon installiertes Symbol behält sein altes Bild. Für ein neues Icon die App neu zum Home-Bildschirm hinzufügen – vorher sichern, denn beim Entfernen löscht iOS auch die Daten der App (siehe Sicherung).
 
 ## Discogs-Zugang (einmalig, kostenlos)
 
@@ -40,7 +46,11 @@ Mit einem eigenen API-Schlüssel von https://console.anthropic.com kann die App 
 
 ## Sicherung
 
-Unter **Einstellungen → Sicherung speichern** öffnet sich das Teilen-Menü: **„In Dateien sichern“** wählen, z. B. iCloud Drive. Die Datei heißt immer `Vinylium-Sicherung.json` – die alte einfach ersetzen. Vinylium erinnert in der Liste an eine neue Sicherung (nach 7 Tagen oder 10 Änderungen). Ganz automatisch geht es nicht: iOS erlaubt Web-Apps nicht, selbstständig in iCloud zu schreiben. Mit **Sicherung laden** kommen die Platten zurück (vorhandene werden nicht doppelt angelegt).
+Unter **Einstellungen → Sicherung speichern** (oder MENU → **Jetzt sichern**) öffnet sich das Teilen-Menü: **„In Dateien sichern“** wählen, z. B. iCloud Drive. Die Datei heißt immer `Vinylium-Sicherung.json` – die alte einfach ersetzen. Vinylium erinnert in der Liste an eine neue Sicherung (nach 7 Tagen oder 10 Änderungen). Ganz automatisch geht es nicht: iOS erlaubt Web-Apps nicht, selbstständig in iCloud zu schreiben. Mit **Sicherung laden** kommen die Platten zurück (vorhandene werden nicht doppelt angelegt).
+
+Die Sicherung enthält Platten mit Covern und Geschichten, die Einstellungen (Gehäusefarbe, eigene Farben, Ansicht, Klickgeräusch) und – nur wenn **„Discogs-Token und Claude-Schlüssel mitsichern“** angehakt ist – auch die beiden Zugangsschlüssel. Die Datei mit Schlüsseln bitte nur privat ablegen und nicht weitergeben.
+
+**Neu installieren ohne Datenverlust:** Häkchen für die Schlüssel setzen → sichern → App entfernen → neu zum Home-Bildschirm hinzufügen → **Sicherung laden**. Danach ist alles wieder wie vorher.
 
 ## Veröffentlichen mit GitHub Pages
 
