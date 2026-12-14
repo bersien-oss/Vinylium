@@ -365,7 +365,11 @@ window.VIN_I18N={
 "Eigener Liedtext": "My own lyrics",
 "Liedtext gespeichert.": "Lyrics saved.",
 "Eigener Liedtext gelöscht.": "Own lyrics deleted.",
-"Eigenen Liedtext löschen?": "Delete your own lyrics?"
+"Eigenen Liedtext löschen?": "Delete your own lyrics?",
+"Aus Lieblingssongs entfernen": "Remove from Liked Songs",
+"Zu Lieblingssongs": "Add to Liked Songs",
+"„{0}“ aus deinen Lieblingssongs entfernt.": "“{0}” removed from your Liked Songs.",
+"⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮︎ ⏭︎ track · centre pause/play · Platte + lyrics · MENU back"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -732,7 +736,11 @@ window.VIN_I18N={
 "Eigener Liedtext": "Własny tekst",
 "Liedtext gespeichert.": "Zapisano tekst.",
 "Eigener Liedtext gelöscht.": "Usunięto własny tekst.",
-"Eigenen Liedtext löschen?": "Usunąć własny tekst?"
+"Eigenen Liedtext löschen?": "Usunąć własny tekst?",
+"Aus Lieblingssongs entfernen": "Usuń z polubionych",
+"Zu Lieblingssongs": "Do polubionych",
+"„{0}“ aus deinen Lieblingssongs entfernt.": "Usunięto „{0}” z polubionych utworów.",
+"⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮︎ ⏭︎ utwór · środek pauza/odtwarzaj · Platte + tekst · MENU wstecz"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",

@@ -202,7 +202,9 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .lyed textarea{width:100%;min-height:220px;font-size:16px;line-height:1.4}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
-.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.ncov{width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
+.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
+.nheart[aria-pressed=true]{color:var(--acc)}.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
+.ncov{flex:none;width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:19px;margin:14px 0 2px}#nAr{margin:0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:14px;overflow:hidden}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -462,7 +464,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 96 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 97 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -470,15 +472,14 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="nflip" id="nFlip"><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3><p id="nAr"></p><p id="nAl"></p>
     <div class="nbar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div>
-    <p class="note" style="margin-top:12px">⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück</p>
-    <div class="acts" style="justify-content:center;margin-top:4px"><button class="btn" id="nLike">♥ Zu Lieblingssongs</button></div></div>
+    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück</p></div>
   <div class="nface nback"><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
     <div class="lyed" id="lyEd" hidden><textarea class="in" id="lyTx" rows="12" placeholder="Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit."></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="lySv">Speichern</button><button class="btn" id="lyCa">Abbrechen</button><button class="btn del" id="lyDl" hidden>Eigenen Text löschen</button></div></div>
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
     <p class="lysrc" id="lySrc"></p></div>
   </div></div>
-</div></div>
+</div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
@@ -875,7 +876,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
   $('nPr').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
   $('nSt').textContent=s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name?' '+s.device.name:''):'';
-  lySync(it,pos);spPlayUi()}
+  lySync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 async function spCmd(c){if(!spOn())return;
@@ -931,8 +932,15 @@ function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyE
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');
   if(Date.now()-lyUser>4000){const box=$('lyr').parentElement;box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
-$('nLike').onclick=async()=>{const it=spSt&&spSt.item;if(!it){toast('Gerade läuft nichts auf Spotify.');return}
-  try{await spApi('PUT','/me/library?'+new URLSearchParams({uris:it.uri}));toast(t('♥ „{0}“ in deinen Lieblingssongs.',it.name))}catch(e){spErr(e)}};
+/* Herz unten rechts: zeigt, ob der Song schon in den Lieblingssongs ist; Tippen fügt hinzu bzw. nimmt heraus */
+let likeId='',liked=false;
+function likeDraw(){const b=$('nLike');b.textContent=liked?'♥':'♡';b.setAttribute('aria-pressed',liked);b.setAttribute('aria-label',t(liked?'Aus Lieblingssongs entfernen':'Zu Lieblingssongs'))}
+async function likeCheck(it){const id=it?it.uri:'';if(id===likeId)return;likeId=id;liked=false;likeDraw();if(!it)return;
+  try{const d=await spApi('GET','/me/library/contains?'+new URLSearchParams({uris:it.uri}));if(likeId===id){liked=Array.isArray(d)?!!d[0]:false;likeDraw()}}catch(e){}}
+$('nLike').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item;if(!it){toast('Gerade läuft nichts auf Spotify.');return}
+  const was=liked;liked=!was;likeDraw();const b=$('nLike');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),220);
+  try{await spApi(was?'DELETE':'PUT','/me/library?'+new URLSearchParams({uris:it.uri}));toast(was?t('„{0}“ aus deinen Lieblingssongs entfernt.',it.name):t('♥ „{0}“ in deinen Lieblingssongs.',it.name))}
+  catch(err){liked=was;likeDraw();spErr(err)}};
 
 /* ================= Wikipedia ================= */
 async function wiki(lang,params){
