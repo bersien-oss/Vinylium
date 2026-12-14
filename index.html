@@ -61,7 +61,7 @@ a{color:var(--link)}
 .batt{width:22px;height:11px;border:1.5px solid #14151b;border-radius:2px;position:relative;padding:1px;flex:none}
 .batt::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#14151b;border-radius:0 1px 1px 0}
 .batt i{display:block;height:100%;background:#2fbf4a;border-radius:1px}
-html.sp-play .batt{width:12px;height:13px;border:0;padding:0;border-radius:0;background:none;margin-right:5px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35))}html.sp-play .batt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#167a2b 0%,#25a73f 45%,#3fd35a 100%);clip-path:polygon(0 0,100% 50%,0 100%)}html.sp-play .batt::after,html.sp-play .batt i{display:none}
+html.sp-play .batt{width:12px;height:13px;border:0;padding:0;border-radius:0;background:none;margin-right:5px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35))}html.sp-play .batt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#167a2b 0%,#25a73f 45%,#3fd35a 100%);clip-path:polygon(0 0,100% 50%,0 100%)}html.sp-play .batt i{display:none}html.sp-play .batt::after{right:-12px;left:-12px;top:-12px;bottom:-12px;width:auto;height:auto;background:none;border-radius:0}html.sp-play .batt{cursor:pointer}
 .tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line)}
 .search{width:100%;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
 main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -518,7 +518,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 133 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 134 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2057,7 +2057,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
 function spinSec(){return 1.8}
-$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
+document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
