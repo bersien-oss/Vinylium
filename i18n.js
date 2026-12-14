@@ -350,7 +350,13 @@ window.VIN_I18N={
 "Album auf Spotify nicht gefunden – ich öffne die Suche.": "Album not found on Spotify – opening search.",
 "Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.": "Spotify is not active right now – opening the album in Spotify. Press play there once, then iNyl takes over.",
 "Gerade läuft nichts auf Spotify.": "Nothing is playing on Spotify.",
-"♥ „{0}“ in deinen Lieblingssongs.": "♥ “{0}” added to your Liked Songs."
+"♥ „{0}“ in deinen Lieblingssongs.": "♥ “{0}” added to your Liked Songs.",
+"Liedtext": "Lyrics",
+"Lade den Liedtext …": "Loading lyrics …",
+"Instrumental – ohne Text.": "Instrumental – no lyrics.",
+"Kein Liedtext gefunden.": "No lyrics found.",
+"Liedtext: lrclib.net": "Lyrics: lrclib.net",
+"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ track · centre pause/play · Platte + lyrics · MENU back"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -702,7 +708,13 @@ window.VIN_I18N={
 "Album auf Spotify nicht gefunden – ich öffne die Suche.": "Nie znaleziono albumu w Spotify – otwieram wyszukiwanie.",
 "Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.": "Spotify nie jest teraz aktywne – otwieram album w Spotify. Naciśnij tam raz Play, potem steruje iNyl.",
 "Gerade läuft nichts auf Spotify.": "Nic nie gra teraz w Spotify.",
-"♥ „{0}“ in deinen Lieblingssongs.": "♥ „{0}” w polubionych utworach."
+"♥ „{0}“ in deinen Lieblingssongs.": "♥ „{0}” w polubionych utworach.",
+"Liedtext": "Tekst",
+"Lade den Liedtext …": "Wczytuję tekst …",
+"Instrumental – ohne Text.": "Instrumentalny – bez tekstu.",
+"Kein Liedtext gefunden.": "Nie znaleziono tekstu.",
+"Liedtext: lrclib.net": "Tekst: lrclib.net",
+"⏮ ⏭ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück": "⏮ ⏭ utwór · środek pauza/odtwarzaj · Platte + tekst · MENU wstecz"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
