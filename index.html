@@ -225,7 +225,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2 id="mT">Vinylium</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
-    <button class="mi" id="vP" aria-pressed="false">Polnische Platten</button>
+    <button class="mi" id="vL" aria-pressed="false">Nach Land</button>
+    <select id="landSel" hidden aria-label="Land"></select>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="srchB">Suchen</button>
     <button class="mi" id="addB">Platte +</button>
@@ -283,7 +284,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="f">Gekauft bei<input id="f_shop" placeholder="Laden, Flohmarkt, Online …"></label>
     <label class="f">Bewertung<div class="rate" id="fRate"></div></label>
     <label class="f">Notizen<textarea id="f_notes" placeholder="Titelliste, Matrix-Nummer, Signatur …"></textarea></label>
-    <label class="chk f"><input type="checkbox" id="f_pl"> Polnische Platte (Rubrik „Polnische Platten“)</label>
+    <label class="f">Herkunftsland der Musik<select id="f_origin"></select></label>
     <label class="chk f"><input type="checkbox" id="f_wish"> Auf die Wunschliste (noch nicht in der Sammlung)</label>
     <div class="acts f" style="grid-column:1/-1"><button class="btn pri" type="submit" id="fSave">Speichern</button></div>
   </form>
@@ -330,6 +331,11 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note">Kostenlos: bei <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.</p>
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div>
   </div>
+  <div class="card2" style="margin-top:12px"><h4>Herkunftsländer</h4>
+    <p class="note">Für „Nach Land“. Claude ergänzt das Herkunftsland von Interpret bzw. Band bei allen Platten, wo noch keins eingetragen ist (braucht den Claude-Schlüssel unten, kostet ein paar Cent). Neue Platten bekommen es automatisch. Selbst ändern: Platte → Bearbeiten → Herkunftsland.</p>
+    <div class="acts" style="margin-top:0"><button class="btn pri" id="orB">Herkunftsländer ergänzen</button></div>
+    <p class="note" id="orMsg" style="margin-top:8px"></p>
+  </div>
   <div class="card2" style="margin-top:12px"><h4>Claude (für Fotos vom Cover)</h4>
     <p class="note">Eigener API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.</p>
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
@@ -358,7 +364,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 29 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 30 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -394,10 +400,28 @@ const FORMATS=['LP','Doppel-LP','12" Maxi','10"','7" Single','Box-Set'];
 for(const s of ['f_media','f_sleeve'])$(s).innerHTML=COND.map(c=>`<option value="${esc(c.split(' ')[0])}">${esc(c||'–')}</option>`).join('');
 const PL_LABEL=/polskie nagrania|\bmuza\b|pronit|tonpress|wifon|veriton|polton|savitor|poljazz|polskie radio|kamiling|arston|zic zac|polmark|pomaton|for tune|gad records|polskie stowarzyszenie/i;
 const PL_CHARS=/[ąćęłńśźżĄĆĘŁŃŚŹŻ]/;
-const isPl=r=>typeof r.pl==='boolean'?r.pl:/\b(poland|polen|pl)\b/i.test(r.country||'')||PL_LABEL.test(r.label||'')||PL_CHARS.test((r.artist||'')+(r.title||''));
-let plTouched=false;
-const plGuess=()=>{if(plTouched)return;$('f_pl').checked=isPl({artist:$('f_artist').value,title:$('f_title').value,label:$('f_label').value,country:$('f_country').value})};
-const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='p'||isPl(r));
+const plHeur=r=>/\b(poland|polen|pl)\b/i.test(r.country||'')||PL_LABEL.test(r.label||'')||PL_CHARS.test((r.artist||'')+(r.title||''));
+/* Herkunftsland: eigenes Feld, sonst Polen-Erkennung, sonst Land der Pressung als Schätzung */
+const CTRY={'uk':'Großbritannien','united kingdom':'Großbritannien','england':'Großbritannien','gb':'Großbritannien','us':'USA','usa':'USA','united states':'USA','germany':'Deutschland','west germany':'Deutschland','east germany':'Deutschland','ddr':'Deutschland','de':'Deutschland','deutschland':'Deutschland','poland':'Polen','polen':'Polen','pl':'Polen','france':'Frankreich','fr':'Frankreich','italy':'Italien','it':'Italien','spain':'Spanien','netherlands':'Niederlande','holland':'Niederlande','belgium':'Belgien','austria':'Österreich','switzerland':'Schweiz','sweden':'Schweden','norway':'Norwegen','denmark':'Dänemark','finland':'Finnland','iceland':'Island','ireland':'Irland','portugal':'Portugal','greece':'Griechenland','czechoslovakia':'Tschechien','czech republic':'Tschechien','czechia':'Tschechien','hungary':'Ungarn','romania':'Rumänien','bulgaria':'Bulgarien','yugoslavia':'Jugoslawien','russia':'Russland','ussr':'Sowjetunion','ukraine':'Ukraine','canada':'Kanada','australia':'Australien','new zealand':'Neuseeland','japan':'Japan','brazil':'Brasilien','argentina':'Argentinien','mexico':'Mexiko','jamaica':'Jamaika','cuba':'Kuba','south africa':'Südafrika','nigeria':'Nigeria','turkey':'Türkei','israel':'Israel','india':'Indien','south korea':'Südkorea','lithuania':'Litauen','latvia':'Lettland','estonia':'Estland','slovakia':'Slowakei','slovenia':'Slowenien','croatia':'Kroatien','serbia':'Serbien'};
+const COMMON_LANDS=['Polen','Deutschland','Großbritannien','USA','Frankreich','Italien','Österreich','Schweiz','Niederlande','Belgien','Schweden','Norwegen','Dänemark','Finnland','Irland','Spanien','Portugal','Griechenland','Tschechien','Slowakei','Ungarn','Rumänien','Bulgarien','Litauen','Lettland','Estland','Ukraine','Russland','Sowjetunion','Jugoslawien','Kroatien','Serbien','Slowenien','Kanada','Australien','Neuseeland','Japan','Brasilien','Argentinien','Mexiko','Jamaika','Kuba','Südafrika','Nigeria','Türkei','Israel','Indien','Südkorea','Island'];
+function landOf(r){
+  if(r.origin)return r.origin;
+  if(r.pl===true)return 'Polen';
+  if(r.pl!==false&&plHeur(r))return 'Polen';
+  const c=String(r.country||'').split(/[,;·(]/)[0].trim().toLowerCase();
+  const g=CTRY[c]||'';return g==='Polen'&&r.pl===false?'':g;
+}
+const isPl=r=>landOf(r)==='Polen';
+const UNK='Unbekannt';
+let land=(()=>{try{return localStorage.getItem('vin_land')||''}catch(e){return ''}})();
+let originTouched=false;
+const originGuess=()=>{if(originTouched)return;const g=landOf({artist:$('f_artist').value,title:$('f_title').value,label:$('f_label').value,country:$('f_country').value});fillOrigin(g)};
+function fillOrigin(cur){
+  const have=new Set(COMMON_LANDS);recs.forEach(r=>{const l=landOf(r);if(l)have.add(l)});if(cur)have.add(cur);
+  $('f_origin').innerHTML='<option value="">– unbekannt –</option>'+[...have].sort((a,b)=>a.localeCompare(b,'de')).map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('')+'<option value="__new">Anderes Land …</option>';
+  $('f_origin').value=cur||'';
+}
+const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='l'||(landOf(r)||UNK)===land);
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -426,7 +450,8 @@ function coverHTML(r){
 async function save(r){
   r.updated=Date.now();
   await dbPut(r);
-  const i=recs.findIndex(x=>x.id===r.id);if(i<0)recs.push(r);else recs[i]=r;
+  const i=recs.findIndex(x=>x.id===r.id);
+  if(i<0&&!r.origin&&LS.get('vin_key'))setTimeout(()=>originsAI([r.id]).catch(()=>{}),500);if(i<0)recs.push(r);else recs[i]=r;
   render();
 }
 
@@ -442,7 +467,7 @@ function render(){
   $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
-  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?'<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.':view==='p'?'<b>Noch keine polnischen Platten</b>Platten von Discogs mit Land „Poland“ oder polnischem Label (z. B. Polskie Nagrania, Pronit, Tonpress) landen automatisch hier. Sonst beim Bearbeiten „Polnische Platte“ ankreuzen.':view==='w'?'<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.':'<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.')}
+  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?'<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.':view==='l'?'<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.':view==='w'?'<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.':'<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.')}
   const own=recs.filter(r=>!r.wish);
   $('sN').textContent=own.length;
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
@@ -456,7 +481,7 @@ function render(){
   updPos();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
-const VNAME={c:'Sammlung',p:'Polnische Platten',w:'Wunschliste'};
+const VNAME={c:'Sammlung',l:'Nach Land',w:'Wunschliste'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 function applyMode(){
@@ -466,8 +491,17 @@ function applyMode(){
   $('vmode').value=vmode;
 }
 function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:''}
-const setView=v=>{view=v;sel=0;$('barT').textContent=VNAME[v];$('vC').setAttribute('aria-pressed',v==='c');$('vP').setAttribute('aria-pressed',v==='p');$('vW').setAttribute('aria-pressed',v==='w');render()};
-$('vC').onclick=()=>setView('c');$('vP').onclick=()=>setView('p');$('vW').onclick=()=>setView('w');
+const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:a[0].localeCompare(b[0],'de'))};
+const setView=v=>{
+  if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(!L.some(x=>x[0]===land))land=L[0][0]}
+  view=v;sel=0;$('barT').textContent=v==='l'?land:VNAME[v];$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
+function chooseLand(){
+  const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}
+  const se=$('landSel');se.innerHTML=L.map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
+  se.value=L.some(x=>x[0]===land)?land:L[0][0];
+  openPicker(se,'Land wählen',v=>{land=v;LS.set('vin_land',land);if($('menuS').classList.contains('open'))close('menuS');setView('l')});
+}
+$('vC').onclick=()=>setView('c');$('vL').onclick=chooseLand;$('vW').onclick=()=>setView('w');
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
 
 /* ================= Sheets ================= */
@@ -503,7 +537,7 @@ function openView(id){
   $('dY').innerHTML=r.year?esc(r.year):'<button class="yrmiss" id="dYm">Erscheinungsjahr fehlt – eintragen</button>';
   if(!r.year)$('dYm').onclick=()=>{close('view');openEdit(r.id);setTimeout(()=>$('f_year').focus(),80)};
   $('dT').textContent=r.title||'Ohne Titel';$('dA').textContent=r.artist||'';
-  const rows=[['Rubrik',isPl(r)?'Polnische Platte':''],['Format',r.format],['Label',r.label],['Kat.-Nr.',r.cat],['Genre',r.genre],['Pressung',r.country],['Barcode',r.barcode],['Platte',r.media],['Hülle',r.sleeve],['Gekauft bei',r.shop],['Bewertung',r.rating?'★'.repeat(r.rating):'']].filter(x=>x[1]);
+  const rows=[['Herkunft',landOf(r)],['Format',r.format],['Label',r.label],['Kat.-Nr.',r.cat],['Genre',r.genre],['Pressung',r.country],['Barcode',r.barcode],['Platte',r.media],['Hülle',r.sleeve],['Gekauft bei',r.shop],['Bewertung',r.rating?'★'.repeat(r.rating):'']].filter(x=>x[1]);
   $('dL').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('dN').hidden=!r.notes;$('dN').textContent=r.notes||'';
   showStory(r);
@@ -636,10 +670,10 @@ function checkFormDup(){
 ['f_artist','f_title'].forEach(id=>$(id).addEventListener('input',()=>{dupOk=null;checkFormDup()}));
 function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
-  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',pl:view==='p',...(preset&&preset.rec||{})};
+  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='l'&&land!==UNK?land:'',...(preset&&preset.rec||{})};
   $('eT').textContent=id?'Platte bearbeiten':'Neue Platte';
   for(const f of FIELDS)$('f_'+f).value=r[f]??($('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
-  $('f_wish').checked=!!r.wish;$('f_pl').checked=isPl(r);plTouched=typeof r.pl==='boolean'&&(!!id||r.pl);rating=r.rating||0;drawRate();
+  $('f_wish').checked=!!r.wish;fillOrigin(landOf(r));originTouched=!!r.origin||!!id;rating=r.rating||0;drawRate();
   $('fCov').innerHTML=pendingBlob?`<img src="${URL.createObjectURL(pendingBlob)}" alt="">`:coverHTML(r);
   checkFormDup();open('edit');
   if(!id)setTimeout(()=>$('f_artist').focus(),50);
@@ -666,12 +700,12 @@ $('form').addEventListener('submit',async e=>{
   const old=editing?recs.find(x=>x.id===editing)||{}:{};
   const r={...old,id:editing||uid(),added:old.added||Date.now()};
   for(const f of FIELDS)r[f]=$('f_'+f).value.trim();
-  r.rating=rating;r.wish=$('f_wish').checked;r.pl=$('f_pl').checked;
+  r.rating=rating;r.wish=$('f_wish').checked;r.origin=$('f_origin').value;r.pl=r.origin==='Polen';
   if(editing)delete r.srcNote;
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
     await save(r);close('edit');toast(editing?'Gespeichert':`„${r.title}“ ins Regal gestellt`);
-    if(!inView(r,view))setView(r.wish?'w':isPl(r)&&view==='p'?'p':'c');
+    if(!inView(r,view)){if(!r.wish&&view==='l'&&r.origin){land=r.origin;setView('l')}else setView(r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
 
@@ -722,7 +756,7 @@ async function pickRelease(x){
       artist:clean(r.artists_sort)||(r.artists||[]).map(a=>clean(a.name)).join(', '),title:r.title||'',year,
       format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
-      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',pl:r.country==='Poland'||PL_LABEL.test(lab.name||'')||view==='p',
+      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
       srcNote:'Daten von Discogs. Erscheinungsjahr = erste Veröffentlichung des Albums.'};
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
@@ -840,9 +874,28 @@ $('oPhoto').addEventListener('change',async e=>{
 
 /* Cover-Foto erkennen mit Claude (eigener API-Schlüssel) */
 let sdkP=null;
+/* Herkunftsländer per Claude ergänzen (nur Platten ohne eigenes Land) */
+const OSCHEMA={type:'object',additionalProperties:false,required:['items'],properties:{items:{type:'array',items:{type:'object',additionalProperties:false,required:['id','origin'],properties:{id:{type:'string'},origin:{type:'string'}}}}}};
+async function originsAI(ids){
+  if(!LS.get('vin_key'))throw new Error('Kein Claude-Schlüssel eingetragen.');
+  const list=recs.filter(r=>(!ids||ids.includes(r.id))&&!r.origin&&(r.artist||r.title));if(!list.length)return 0;
+  const {default:Anthropic}=await loadSdk();
+  const client=new Anthropic({apiKey:LS.get('vin_key'),dangerouslyAllowBrowser:true});
+  let n=0;
+  for(let i=0;i<list.length;i+=80){
+    const part=list.slice(i,i+80);
+    const m=await client.beta.messages.create({model:'claude-opus-5-5',max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+      output_config:{effort:'low',format:{type:'json_schema',schema:OSCHEMA}},
+      messages:[{role:'user',content:'Gib für jede Schallplatte das Herkunftsland des Interpreten bzw. der Band an, als deutschen Ländernamen (z. B. Polen, Deutschland, Großbritannien, USA, Frankreich). Bei Bands das Land, aus dem sie stammen; bei Kompilationen mit vielen Interpreten oder wenn du unsicher bist: leerer String. Nichts raten. Gib jede id genau einmal zurück.\n\n'+part.map(r=>r.id+' | '+(r.artist||'')+' | '+(r.title||'')+(r.label?' | Label: '+r.label:'')).join('\n')}]});
+    if(m.stop_reason==='refusal')continue;
+    const res=JSON.parse((m.content.find(c=>c.type==='text')||{}).text||'{"items":[]}');
+    for(const it of res.items||[]){const r=recs.find(x=>x.id===it.id);const o=String(it.origin||'').trim().slice(0,40);if(r&&!r.origin&&o){r.origin=o;r.pl=o==='Polen';await dbPut(r);n++}}
+  }
+  render();return n;
+}
 const loadSdk=()=>sdkP||(sdkP=import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm'));
-const SCHEMA={type:'object',additionalProperties:false,required:['found','barcode','polish','artist','title','year','label','cat','genre'],properties:{
-  found:{type:'boolean'},barcode:{type:'string'},polish:{type:'boolean'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
+const SCHEMA={type:'object',additionalProperties:false,required:['found','barcode','polish','origin','artist','title','year','label','cat','genre'],properties:{
+  found:{type:'boolean'},barcode:{type:'string'},polish:{type:'boolean'},origin:{type:'string'},artist:{type:'string'},title:{type:'string'},year:{type:'string'},label:{type:'string'},cat:{type:'string'},genre:{type:'string'}}};
 function validEan(d){
   if(!/^(\d{8}|\d{12}|\d{13})$/.test(d))return false;
   const n=d.padStart(13,'0'),a=[...n].map(Number);let sum=0;for(let i=0;i<12;i++)sum+=a[i]*(i%2?3:1);
@@ -859,7 +912,7 @@ async function aiRecognize(files){
       betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
       output_config:{effort:'low',format:{type:'json_schema',schema:SCHEMA}},
       messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),
-        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. barcode = die Ziffern unter einem Strichcode (EAN/UPC), nur wenn sie vollständig und sicher lesbar sind, ohne Leerzeichen, sonst leer. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. polish = true, wenn es eine polnische Platte ist (polnischer Interpret, polnisches Label oder in Polen gepresst). Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
+        {type:'text',text:'Auf den Fotos ist eine Schallplatte (Cover, Rückseite oder Etikett). Bestimme Interpret und Albumtitel. barcode = die Ziffern unter einem Strichcode (EAN/UPC), nur wenn sie vollständig und sicher lesbar sind, ohne Leerzeichen, sonst leer. Lies Label, Katalognummer und ein ℗/©-Jahr nur ab, wenn sie lesbar sind. year = Jahr der Erstveröffentlichung des Albums, wenn du es sicher weißt, sonst leer. genre kurz auf Deutsch. polish = true, wenn es eine polnische Platte ist (polnischer Interpret, polnisches Label oder in Polen gepresst). origin = Herkunftsland des Interpreten bzw. der Band als deutscher Ländername (z. B. Polen, Deutschland, Großbritannien, USA), leer wenn unsicher. Nichts erfinden: Unbekanntes als leeren String. found=false, wenn keine Schallplatte zu erkennen ist.'}]}]
     });
     if(m.stop_reason==='refusal')throw new Error('Claude hat dieses Foto abgelehnt.');
     const txt=(m.content.find(c=>c.type==='text')||{}).text||'';
@@ -877,7 +930,7 @@ async function aiRecognize(files){
       const list=await searchDiscogs(res.artist+' '+res.title,false).catch(()=>[]);
       if(list.length){showResults(list,`Claude hat „${res.title}“ von ${res.artist} erkannt. Tippe auf deine Pressung:`);return}
     }
-    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',pl:!!res.polish||view==='p',srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
+    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK?land:(String(res.origin||'').trim().slice(0,40)||(res.polish?'Polen':'')),srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
     await finishAdd(rec,null,cover);
   }catch(err){
     const st=err&&err.status;
@@ -951,6 +1004,7 @@ function bkCheck(){
 $('bkKeys').checked=LS.get('vin_bkkeys')==='1';$('bkKeys').onchange=()=>{LS.set('vin_bkkeys',$('bkKeys').checked?'1':'0');prepareBackup().catch(()=>{})};
 $('bkE').onclick=()=>{bkStatus('Wird vorbereitet …');runBackup().catch(e=>bkStatus('Sicherung fehlgeschlagen: '+e.message))};
 $('instB').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('instB').hidden=true};
+$('orB').onclick=async()=>{$('orMsg').textContent='Claude ermittelt die Herkunftsländer …';try{const n=await originsAI(null);$('orMsg').textContent=n?`${n} Platten haben jetzt ein Herkunftsland.`:'Nichts zu ergänzen – alle Platten haben schon ein Land oder Claude war sich unsicher.'}catch(e){$('orMsg').textContent='Hat nicht geklappt: '+e.message}};
 $('bkM').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkHintB').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkI').addEventListener('change',async e=>{
@@ -961,7 +1015,7 @@ $('bkI').addEventListener('change',async e=>{
     let n=0,skip=0;
     for(const raw of list){
       if(!raw||typeof raw!=='object'||!(raw.title||raw.artist))continue;
-      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl'])if(raw[k]!==undefined)r[k]=raw[k];
+      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin'])if(raw[k]!==undefined)r[k]=raw[k];
       if(typeof r.pl!=='boolean')delete r.pl;
       for(const k of FIELDS)r[k]=r[k]==null?'':String(r[k]);
       r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;r.added=+r.added||Date.now();
@@ -988,14 +1042,14 @@ $('bkI').addEventListener('change',async e=>{
   }catch(err){$('bkMsg').textContent='Diese Datei konnte nicht gelesen werden: '+err.message}
 });
 $('csvE').onclick=()=>{
-  const H=['Interpret','Titel','Erscheinungsjahr','Format','Label','Katalognummer','Genre','Land/Pressung','Barcode','Zustand Platte','Zustand Hülle','Gekauft bei','Bewertung','Wunschliste','Polnisch','Notizen'];
+  const H=['Interpret','Titel','Erscheinungsjahr','Format','Label','Katalognummer','Genre','Land/Pressung','Barcode','Zustand Platte','Zustand Hülle','Gekauft bei','Bewertung','Wunschliste','Herkunftsland','Notizen'];
   const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const rows=[...recs].sort((a,b)=>(a.artist||'').localeCompare(b.artist||'','de')).map(r=>[r.artist,r.title,r.year,r.format,r.label,r.cat,r.genre,r.country,r.barcode,r.media,r.sleeve,r.shop,r.rating||'',r.wish?'ja':'',isPl(r)?'ja':'',r.notes]);
+  const rows=[...recs].sort((a,b)=>(a.artist||'').localeCompare(b.artist||'','de')).map(r=>[r.artist,r.title,r.year,r.format,r.label,r.cat,r.genre,r.country,r.barcode,r.media,r.sleeve,r.shop,r.rating||'',r.wish?'ja':'',landOf(r),r.notes]);
   download('Vinylium-'+today()+'.csv','﻿'+[H,...rows].map(x=>x.map(q).join(';')).join('\r\n'),'text/csv');
 };
 
-['f_artist','f_title','f_label','f_country'].forEach(id=>$(id).addEventListener('input',plGuess));
-$('f_pl').addEventListener('change',()=>{plTouched=true});
+['f_artist','f_title','f_label','f_country'].forEach(id=>$(id).addEventListener('input',originGuess));
+$('f_origin').addEventListener('change',()=>{originTouched=true;if($('f_origin').value==='__new'){const n=(prompt('Name des Landes (auf Deutsch):')||'').trim().slice(0,40);fillOrigin(n)}});
 
 $('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
 {let t;$('grid').addEventListener('scroll',()=>{if(!isFull())return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
@@ -1059,7 +1113,7 @@ function sheetChanged(id){
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
-    if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',p:'vP',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
+    if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',l:'vL',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
@@ -1105,9 +1159,9 @@ function choose(){
   el.click();
 }
 /* Eigene Auswahlliste statt iOS-Rädchen: so bleibt das Plattenrad bedienbar */
-function openPicker(se){
+function openPicker(se,title,onPick){
   const lab=se.closest('label');
-  $('pT').textContent=lab?([...lab.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim()||'Auswahl'):'Auswahl';
+  $('pT').textContent=title?title:lab?([...lab.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim()||'Auswahl'):'Auswahl';
   const L=$('pL');L.innerHTML='';let cur=null;
   for(const node of se.children){
     const opts=node.tagName==='OPTGROUP'?[...node.children]:[node];
@@ -1116,7 +1170,7 @@ function openPicker(se){
       const b=document.createElement('button');b.type='button';b.className='mi';
       const t=document.createElement('span');t.textContent=o.textContent||'–';b.appendChild(t);
       if(o.selected){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k);cur=b}
-      b.onclick=()=>{close('pickS');if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
+      b.onclick=()=>{close('pickS');if(onPick){onPick(o.value);return}if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
       L.appendChild(b);
     }
   }
@@ -1151,7 +1205,10 @@ function skip(d){
     sel=j;hlMain(true);openView(ids[j]);$('view').querySelector('.panel').scrollTop=0;return;
   }
   if(sh){nav(d);return}
-  const order=['c','p','w'];setView(order[(order.indexOf(view)+(d>0?1:2))%3]);
+  const L=landsList().map(x=>x[0]);
+  if(view==='l'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length){land=L[j];LS.set('vin_land',land);setView('l')}else setView(d>0?'w':'c');return}
+  if(view==='c'){if(d>0&&L.length){land=L[0];setView('l')}else setView(d>0?'l':'w');return}
+  if(d<0&&L.length){land=L[L.length-1];setView('l')}else setView('c');
 }
 function plus(){const sh=topSheet();if(sh&&sh.id==='addS')return;document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
 $('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
