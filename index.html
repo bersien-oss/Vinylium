@@ -212,6 +212,9 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .addok.wish .aoc{border-color:var(--acc)}.addok.wish .aochk{background:var(--acc)}.addok.wish em{color:var(--acc)}
 @keyframes aoF{from{opacity:0}}@keyframes aoP{from{transform:scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.addok,.addok .aoc,.addok .aochk{animation:none}}
+.qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.qh:empty{display:none}.qh span{font-size:12px;color:var(--mut);width:100%}
+.qh .chip{background:var(--line);color:var(--ink);border:0;border-radius:14px;padding:6px 11px;font:inherit;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qh .chip.wsel{background:var(--main);color:#fff}
 .toast{position:absolute;left:var(--scr-pad,8px);right:var(--scr-pad,8px);bottom:max(8px,calc(var(--scr-pad,8px)*.6));z-index:50;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:18px;display:none;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .toast.on{display:flex}
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
@@ -278,13 +281,15 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <button class="btn pink" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
       <label class="btn" id="oBcL">Foto vom Barcode hochladen<small>Bild aus der Mediathek oder neues Foto vom Strichcode</small><input type="file" id="oBcPh" accept="image/*" multiple hidden></label>
       <div class="card2"><h4>Auf Discogs suchen</h4>
-        <div class="row"><input class="in" id="oQ" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search"><button class="btn pri" id="oQB">Suchen</button></div>
+        <div class="row"><input class="in" id="oQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="oQB">Suchen</button></div>
+        <div class="qh" id="qHB"></div><datalist id="qHist"></datalist>
       </div>
       <label class="btn" id="oPhL">Foto von der Platte<small>Cover oder Rückseite fotografieren – iNyl holt die Infos</small><input type="file" id="oPhoto" accept="image/*" multiple hidden></label>
       <button class="btn" id="oMan">Von Hand eintragen</button>
     </div>
   </div>
   <div id="aCam" hidden><video id="vid" playsinline muted></video><p class="status">Halte den Strichcode ruhig in die Mitte des Bildes.</p><div class="acts"><button class="btn" id="camStop">Abbrechen</button></div></div>
+  <div class="row" id="aSrch" hidden style="margin:0 0 10px"><input class="in" id="aQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="aQB">Suchen</button></div>
   <p class="status" id="aMsg" hidden></p>
   <div class="dup" id="aDup" hidden></div>
   <div class="res" id="aRes"></div>
@@ -393,7 +398,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 47 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 48 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -909,7 +914,7 @@ async function finishAdd(rec,imgUrl,blob){
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
   addBack=null;$('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
-  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value='';
+  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;qHistRender();
   open('addS');
 }
 $('addB').onclick=openAdd;
@@ -918,19 +923,29 @@ $('aManB').onclick=()=>{close('addS');openEdit(null)};
 $('oMan').onclick=()=>{close('addS');openEdit(null)};
 $('aTokL').onclick=e=>{e.preventDefault();close('addS');openSettings()};
 $('aKeyL').onclick=e=>{e.preventDefault();close('addS');openSettings();setTimeout(()=>$('key').scrollIntoView({block:'center'}),50)};
+/* Suchverlauf: letzte Suchbegriffe merken, als Vorschläge und Schnellwahl */
+let lastQ='';
+const qHist=()=>{try{return JSON.parse(LS.get('vin_qhist')||'[]')}catch(e){return []}};
+function qHistAdd(q){const h=qHist().filter(x=>x.toLowerCase()!==q.toLowerCase());h.unshift(q);LS.set('vin_qhist',JSON.stringify(h.slice(0,8)))}
+function qHistRender(){const h=qHist();$('qHist').innerHTML=h.map(x=>`<option value="${esc(x)}">`).join('');
+  $('qHB').innerHTML=h.length?'<span>'+esc(t('Zuletzt gesucht:'))+'</span>'+h.slice(0,5).map((x,i)=>`<button class="chip" data-i="${i}">${esc(x)}</button>`).join(''):'';}
+$('qHB').onclick=e=>{const b=e.target.closest('.chip');if(b){const q=qHist()[+b.dataset.i];$('oQ').value=q;runSearch(q)}};
+$('aQB').onclick=()=>runSearch($('aQ').value);
+$('aQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('aQ').blur();runSearch($('aQ').value)}});
 async function runSearch(qs){
   qs=(qs||'').trim();if(!qs)return;
+  lastQ=qs;$('oQ').value=qs;$('aQ').value=qs;$('aSrch').hidden=false;
   const bc=/^\d{8,14}$/.test(qs.replace(/\s/g,''));
   $('aStart').hidden=true;$('aBack').hidden=false;msg(bc?t('Suche Barcode {0} …',qs):t('Suche „{0}“ …',qs),true);$('aRes').innerHTML='';
   try{
-    if(!bc){const al=await searchAlbums(qs);if(al.length){showAlbums(al,qs);return}}
+    if(!bc){const al=await searchAlbums(qs);if(al.length){qHistAdd(qs);showAlbums(al,qs);return}}
     const list=await searchDiscogs(bc?qs.replace(/\s/g,''):qs,bc);
     if(bc&&!list.length){showResults([], t('Zu diesem Barcode kennt Discogs keine Platte. Versuch die Suche mit Interpret und Titel.'));return}
-    showResults(list,bc&&list.length?t('Gefunden – tippe auf deine Pressung:'):'')}
+    if(list.length)qHistAdd(qs);showResults(list,bc&&list.length?t('Gefunden – tippe auf deine Pressung:'):'')}
   catch(e){msg(e.message)}
 }
 $('oQB').onclick=()=>runSearch($('oQ').value);
-$('oQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch($('oQ').value)}});
+$('oQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('oQ').blur();runSearch($('oQ').value)}});
 
 /* Barcode per Kamera */
 let reader=null;
@@ -973,7 +988,7 @@ async function readBarcode(f){
 $('oBcPh').addEventListener('change',async e=>{
   const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
   if(!zxReady()){toast('Barcode-Erkennung nicht geladen – bitte mit Internet neu öffnen.');return}
-  $('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Lese den Barcode …'),true);
+  $('aSrch').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Lese den Barcode …'),true);
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
   if(!code&&LS.get('vin_key')){aiRecognize(files);return}
   if(!code){msg(t('Kein Barcode erkannt – das Foto ist wahrscheinlich zu unscharf. Tipp: nah ran, kurz auf den Strichcode tippen zum Scharfstellen, nicht zoomen, ohne Spiegelung. Oder die Ziffern unter dem Strichcode in die Suche tippen.'));return}
@@ -984,7 +999,7 @@ $('oBcPh').addEventListener('change',async e=>{
 /* Foto von der Platte: erst Barcode suchen, sonst Cover mit Claude erkennen */
 $('oPhoto').addEventListener('change',async e=>{
   const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
-  $('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Sehe mir das Foto an …'),true);
+  $('aSrch').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Sehe mir das Foto an …'),true);
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
   if(code){
     if(token()){runSearch(code);return}
