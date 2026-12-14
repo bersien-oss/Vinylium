@@ -232,7 +232,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .np.npplay::before,.np.npplay::after{left:50%}
 @keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 @keyframes dspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
@@ -250,7 +250,7 @@ dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 .shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .shops a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
 .shops a small{font-weight:400;font-size:13px;opacity:.9}
-.spot{background:#1db954!important}.wiki{background:var(--ink)!important;color:var(--bg)!important}.dgs{background:#3a3a44!important}
+.spot{background:#1db954!important}.svc a{min-height:40px;font-size:14px;justify-content:center}.am{background:#fa2d48!important}.dz{background:#a238ff!important}.sc{background:#ff5500!important}.bp{background:#01ff95!important;color:#111!important}.wiki{background:var(--ink)!important;color:var(--bg)!important}.dgs{background:#3a3a44!important}
 [hidden]{display:none!important}
 .dup{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--redbg);border:2px solid var(--red);border-radius:10px;padding:10px 12px;font-size:15px}
 form .dup{grid-column:1/-1}
@@ -292,6 +292,27 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
   html.kb .ipod{flex-direction:column}
 }
 html.kb .wheelwrap{display:none}
+/* Plattenspieler-Teile: nur im Querformat */
+.tt{display:none}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .ipod>.wheelwrap{--tw:min(calc(100dvh - 60px - var(--st) - var(--sb)),40vw);position:relative;place-items:start;padding:14px calc(var(--tw)*.34) 14px 14px;border-radius:18px;
+    background:linear-gradient(145deg,#2c2c33,#16161a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
+  .ipod>.wheelwrap .wheel{--w:var(--tw)}
+  .tt{display:block;position:absolute;inset:0;pointer-events:none}
+  .arm{position:absolute;left:calc(14px + var(--tw)*1.07);top:calc(14px + var(--tw)*.04);width:calc(var(--tw)*.06);height:calc(var(--tw)*.78);transform-origin:50% 3.85%;transform:rotate(3deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.5))}
+  html.sp-play .arm{transform:rotate(26deg)}
+  .lamp{position:absolute;left:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
+  html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
+  .tt::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
+  html.sp-play .tt::before{opacity:1}
+  .rpm{position:absolute;left:34px;bottom:8px;display:flex;gap:6px;pointer-events:auto}
+  .rpm button{width:30px;height:22px;border-radius:5px;border:1px solid #4a4a52;background:#202026;color:#aaa;font:700 11px/1 system-ui;padding:0;cursor:pointer}
+  .rpm button[aria-pressed=true]{color:#fff;background:#3a3a44;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+  .pitch{position:absolute;right:14px;bottom:14px;height:calc(var(--tw)*.46);width:calc(var(--tw)*.16);display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:2px;pointer-events:auto;color:#8a8a94;font:600 10px/1 system-ui}
+  .pitch input{writing-mode:vertical-lr;width:26px;height:100%;margin:0;accent-color:var(--acc);cursor:pointer}
+  .pitch b{color:#cfd0d6;font-size:10px;margin-top:3px;white-space:nowrap}
+  html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.34)}
+}
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
 .wheel{--w:min(76vw,300px,39dvh);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
 background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 28deg,rgba(255,255,255,0) 62deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 208deg,rgba(255,255,255,0) 242deg),repeating-radial-gradient(circle,#1a1a1f 0 1px,#0a0a0c 1px 2.6px);
@@ -300,7 +321,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 /* Lichtreflex, der beim Abspielen über die Rillen wandert: man sieht, dass sich die Platte dreht */
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%)}
 html.sp-play .wheel::before{opacity:1}
-@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:dspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 /* beim Spulen folgen Lichtreflex und Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen */
 html.sp-scrub .wheel::before{animation:none!important;opacity:1;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out,opacity .3s}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
@@ -308,7 +329,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
 .labc{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
 .wb svg{width:calc(var(--w)*.085);height:calc(var(--w)*.085);fill:currentColor}
@@ -428,6 +449,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
         <div class="acts" style="margin-top:8px"><button class="btn pri" id="dStB">Aus Wikipedia laden</button><a class="btn" id="dWk" target="_blank" rel="noopener">Wikipedia-Suche</a></div>
       </div>
       <div class="shops" id="dOwn" style="margin-top:16px"><a class="spot" id="dSpot" target="_blank" rel="noopener">Spotify<small>anhören</small></a><a class="dgs" id="dDg" target="_blank" rel="noopener">Discogs<small>Pressung</small></a></div>
+      <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
       <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800">Kaufen</h4><div class="shops" id="dShops"></div></div>
       <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn del" id="dD">Löschen</button></div>
     </div>
@@ -497,7 +519,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 122 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 123 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -529,6 +551,12 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
     <button class="wb b" id="wPlus" tabindex="-1"><span class="pt">PLATTE +</span><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"></i><b>iNyl</b></span></button>
+  </div>
+  <div class="tt">
+    <svg class="arm" viewBox="0 0 60 780" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#26262c" stroke="#5a5a64" stroke-width="3"/><rect x="20" y="0" width="20" height="16" rx="4" fill="#3a3a42"/><line x1="30" y1="30" x2="30" y2="680" stroke="#d8d9de" stroke-width="7" stroke-linecap="round"/><path d="M30 680 L22 700" stroke="#d8d9de" stroke-width="7" stroke-linecap="round"/><rect x="8" y="696" width="30" height="70" rx="5" fill="#2b2b31" stroke="#9a9aa4" stroke-width="2"/><rect x="18" y="760" width="8" height="12" fill="#c9c9cf"/><circle cx="30" cy="30" r="9" fill="#9a9aa4"/></svg>
+    <i class="lamp" aria-hidden="true"></i>
+    <div class="rpm" role="group" aria-label="Geschwindigkeit"><button type="button" id="r33">33</button><button type="button" id="r45">45</button></div>
+    <label class="pitch"><span>−8</span><input type="range" id="pitch" min="-8" max="8" step="0.5" value="0" aria-label="Pitch"><span>+8</span><b id="pitchV">0.0 %</b></label>
   </div>
 </div>
 </div>
@@ -794,6 +822,7 @@ function openView(id){setTimeout(saveSpot,0);
   $('dWk').href='https://de.wikipedia.org/w/index.php?search='+e([r.title,r.artist].filter(Boolean).join(' '));
   $('dOwn').hidden=!!r.wish;
   $('dSpot').href='https://open.spotify.com/search/'+e(q);spViewBtn();setTimeout(spPlayUi,0);
+  $('sAm').href='https://music.apple.com/de/search?term='+e(q);$('sDz').href='https://www.deezer.com/search/'+e(q);$('sSc').href='https://soundcloud.com/search?q='+e(q);$('sBp').href='https://www.beatport.com/search?q='+e(q);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dBuy').hidden=!r.wish;
@@ -929,7 +958,7 @@ async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spS
   try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
 function scrubSet(on){scrubOn=on;
   // beim Weiterdrehen genau dort ansetzen, wo der Reflex beim Spulen stehen geblieben ist
-  if(!on){const g=((glA%360)+360)%360;document.documentElement.style.setProperty('--gld',(-g/360*1.8).toFixed(3)+'s')}
+  if(!on){const g=((glA%360)+360)%360;document.documentElement.style.setProperty('--gld',(-g/360*spinSec()).toFixed(3)+'s')}
   document.documentElement.classList.toggle('sp-scrub',on);clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
   document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
 let scrubLast=0,glA=0;
@@ -1612,7 +1641,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_sp_cid','vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_sp_cid','vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr','vin_rpm','vin_pitch'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -2008,6 +2037,14 @@ function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und 
 if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySelector('.batt i');if(!i)return;
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
+/* Plattenspieler: 33/45 und Pitch ändern nur, wie schnell sich die Platte dreht (Spotify erlaubt kein anderes Tempo) */
+let rpm=+LS.get('vin_rpm')||33,pitch=+LS.get('vin_pitch')||0;
+function spinSec(){return 1.8*(100/3)/rpm/(1+pitch/100)}
+function ttDraw(){document.documentElement.style.setProperty('--spd',spinSec().toFixed(3)+'s');$('r33').setAttribute('aria-pressed',rpm===33);$('r45').setAttribute('aria-pressed',rpm===45);
+  $('pitch').value=pitch;$('pitchV').textContent=(pitch>0?'+':'')+pitch.toFixed(1)+' %'}
+$('r33').onclick=()=>{rpm=33;LS.set('vin_rpm',rpm);tick();ttDraw()};$('r45').onclick=()=>{rpm=45;LS.set('vin_rpm',rpm);tick();ttDraw()};
+$('pitch').oninput=()=>{pitch=+$('pitch').value;LS.set('vin_pitch',pitch);ttDraw()};$('pitch').ondblclick=()=>{pitch=0;LS.set('vin_pitch',0);ttDraw()};
+ttDraw();
 $('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
