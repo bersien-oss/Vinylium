@@ -190,6 +190,8 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nflip{perspective:1400px;flex:1;min-height:0;position:relative}
 .ncard{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .nflip.on .ncard{transform:rotateX(180deg)}
+/* Albuminfos klappen seitlich um (an einer senkrechten Achse, von rechts nach links) */
+.nflip.y.on .ncard{transform:rotateY(-180deg)}.nflip.y .nback{transform:rotateY(180deg)}
 .nface{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg)}
 .nback{transform:rotateX(180deg);padding:6px 6px 30px;scroll-behavior:smooth}
 #nowS .panel{display:flex;flex-direction:column;overflow:hidden}
@@ -484,7 +486,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 115 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 116 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -940,7 +942,7 @@ const backOn=()=>$('nFlip').classList.contains('on');
 const lyOn=()=>backOn()&&nMode==='ly';
 function lyFlip(on,mode){if(scrubOn)scrubSet(false);if(mode)nMode=mode;on=on===undefined?!backOn():on;
   $('tkV').hidden=nMode!=='tk';$('lyV').hidden=nMode!=='ly';$('inV').hidden=nMode!=='in';$('nInf').setAttribute('aria-pressed',on&&nMode==='in');
-  $('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'Jetzt läuft');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
+  if(on)$('nFlip').classList.toggle('y',nMode==='in');$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'Jetzt läuft');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
   if(on){lyCur=-1;lyUser=0;tkSel=-1;tkScrolled=false;tkDraw();spDraw();$('nFlip').querySelector('.nback').scrollTop=0}}
 $('nLy').onclick=e=>{e.stopPropagation();lyFlip(true,'ly')};
 /* Albuminfos (i oben rechts): Spotify-Daten und, falls die Platte im Regal steht, deine Angaben */
