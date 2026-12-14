@@ -479,7 +479,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 111 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 112 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1940,11 +1940,13 @@ function skip(d){
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
-  if(topSheet()?.id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
+  const spPl=document.documentElement.classList.contains('sp-play');
+  // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
+  if(spPl&&topSheet()?.id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
   if(addSaving){plusQueued=true;tick();return}
   const sh=topSheet();
   // während Musik läuft: Titelliste statt „Platte +“ (Platte + bleibt im Menü)
-  if(document.documentElement.classList.contains('sp-play')&&sh?.id!=='addS'){tick();spNowOpen();lyFlip(true,'tk');return}
+  if(spPl&&sh?.id!=='addS'){tick();spNowOpen();lyFlip(true,'tk');return}
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
   if(sh&&sh.id==='addS'){sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete('addS');
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});tick();return}document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
