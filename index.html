@@ -337,7 +337,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
-    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="Meine Farben"><option value="silver">Silber</option><option value="black">Schwarz</option><option value="gold">Gold</option><option value="copper">Kupfer</option></optgroup><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Selbst gestalten"><option value="custom">Eigene Farbe …</option></optgroup></select></label>
+    <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <div id="cuBox" hidden>
       <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
       <label class="rng">Farbton<input type="range" id="cuH" min="0" max="359" step="3"></label>
@@ -347,10 +347,11 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <label class="rng" id="cuH2L">Zweiter Farbton<input type="range" id="cuH2" min="0" max="359" step="3"></label>
       <label class="chk"><input type="checkbox" id="cuR"> Lichtreflexe</label>
       <label class="chk"><input type="checkbox" id="cuT"> Gebürstete Metall-Struktur</label>
+      <div class="acts" style="margin-top:8px"><button class="btn pri" id="cuSave">Farbe speichern</button><button class="btn del" id="cuDel" hidden>Diese Farbe löschen</button></div>
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 25 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 26 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1133,22 +1134,44 @@ function shellVars(base,o={}){
   return {shell:(o.tex===false?NONE:NOISE)+','+sheen+','+g,shellc:mixc(base,b2,1),edge:shade(base,-.5),meta:shade(mixc(base,b2,.5),.08)};
 }
 let cu={h:205,s:45,l:62,g:false,h2:330,r:true,t:true};try{Object.assign(cu,JSON.parse(LS.get('vin_custom')||'{}'))}catch(e){}
+/* gespeicherte eigene Farben: [{id,name,c:{h,s,l,g,h2,r,t}}] */
+let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
+const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
+const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
+function buildSpecial(){
+  $('spG').innerHTML='<option value="gold">Gold</option><option value="copper">Kupfer</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">Eigene Farbe …</option>';
+}
 function applyShell(v){
-  const h=document.documentElement;if(v)h.dataset.shell=v;else delete h.dataset.shell;
+  const h=document.documentElement;
+  const c=cfgOf(v);
+  if(v&&!c&&v.startsWith('cu:'))v='';
+  if(v)h.dataset.shell=v.startsWith('cu:')?'custom':v;else delete h.dataset.shell;
   let meta=SHELL_META[v],sv=null;
-  if(v==='custom')sv=shellVars(hsl2hex(cu.h,cu.s,cu.l),{b2:cu.g?hsl2hex(cu.h2,cu.s,cu.l):null,sheen:cu.r,tex:cu.t});
+  if(c)sv=shellVars(hsl2hex(c.h,c.s,c.l),{b2:c.g?hsl2hex(c.h2,c.s,c.l):null,sheen:c.r,tex:c.t});
   else if(SHELL_BASE[v])sv=shellVars(SHELL_BASE[v]);
   if(sv){h.style.setProperty('--shell',sv.shell);h.style.setProperty('--shellc',sv.shellc);h.style.setProperty('--edge',sv.edge);meta=sv.meta}
   else ['--shell','--shellc','--edge'].forEach(k=>h.style.removeProperty(k));
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=/dark/.test(m.media);m.content=meta||(dark?'#2a2b30':'#c9ccd1')});
-  $('cuBox').hidden=v!=='custom';$('cuH2L').hidden=!cu.g;
+  $('cuBox').hidden=!c;if(c){$('cuH2L').hidden=!c.g;$('cuDel').hidden=v==='custom';$('cuSave').textContent=v==='custom'?'Farbe speichern':'Als neue Farbe speichern'}
 }
-{const F={cuH:'h',cuS:'s',cuL:'l',cuH2:'h2'},C={cuG:'g',cuR:'r',cuT:'t'};
- const sync=()=>{for(const id in F)$(id).value=cu[F[id]];for(const id in C)$(id).checked=!!cu[C[id]]};sync();
- const upd=()=>{for(const id in F)cu[F[id]]=+$(id).value;for(const id in C)cu[C[id]]=$(id).checked;LS.set('vin_custom',JSON.stringify(cu));applyShell('custom')};
+const F={cuH:'h',cuS:'s',cuL:'l',cuH2:'h2'},C={cuG:'g',cuR:'r',cuT:'t'};
+function syncCu(){const c=cfgOf($('shell').value);if(!c)return;for(const id in F)$(id).value=c[F[id]];for(const id in C)$(id).checked=!!c[C[id]]}
+{const upd=()=>{const v=$('shell').value,c=cfgOf(v);if(!c)return;for(const id in F)c[F[id]]=+$(id).value;for(const id in C)c[C[id]]=$(id).checked;
+   if(v==='custom')LS.set('vin_custom',JSON.stringify(cu));else saveSaved();applyShell(v)};
  [...Object.keys(F),...Object.keys(C)].forEach(id=>{$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});}
-$('shell').value=LS.get('vin_shell');applyShell(LS.get('vin_shell'));
-$('shell').onchange=()=>{LS.set('vin_shell',$('shell').value);applyShell($('shell').value)};
+function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v)}
+$('cuSave').onclick=()=>{
+  const c=cfgOf($('shell').value);if(!c)return;
+  const name=(prompt('Name für deine Farbe:','Eigene Farbe '+(saved.length+1))||'').trim();if(!name)return;
+  const id=Date.now().toString(36);saved.push({id,name:name.slice(0,30),c:{...c}});saveSaved();buildSpecial();setShell('cu:'+id);toast('„'+name+'“ gespeichert – zu finden unter Special');
+};
+$('cuDel').onclick=()=>{
+  const v=$('shell').value,x=saved.find(y=>'cu:'+y.id===v);if(!x||!confirm('„'+x.name+'“ löschen?'))return;
+  saved=saved.filter(y=>y!==x);saveSaved();buildSpecial();setShell('custom');toast('Farbe gelöscht');
+};
+buildSpecial();
+{let v=LS.get('vin_shell')||'';v={silver:'p18silver',black:'p18black'}[v]||v;if(v.startsWith('cu:')&&!cfgOf(v))v='';setShell(v)}
+$('shell').onchange=()=>setShell($('shell').value);
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
 {
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;
