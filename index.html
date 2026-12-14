@@ -425,7 +425,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 73 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 74 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -586,6 +586,8 @@ function render(){
   updPos();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
+// Sortierung und Genre merken
+['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
 const VNAME={c:'Sammlung',l:'Nach Land',w:'Wunschliste'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
@@ -603,7 +605,7 @@ const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 const setView=v=>{
   if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(land!==ALL&&!L.some(x=>x[0]===land))land=L[0][0]}
-  view=v;sel=0;$('barT').textContent=v==='l'?(land===ALL?t('Alle Länder'):dispLand(land)):t(VNAME[v]);$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
+  view=v;sel=0;LS.set('vin_view',v);$('barT').textContent=v==='l'?(land===ALL?t('Alle Länder'):dispLand(land)):t(VNAME[v]);$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
 function chooseLand(){
   const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}
   const tot=L.reduce((a,x)=>a+x[1],0);
@@ -1170,7 +1172,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -1652,7 +1654,12 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     idb=await openDB();
     recs=await dbAll();
     await Promise.all(recs.map(loadCover));
-    applyMode();render();bkCheck();
+    // gemerkte Sortierung, Genre und Ansicht (Sammlung / Nach Land / Wunschliste) wiederherstellen
+    {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
+    applyMode();render();
+    {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
+    {const v=LS.get('vin_view');if(v==='l'||v==='w')setView(v)}
+    bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
     $('empty').hidden=false;$('empty').innerHTML=t('<b>Speicher nicht verfügbar</b>Im privaten Surfmodus kann iNyl nichts speichern. Bitte normal öffnen.');
