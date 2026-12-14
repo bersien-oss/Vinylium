@@ -167,7 +167,7 @@ label input,label select,label textarea{height:44px;border-radius:10px;border:1p
 label textarea{height:90px;padding:10px 12px;resize:vertical}
 label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .chk{flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--ink);font-weight:400;min-height:44px}
-.chk input{width:24px;height:24px}
+.chk input{width:24px;height:24px}.chk input[switch]{width:auto;height:auto}
 .photo{grid-column:1/-1;display:flex;gap:12px;align-items:center}
 .photo .cov{width:96px;flex:none}
 .rate{display:flex;gap:2px}
@@ -413,9 +413,9 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="cuSave">Farbe speichern</button><button class="btn del" id="cuDel" hidden>Diese Farbe löschen</button></div>
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label>
-    <label class="chk"><input type="checkbox" id="hap"> Spürbares Klicken beim Drehen des Rads</label></div>
+    <label class="chk"><input type="checkbox" id="hap" switch> Spürbares Klicken beim Drehen des Rads</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 70 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 71 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1363,13 +1363,13 @@ function aoHide(){const o=$('addOk');if(!o||o.hidden)return false;o.hidden=true;
 /* Spürbares Klicken: Android über navigator.vibrate; iPhone über den eingebauten Schalter (input switch, ab iOS 17.4),
    dessen Umlegen Safari mit einem kurzen haptischen Impuls beantwortet. Kein offizieller Weg – kann mit iOS-Updates wegfallen. */
 const hapOn=()=>LS.get('vin_hap')!=='0';
-let hapL=null,hapT=0;
+let hapT=0;
 function haptic(ms=4,force){if(!force&&!hapOn())return;const now=performance.now();if(now-hapT<30)return;hapT=now;
   if(navigator.vibrate&&document.documentElement.dataset.os!=='ios'){try{navigator.vibrate(ms)}catch(e){}return}
-  try{if(!hapL){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapSw';i.tabIndex=-1;
-      hapL=document.createElement('label');hapL.htmlFor='hapSw';hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';
-      document.body.append(i,hapL);i.style.cssText=hapL.style.cssText}
-    const ae=document.activeElement;hapL.click();if(document.activeElement&&document.activeElement.id==='hapSw'){document.activeElement.blur();if(ae&&ae!==document.body)try{ae.focus({preventScroll:true})}catch(e){}}}catch(e){}}
+  // iPhone: unsichtbaren Schalter kurz anlegen, umlegen, entfernen
+  try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);
+    document.head.appendChild(l);l.click();l.remove()}catch(e){}}
 function tick(){
   haptic(4);
   if(!clickOn()||!ac)return;
