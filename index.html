@@ -217,7 +217,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .inf .ist{white-space:pre-line;font-size:15px;line-height:1.45}.inf .acts{justify-content:center;margin-top:14px}
-.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
+.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}#nowS:has(.nflip.on.ly) #nLy{display:block;color:var(--acc);background:var(--bg)}
 .nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
@@ -493,7 +493,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 120 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 121 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -952,9 +952,9 @@ const backOn=()=>$('nFlip').classList.contains('on');
 const lyOn=()=>backOn()&&nMode==='ly';
 function lyFlip(on,mode){if(scrubOn)scrubSet(false);if(mode)nMode=mode;on=on===undefined?!backOn():on;
   $('tkV').hidden=nMode!=='tk';$('lyV').hidden=nMode!=='ly';$('inV').hidden=nMode!=='in';$('nInf').setAttribute('aria-pressed',on&&nMode==='in');
-  if(on)$('nFlip').classList.toggle('y',nMode==='in');$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'Jetzt läuft');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
+  if(on){$('nFlip').classList.toggle('y',nMode==='in');$('nFlip').classList.toggle('ly',nMode==='ly')}$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'Jetzt läuft');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
   if(on){lyCur=-1;lyUser=0;tkSel=-1;tkScrolled=false;tkDraw();spDraw();$('nFlip').querySelector('.nback').scrollTop=0}}
-$('nLy').onclick=e=>{e.stopPropagation();lyFlip(true,'ly')};
+$('nLy').onclick=e=>{e.stopPropagation();tick();if(lyOn())lyFlip(false);else lyFlip(true,'ly')};
 /* Albuminfos (i oben rechts): Spotify-Daten und, falls die Platte im Regal steht, deine Angaben */
 let infAlb='';
 $('nInf').onclick=e=>{e.stopPropagation();tick();if(backOn()&&nMode==='in')lyFlip(false);else lyFlip(true,'in')};
