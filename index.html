@@ -214,7 +214,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 #nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-.np{position:relative;width:min(180px,50%);margin:6px auto 16px}
+.np{position:relative;width:min(180px,50%);margin:6px auto 16px}.dplay{display:flex;margin:-4px auto 14px;min-width:min(150px,44%);min-height:38px;padding:6px 18px;font-size:16px;justify-content:center;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.dplay[hidden],.shops a[hidden]{display:none!important}
 .np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
 .np::before{transition:left .8s cubic-bezier(.3,.7,.2,1)}
 .np.npplay::before,.np.npplay::after{left:62%}.np.npplay::after{opacity:1}
@@ -389,6 +389,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2>Jetzt im Regal</h2><button class="btn" id="dX">‹ Zurück</button></div>
   <div class="det">
     <div class="np"><div class="cov" id="dCov"></div></div>
+    <button class="btn pri dplay" id="dPlay" type="button" hidden>▶ Abspielen</button>
     <div>
       <p class="auto" id="dAuto" hidden></p>
       <div class="yrbig" id="dY"></div>
@@ -470,7 +471,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 104 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 105 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -755,7 +756,7 @@ function openView(id){setTimeout(saveSpot,0);
   const r=recs.find(x=>x.id===id);if(!r)return;current=id;
   loadCover(r).then(()=>{if(current===id)$('dCov').innerHTML=coverHTML(r)});
   $('dCov').innerHTML=coverHTML(r);
-  $('dAuto').hidden=!r.srcNote;$('dAuto').textContent=r.srcNote?t(r.srcNote):'';
+  const sn=r.srcNote&&/^Von Claude/.test(r.srcNote)?r.srcNote:'';$('dAuto').hidden=!sn;$('dAuto').textContent=sn?t(sn):'';
   $('dY').innerHTML=r.year?esc(r.year):'<button class="yrmiss" id="dYm">'+t('Erscheinungsjahr fehlt – eintragen')+'</button>';
   if(!r.year)$('dYm').onclick=()=>{close('view');openEdit(r.id);setTimeout(()=>$('f_year').focus(),80)};
   $('dT').textContent=r.title||'Ohne Titel';$('dA').textContent=r.artist||'';
@@ -838,7 +839,8 @@ function spUi(){
   const on=spOn();$('spOut').hidden=!on;$('nowB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
   $('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
   if($('view').classList.contains('open'))spViewBtn()}
-function spViewBtn(){const b=$('dSpot');b.innerHTML=spOn()?esc(t('▶ Abspielen'))+'<small>Spotify</small>':'Spotify<small>'+esc(t('anhören'))+'</small>'}
+function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn()}
+$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(r)spPlay(r)};
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
 $('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null;spPlayUi();spUi();toast('Spotify getrennt.')};
