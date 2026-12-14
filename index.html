@@ -412,9 +412,10 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <label class="chk"><input type="checkbox" id="cuT"> Gebürstete Metall-Struktur</label>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="cuSave">Farbe speichern</button><button class="btn del" id="cuDel" hidden>Diese Farbe löschen</button></div>
     </div>
-    <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
+    <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label>
+    <label class="chk"><input type="checkbox" id="hap"> Spürbares Klicken beim Drehen des Rads</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 69 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 70 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1159,7 +1160,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -1237,7 +1238,7 @@ $('bkI').addEventListener('change',async e=>{
       try{const sv=JSON.parse(LS.get('vin_customs')||'[]');saved=Array.isArray(sv)?sv.filter(x=>x&&x.id&&x.name&&x.c):[]}catch(e){saved=[]}
       buildSpecial();setShell(LS.get('vin_shell'));
       if(['list','grid','full'].includes(LS.get('vin_vmode')))vmode=LS.get('vin_vmode');applyMode();
-      $('clk').checked=LS.get('vin_click')!=='0';applyCorner();extra+=' '+t('Einstellungen und eigene Farben übernommen.');
+      $('clk').checked=LS.get('vin_click')!=='0';$('hap').checked=hapOn();applyCorner();extra+=' '+t('Einstellungen und eigene Farben übernommen.');
     }
     if(data&&data.keys&&typeof data.keys==='object'){
       let k=0;for(const key of SECRET_KEYS){const v=data.keys[key];if(typeof v==='string'&&v&&v.length<500){LS.set(key,v.trim());k++}}
@@ -1359,8 +1360,18 @@ function aoHide(){const o=$('addOk');if(!o||o.hidden)return false;o.hidden=true;
  document.addEventListener('focusin',()=>setTimeout(upd,50));
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isText(document.activeElement))document.documentElement.classList.remove('kb');upd()},80));
 }
+/* Spürbares Klicken: Android über navigator.vibrate; iPhone über den eingebauten Schalter (input switch, ab iOS 17.4),
+   dessen Umlegen Safari mit einem kurzen haptischen Impuls beantwortet. Kein offizieller Weg – kann mit iOS-Updates wegfallen. */
+const hapOn=()=>LS.get('vin_hap')!=='0';
+let hapL=null,hapT=0;
+function haptic(ms=4,force){if(!force&&!hapOn())return;const now=performance.now();if(now-hapT<30)return;hapT=now;
+  if(navigator.vibrate&&document.documentElement.dataset.os!=='ios'){try{navigator.vibrate(ms)}catch(e){}return}
+  try{if(!hapL){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapSw';i.tabIndex=-1;
+      hapL=document.createElement('label');hapL.htmlFor='hapSw';hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';
+      document.body.append(i,hapL);i.style.cssText=hapL.style.cssText}
+    const ae=document.activeElement;hapL.click();if(document.activeElement&&document.activeElement.id==='hapSw'){document.activeElement.blur();if(ae&&ae!==document.body)try{ae.focus({preventScroll:true})}catch(e){}}}catch(e){}}
 function tick(){
-  if(clickOn()&&navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(4)}catch(e){}}
+  haptic(4);
   if(!clickOn()||!ac)return;
   try{
     if(ac.state!=='running'){ac.resume().catch(()=>{});return}
@@ -1579,6 +1590,7 @@ $('corner').onchange=()=>{LS.set('vin_corner',$('corner').value);if($('corner').
 $('crR').addEventListener('input',()=>{LS.set('vin_cornerr',$('crR').value);applyCorner()});
 applyCorner();
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
+$('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checked?'1':'0');if($('hap').checked)haptic(10,true)};
 {
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;
   const STEP=Math.PI/10,STEP_FULL=Math.PI/4;

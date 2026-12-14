@@ -298,7 +298,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Artist name",
 "Albumtitel": "Album title",
 "Das Album wurde hinzugefügt": "The album has been added",
-"Eingabe löschen": "Clear"
+"Eingabe löschen": "Clear",
+"Spürbares Klicken beim Drehen des Rads": "Tactile click when turning the wheel"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -598,7 +599,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Nazwa wykonawcy",
 "Albumtitel": "Tytuł albumu",
 "Das Album wurde hinzugefügt": "Album został dodany",
-"Eingabe löschen": "Wyczyść"
+"Eingabe löschen": "Wyczyść",
+"Spürbares Klicken beim Drehen des Rads": "Wyczuwalne kliknięcie przy obracaniu pokrętła"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -898,7 +900,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Nombre del artista",
 "Albumtitel": "Título del álbum",
 "Das Album wurde hinzugefügt": "Se ha añadido el álbum",
-"Eingabe löschen": "Borrar"
+"Eingabe löschen": "Borrar",
+"Spürbares Klicken beim Drehen des Rads": "Clic táctil al girar la rueda"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1198,7 +1201,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Nome dell'artista",
 "Albumtitel": "Titolo dell'album",
 "Das Album wurde hinzugefügt": "L'album è stato aggiunto",
-"Eingabe löschen": "Cancella"
+"Eingabe löschen": "Cancella",
+"Spürbares Klicken beim Drehen des Rads": "Clic tattile ruotando la rotella"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1498,7 +1502,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Nom de l'artiste",
 "Albumtitel": "Titre de l'album",
 "Das Album wurde hinzugefügt": "L'album a été ajouté",
-"Eingabe löschen": "Effacer"
+"Eingabe löschen": "Effacer",
+"Spürbares Klicken beim Drehen des Rads": "Clic tactile en tournant la molette"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1798,7 +1803,8 @@ window.VIN_I18N={
 "Name der Künstler*in": "Nome do artista",
 "Albumtitel": "Título do álbum",
 "Das Album wurde hinzugefügt": "O álbum foi adicionado",
-"Eingabe löschen": "Limpar"
+"Eingabe löschen": "Limpar",
+"Spürbares Klicken beim Drehen des Rads": "Clique tátil ao girar a roda"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2098,6 +2104,7 @@ window.VIN_I18N={
 "Name der Künstler*in": "Імʼя виконавця",
 "Albumtitel": "Назва альбому",
 "Das Album wurde hinzugefügt": "Альбом додано",
-"Eingabe löschen": "Очистити"
+"Eingabe löschen": "Очистити",
+"Spürbares Klicken beim Drehen des Rads": "Відчутне клацання під час обертання колеса"
 }
 };
