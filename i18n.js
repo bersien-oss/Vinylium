@@ -287,7 +287,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Choose the album ({0}):",
 "Lade die Pressungen …": "Loading pressings …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Choose your pressing of “{0}” ({1}):",
-"Zuletzt gesucht:": "Recent searches:"
+"Zuletzt gesucht:": "Recent searches:",
+"Alles": "All",
+"Künstler*in": "Artist",
+"Album": "Album",
+"Suchart": "Search type",
+"Wähle Künstler*in ({0}):": "Choose the artist ({0}):",
+"Lade die Diskografie …": "Loading discography …",
+"Alben von {0} ({1}):": "Albums by {0} ({1}):",
+"Name der Künstler*in": "Artist name",
+"Albumtitel": "Album title"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -576,7 +585,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Wybierz album ({0}):",
 "Lade die Pressungen …": "Wczytuję tłoczenia …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Wybierz swoje tłoczenie „{0}” ({1}):",
-"Zuletzt gesucht:": "Ostatnio szukane:"
+"Zuletzt gesucht:": "Ostatnio szukane:",
+"Alles": "Wszystko",
+"Künstler*in": "Wykonawca",
+"Album": "Album",
+"Suchart": "Rodzaj wyszukiwania",
+"Wähle Künstler*in ({0}):": "Wybierz wykonawcę ({0}):",
+"Lade die Diskografie …": "Wczytuję dyskografię …",
+"Alben von {0} ({1}):": "Albumy: {0} ({1}):",
+"Name der Künstler*in": "Nazwa wykonawcy",
+"Albumtitel": "Tytuł albumu"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -865,7 +883,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Elige el álbum ({0}):",
 "Lade die Pressungen …": "Cargando ediciones …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Elige tu edición de «{0}» ({1}):",
-"Zuletzt gesucht:": "Búsquedas recientes:"
+"Zuletzt gesucht:": "Búsquedas recientes:",
+"Alles": "Todo",
+"Künstler*in": "Artista",
+"Album": "Álbum",
+"Suchart": "Tipo de búsqueda",
+"Wähle Künstler*in ({0}):": "Elige el artista ({0}):",
+"Lade die Diskografie …": "Cargando discografía …",
+"Alben von {0} ({1}):": "Álbumes de {0} ({1}):",
+"Name der Künstler*in": "Nombre del artista",
+"Albumtitel": "Título del álbum"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1154,7 +1181,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Scegli l’album ({0}):",
 "Lade die Pressungen …": "Carico le stampe …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Scegli la tua stampa di «{0}» ({1}):",
-"Zuletzt gesucht:": "Ricerche recenti:"
+"Zuletzt gesucht:": "Ricerche recenti:",
+"Alles": "Tutto",
+"Künstler*in": "Artista",
+"Album": "Album",
+"Suchart": "Tipo di ricerca",
+"Wähle Künstler*in ({0}):": "Scegli l’artista ({0}):",
+"Lade die Diskografie …": "Carico la discografia …",
+"Alben von {0} ({1}):": "Album di {0} ({1}):",
+"Name der Künstler*in": "Nome dell'artista",
+"Albumtitel": "Titolo dell'album"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1443,7 +1479,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Choisis l’album ({0}) :",
 "Lade die Pressungen …": "Chargement des pressages …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Choisis ton pressage de « {0} » ({1}) :",
-"Zuletzt gesucht:": "Recherches récentes :"
+"Zuletzt gesucht:": "Recherches récentes :",
+"Alles": "Tout",
+"Künstler*in": "Artiste",
+"Album": "Album",
+"Suchart": "Type de recherche",
+"Wähle Künstler*in ({0}):": "Choisis l’artiste ({0}) :",
+"Lade die Diskografie …": "Chargement de la discographie …",
+"Alben von {0} ({1}):": "Albums de {0} ({1}) :",
+"Name der Künstler*in": "Nom de l'artiste",
+"Albumtitel": "Titre de l'album"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1732,7 +1777,16 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Escolhe o álbum ({0}):",
 "Lade die Pressungen …": "A carregar prensagens …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Escolhe a tua prensagem de «{0}» ({1}):",
-"Zuletzt gesucht:": "Pesquisas recentes:"
+"Zuletzt gesucht:": "Pesquisas recentes:",
+"Alles": "Tudo",
+"Künstler*in": "Artista",
+"Album": "Álbum",
+"Suchart": "Tipo de pesquisa",
+"Wähle Künstler*in ({0}):": "Escolhe o artista ({0}):",
+"Lade die Diskografie …": "A carregar discografia …",
+"Alben von {0} ({1}):": "Álbuns de {0} ({1}):",
+"Name der Künstler*in": "Nome do artista",
+"Albumtitel": "Título do álbum"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2021,6 +2075,15 @@ window.VIN_I18N={
 "Wähle das Album ({0}):": "Вибери альбом ({0}):",
 "Lade die Pressungen …": "Завантажую видання …",
 "Wähle deine Pressung von „{0}“ ({1}):": "Вибери своє видання «{0}» ({1}):",
-"Zuletzt gesucht:": "Нещодавні пошуки:"
+"Zuletzt gesucht:": "Нещодавні пошуки:",
+"Alles": "Усе",
+"Künstler*in": "Виконавець",
+"Album": "Альбом",
+"Suchart": "Тип пошуку",
+"Wähle Künstler*in ({0}):": "Вибери виконавця ({0}):",
+"Lade die Diskografie …": "Завантажую дискографію …",
+"Alben von {0} ({1}):": "Альбоми: {0} ({1}):",
+"Name der Künstler*in": "Імʼя виконавця",
+"Albumtitel": "Назва альбому"
 }
 };

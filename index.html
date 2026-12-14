@@ -212,6 +212,7 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .addok.wish .aoc{border-color:var(--acc)}.addok.wish .aochk{background:var(--acc)}.addok.wish em{color:var(--acc)}
 @keyframes aoF{from{opacity:0}}@keyframes aoP{from{transform:scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.addok,.addok .aoc,.addok .aochk{animation:none}}
+.seg{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:3px;margin:0 0 10px}.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:600;padding:7px 4px;border-radius:9px}.seg button.on{background:var(--main);color:#fff}.seg button.wsel{outline:2px solid var(--acc)}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.qh:empty{display:none}.qh span{font-size:12px;color:var(--mut);width:100%}
 .qh .chip{background:var(--line);color:var(--ink);border:0;border-radius:14px;padding:6px 11px;font:inherit;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qh .chip.wsel{background:var(--main);color:#fff}
@@ -284,6 +285,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
       <button class="btn pink" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
       <label class="btn" id="oBcL">Foto vom Barcode hochladen<small>Bild aus der Mediathek oder neues Foto vom Strichcode</small><input type="file" id="oBcPh" accept="image/*" multiple hidden></label>
       <div class="card2"><h4>Auf Discogs suchen</h4>
+        <div class="seg" role="radiogroup" aria-label="Suchart"><button type="button" data-m="all">Alles</button><button type="button" data-m="artist">Künstler*in</button><button type="button" data-m="album">Album</button></div>
         <div class="row"><input class="in" id="oQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="oQB">Suchen</button></div>
         <div class="qh" id="qHB"></div><datalist id="qHist"></datalist>
       </div>
@@ -292,6 +294,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
   </div>
   <div id="aCam" hidden><video id="vid" playsinline muted></video><p class="status">Halte den Strichcode ruhig in die Mitte des Bildes.</p><div class="acts"><button class="btn" id="camStop">Abbrechen</button></div></div>
+  <div id="aSrchW" hidden><div class="seg" role="radiogroup" aria-label="Suchart"><button type="button" data-m="all">Alles</button><button type="button" data-m="artist">Künstler*in</button><button type="button" data-m="album">Album</button></div></div>
   <div class="row" id="aSrch" hidden style="margin:0 0 10px"><input class="in" id="aQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="aQB">Suchen</button></div>
   <p class="status" id="aMsg" hidden></p>
   <div class="dup" id="aDup" hidden></div>
@@ -401,7 +404,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 49 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 50 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -823,6 +826,52 @@ async function searchDiscogs(query,isBarcode){
 /* Textsuche in zwei Schritten: erst die Alben (Discogs-Master), dann die Pressungen des gewählten Albums.
    So gehen Alben nicht unter, wenn ein Interpret sehr viele Pressungen hat. */
 let addBack=null;
+/* Suchart: alles, nur Künstler*innen oder nur Albumtitel */
+let smode=['all','artist','album'].includes(LS.get('vin_smode'))?LS.get('vin_smode'):'all';
+function segUpd(){document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.m===smode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const ph=t({artist:'Name der Künstler*in',album:'Albumtitel'}[smode]||'Interpret und Titel oder Barcode');['oQ','aQ'].forEach(id=>$(id).placeholder=ph)}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;smode=b.dataset.m;LS.set('vin_smode',smode);segUpd();
+  const q=(!$('aSrch').hidden?$('aQ').value:$('oQ').value).trim();if(q&&!$('aSrch').hidden)runSearch(q)}));
+segUpd();
+async function searchArtists(q){
+  const d=await dgs('/database/search',{q,type:'artist',per_page:'30'});
+  const n=x=>clean(x).toLowerCase().replace(/^the\s+/,'');
+  const r=(d.results||[]);
+  // exakte Namenstreffer nach vorn
+  return r.filter(x=>n(x.title)===n(q)).concat(r.filter(x=>n(x.title)!==n(q)));
+}
+function showArtists(list,q){
+  addBack=null;$('aStart').hidden=true;$('aBack').hidden=false;$('aDup').hidden=true;
+  msg(t('Wähle Künstler*in ({0}):',list.length));
+  $('aRes').innerHTML=list.map((x,i)=>{const th=safeUrl(x.thumb);
+    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer" style="border-radius:50%">`:'<span class="ph0" style="border-radius:50%"></span>'}<span><b>${esc(clean(x.title))}</b></span></button>`}).join('');
+  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(b)loadDiscography(list[+b.dataset.i],()=>showArtists(list,q))};
+  sheetChanged('addS');
+}
+async function loadDiscography(a,back){
+  $('aRes').innerHTML='';msg(t('Lade die Diskografie …'),true);
+  try{
+    const out=[];
+    for(let pg=1;pg<=3;pg++){
+      const d=await dgs('/artists/'+a.id+'/releases',{sort:'year',sort_order:'asc',per_page:'100',page:String(pg)});
+      for(const r of (d.releases||[]))if(r.role==='Main')out.push(r);
+      if(!d.pagination||pg>=d.pagination.pages)break;
+    }
+    const name=clean(a.title);
+    const list=out.map(r=>r.type==='master'?{id:r.id,title:name+' - '+r.title,year:r.year,thumb:r.thumb,kind:'m'}:{id:r.id,title:name+' - '+r.title,year:r.year,thumb:r.thumb,label:r.label?[r.label]:[],format:r.format?[r.format]:[],kind:'r'});
+    if(!list.length){msg(t('Nichts gefunden. Versuch es mit anderen Suchbegriffen oder trag die Platte von Hand ein.'));addBack=back;return}
+    showAlbums(list,name,t('Alben von {0} ({1}):',name,list.length),back);
+  }catch(e){msg(e.message);addBack=back}
+}
+async function searchTitles(q){
+  const [b,c]=await Promise.all([
+    dgs('/database/search',{release_title:q,type:'master',per_page:'50'}).catch(()=>({})),
+    dgs('/database/search',{release_title:q,type:'release',format:'Vinyl',per_page:'50'}).catch(()=>({}))]);
+  const seen=new Set(),out=[];
+  for(const x of (b.results||[]))if(!seen.has(x.id)){seen.add(x.id);out.push({...x,kind:'m'})}
+  for(const r of (c.results||[])){if(r.master_id){if(!seen.has(r.master_id)){seen.add(r.master_id);out.push({id:r.master_id,title:r.title,year:r.year,thumb:r.thumb,kind:'m'})}}else out.push({...r,kind:'r'})}
+  return out;
+}
 async function searchAlbums(q){
   // Kein Formatfilter bei Alben: Discogs prüft dort nur die Hauptausgabe (oft CD) – sonst fehlen Alben
   const [a,b,c]=await Promise.all([
@@ -839,15 +888,15 @@ async function searchAlbums(q){
   }
   return out;
 }
-function showAlbums(list,q){
-  addBack=null;$('aStart').hidden=true;$('aBack').hidden=false;$('aDup').hidden=true;
-  msg(t('Wähle das Album ({0}):',list.length));
+function showAlbums(list,q,head,up){
+  addBack=up||null;$('aStart').hidden=true;$('aBack').hidden=false;$('aDup').hidden=true;
+  msg(head||t('Wähle das Album ({0}):',list.length));
   $('aRes').innerHTML=list.map((x,i)=>{
     const [ar,...ti]=String(x.title||'').split(' - ');const title=ti.length?ti.join(' - '):ar,artist=ti.length?ar:'';
     const th=safeUrl(x.thumb);
     const meta=x.kind==='r'?[artist,x.year,(x.label||[])[0],(x.format||[]).slice(0,2).join(', ')]:[artist,x.year];
     return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc(meta.filter(Boolean).join(' · '))}</span></span></button>`}).join('');
-  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(!b)return;const x=list[+b.dataset.i];const back=()=>showAlbums(list,q);
+  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(!b)return;const x=list[+b.dataset.i];const back=()=>showAlbums(list,q,head,up);
     if(x.kind==='r'){addBack=back;pickRelease(x)}else loadVersions(x,back)};
   sheetChanged('addS');
 }
@@ -917,7 +966,7 @@ async function finishAdd(rec,imgUrl,blob){
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
   addBack=null;$('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
-  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;qHistRender();
+  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;$('aSrchW').hidden=true;qHistRender();
   open('addS');
 }
 $('addB').onclick=openAdd;
@@ -938,9 +987,11 @@ $('aQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(
 async function runSearch(qs){
   qs=(qs||'').trim();if(!qs)return;
   lastQ=qs;$('oQ').value=qs;$('aQ').value=qs;$('aSrch').hidden=false;
-  const bc=/^\d{8,14}$/.test(qs.replace(/\s/g,''));
+  const bc=/^\d{8,14}$/.test(qs.replace(/\s/g,''));$('aSrchW').hidden=bc;
   $('aStart').hidden=true;$('aBack').hidden=false;msg(bc?t('Suche Barcode {0} …',qs):t('Suche „{0}“ …',qs),true);$('aRes').innerHTML='';
   try{
+    if(!bc&&smode==='artist'){const ar=await searchArtists(qs);if(ar.length){qHistAdd(qs);showArtists(ar,qs);return}showResults([]);return}
+    if(!bc&&smode==='album'){const al=await searchTitles(qs);if(al.length){qHistAdd(qs);showAlbums(al,qs);return}showResults([]);return}
     if(!bc){const al=await searchAlbums(qs);if(al.length){qHistAdd(qs);showAlbums(al,qs);return}}
     const list=await searchDiscogs(bc?qs.replace(/\s/g,''):qs,bc);
     if(bc&&!list.length){showResults([], t('Zu diesem Barcode kennt Discogs keine Platte. Versuch die Suche mit Interpret und Titel.'));return}
@@ -991,7 +1042,7 @@ async function readBarcode(f){
 $('oBcPh').addEventListener('change',async e=>{
   const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
   if(!zxReady()){toast('Barcode-Erkennung nicht geladen – bitte mit Internet neu öffnen.');return}
-  $('aSrch').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Lese den Barcode …'),true);
+  $('aSrch').hidden=true;$('aSrchW').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Lese den Barcode …'),true);
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
   if(!code&&LS.get('vin_key')){aiRecognize(files);return}
   if(!code){msg(t('Kein Barcode erkannt – das Foto ist wahrscheinlich zu unscharf. Tipp: nah ran, kurz auf den Strichcode tippen zum Scharfstellen, nicht zoomen, ohne Spiegelung. Oder die Ziffern unter dem Strichcode in die Suche tippen.'));return}
@@ -1002,7 +1053,7 @@ $('oBcPh').addEventListener('change',async e=>{
 /* Foto von der Platte: erst Barcode suchen, sonst Cover mit Claude erkennen */
 $('oPhoto').addEventListener('change',async e=>{
   const files=[...e.target.files].slice(0,3);e.target.value='';if(!files.length)return;
-  $('aSrch').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Sehe mir das Foto an …'),true);
+  $('aSrch').hidden=true;$('aSrchW').hidden=true;$('aStart').hidden=true;$('aBack').hidden=false;$('aRes').innerHTML='';msg(t('Sehe mir das Foto an …'),true);
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
   if(code){
     if(token()){runSearch(code);return}
