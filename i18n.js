@@ -296,7 +296,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Loading discography …",
 "Alben von {0} ({1}):": "Albums by {0} ({1}):",
 "Name der Künstler*in": "Artist name",
-"Albumtitel": "Album title"
+"Albumtitel": "Album title",
+"Album hinzugefügt": "Album added"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -594,7 +595,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Wczytuję dyskografię …",
 "Alben von {0} ({1}):": "Albumy: {0} ({1}):",
 "Name der Künstler*in": "Nazwa wykonawcy",
-"Albumtitel": "Tytuł albumu"
+"Albumtitel": "Tytuł albumu",
+"Album hinzugefügt": "Album dodany"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -892,7 +894,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Cargando discografía …",
 "Alben von {0} ({1}):": "Álbumes de {0} ({1}):",
 "Name der Künstler*in": "Nombre del artista",
-"Albumtitel": "Título del álbum"
+"Albumtitel": "Título del álbum",
+"Album hinzugefügt": "Álbum añadido"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1190,7 +1193,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Carico la discografia …",
 "Alben von {0} ({1}):": "Album di {0} ({1}):",
 "Name der Künstler*in": "Nome dell'artista",
-"Albumtitel": "Titolo dell'album"
+"Albumtitel": "Titolo dell'album",
+"Album hinzugefügt": "Album aggiunto"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1488,7 +1492,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Chargement de la discographie …",
 "Alben von {0} ({1}):": "Albums de {0} ({1}) :",
 "Name der Künstler*in": "Nom de l'artiste",
-"Albumtitel": "Titre de l'album"
+"Albumtitel": "Titre de l'album",
+"Album hinzugefügt": "Album ajouté"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1786,7 +1791,8 @@ window.VIN_I18N={
 "Lade die Diskografie …": "A carregar discografia …",
 "Alben von {0} ({1}):": "Álbuns de {0} ({1}):",
 "Name der Künstler*in": "Nome do artista",
-"Albumtitel": "Título do álbum"
+"Albumtitel": "Título do álbum",
+"Album hinzugefügt": "Álbum adicionado"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2084,6 +2090,7 @@ window.VIN_I18N={
 "Lade die Diskografie …": "Завантажую дискографію …",
 "Alben von {0} ({1}):": "Альбоми: {0} ({1}):",
 "Name der Künstler*in": "Імʼя виконавця",
-"Albumtitel": "Назва альбому"
+"Albumtitel": "Назва альбому",
+"Album hinzugefügt": "Альбом додано"
 }
 };
