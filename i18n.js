@@ -283,7 +283,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Added to your collection",
 "Auf deine Wunschliste gesetzt": "Added to your wishlist",
 "Platte Nr. {0} in deiner Sammlung": "Record no. {0} in your collection",
-"Wunsch Nr. {0} auf deiner Liste": "Wish no. {0} on your list"
+"Wunsch Nr. {0} auf deiner Liste": "Wish no. {0} on your list",
+"Wähle das Album ({0}):": "Choose the album ({0}):",
+"Lade die Pressungen …": "Loading pressings …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Choose your pressing of “{0}” ({1}):"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -568,7 +571,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Dodano do kolekcji",
 "Auf deine Wunschliste gesetzt": "Dodano do listy życzeń",
 "Platte Nr. {0} in deiner Sammlung": "Płyta nr {0} w twojej kolekcji",
-"Wunsch Nr. {0} auf deiner Liste": "Życzenie nr {0} na twojej liście"
+"Wunsch Nr. {0} auf deiner Liste": "Życzenie nr {0} na twojej liście",
+"Wähle das Album ({0}):": "Wybierz album ({0}):",
+"Lade die Pressungen …": "Wczytuję tłoczenia …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Wybierz swoje tłoczenie „{0}” ({1}):"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -853,7 +859,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Añadido a tu colección",
 "Auf deine Wunschliste gesetzt": "Añadido a tu lista de deseos",
 "Platte Nr. {0} in deiner Sammlung": "Disco n.º {0} de tu colección",
-"Wunsch Nr. {0} auf deiner Liste": "Deseo n.º {0} de tu lista"
+"Wunsch Nr. {0} auf deiner Liste": "Deseo n.º {0} de tu lista",
+"Wähle das Album ({0}):": "Elige el álbum ({0}):",
+"Lade die Pressungen …": "Cargando ediciones …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Elige tu edición de «{0}» ({1}):"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1138,7 +1147,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Aggiunto alla tua collezione",
 "Auf deine Wunschliste gesetzt": "Aggiunto alla lista dei desideri",
 "Platte Nr. {0} in deiner Sammlung": "Disco n. {0} della tua collezione",
-"Wunsch Nr. {0} auf deiner Liste": "Desiderio n. {0} della tua lista"
+"Wunsch Nr. {0} auf deiner Liste": "Desiderio n. {0} della tua lista",
+"Wähle das Album ({0}):": "Scegli l’album ({0}):",
+"Lade die Pressungen …": "Carico le stampe …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Scegli la tua stampa di «{0}» ({1}):"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1423,7 +1435,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Ajouté à ta collection",
 "Auf deine Wunschliste gesetzt": "Ajouté à ta liste d’envies",
 "Platte Nr. {0} in deiner Sammlung": "Disque nº {0} de ta collection",
-"Wunsch Nr. {0} auf deiner Liste": "Envie nº {0} de ta liste"
+"Wunsch Nr. {0} auf deiner Liste": "Envie nº {0} de ta liste",
+"Wähle das Album ({0}):": "Choisis l’album ({0}) :",
+"Lade die Pressungen …": "Chargement des pressages …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Choisis ton pressage de « {0} » ({1}) :"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1708,7 +1723,10 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Adicionado à tua coleção",
 "Auf deine Wunschliste gesetzt": "Adicionado à tua lista de desejos",
 "Platte Nr. {0} in deiner Sammlung": "Disco n.º {0} da tua coleção",
-"Wunsch Nr. {0} auf deiner Liste": "Desejo n.º {0} da tua lista"
+"Wunsch Nr. {0} auf deiner Liste": "Desejo n.º {0} da tua lista",
+"Wähle das Album ({0}):": "Escolhe o álbum ({0}):",
+"Lade die Pressungen …": "A carregar prensagens …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Escolhe a tua prensagem de «{0}» ({1}):"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -1993,6 +2011,9 @@ window.VIN_I18N={
 "In deine Sammlung aufgenommen": "Додано до колекції",
 "Auf deine Wunschliste gesetzt": "Додано до списку бажань",
 "Platte Nr. {0} in deiner Sammlung": "Платівка № {0} у твоїй колекції",
-"Wunsch Nr. {0} auf deiner Liste": "Бажання № {0} у твоєму списку"
+"Wunsch Nr. {0} auf deiner Liste": "Бажання № {0} у твоєму списку",
+"Wähle das Album ({0}):": "Вибери альбом ({0}):",
+"Lade die Pressungen …": "Завантажую видання …",
+"Wähle deine Pressung von „{0}“ ({1}):": "Вибери своє видання «{0}» ({1}):"
 }
 };

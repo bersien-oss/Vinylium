@@ -393,7 +393,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 45 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 46 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -812,6 +812,39 @@ async function searchDiscogs(query,isBarcode){
   const d=await dgs('/database/search',p);
   return d.results||[];
 }
+/* Textsuche in zwei Schritten: erst die Alben (Discogs-Master), dann die Pressungen des gewählten Albums.
+   So gehen Alben nicht unter, wenn ein Interpret sehr viele Pressungen hat. */
+let addBack=null;
+async function searchAlbums(q){
+  const [a,b]=await Promise.all([
+    dgs('/database/search',{type:'master',artist:q,format:'Vinyl',per_page:'100'}).catch(()=>({})),
+    dgs('/database/search',{q,type:'master',format:'Vinyl',per_page:'50'}).catch(()=>({}))]);
+  const A=(a.results||[]).slice().sort((x,y)=>(+x.year||9999)-(+y.year||9999));
+  const seen=new Set(),out=[];
+  for(const x of [...A,...(b.results||[])])if(!seen.has(x.id)){seen.add(x.id);out.push(x)}
+  return out;
+}
+function showAlbums(list,q){
+  addBack=null;$('aStart').hidden=true;$('aBack').hidden=false;$('aDup').hidden=true;
+  msg(t('Wähle das Album ({0}):',list.length));
+  $('aRes').innerHTML=list.map((x,i)=>{
+    const [ar,...ti]=String(x.title||'').split(' - ');const title=ti.length?ti.join(' - '):ar,artist=ti.length?ar:'';
+    const th=safeUrl(x.thumb);
+    return `<button class="ri" data-i="${i}">${th?`<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph0"></span>'}<span><b>${esc(title)}</b><span>${esc([artist,x.year].filter(Boolean).join(' · '))}</span></span></button>`}).join('');
+  $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(b)loadVersions(list[+b.dataset.i],()=>showAlbums(list,q))};
+  sheetChanged('addS');
+}
+async function loadVersions(m,back){
+  $('aRes').innerHTML='';msg(t('Lade die Pressungen …'),true);
+  try{
+    const get=f=>dgs('/masters/'+m.id+'/versions',{...(f?{format:'Vinyl'}:{}),per_page:'100',sort:'released',sort_order:'asc'});
+    let d=await get(true);if(!(d.versions||[]).length)d=await get(false);
+    const list=(d.versions||[]).map(v=>({id:v.id,title:v.title,year:v.released,label:v.label?[v.label]:[],catno:v.catno,country:v.country,format:v.format?[v.format]:[],thumb:v.thumb}));
+    if(list.length===1){addBack=back;return pickRelease(list[0])}
+    const ttl=String(m.title||'').split(' - ').slice(1).join(' - ')||m.title;
+    showResults(list,t('Wähle deine Pressung von „{0}“ ({1}):',ttl,list.length));sheetChanged('addS');addBack=back;
+  }catch(e){msg(e.message);addBack=back}
+}
 function showResults(list,info){
   $('aStart').hidden=true;$('aBack').hidden=false;$('aDup').hidden=true;
   msg(info||(list.length?t('Tippe auf deine Pressung:'):t('Nichts gefunden. Versuch es mit anderen Suchbegriffen oder trag die Platte von Hand ein.')));
@@ -866,12 +899,12 @@ async function finishAdd(rec,imgUrl,blob){
 
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
-  $('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
+  addBack=null;$('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
   $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value='';
   open('addS');
 }
 $('addB').onclick=openAdd;
-$('aBackB').onclick=openAdd;
+$('aBackB').onclick=()=>{if(addBack){const f=addBack;addBack=null;f()}else openAdd()};
 $('aManB').onclick=()=>{close('addS');openEdit(null)};
 $('oMan').onclick=()=>{close('addS');openEdit(null)};
 $('aTokL').onclick=e=>{e.preventDefault();close('addS');openSettings()};
@@ -880,7 +913,9 @@ async function runSearch(qs){
   qs=(qs||'').trim();if(!qs)return;
   const bc=/^\d{8,14}$/.test(qs.replace(/\s/g,''));
   $('aStart').hidden=true;$('aBack').hidden=false;msg(bc?t('Suche Barcode {0} …',qs):t('Suche „{0}“ …',qs),true);$('aRes').innerHTML='';
-  try{const list=await searchDiscogs(bc?qs.replace(/\s/g,''):qs,bc);
+  try{
+    if(!bc){const al=await searchAlbums(qs);if(al.length){showAlbums(al,qs);return}}
+    const list=await searchDiscogs(bc?qs.replace(/\s/g,''):qs,bc);
     if(bc&&!list.length){showResults([], t('Zu diesem Barcode kennt Discogs keine Platte. Versuch die Suche mit Interpret und Titel.'));return}
     showResults(list,bc&&list.length?t('Gefunden – tippe auf deine Pressung:'):'')}
   catch(e){msg(e.message)}
