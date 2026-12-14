@@ -95,6 +95,8 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .grid.m-grid .rec .cov{width:100%}
 .grid.m-grid .rec h3{font-size:13px}.grid.m-grid .rec p{font-size:11px}
 .grid.m-grid .chev{display:none}
+.grid .lh{grid-column:1/-1;padding:7px 14px 5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#8a8f9c);background:rgba(127,127,127,.08)}
+.grid.m-full .lh{display:none}
 main.m-full{overflow:hidden;display:flex;flex-direction:column}
 main.m-full>#bkHint{flex:none;margin-bottom:0}
 main.m-full .hint{display:none}
@@ -367,7 +369,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>Vinylium-Version 32 · 14.12.2026</p>
+  <p class="note" data-noi18n>Vinylium-Version 33 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -457,7 +459,8 @@ function fillOrigin(cur){
   $('f_origin').innerHTML='<option value="">'+t('– unbekannt –')+'</option>'+[...have].sort((a,b)=>dispLand(a).localeCompare(dispLand(b),LOCALE)).map(l=>`<option value="${esc(l)}"${l===cur?' selected':''}>${esc(dispLand(l))}</option>`).join('')+'<option value="__new">'+t('Anderes Land …')+'</option>';
   $('f_origin').value=cur||'';
 }
-const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='l'||(landOf(r)||UNK)===land);
+const ALL='*';
+const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='l'||land===ALL||(landOf(r)||UNK)===land);
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -500,7 +503,12 @@ function render(){
   if(q)list=list.filter(r=>[r.artist,r.title,r.label,r.cat,r.genre,r.year,r.notes,r.barcode].join(' ').toLowerCase().includes(q));
   const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
   list.sort(by[s]);
-  $('grid').innerHTML=list.map(card).join('');
+  if(view==='l'&&land===ALL){
+    // Alle Länder: nach Land gruppiert, innerhalb des Landes nach der gewählten Sortierung
+    const ord=new Map(landsList().map((x,i)=>[x[0],i]));const k=r=>ord.get(landOf(r)||UNK)??1e9;
+    list.sort((a,b)=>k(a)-k(b));let prev=null;
+    $('grid').innerHTML=list.map(r=>{const l=landOf(r)||UNK;const h=l!==prev?`<div class="lh">${esc(dispLand(l))}</div>`:'';prev=l;return h+card(r)}).join('');
+  }else $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
   else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='l'?t('<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
@@ -529,12 +537,13 @@ function applyMode(){
 function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:''}
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 const setView=v=>{
-  if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(!L.some(x=>x[0]===land))land=L[0][0]}
-  view=v;sel=0;$('barT').textContent=v==='l'?dispLand(land):t(VNAME[v]);$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
+  if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(land!==ALL&&!L.some(x=>x[0]===land))land=L[0][0]}
+  view=v;sel=0;$('barT').textContent=v==='l'?(land===ALL?t('Alle Länder'):dispLand(land)):t(VNAME[v]);$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
 function chooseLand(){
   const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}
-  const se=$('landSel');se.innerHTML=L.map(([l,n])=>`<option value="${esc(l)}">${esc(dispLand(l))} (${n})</option>`).join('');
-  se.value=L.some(x=>x[0]===land)?land:L[0][0];
+  const tot=L.reduce((a,x)=>a+x[1],0);
+  const se=$('landSel');se.innerHTML=`<option value="${ALL}">${esc(t('Alle Länder'))} (${tot})</option>`+L.map(([l,n])=>`<option value="${esc(l)}">${esc(dispLand(l))} (${n})</option>`).join('');
+  se.value=land===ALL||L.some(x=>x[0]===land)?land:L[0][0];
   openPicker(se,t('Land wählen'),v=>{land=v;LS.set('vin_land',land);if($('menuS').classList.contains('open'))close('menuS');setView('l')});
 }
 $('vC').onclick=()=>setView('c');$('vL').onclick=chooseLand;$('vW').onclick=()=>setView('w');
@@ -549,7 +558,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();
 [['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
-function toast(msg,undo){
+function toast(msg,undo){msg=t(msg);
   $('tMsg').textContent=msg;$('tUndo').hidden=!undo;
   $('tUndo').onclick=async()=>{$('toast').classList.remove('on');try{await undo()}catch(e){}};
   $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2600);
@@ -706,7 +715,7 @@ function checkFormDup(){
 ['f_artist','f_title'].forEach(id=>$(id).addEventListener('input',()=>{dupOk=null;checkFormDup()}));
 function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
-  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='l'&&land!==UNK?land:'',...(preset&&preset.rec||{})};
+  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:'',...(preset&&preset.rec||{})};
   $('eT').textContent=id?t('Platte bearbeiten'):t('Neue Platte');
   for(const f of FIELDS)$('f_'+f).value=r[f]??($('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
   $('f_wish').checked=!!r.wish;fillOrigin(landOf(r));originTouched=!!r.origin||!!id;rating=r.rating||0;drawRate();
@@ -740,7 +749,7 @@ $('form').addEventListener('submit',async e=>{
   if(editing)delete r.srcNote;
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
-    await save(r);close('edit');toast(editing?t('Gespeichert'):t('„{0}“ ins Regal gestellt',r.title));
+    await save(r);close('edit');toMain();toast(editing?t('Gespeichert'):t('„{0}“ ins Regal gestellt',r.title));
     if(!inView(r,view)){if(!r.wish&&view==='l'&&r.origin){land=r.origin;setView('l')}else setView(r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
@@ -792,7 +801,7 @@ async function pickRelease(x){
       artist:clean(r.artists_sort)||(r.artists||[]).map(a=>clean(a.name)).join(', '),title:r.title||'',year,
       format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
-      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
+      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
       srcNote:'Daten von Discogs. Erscheinungsjahr = erste Veröffentlichung des Albums.'};
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
@@ -808,7 +817,7 @@ async function finishAdd(rec,imgUrl,blob){
       try{const b=await (await fetch(imgUrl,{referrerPolicy:'no-referrer'})).blob();if(!/^image\//.test(b.type))throw 0;await covPut(rec.id,b);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(b))}
       catch(e){rec.coverUrl=imgUrl}
     }
-    await save(rec);close('addS');
+    await save(rec);close('addS');toMain();
     if(!inView(rec,view))setView(rec.wish?'w':'c');
     openView(rec.id);toast(`„${rec.title}“ gespeichert`);
   };
@@ -817,8 +826,8 @@ async function finishAdd(rec,imgUrl,blob){
   const promote=d.wish&&!rec.wish;
   $('aDup').hidden=false;
   $('aDup').innerHTML=`<b>${t('Schon vorhanden')}</b><span>${esc(dupText(d))} ${t('Trotzdem noch einmal hinzufügen?')}</span><div class="acts" style="margin-top:4px">${promote?'<button class="btn pri" id="dpP">'+t('Von der Wunschliste in die Sammlung')+'</button>':''}<button class="btn${promote?'':' pri'}" id="dpO">${t('Vorhandene ansehen')}</button><button class="btn" id="dpA">${t('Trotzdem hinzufügen')}</button></div>`;
-  if(promote)$('dpP').onclick=async()=>{await save({...d,wish:false});close('addS');openView(d.id);toast('In die Sammlung übernommen')};
-  $('dpO').onclick=()=>{close('addS');openView(d.id)};
+  if(promote)$('dpP').onclick=async()=>{await save({...d,wish:false});close('addS');toMain();openView(d.id);toast(t('In die Sammlung übernommen'))};
+  $('dpO').onclick=()=>{close('addS');toMain();openView(d.id)};
   $('dpA').onclick=()=>{$('aDup').hidden=true;go()};
 }
 
@@ -966,7 +975,7 @@ async function aiRecognize(files){
       const list=await searchDiscogs(res.artist+' '+res.title,false).catch(()=>[]);
       if(list.length){showResults(list,t('Claude hat „{0}“ von {1} erkannt. Tippe auf deine Pressung:',res.title,res.artist));return}
     }
-    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK?land:(String(res.origin||'').trim().slice(0,40)||(res.polish?'Polen':'')),srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
+    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:(String(res.origin||'').trim().slice(0,40)||(res.polish?'Polen':'')),srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
     await finishAdd(rec,null,cover);
   }catch(err){
     const st=err&&err.status;
@@ -1224,14 +1233,14 @@ document.addEventListener('click',e=>{
 $('srchB').onclick=()=>{close('menuS');if(isFull()){vmode='list';LS.set('vin_vmode',vmode);applyMode();render()}$('q').focus()};
 /* Android-Zurück-Taste bzw. -Geste wirkt wie MENU, solange etwas offen ist */
 let popSkip=false;
-const armBack=()=>{if(!(history.state&&history.state.vin))history.pushState({vin:1},'')};
+const armBack=()=>{if(popSkip){setTimeout(armBack,30);return}if(!(history.state&&history.state.vin))history.pushState({vin:1},'')};
 addEventListener('popstate',()=>{
   if(popSkip){popSkip=false;return}
   if(adj){setAdj(null);armBack();return}
   const sh=topSheet();if(!sh)return;
   close(sh.id);if(topSheet())armBack();
 });
-function disarmBack(){if(!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
+function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
 function menuBtn(){if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
   if(adj){nav(d);return}
@@ -1243,14 +1252,16 @@ function skip(d){
     sel=j;hlMain(true);openView(ids[j]);$('view').querySelector('.panel').scrollTop=0;return;
   }
   if(sh){nav(d);return}
-  const L=landsList().map(x=>x[0]);
+  const L=[ALL,...landsList().map(x=>x[0])];
   if(view==='l'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length){land=L[j];LS.set('vin_land',land);setView('l')}else setView(d>0?'w':'c');return}
   if(view==='c'){if(d>0&&L.length){land=L[0];setView('l')}else setView(d>0?'l':'w');return}
   if(d<0&&L.length){land=L[L.length-1];setView('l')}else setView('c');
 }
 function plus(){const sh=topSheet();if(sh&&sh.id==='addS')return;document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
 $('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
-$('menu').addEventListener('click',e=>{if(e.target.closest('button.mi')&&$('menuS').classList.contains('open'))close('menuS')});
+// Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
+function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
 const CSS_SHELLS=['silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
 const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
