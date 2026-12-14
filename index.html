@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 86 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 87 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1470,9 +1470,15 @@ function haptic(ms=4,force){if(!force&&!hapOn())return;const now=performance.now
   try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';
     const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);
     document.head.appendChild(l);l.click();l.remove()}catch(e){}}
+/* iOS gibt Ton erst nach einem kurzen Tippen frei – Drehen allein zählt nicht. Einmal pro Start darauf hinweisen. */
+let clickHinted=false;
+function clickHint(){if(clickHinted||document.documentElement.dataset.os!=='ios')return;clickHinted=true;
+  setTimeout(()=>{if(!ac||ac.state!=='running')toast('Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.')},400)}
 function tick(){
   haptic(4);
-  if(!clickOn()||!ac)return;
+  if(!clickOn())return;
+  if(!ac||ac.state!=='running')clickHint();
+  if(!ac)return;
   try{
     if(ac.state!=='running'){ac.resume().catch(()=>{});return}
     const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=2200;

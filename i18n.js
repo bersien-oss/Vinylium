@@ -304,7 +304,8 @@ window.VIN_I18N={
 "Genre": "Genre",
 "Sammlung durchsuchen": "Search collection",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nothing detected yet: hold the record about 15–20 cm away, in good light, barcode horizontal.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "The camera could not start ({0}). Use “Upload barcode photo”."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "The camera could not start ({0}). Use “Upload barcode photo”.",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "For the click sound, tap the grooves of the wheel once – the iPhone only allows sound after a tap."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -610,7 +611,8 @@ window.VIN_I18N={
 "Genre": "Gatunek",
 "Sammlung durchsuchen": "Przeszukaj kolekcję",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nic jeszcze nie rozpoznano: trzymaj płytę ok. 15–20 cm od aparatu, w dobrym świetle, kod kreskowy poziomo.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Nie udało się uruchomić aparatu ({0}). Użyj „Wgraj zdjęcie kodu kreskowego”."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Nie udało się uruchomić aparatu ({0}). Użyj „Wgraj zdjęcie kodu kreskowego”.",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Aby usłyszeć klikanie, stuknij raz w rowki pokrętła – iPhone włącza dźwięk dopiero po stuknięciu."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -916,7 +918,8 @@ window.VIN_I18N={
 "Genre": "Género",
 "Sammlung durchsuchen": "Buscar en la colección",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Aún no se detecta nada: sostén el disco a unos 15–20 cm, con buena luz y el código en horizontal.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "No se pudo iniciar la cámara ({0}). Usa «Subir foto del código»."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "No se pudo iniciar la cámara ({0}). Usa «Subir foto del código».",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para oír el clic, toca una vez los surcos de la rueda: el iPhone solo activa el sonido tras un toque."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1222,7 +1225,8 @@ window.VIN_I18N={
 "Genre": "Genere",
 "Sammlung durchsuchen": "Cerca nella collezione",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ancora nulla: tieni il disco a circa 15–20 cm, con buona luce e il codice in orizzontale.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossibile avviare la fotocamera ({0}). Usa «Carica foto del codice»."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossibile avviare la fotocamera ({0}). Usa «Carica foto del codice».",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Per il clic, tocca una volta i solchi della ghiera: l’iPhone attiva il suono solo dopo un tocco."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1528,7 +1532,8 @@ window.VIN_I18N={
 "Genre": "Genre",
 "Sammlung durchsuchen": "Rechercher dans la collection",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Rien détecté : tiens le disque à 15–20 cm environ, bien éclairé, code-barres à l’horizontale.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossible de démarrer la caméra ({0}). Utilise « Importer une photo du code-barres »."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossible de démarrer la caméra ({0}). Utilise « Importer une photo du code-barres ».",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Pour le clic, touche une fois les sillons de la molette – l’iPhone n’active le son qu’après un toucher."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1834,7 +1839,8 @@ window.VIN_I18N={
 "Genre": "Gênero",
 "Sammlung durchsuchen": "Pesquisar na coleção",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ainda nada: segura o disco a cerca de 15–20 cm, com boa luz e o código na horizontal.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Não foi possível iniciar a câmara ({0}). Usa «Carregar foto do código»."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Não foi possível iniciar a câmara ({0}). Usa «Carregar foto do código».",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Para ouvir o clique, toca uma vez nos sulcos da roda – o iPhone só ativa o som após um toque."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2140,6 +2146,7 @@ window.VIN_I18N={
 "Genre": "Жанр",
 "Sammlung durchsuchen": "Пошук у колекції",
 "Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ще нічого не знайдено: тримай платівку на відстані 15–20 см, при доброму світлі, штрихкод горизонтально.",
-"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Не вдалося запустити камеру ({0}). Скористайся «Завантажити фото штрихкоду»."
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Не вдалося запустити камеру ({0}). Скористайся «Завантажити фото штрихкоду».",
+"Für das Klickgeräusch einmal kurz auf die Rillen des Rads tippen – das iPhone gibt den Ton erst nach einem Tippen frei.": "Щоб чути клацання, торкнися один раз борозенок колеса – iPhone вмикає звук лише після дотику."
 }
 };
