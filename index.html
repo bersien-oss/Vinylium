@@ -203,9 +203,9 @@ form .dup{grid-column:1/-1}
 .dup b{color:var(--red);font-weight:800}
 video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
 /* Bestätigung beim Hinzufügen: schlicht im iPod-Bildschirm, das Logo „heilt“ (zwei Bisse, einer, ganz) */
-.addok{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:var(--bg);text-align:center;padding:16px;animation:aoF .3s ease-out}
+.addok{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:var(--bg);text-align:center;padding:16px}
 .addok>*{grid-area:1/1}
-.addok .aol{position:relative;width:104px;height:104px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:0;will-change:transform,opacity;transform:translateZ(0);animation:aoIn 1s .15s cubic-bezier(.25,.1,.25,1) forwards,aoB .6s 1.6s ease-in-out,aoB2 .65s 2.8s ease-in-out,aoOut .5s 3.9s ease-in forwards}
+.addok .aol{position:relative;width:104px;height:104px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.35);will-change:transform,opacity;transform:translateZ(0);animation:aoB .6s 1.6s ease-in-out,aoB2 .65s 2.8s ease-in-out,aoOut .5s 3.9s ease-in forwards}
 .addok .aol img{position:absolute;inset:0;width:100%;height:100%}
 .addok .aol .h1{opacity:0;animation:aoH .6s 1.6s ease-in-out forwards}
 .addok .aol .h0{opacity:0;animation:aoH .6s 2.8s ease-in-out forwards}
@@ -409,7 +409,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 60 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 61 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -948,7 +948,7 @@ async function pickRelease(x){
 async function finishAdd(rec,imgUrl,blob){
   const d=findDup(rec.artist,rec.title,null,rec.discogsId);
   const go=async()=>{
-    msg(t('Wird gespeichert …'),true);
+    showAdded(rec);msg(t('Wird gespeichert …'),true);
     if(blob){await covPut(rec.id,blob);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(blob))}
     else if(imgUrl){
       try{const b=await (await fetch(imgUrl,{referrerPolicy:'no-referrer'})).blob();if(!/^image\//.test(b.type))throw 0;await covPut(rec.id,b);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(b))}
@@ -956,7 +956,7 @@ async function finishAdd(rec,imgUrl,blob){
     }
     await save(rec);close('addS');toMain();
     if(!inView(rec,view))setView(rec.wish?'w':'c');
-    openView(rec.id);showAdded(rec);
+    openView(rec.id);
   };
   if(!d)return go();
   msg('');$('aRes').innerHTML='';
