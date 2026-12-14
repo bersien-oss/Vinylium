@@ -369,7 +369,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 36 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 37 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -484,7 +484,7 @@ async function loadCover(r){
 }
 function coverHTML(r){
   const u=covURL.get(r.id)||safeUrl(r.coverUrl);
-  return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="disc" style="--lc:hsl(${hue((r.artist||'')+(r.title||''))} 75% 55%)"><i></i></div>`;
+  return u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<div class="disc" style="--lc:hsl(${hue((r.artist||'')+(r.title||''))} 75% 55%)"><i></i></div>`;
 }
 async function save(r){
   r.updated=Date.now();
@@ -521,7 +521,7 @@ function render(){
   $('genre').innerHTML='<option value="">'+t('Alle Genres')+'</option>'+gs.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
   $('genres').innerHTML=gs.map(x=>`<option value="${esc(x)}">`).join('');
   hlMain();
-  if(isFull()){const g=$('grid');g.scrollLeft=sel*g.clientWidth}
+  if(isFull()){fsStop();const g=$('grid');g.scrollLeft=sel*g.clientWidth;preloadAround(sel)}
   updPos();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
@@ -1101,7 +1101,8 @@ $('csvE').onclick=()=>{
 $('f_origin').addEventListener('change',()=>{originTouched=true;if($('f_origin').value==='__new'){const n=(prompt(t('Name des Landes:'))||'').trim().slice(0,40);fillOrigin(n)}});
 
 $('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
-{let t;$('grid').addEventListener('scroll',()=>{if(!isFull())return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
+$('grid').addEventListener('touchstart',fsStop,{passive:true});
+{let t;$('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
 addEventListener('resize',()=>{if(isFull()){const g=$('grid');g.scrollLeft=sel*g.clientWidth}});
 
 /* ================= Plattenrad ================= */
@@ -1116,10 +1117,30 @@ function itemsIn(sh){
     .map(el=>el.matches('input[type=checkbox],input[type=radio]')&&el.closest('label')||el)
     .filter((el,i,a)=>a.indexOf(el)===i);
 }
+/* Vollbild: eigene, weiche Animation statt scrollTo('smooth') – schnelle Raddrehungen lenken das Ziel einfach um, ohne Ruckeln */
+let fsA=null;
+function preloadAround(i){const l=listItems();for(let k=i-2;k<=i+3;k++){const im=l[k]&&l[k].querySelector('img[loading=lazy]');if(im)im.loading='eager'}}
+function fullTo(i){
+  const g=$('grid');preloadAround(i);
+  const target=i*g.clientWidth;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){g.scrollLeft=target;return}
+  if(!fsA){fsA={pos:g.scrollLeft,v:0,t:performance.now()};g.style.scrollSnapType='none';requestAnimationFrame(fsStep)}
+  fsA.target=target;
+}
+function fsStep(now){
+  if(!fsA)return;const g=$('grid');
+  const dt=Math.min(40,now-fsA.t)/1000;fsA.t=now;
+  // gedämpfte Feder: folgt dem Ziel mit Schwung, schießt nicht über
+  const k=380,d=2*Math.sqrt(k);
+  fsA.v+=((fsA.target-fsA.pos)*k-fsA.v*d)*dt;fsA.pos+=fsA.v*dt;
+  if(Math.abs(fsA.target-fsA.pos)<0.5&&Math.abs(fsA.v)<20){g.scrollLeft=fsA.target;fsA=null;requestAnimationFrame(()=>{if(!fsA)g.style.scrollSnapType=''});return}
+  g.scrollLeft=fsA.pos;requestAnimationFrame(fsStep);
+}
+function fsStop(){if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
 function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
   const el=list[i];if(!scroll||!el)return;
-  if(isFull()&&el.classList.contains('rec')&&el.parentNode===$('grid')){const g=$('grid');g.scrollTo({left:i*g.clientWidth,behavior:'smooth'});updPos();return}
+  if(isFull()&&el.classList.contains('rec')&&el.parentNode===$('grid')){fullTo(i);updPos();return}
   reveal(el,i===0);if(el.classList.contains('rec'))updPos();
 }
 function reveal(el,first){
