@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 78 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 79 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -642,7 +642,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 /* ================= Sheets ================= */
 let zTop=20;
 const open=id=>{const el=$(id);el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();sheetChanged();setTimeout(disarmBack,0)};
+const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();if(s)close(s.id)}});
 [['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
@@ -664,7 +664,7 @@ function findDup(artist,title,exceptId,discogsId){
 const dupText=d=>{const a=(d.artist||'')+(d.year?' ('+d.year+')':'');return d.wish?t('„{0}“ von {1} ist schon auf deiner Wunschliste.',d.title||'',a):t('„{0}“ von {1} ist schon in deiner Sammlung.',d.title||'',a)};
 
 /* ================= Detail ================= */
-function openView(id){
+function openView(id){setTimeout(saveSpot,0);
   const r=recs.find(x=>x.id===id);if(!r)return;current=id;
   loadCover(r).then(()=>{if(current===id)$('dCov').innerHTML=coverHTML(r)});
   $('dCov').innerHTML=coverHTML(r);
@@ -1349,7 +1349,17 @@ function reveal(el,first){
   if(r.top<topLimit)box.scrollTop-=topLimit-r.top;
   else if(r.bottom>botLimit)box.scrollTop+=r.bottom-botLimit;
 }
-function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.max(0,Math.min(sel,l.length-1));hl(l,sel,scroll)}
+function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.max(0,Math.min(sel,l.length-1));hl(l,sel,scroll);saveSpot()}
+/* Zuletzt gewähltes Album und offene Detailansicht merken – beim Neustart dorthin zurück */
+let spotReady=false;
+function saveSpot(){if(!spotReady)return;const el=listItems()[sel];
+  LS.set('vin_spot',JSON.stringify({sel:el?el.dataset.id:'',open:$('view').classList.contains('open')&&current?current:''}))}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSpot()});
+addEventListener('pagehide',saveSpot);
+function restoreSpot(){let sp=null;try{sp=JSON.parse(LS.get('vin_spot')||'null')}catch(e){}
+  spotReady=true;if(!sp)return;
+  const i=listItems().findIndex(e=>e.dataset.id===sp.sel);if(i>=0){sel=i;render();hlMain(true)}
+  if(sp.open&&recs.some(r=>r.id===sp.open))openView(sp.open)}
 /* Klickgeräusch: iOS legt Audio nach einiger Zeit schlafen – bei jeder Berührung wieder wecken */
 const clickOn=()=>LS.get('vin_click')!=='0';
 function wakeAudio(){
@@ -1686,6 +1696,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     applyMode();render();
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='w'?'w':'c')}
+    restoreSpot();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
