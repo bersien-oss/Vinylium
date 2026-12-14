@@ -302,7 +302,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Wheel on the left in landscape (left-handed)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No records from this country</b>Pick another country via MENU → Sort. You can set the country of origin when editing a record.",
 "Genre": "Genre",
-"Sammlung durchsuchen": "Search collection"
+"Sammlung durchsuchen": "Search collection",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nothing detected yet: hold the record about 15–20 cm away, in good light, barcode horizontal.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "The camera could not start ({0}). Use “Upload barcode photo”."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -606,7 +608,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "W poziomie pokrętło po lewej (dla leworęcznych)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Brak płyt z tego kraju</b>Wybierz inny kraj przez MENU → Sortuj. Kraj pochodzenia ustawisz, edytując płytę.",
 "Genre": "Gatunek",
-"Sammlung durchsuchen": "Przeszukaj kolekcję"
+"Sammlung durchsuchen": "Przeszukaj kolekcję",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Nic jeszcze nie rozpoznano: trzymaj płytę ok. 15–20 cm od aparatu, w dobrym świetle, kod kreskowy poziomo.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Nie udało się uruchomić aparatu ({0}). Użyj „Wgraj zdjęcie kodu kreskowego”."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -910,7 +914,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Rueda a la izquierda en horizontal (zurdos)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No hay discos de este país</b>Elige otro país en MENU → Ordenar. El país de origen se puede ajustar al editar un disco.",
 "Genre": "Género",
-"Sammlung durchsuchen": "Buscar en la colección"
+"Sammlung durchsuchen": "Buscar en la colección",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Aún no se detecta nada: sostén el disco a unos 15–20 cm, con buena luz y el código en horizontal.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "No se pudo iniciar la cámara ({0}). Usa «Subir foto del código»."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1214,7 +1220,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Rotella a sinistra in orizzontale (mancini)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nessun disco da questo paese</b>Da MENU → Ordina scegli un altro paese. Il paese d'origine si imposta modificando un disco.",
 "Genre": "Genere",
-"Sammlung durchsuchen": "Cerca nella collezione"
+"Sammlung durchsuchen": "Cerca nella collezione",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ancora nulla: tieni il disco a circa 15–20 cm, con buona luce e il codice in orizzontale.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossibile avviare la fotocamera ({0}). Usa «Carica foto del codice»."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1518,7 +1526,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Molette à gauche en paysage (gauchers)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Aucun disque de ce pays</b>Choisis un autre pays via MENU → Trier. Le pays d’origine se règle en modifiant un disque.",
 "Genre": "Genre",
-"Sammlung durchsuchen": "Rechercher dans la collection"
+"Sammlung durchsuchen": "Rechercher dans la collection",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Rien détecté : tiens le disque à 15–20 cm environ, bien éclairé, code-barres à l’horizontale.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Impossible de démarrer la caméra ({0}). Utilise « Importer une photo du code-barres »."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1822,7 +1832,9 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Roda à esquerda na horizontal (canhotos)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nenhum disco deste país</b>Escolhe outro país em MENU → Ordenar. Podes definir o país de origem ao editar um disco.",
 "Genre": "Gênero",
-"Sammlung durchsuchen": "Pesquisar na coleção"
+"Sammlung durchsuchen": "Pesquisar na coleção",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ainda nada: segura o disco a cerca de 15–20 cm, com boa luz e o código na horizontal.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Não foi possível iniciar a câmara ({0}). Usa «Carregar foto do código»."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2126,6 +2138,8 @@ window.VIN_I18N={
 "Im Querformat Rad links (Linkshänder)": "Колесо ліворуч у горизонтальному режимі (для лівшів)",
 "<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Немає платівок із цієї країни</b>Вибери іншу країну через MENU → Сортувати. Країну походження можна вказати, редагуючи платівку.",
 "Genre": "Жанр",
-"Sammlung durchsuchen": "Пошук у колекції"
+"Sammlung durchsuchen": "Пошук у колекції",
+"Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.": "Ще нічого не знайдено: тримай платівку на відстані 15–20 см, при доброму світлі, штрихкод горизонтально.",
+"Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.": "Не вдалося запустити камеру ({0}). Скористайся «Завантажити фото штрихкоду»."
 }
 };

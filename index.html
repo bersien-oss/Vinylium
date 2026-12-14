@@ -313,7 +313,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <p class="note" style="margin:12px 0 0" id="aNoKey" hidden data-i18n>Fotos vom <b>Cover</b> erkennt iNyl mit Claude – dafür einmal einen API-Schlüssel in den <a href="#" id="aKeyL">Einstellungen</a> eintragen. Fotos der <b>Rückseite mit Barcode</b> klappen auch ohne.</p>
   </div>
-  <div id="aCam" hidden><video id="vid" playsinline muted></video><p class="status">Halte den Strichcode ruhig in die Mitte des Bildes.</p><div class="acts"><button class="btn" id="camStop">Abbrechen</button></div></div>
+  <div id="aCam" hidden><video id="vid" playsinline muted></video><p class="status" id="camHint">Halte den Strichcode ruhig in die Mitte des Bildes.</p><div class="acts"><button class="btn" id="camStop">Abbrechen</button></div></div>
   <div id="aSrchW" hidden><div class="seg" role="radiogroup" aria-label="Suchart"><button type="button" data-m="all">Alles</button><button type="button" data-m="artist">Künstler*in</button><button type="button" data-m="album">Album</button></div></div>
   <div class="row" id="aSrch" hidden style="margin:0 0 10px"><input class="in" id="aQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="aQB">Suchen</button></div>
   <p class="status" id="aMsg" hidden></p>
@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 80 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 81 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1060,12 +1060,22 @@ $('oScan').onclick=async()=>{
   if(!token()){toast('Bitte zuerst den Discogs-Token eintragen.');close('addS');openSettings();return}
   if(!zxReady()||!navigator.mediaDevices){toast('Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.');return}
   $('aStart').hidden=true;$('aCam').hidden=false;msg('');
-  reader=newReader();let done=false;
+  reader=newReader();let done=false,hintT=0;
   try{
-    await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('vid'),(res)=>{
-      if(res&&!done){done=true;const code=res.getText();if(navigator.vibrate)navigator.vibrate(80);stopCam();runSearch(code)}
-    });
-  }catch(e){stopCam();$('aStart').hidden=false;toast('Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.')}
+    // höhere Auflösung: neuere iPhones stellen aus der Nähe nicht scharf, der Code muss aus etwas Abstand lesbar sein
+    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    const tr=stream.getVideoTracks()[0];
+    try{const cap=tr.getCapabilities?tr.getCapabilities():{},adv={};
+      if(cap.focusMode&&cap.focusMode.includes('continuous'))adv.focusMode='continuous';
+      if(cap.zoom&&cap.zoom.max>=1.5)adv.zoom=Math.min(2,cap.zoom.max);
+      if(Object.keys(adv).length)await tr.applyConstraints({advanced:[adv]})}catch(e){}
+    hintT=setTimeout(()=>{if(!done&&!$('aCam').hidden)$('camHint').textContent=t('Noch nichts erkannt: Platte etwa 15–20 cm entfernt halten, gut beleuchten, Strichcode waagerecht ins Bild.')},7000);
+    $('camHint').textContent=t('Halte den Strichcode ruhig in die Mitte des Bildes.');
+    reader.decodeFromStream(stream,$('vid'),(res)=>{
+      if(res&&!done){done=true;clearTimeout(hintT);const code=res.getText();haptic(80,true);stopCam();runSearch(code)}
+    }).catch(()=>{});
+  }catch(e){clearTimeout(hintT);stopCam();$('aStart').hidden=false;
+    toast(e&&e.name==='NotAllowedError'?t('Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.'):t('Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.',(e&&e.name)||'?'))}
 };
 async function readBarcode(f){
   if(!zxReady())return '';
