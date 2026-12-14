@@ -203,7 +203,15 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
-.nheart[aria-pressed=true]{color:var(--acc)}.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
+.nheart[aria-pressed=true]{color:var(--acc)}
+.nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:22px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:34px;height:34px;line-height:30px;bottom:max(11px,calc(var(--scr-pad,10px)*.6 + 5px))}
+.nheart.nly{margin-left:5px}
+.nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
+.tkl .tk{display:grid;grid-template-columns:1.8em 1fr auto;align-items:center;gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid rgba(127,127,127,.15);background:none;color:var(--ink);text-align:left;font:inherit;font-size:16px;position:relative;cursor:pointer;border-radius:8px}
+.tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
+.tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+.tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
 .ncov{flex:none;width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:19px;margin:14px 0 2px}#nAr{margin:0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:14px;overflow:hidden}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
@@ -464,7 +472,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 98 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 99 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -472,14 +480,16 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="nflip" id="nFlip"><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3><p id="nAr"></p><p id="nAl"></p>
     <div class="nbar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div>
-    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Liedtext · MENU zurück</p></div>
-  <div class="nface nback"><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
+    <p class="note" style="margin-top:12px">⏮︎ ⏭︎ Titel · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext</p></div>
+  <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
+    <div id="tkV"><p class="lyh" id="tkH"></p><div class="tkl" id="tkl"></div></div>
+    <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
     <div class="lyed" id="lyEd" hidden><textarea class="in" id="lyTx" rows="12" placeholder="Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit."></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="lySv">Speichern</button><button class="btn" id="lyCa">Abbrechen</button><button class="btn del" id="lyDl" hidden>Eigenen Text löschen</button></div></div>
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
-    <p class="lysrc" id="lySrc"></p></div>
+    <p class="lysrc" id="lySrc"></p></div></div>
   </div></div>
-</div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button></div>
+</div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
@@ -874,9 +884,9 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const img=it&&it.album&&(it.album.images||[])[0],src=img?safeUrl(img.url):'';
   if($('nCov').dataset.src!==src){$('nCov').dataset.src=src;$('nCov').innerHTML=src?`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">`:''}
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
-  $('nPr').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
+  $('nPr').style.width=$('nPr2').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
   $('nSt').textContent=s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name?' '+s.device.name:''):'';
-  lySync(it,pos);spPlayUi();likeCheck(it)}
+  lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 async function spCmd(c){if(!spOn())return;
@@ -887,9 +897,37 @@ async function spCmd(c){if(!spOn())return;
   catch(e){spErr(e)}}
 /* Liedtext von LRCLIB (frei, ohne Anmeldung); zeitgenaue Texte laufen mit */
 const lyCache=new Map();let lyId='',lyLines=[],lyUser=0,lyCur=-1;
-const lyOn=()=>$('nFlip').classList.contains('on');
-function lyFlip(on){on=on===undefined?!lyOn():on;$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?'Liedtext':'Jetzt läuft');if(on){lyCur=-1;lyUser=0;spDraw()}}
-$('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;lyFlip()});
+/* Rückseite von „Jetzt läuft“: Titelliste (Umklappen) oder Liedtext (L-Knopf) */
+let nMode='tk';
+const backOn=()=>$('nFlip').classList.contains('on');
+const lyOn=()=>backOn()&&nMode==='ly';
+function lyFlip(on,mode){if(mode)nMode=mode;on=on===undefined?!backOn():on;
+  $('tkV').hidden=nMode!=='tk';$('lyV').hidden=nMode!=='ly';
+  $('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':'Titelliste'):'Jetzt läuft');
+  if(on){lyCur=-1;lyUser=0;tkSel=-1;tkScrolled=false;tkDraw();spDraw();$('nFlip').querySelector('.nback').scrollTop=0}}
+$('nLy').onclick=e=>{e.stopPropagation();lyFlip(true,'ly')};
+/* Titelliste des laufenden Albums; aktueller Titel rosa mit Fortschritt, Rad wählt, Mitte spielt */
+let tkAlb='',tkList=[],tkSel=-1;
+async function tkLoad(it){const al=it&&it.album;const id=al?al.id||al.uri:'';if(!id||id===tkAlb)return;tkAlb=id;tkList=[];tkSel=-1;tkScrolled=false;
+  $('tkH').textContent=al.name+((al.artists||it.artists||[])[0]?' – '+(al.artists||it.artists)[0].name:'');$('tkl').innerHTML='<p class="lyh">'+esc(t('Lade die Titelliste …'))+'</p>';
+  try{let url='/albums/'+encodeURIComponent(al.id)+'/tracks?limit=50',out=[];
+    for(let k=0;k<4&&url;k++){const d=await spApi('GET',url);out=out.concat((d&&d.items)||[]);url=d&&d.next?d.next.replace('https://api.spotify.com/v1',''):''}
+    if(tkAlb!==id)return;tkList=out;
+    $('tkl').innerHTML=out.map((x,i)=>`<button type="button" class="tk" data-i="${i}"><span class="tn">${x.track_number||i+1}</span><span class="tt">${esc(x.name)}</span><span class="td">${fmtT(x.duration_ms||0)}</span><i class="tp"><b></b></i></button>`).join('')||'<p class="lyh">'+esc(t('Keine Titelliste gefunden.'))+'</p>'}
+  catch(e){if(tkAlb===id){tkAlb='';$('tkl').innerHTML='<p class="lyh">'+esc(t('Titelliste nicht verfügbar: {0}',e.message))+'</p>'}}}
+function tkDraw(){[...$('tkl').children].forEach((b,i)=>b.classList&&b.classList.toggle('sel',i===tkSel))}
+function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.length)return;
+  const ci=it?tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)):-1,rows=$('tkl').children;
+  for(let i=0;i<rows.length;i++){const on=i===ci;rows[i].classList.toggle('cur',on);if(on){const b=rows[i].querySelector('.tp b');if(b)b.style.width=(it.duration_ms?pos/it.duration_ms*100:0)+'%'}}
+  if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}
+let tkScrolled=false;
+async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
+  try{await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
+$('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
+function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findIndex(b=>b.classList.contains('cur'));
+  tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
+  const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){const top=el.offsetTop-box.scrollTop;if(top<30||top>box.clientHeight-60)box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
+$('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;lyFlip(undefined,backOn()?undefined:'tk')});
 function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
   for(const m of ts)out.push({t:(+m[1]*60+ +m[2])*1000,x:tx})}return out.sort((a,b)=>a.t-b.t)}
 const lyOwnKey=it=>'vin_ly_'+String(it.id||it.uri||'').replace(/[^\w:-]/g,'');
@@ -913,12 +951,12 @@ async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyI
   const has=!!((v.sync&&v.sync.length)||v.plain);
   $('lyEdB').textContent=t(v.own?'✎ Eigenen Liedtext bearbeiten':has?'✎ Liedtext korrigieren':'✎ Liedtext selbst eintragen');
   $('lySrc').textContent=has?t(v.own?'Eigener Liedtext':'Liedtext: lrclib.net'):'';
-  L.parentElement.scrollTop=0}
+  L.closest('.nback').scrollTop=0}
 /* Liedtext selbst eintragen oder korrigieren (bleibt auf dem Gerät und kommt mit in die Sicherung) */
 function lyEdit(on){$('lyEd').hidden=!on;$('lyr').hidden=on;$('lyActs').hidden=on||!lyIt;
   if(on&&lyIt){const mine=LS.get(lyOwnKey(lyIt)),v=lyCache.get(lyIt.id||lyIt.uri);
     $('lyTx').value=mine||(v?(v.sync?v.sync.map(l=>'['+String(Math.floor(l.t/60000)).padStart(2,'0')+':'+((l.t%60000)/1000).toFixed(2).padStart(5,'0')+'] '+l.x).join('\n'):v.plain):'');
-    $('lyDl').hidden=!mine;$('lyEd').parentElement.scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
+    $('lyDl').hidden=!mine;$('lyEd').closest('.nback').scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
 function lyReload(){if(!lyIt)return;const it=lyIt;lyCache.delete(it.id||it.uri);lyId='';lyShow(it)}
 $('lyEdB').onclick=e=>{e.stopPropagation();lyEdit(true)};
 $('lyCa').onclick=e=>{e.stopPropagation();lyEdit(false)};
@@ -931,7 +969,7 @@ function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyE
   let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos+250)i=k;else break}
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');
-  if(Date.now()-lyUser>4000){const box=$('lyr').parentElement;box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
+  if(Date.now()-lyUser>4000){const box=$('lyr').closest('.nback');box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
 /* Herz unten rechts: zeigt, ob der Song schon in den Lieblingssongs ist; Tippen fügt hinzu bzw. nimmt heraus */
 let likeId='',liked=false;
 function likeDraw(){const b=$('nLike');b.textContent=liked?'♥':'♡';b.setAttribute('aria-pressed',liked);b.setAttribute('aria-label',t(liked?'Aus Lieblingssongs entfernen':'Zu Lieblingssongs'))}
@@ -1757,7 +1795,7 @@ function sheetChanged(id){
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){if(lyOn()){lyUser=Date.now();$('lyr').parentElement.scrollTop+=d*44}return}
+  if(topSheet()?.id==='nowS'){if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
@@ -1789,7 +1827,7 @@ function nav(d){
 }
 function choose(){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){spCmd('toggle');return}
+  if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}spCmd('toggle');return}
   const sh=topSheet();
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
@@ -1855,7 +1893,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(topSheet()?.id==='nowS'&&lyOn()){if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}
@@ -1874,7 +1912,7 @@ function skip(d){
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
-  if(topSheet()?.id==='nowS'){tick();lyFlip();return}
+  if(topSheet()?.id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
   if(addSaving){plusQueued=true;tick();return}
   const sh=topSheet();
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
