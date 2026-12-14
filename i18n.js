@@ -152,7 +152,6 @@ window.VIN_I18N={
 "Ohne Titel": "Untitled",
 "Wunsch": "Wish",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Nothing found</b>Try another search or genre.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No records from this country</b>Pick another country via MENU → By country. You can set the country of origin when editing a record.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>Your wishlist is empty</b>Add records you’re looking for with “Record +” while the wishlist is open.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>The shelf is still empty</b>Tap “Record +” and scan the barcode on the back.",
 "Land wählen": "Choose country",
@@ -300,7 +299,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "The album has been added",
 "Eingabe löschen": "Clear",
 "Haptisches Feedback am Plattenrad": "Haptic feedback on the wheel",
-"Im Querformat Rad links (Linkshänder)": "Wheel on the left in landscape (left-handed)"
+"Im Querformat Rad links (Linkshänder)": "Wheel on the left in landscape (left-handed)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No records from this country</b>Pick another country via MENU → Sort. You can set the country of origin when editing a record.",
+"Genre": "Genre"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -454,7 +455,6 @@ window.VIN_I18N={
 "Ohne Titel": "Bez tytułu",
 "Wunsch": "Życzenie",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Nic nie znaleziono</b>Spróbuj innego wyszukiwania lub gatunku.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Brak płyt z tego kraju</b>Wybierz inny kraj przez MENU → Wg kraju. Kraj pochodzenia ustawisz, edytując płytę.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>Lista życzeń jest pusta</b>Płyty, których szukasz, dodaj przez „Płyta +”, gdy lista życzeń jest otwarta.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>Półka jest jeszcze pusta</b>Stuknij „Płyta +” i zeskanuj kod kreskowy z tyłu okładki.",
 "Land wählen": "Wybierz kraj",
@@ -602,7 +602,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "Album został dodany",
 "Eingabe löschen": "Wyczyść",
 "Haptisches Feedback am Plattenrad": "Haptyka pokrętła",
-"Im Querformat Rad links (Linkshänder)": "W poziomie pokrętło po lewej (dla leworęcznych)"
+"Im Querformat Rad links (Linkshänder)": "W poziomie pokrętło po lewej (dla leworęcznych)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Brak płyt z tego kraju</b>Wybierz inny kraj przez MENU → Sortuj. Kraj pochodzenia ustawisz, edytując płytę.",
+"Genre": "Gatunek"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -756,7 +758,6 @@ window.VIN_I18N={
 "Ohne Titel": "Sin título",
 "Wunsch": "Deseo",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>No se ha encontrado nada</b>Prueba otra búsqueda u otro género.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No hay discos de este país</b>Elige otro país en MENU → Por país. El país de origen se puede ajustar al editar un disco.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>La lista de deseos está vacía</b>Añade los discos que buscas con «Disco +» mientras la lista de deseos está abierta.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>La estantería aún está vacía</b>Toca «Disco +» y escanea el código de barras de la contraportada.",
 "Land wählen": "Elegir país",
@@ -904,7 +905,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "Se ha añadido el álbum",
 "Eingabe löschen": "Borrar",
 "Haptisches Feedback am Plattenrad": "Respuesta háptica en la rueda",
-"Im Querformat Rad links (Linkshänder)": "Rueda a la izquierda en horizontal (zurdos)"
+"Im Querformat Rad links (Linkshänder)": "Rueda a la izquierda en horizontal (zurdos)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>No hay discos de este país</b>Elige otro país en MENU → Ordenar. El país de origen se puede ajustar al editar un disco.",
+"Genre": "Género"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1058,7 +1061,6 @@ window.VIN_I18N={
 "Ohne Titel": "Senza titolo",
 "Wunsch": "Desiderio",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Nessun risultato</b>Prova un'altra ricerca o un altro genere.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nessun disco da questo paese</b>Da MENU → Per paese scegli un altro paese. Il paese d'origine si imposta modificando un disco.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>La lista dei desideri è vuota</b>Aggiungi i dischi che cerchi con «Disco +» mentre la lista dei desideri è aperta.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>Lo scaffale è ancora vuoto</b>Tocca «Disco +» e scansiona il codice a barre sul retro.",
 "Land wählen": "Scegli paese",
@@ -1206,7 +1208,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "L'album è stato aggiunto",
 "Eingabe löschen": "Cancella",
 "Haptisches Feedback am Plattenrad": "Feedback aptico sulla rotella",
-"Im Querformat Rad links (Linkshänder)": "Rotella a sinistra in orizzontale (mancini)"
+"Im Querformat Rad links (Linkshänder)": "Rotella a sinistra in orizzontale (mancini)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nessun disco da questo paese</b>Da MENU → Ordina scegli un altro paese. Il paese d'origine si imposta modificando un disco.",
+"Genre": "Genere"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1360,7 +1364,6 @@ window.VIN_I18N={
 "Ohne Titel": "Sans titre",
 "Wunsch": "Envie",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Rien trouvé</b>Essaie une autre recherche ou un autre genre.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Aucun disque de ce pays</b>Choisis un autre pays via MENU → Par pays. Le pays d’origine se règle en modifiant un disque.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>La liste d’envies est vide</b>Ajoute les disques que tu cherches avec « Disque + » quand la liste d’envies est ouverte.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>L’étagère est encore vide</b>Touche « Disque + » et scanne le code-barres au verso.",
 "Land wählen": "Choisir le pays",
@@ -1508,7 +1511,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "L'album a été ajouté",
 "Eingabe löschen": "Effacer",
 "Haptisches Feedback am Plattenrad": "Retour haptique sur la molette",
-"Im Querformat Rad links (Linkshänder)": "Molette à gauche en paysage (gauchers)"
+"Im Querformat Rad links (Linkshänder)": "Molette à gauche en paysage (gauchers)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Aucun disque de ce pays</b>Choisis un autre pays via MENU → Trier. Le pays d’origine se règle en modifiant un disque.",
+"Genre": "Genre"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -1662,7 +1667,6 @@ window.VIN_I18N={
 "Ohne Titel": "Sem título",
 "Wunsch": "Desejo",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Nada encontrado</b>Experimenta outra pesquisa ou outro género.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nenhum disco deste país</b>Escolhe outro país em MENU → Por país. Podes definir o país de origem ao editar um disco.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>A lista de desejos está vazia</b>Regista os discos que procuras com «Disco +» enquanto a lista de desejos está aberta.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>A prateleira ainda está vazia</b>Toca em «Disco +» e lê o código de barras no verso.",
 "Land wählen": "Escolher país",
@@ -1810,7 +1814,9 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "O álbum foi adicionado",
 "Eingabe löschen": "Limpar",
 "Haptisches Feedback am Plattenrad": "Feedback háptico na roda",
-"Im Querformat Rad links (Linkshänder)": "Roda à esquerda na horizontal (canhotos)"
+"Im Querformat Rad links (Linkshänder)": "Roda à esquerda na horizontal (canhotos)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Nenhum disco deste país</b>Escolhe outro país em MENU → Ordenar. Podes definir o país de origem ao editar um disco.",
+"Genre": "Gênero"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -1964,7 +1970,6 @@ window.VIN_I18N={
 "Ohne Titel": "Без назви",
 "Wunsch": "Бажання",
 "<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.": "<b>Нічого не знайдено</b>Спробуй інший запит або інший жанр.",
-"<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Немає платівок із цієї країни</b>Вибери іншу країну через MENU → За країною. Країну походження можна вказати, редагуючи платівку.",
 "<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.": "<b>Список бажань порожній</b>Додавай платівки, які шукаєш, через «Платівка +», коли відкрито список бажань.",
 "<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.": "<b>Полиця ще порожня</b>Торкнися «Платівка +» і скануй штрихкод на звороті.",
 "Land wählen": "Вибери країну",
@@ -2112,6 +2117,8 @@ window.VIN_I18N={
 "Das Album wurde hinzugefügt": "Альбом додано",
 "Eingabe löschen": "Очистити",
 "Haptisches Feedback am Plattenrad": "Тактильний відгук колеса",
-"Im Querformat Rad links (Linkshänder)": "Колесо ліворуч у горизонтальному режимі (для лівшів)"
+"Im Querformat Rad links (Linkshänder)": "Колесо ліворуч у горизонтальному режимі (для лівшів)",
+"<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.": "<b>Немає платівок із цієї країни</b>Вибери іншу країну через MENU → Сортувати. Країну походження можна вказати, редагуючи платівку.",
+"Genre": "Жанр"
 }
 };

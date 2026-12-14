@@ -129,11 +129,13 @@ main.m-full .hint{display:none}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
 .mi{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);font-size:18px;font-weight:600;text-align:start;cursor:pointer}
-button.mi::after{content:"›";font-size:22px;color:var(--mut)}
+button.mi::after{content:"›";font-size:22px;color:var(--mut)}#pL button.mi::after{content:none}
 button.mi[aria-pressed=true]::after{content:"✓";color:var(--acc);font-size:18px}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
 select{pointer-events:none}
 .pgh{margin:12px 12px 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pgh.sec{margin:14px -12px 0;padding:7px 24px;background:var(--line);color:var(--ink);font-size:12px;letter-spacing:.1em}.pgh.sec:first-child{margin-top:0}
+.mi .mv{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pL .mi{justify-content:flex-start}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
 .rng{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:400;color:var(--ink)}
 .rng input{width:100%;height:30px;accent-color:var(--acc);padding:0;border:0;background:none}
@@ -279,15 +281,13 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2 id="mT">iNyl</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
-    <button class="mi" id="vL" aria-pressed="false">Nach Land</button>
-    <select id="landSel" hidden aria-label="Land"></select>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="srchB">Suchen</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="manB">Von Hand eintragen</button>
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
-    <label class="mi">Sortieren<select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option></select></label>
-    <label class="mi">Genre<select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></label>
+    <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
+    <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
     <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
@@ -425,7 +425,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 74 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 75 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -508,7 +508,7 @@ function landOf(r){
 }
 const isPl=r=>landOf(r)==='Polen';
 const UNK='Unbekannt';
-let land=(()=>{try{return localStorage.getItem('vin_land')||''}catch(e){return ''}})();
+let land=(()=>{try{return localStorage.getItem('vin_land')||'*'}catch(e){return '*'}})();
 let originTouched=false;
 const originGuess=()=>{if(originTouched)return;const g=landOf({artist:$('f_artist').value,title:$('f_title').value,label:$('f_label').value,country:$('f_country').value});fillOrigin(g)};
 function fillOrigin(cur){
@@ -517,7 +517,8 @@ function fillOrigin(cur){
   $('f_origin').value=cur||'';
 }
 const ALL='*';
-const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(v!=='l'||land===ALL||(landOf(r)||UNK)===land);
+// Land ist ein Filter auf die Sammlung (ALL = kein Filter)
+const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(land===ALL||(landOf(r)||UNK)===land);
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -559,19 +560,19 @@ function render(){
   if(g)list=list.filter(r=>(r.genre||'')===g);
   if(q)list=list.filter(r=>[r.artist,r.title,r.label,r.cat,r.genre,r.year,r.notes,r.barcode].join(' ').toLowerCase().includes(q));
   const by={new:(a,b)=>(b.added||0)-(a.added||0),artist:(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.year||'').localeCompare(b.year||''),title:(a,b)=>(a.title||'').localeCompare(b.title||'','de'),year:(a,b)=>(a.year||'9999').localeCompare(b.year||'9999'),rating:(a,b)=>(b.rating||0)-(a.rating||0)};
-  list.sort(by[s]);
+  by.land=by.artist;list.sort(by[s]);
   if(vmode==='grid'){
     const P=GRID_PG,pg=[];for(let k=0;k<list.length;k+=P)pg.push('<div class="pg">'+list.slice(k,k+P).map(card).join('')+'</div>');
     $('grid').innerHTML=pg.join('');
-  }else if(view==='l'&&land===ALL){
-    // Alle Länder: nach Land gruppiert, innerhalb des Landes nach der gewählten Sortierung
+  }else if(s==='land'){
+    // Sortierung „Nach Land“: nach Land gruppiert, innerhalb des Landes nach Interpret
     const ord=new Map(landsList().map((x,i)=>[x[0],i]));const k=r=>ord.get(landOf(r)||UNK)??1e9;
     list.sort((a,b)=>k(a)-k(b));let prev=null;
     $('grid').innerHTML=list.map(r=>{const l=landOf(r)||UNK;const h=l!==prev?`<div class="lh">${esc(dispLand(l))}</div>`:'';prev=l;return h+card(r)}).join('');
   }else $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
-  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='l'?t('<b>Keine Platten aus diesem Land</b>Über MENU → Nach Land ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
+  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
   const own=recs.filter(r=>!r.wish);
   $('sN').textContent=own.length;
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
@@ -584,11 +585,12 @@ function render(){
   if(isFull()){fsStop();const g=$('grid');g.scrollLeft=sel*g.clientWidth;preloadAround(sel)}
   else if(vmode==='grid'){fsStop();const g=$('grid');const pg=Math.floor(sel/GRID_PG);g.scrollLeft=pg*g.clientWidth;preloadPage(pg)}
   updPos();
+  if(typeof updBar==='function')updBar();
 }
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Sammlung',l:'Nach Land',w:'Wunschliste'};
+const VNAME={c:'Sammlung',w:'Wunschliste'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 function applyMode(){
@@ -603,17 +605,37 @@ function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n
   const pages=vmode==='grid'?Math.ceil(n/GRID_PG):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
-const setView=v=>{
-  if(v==='l'){const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}if(land!==ALL&&!L.some(x=>x[0]===land))land=L[0][0]}
-  view=v;sel=0;LS.set('vin_view',v);$('barT').textContent=v==='l'?(land===ALL?t('Alle Länder'):dispLand(land)):t(VNAME[v]);$('vC').setAttribute('aria-pressed',v==='c');$('vL').setAttribute('aria-pressed',v==='l');$('vW').setAttribute('aria-pressed',v==='w');render()};
-function chooseLand(){
-  const L=landsList();if(!L.length){toast('Noch keine Platten in der Sammlung.');return}
-  const tot=L.reduce((a,x)=>a+x[1],0);
-  const se=$('landSel');se.innerHTML=`<option value="${ALL}">${esc(t('Alle Länder'))} (${tot})</option>`+L.map(([l,n])=>`<option value="${esc(l)}">${esc(dispLand(l))} (${n})</option>`).join('');
-  se.value=land===ALL||L.some(x=>x[0]===land)?land:L[0][0];
-  openPicker(se,t('Land wählen'),v=>{land=v;LS.set('vin_land',land);if($('menuS').classList.contains('open'))close('menuS');setView('l')});
+// Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
+function updBar(){const g=$('genre').value;
+  const parts=view==='w'?[t('Wunschliste')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
+  $('barT').textContent=parts.join(' · ')||t(VNAME[view]);
+  const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view!=='w'?dispLand(land):''].filter(Boolean).join(' · ')}
+const setView=v=>{if(v==='l')v='c';
+  if(land!==ALL&&!landsList().some(x=>x[0]===land)){land=ALL;LS.set('vin_land',land)}
+  view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');render();updBar()};
+function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
+/* Sortieren: eine Liste mit den Abschnitten SORTIEREN, GENRE und LAND */
+function openSortPick(){
+  $('pT').textContent=t('Sortieren');const L=$('pL');
+  const build=keep=>{const pn=$('pickS').querySelector('.panel'),st=pn.scrollTop;L.innerHTML='';
+    const sec=txt=>{const h=document.createElement('p');h.className='pgh sec';h.textContent=txt;L.appendChild(h)};
+    const item=(txt,on,fn,key)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.dataset.k=key;
+      const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);
+      if(on){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k)}
+      b.onclick=()=>{fn();LS.set('vin_sort',$('sort').value);LS.set('vin_genre',$('genre').value);updBar();build(key)};L.appendChild(b)};
+    sec(t('Sortieren'));
+    [...$('sort').options].forEach(o=>item(o.textContent,o.value===$('sort').value,()=>{$('sort').value=o.value;sel=0;render()},'s:'+o.value));
+    sec(t('Genre'));
+    [...$('genre').options].forEach(o=>item(o.textContent,o.value===$('genre').value,()=>{$('genre').value=o.value;sel=0;render()},'g:'+o.value));
+    const LL=landsList();
+    if(LL.length){sec(t('Land'));const tot=LL.reduce((a,x)=>a+x[1],0);
+      item(t('Alle Länder')+' ('+tot+')',land===ALL,()=>setLand(ALL),'l:'+ALL);
+      LL.forEach(([l,n])=>item(dispLand(l)+' ('+n+')',l===land,()=>setLand(l),'l:'+l))}
+    const it=itemsIn($('pickS'));let i=it.findIndex(b=>b.dataset.k===keep);if(i<0)i=Math.max(0,it.findIndex(b=>b.querySelector('.ok')));
+    if(keep)pn.scrollTop=st;navIdx.set('pickS',i);hl(it,i,!keep)};
+  open('pickS');build(null);
 }
-$('vC').onclick=()=>setView('c');$('vL').onclick=chooseLand;$('vW').onclick=()=>setView('w');
+$('vC').onclick=()=>{land=ALL;LS.set('vin_land',land);setView('c')};$('vW').onclick=()=>setView('w');$('sortB').onclick=openSortPick;
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
 
 /* ================= Sheets ================= */
@@ -782,7 +804,7 @@ function checkFormDup(){
 ['f_artist','f_title'].forEach(id=>$(id).addEventListener('input',()=>{dupOk=null;checkFormDup()}));
 function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
-  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:'',...(preset&&preset.rec||{})};
+  const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:'',...(preset&&preset.rec||{})};
   $('eT').textContent=id?t('Platte bearbeiten'):t('Neue Platte');
   for(const f of FIELDS)$('f_'+f).value=r[f]??($('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
   $('f_wish').checked=!!r.wish;fillOrigin(landOf(r));originTouched=!!r.origin||!!id;rating=r.rating||0;drawRate();
@@ -817,7 +839,7 @@ $('form').addEventListener('submit',async e=>{
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
     await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
-    if(!inView(r,view)){if(!r.wish&&view==='l'&&r.origin){land=r.origin;setView('l')}else setView(r.wish?'w':'c')}
+    if(!inView(r,view)){if(!r.wish&&view==='c'&&land!==ALL){land=landOf(r)||UNK;LS.set('vin_land',land)}setView(r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
 
@@ -956,7 +978,7 @@ async function pickRelease(x){
       artist:clean(r.artists_sort)||(r.artists||[]).map(a=>clean(a.name)).join(', '),title:r.title||'',year,
       format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
-      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
+      media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
       srcNote:'Daten von Discogs. Erscheinungsjahr = erste Veröffentlichung des Albums.'};
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
@@ -1144,7 +1166,7 @@ async function aiRecognize(files){
       const list=await searchDiscogs(res.artist+' '+res.title,false).catch(()=>[]);
       if(list.length){showResults(list,t('Claude hat „{0}“ von {1} erkannt. Tippe auf deine Pressung:',res.title,res.artist));return}
     }
-    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',origin:view==='l'&&land!==UNK&&land!==ALL?land:(String(res.origin||'').trim().slice(0,40)||(res.polish?'Polen':'')),srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
+    const rec={id:uid(),added:Date.now(),artist:res.artist,title:res.title,year:(String(res.year).match(/\d{4}/)||[''])[0],format:'LP',label:res.label,cat:res.cat,genre:res.genre,country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:(String(res.origin||'').trim().slice(0,40)||(res.polish?'Polen':'')),srcNote:'Von Claude aus dem Foto erkannt, ohne Quelle – bitte prüfen.'};
     await finishAdd(rec,null,cover);
   }catch(err){
     const st=err&&err.status;
@@ -1400,7 +1422,7 @@ function sheetChanged(id){
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
-    if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',l:'vL',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
+    if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
@@ -1510,9 +1532,9 @@ function skip(d){
   }
   if(sh){nav(d);return}
   const L=[ALL,...landsList().map(x=>x[0])];
-  if(view==='l'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length){land=L[j];LS.set('vin_land',land);setView('l')}else setView(d>0?'w':'c');return}
-  if(view==='c'){if(d>0&&L.length){land=L[0];setView('l')}else setView(d>0?'l':'w');return}
-  if(d<0&&L.length){land=L[L.length-1];setView('l')}else setView('c');
+  // ⏮ ⏭: Sammlung → einzelne Länder → Wunschliste (und zurück)
+  if(view==='c'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length)setLand(L[j]);else setView('w');return}
+  if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 function plus(){const sh=topSheet();
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
@@ -1658,7 +1680,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
     applyMode();render();
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
-    {const v=LS.get('vin_view');if(v==='l'||v==='w')setView(v)}
+    {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='w'?'w':'c')}
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
