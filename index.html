@@ -471,7 +471,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 102 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 103 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -897,7 +897,11 @@ async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spS
   try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
 function scrubSet(on){scrubOn=on;clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
   document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
-function scrubNav(d){if(!spSt||!spSt.item)return;scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*5000));spDraw();
+let scrubLast=0;
+// je schneller gedreht wird, desto größer der Sprung: langsam ~2 s, normal ~5 s, schnell bis 30 s pro Rad-Schritt
+function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.max(20,now-scrubLast);scrubLast=now;
+  const step=Math.max(2000,Math.min(30000,5000*150/dt));
+  scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*step));spDraw();
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos)},500);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
   spCmd('toggle')}
