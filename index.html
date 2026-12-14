@@ -188,6 +188,10 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
 /* ---------- Jetzt im Regal (Detail) ---------- */
+.nowp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.ncov{width:min(44%,190px);aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
+#nTr{font-size:19px;margin:14px 0 2px}#nAr{margin:0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
+.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:14px;overflow:hidden}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
+.ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:38%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
@@ -292,6 +296,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <button class="mi" id="delB">Mehrere löschen</button>
     <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
+    <button class="mi" id="nowB" hidden>Jetzt läuft</button>
   </div>
   <p class="note" style="margin-top:14px"><span id="sA">0</span> Interpreten in der Sammlung. Am Rad drehen zum Blättern, Mitte zum Auswählen, MENU für zurück.</p>
 </div></div>
@@ -394,6 +399,13 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <div class="prefc"><label class="chk"><input type="checkbox" data-pf="DE"> Deutschland</label><label class="chk"><input type="checkbox" data-pf="PL"> Polen</label><label class="chk"><input type="checkbox" data-pf="EU"> Europa</label><label class="chk"><input type="checkbox" data-pf="UK"> Großbritannien</label><label class="chk"><input type="checkbox" data-pf="US"> USA</label></div>
     <label class="chk"><input type="checkbox" id="newF" switch> Neue Pressungen zuerst</label>
   </div>
+  <div class="card2" style="margin-top:12px"><h4>Spotify (Abspielen)</h4>
+    <p class="note">Mit Spotify Premium startet iNyl deine Alben in der Spotify-App, und das Rad wird zur Fernbedienung. Dafür einmalig auf developer.spotify.com eine App anlegen und dort diese Redirect-URI eintragen:</p>
+    <div class="row"><input class="in" id="spUri" readonly><button class="btn" id="spUriC">Kopieren</button></div>
+    <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
+    <p class="note" id="spSt" style="margin-bottom:0"></p>
+    <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
+  </div>
   <div class="card2" style="margin-top:12px"><h4>Herkunftsländer</h4>
     <p class="note">Für „Nach Land“. Claude ergänzt das Herkunftsland von Interpret bzw. Band bei allen Platten, wo noch keins eingetragen ist (braucht den Claude-Schlüssel unten, kostet ein paar Cent). Neue Platten bekommen es automatisch. Selbst ändern: Platte → Bearbeiten → Herkunftsland.</p>
     <div class="acts" style="margin-top:0"><button class="btn pri" id="orB">Herkunftsländer ergänzen</button></div>
@@ -430,9 +442,16 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 92 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 93 · 14.12.2026</p>
 </div></div>
 
+<div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
+  <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button></div>
+  <div class="nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3><p id="nAr"></p><p id="nAl"></p>
+    <div class="nbar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div>
+    <p class="note" style="margin-top:12px">⏮ ⏭ Titel · Mitte Pause/Weiter · MENU zurück</p>
+    <div class="acts" style="justify-content:center;margin-top:4px"><button class="btn" id="nLike">♥ Zu Lieblingssongs</button></div></div>
+</div></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
@@ -677,7 +696,7 @@ const open=id=>{const el=$(id);if(!document.querySelector('.sheet.open'))zTop=20
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();if(s)close(s.id)}});
-[['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
+[['nX','nowS'],['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
 function toast(msg,undo){msg=t(msg);
@@ -711,7 +730,7 @@ function openView(id){setTimeout(saveSpot,0);
   const q=[r.artist,r.title].filter(Boolean).join(' ');const e=encodeURIComponent;
   $('dWk').href='https://de.wikipedia.org/w/index.php?search='+e([r.title,r.artist].filter(Boolean).join(' '));
   $('dOwn').hidden=!!r.wish;
-  $('dSpot').href='https://open.spotify.com/search/'+e(q);
+  $('dSpot').href='https://open.spotify.com/search/'+e(q);spViewBtn();
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dBuy').hidden=!r.wish;
@@ -730,6 +749,108 @@ $('dD').onclick=async()=>{
   recs=recs.filter(x=>x.id!==r.id);covURL.delete(r.id);render();
   toast(t('„{0}“ gelöscht',r.title),async()=>{if(blob)await covPut(r.id,blob);await save(r)});
 };
+
+/* ================= Spotify: iNyl als Fernbedienung (braucht Premium) =================
+   Anmeldung mit PKCE direkt im Browser, ohne Server. Abgespielt wird in der Spotify-App;
+   iNyl sucht das Album, startet es und steuert Titel/Pause. */
+const SP_SCOPES='user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read user-library-modify';
+const spRedirect=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const spCid=()=>LS.get('vin_sp_cid').trim();
+const spTokGet=()=>{try{return JSON.parse(LS.get('vin_sp_tok')||'null')}catch(e){return null}};
+const spOn=()=>!!(spCid()&&spTokGet());
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function spLogin(){const cid=$('spCid').value.trim();
+  if(!/^[0-9a-f]{32}$/i.test(cid)){toast('Bitte die Client ID von Spotify einfügen (32 Zeichen).');return}
+  LS.set('vin_sp_cid',cid);
+  const ver=b64u(crypto.getRandomValues(new Uint8Array(48))),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
+  LS.set('vin_sp_ver',ver);LS.set('vin_sp_state',st);saveSpot();
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SP_SCOPES,redirect_uri:spRedirect(),code_challenge_method:'S256',code_challenge:ch,state:st});
+}
+async function spTokReq(p){
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:spCid(),...p})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.error||('Spotify '+r.status));
+  const old=spTokGet()||{},tk={a:j.access_token,r:j.refresh_token||old.r,e:Date.now()+(j.expires_in||3600)*1000};
+  LS.set('vin_sp_tok',JSON.stringify(tk));return tk;
+}
+async function spCallback(){const u=new URL(location.href),code=u.searchParams.get('code'),st=u.searchParams.get('state'),err=u.searchParams.get('error');
+  if(!code&&!err)return;if(!st||st!==LS.get('vin_sp_state'))return;
+  history.replaceState(null,'',spRedirect());
+  if(err){toast('Spotify-Anmeldung abgebrochen.');return}
+  try{await spTokReq({grant_type:'authorization_code',code,redirect_uri:spRedirect(),code_verifier:LS.get('vin_sp_ver')});
+    LS.set('vin_sp_ver','');LS.set('vin_sp_state','');
+    try{const me=await spApi('GET','/me');LS.set('vin_sp_me',(me&&(me.display_name||me.id))||'')}catch(e){}
+    spUi();toast(t('Mit Spotify verbunden. Im Album auf „▶ Abspielen“ tippen.'))}
+  catch(e){toast(t('Spotify-Verbindung fehlgeschlagen: {0}',e.message))}
+}
+let spRef=null;
+async function spAccess(){let tk=spTokGet();if(!tk)throw new Error(t('Nicht mit Spotify verbunden.'));
+  if(Date.now()>tk.e-60000){if(!spRef)spRef=spTokReq({grant_type:'refresh_token',refresh_token:tk.r}).finally(()=>{spRef=null});tk=await spRef}
+  return tk.a}
+async function spApi(m,path,body,retry){const a=await spAccess();
+  const r=await fetch('https://api.spotify.com/v1'+path,{method:m,headers:{Authorization:'Bearer '+a,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===401&&!retry){const tk=spTokGet();if(tk){tk.e=0;LS.set('vin_sp_tok',JSON.stringify(tk))}return spApi(m,path,body,true)}
+  if(r.status===204||r.status===202)return null;
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const e=new Error((j&&j.error&&(j.error.message||j.error))||('Spotify '+r.status));e.status=r.status;e.reason=j&&j.error&&j.error.reason;throw e}
+  return j}
+function spErr(e){
+  if(e.status===403)toast(t('Spotify lehnt das ab ({0}). Ist Premium aktiv?',e.reason||e.message));
+  else if(e.status===404)toast('Kein aktives Spotify gefunden. Öffne kurz die Spotify-App und versuch es noch mal.');
+  else toast(t('Spotify: {0}',e.message))}
+function spUi(){
+  $('spUri').value=spRedirect();$('spCid').value=spCid();
+  const on=spOn();$('spOut').hidden=!on;$('nowB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
+  $('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
+  if($('view').classList.contains('open'))spViewBtn()}
+function spViewBtn(){const b=$('dSpot');b.innerHTML=spOn()?esc(t('▶ Abspielen'))+'<small>Spotify</small>':'Spotify<small>'+esc(t('anhören'))+'</small>'}
+$('spGo').onclick=spLogin;
+$('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
+$('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spUi();toast('Spotify getrennt.')};
+$('dSpot').addEventListener('click',e=>{if(!spOn())return;e.preventDefault();const r=recs.find(x=>x.id===current);if(r)spPlay(r)});
+$('nowB').onclick=()=>spNowOpen();
+// Album auf Spotify finden (Treffer wird beim Album gemerkt)
+async function spFindAlbum(r){if(r.spUri)return r.spUri;
+  const srch=async q=>{const d=await spApi('GET','/search?'+new URLSearchParams({q,type:'album',limit:'10'}));return ((d&&d.albums&&d.albums.items)||[]).filter(Boolean)};
+  let it=await srch([r.title&&'album:'+r.title,r.artist&&'artist:'+artKey(r.artist)].filter(Boolean).join(' '));
+  if(!it.length)it=await srch([r.artist,r.title].filter(Boolean).join(' '));
+  if(!it.length)return '';
+  const nt=norm(r.title),na=norm(r.artist),extra=/deluxe|remaster|live|edition|anniversary/i;
+  const sc=a=>{const n=norm(a.name);return (n===nt?4:(n.includes(nt)||nt.includes(n))?2:0)+((a.artists||[]).some(x=>norm(x.name)===na)?3:0)+(a.album_type==='album'?1:0)-(extra.test(a.name)&&!extra.test(r.title||'')?1:0)};
+  it.sort((a,b)=>sc(b)-sc(a));if(sc(it[0])<3)return '';
+  r.spUri=it[0].uri;try{await dbPut(r)}catch(e){}return r.spUri}
+async function spPlay(r){
+  try{toast('Suche das Album auf Spotify …');
+    const uri=await spFindAlbum(r);
+    if(!uri){toast('Album auf Spotify nicht gefunden – ich öffne die Suche.');setTimeout(()=>{location.href='spotify:search:'+encodeURIComponent([r.artist,r.title].filter(Boolean).join(' '))},700);return}
+    const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
+    const d=ds.find(x=>x.is_active)||ds.find(x=>/smartphone/i.test(x.type))||ds[0];
+    if(!d){toast('Spotify ist gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
+    await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(d.id),{context_uri:uri});
+    spNowOpen(true)}
+  catch(e){spErr(e)}}
+// Jetzt läuft
+let spSt=null,spPoll=0;
+const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+async function spRefresh(){try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
+function spDraw(){const s=spSt,it=s&&s.item;
+  $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
+  $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
+  $('nAl').textContent=it&&it.album?it.album.name:'';
+  const img=it&&it.album&&(it.album.images||[])[0],src=img?safeUrl(img.url):'';
+  if($('nCov').dataset.src!==src){$('nCov').dataset.src=src;$('nCov').innerHTML=src?`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">`:''}
+  const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
+  $('nPr').style.width=dur?(pos/dur*100)+'%':'0';$('nA').textContent=it?fmtT(pos):'';$('nB').textContent=dur?'-'+fmtT(dur-pos):'';
+  $('nSt').textContent=s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name?' '+s.device.name:''):''}
+function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
+setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%5===0)spRefresh()},1000);
+async function spCmd(c){if(!spOn())return;
+  try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
+      if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
+    else await spApi('POST','/me/player/'+(c>0?'next':'previous'));
+    setTimeout(spRefresh,600)}
+  catch(e){spErr(e)}}
+$('nLike').onclick=async()=>{const it=spSt&&spSt.item;if(!it){toast('Gerade läuft nichts auf Spotify.');return}
+  try{await spApi('PUT','/me/library?'+new URLSearchParams({uris:it.uri}));toast(t('♥ „{0}“ in deinen Lieblingssongs.',it.name))}catch(e){spErr(e)}};
 
 /* ================= Wikipedia ================= */
 async function wiki(lang,params){
@@ -1281,7 +1402,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_sp_cid','vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -1342,7 +1463,7 @@ $('bkI').addEventListener('change',async e=>{
     let n=0,skip=0;
     for(const raw of list){
       if(!raw||typeof raw!=='object'||!(raw.title||raw.artist))continue;
-      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin'])if(raw[k]!==undefined)r[k]=raw[k];
+      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin','spUri'])if(raw[k]!==undefined)r[k]=raw[k];
       if(typeof r.pl!=='boolean')delete r.pl;
       for(const k of FIELDS)r[k]=r[k]==null?'':String(r[k]);
       r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;r.added=+r.added||Date.now();
@@ -1544,6 +1665,7 @@ function sheetChanged(id){
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
   if(aoHide())return;
+  if(topSheet()?.id==='nowS')return;
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
@@ -1575,6 +1697,7 @@ function nav(d){
 }
 function choose(){
   if(aoHide())return;
+  if(topSheet()?.id==='nowS'){spCmd('toggle');return}
   const sh=topSheet();
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
@@ -1643,6 +1766,7 @@ function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin
 function menuBtn(){if(aoHide())return;if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
+  if(topSheet()?.id==='nowS'){spCmd(d);return}
   if(adj){nav(d);return}
   const sh=topSheet();
   if(sh&&sh.id==='view'){
@@ -1812,6 +1936,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='w'?'w':'c')}
     restoreSpot();
+    spUi();spCallback();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
