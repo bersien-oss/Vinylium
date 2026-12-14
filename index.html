@@ -300,6 +300,12 @@ html.sp-play .wheel::before{opacity:1}
 /* beim Spulen folgen Lichtreflex und Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen */
 html.sp-scrub .wheel::before{animation:none!important;opacity:1;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out,opacity .3s}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
+/* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
+.labc{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;display:none}
+.labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin 1.8s linear infinite;animation-delay:var(--gld,0s)}}
+html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
 .wb svg{width:calc(var(--w)*.085);height:calc(var(--w)*.085);fill:currentColor}
 .wb.t{top:6%;left:50%;translate:-50% 0}
@@ -487,7 +493,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 118 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 119 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -518,7 +524,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <button class="wb l" id="wPrev" tabindex="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14l-10-7z"/></svg></button>
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
     <button class="wb b" id="wPlus" tabindex="-1"><span class="pt">PLATTE +</span><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
-    <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><b>iNyl</b></span></button>
+    <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"></i><b>iNyl</b></span></button>
   </div>
 </div>
 </div>
@@ -906,6 +912,8 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const sp=scrubOn&&dur?Math.min(dur,Math.max(0,scrubPos)):pos;
   $('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
   $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
+  const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
+  if($('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
