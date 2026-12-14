@@ -111,6 +111,8 @@ main.m-full .hint{display:none}
 .sheet.open{display:block}
 .panel{height:100%;overflow:auto;overscroll-behavior:contain;padding:0 12px 24px}
 .ph{position:sticky;top:0;z-index:3;margin:0 -12px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px max(6px,calc(var(--scr-pad,10px) - 4px)) 4px var(--scr-pad,10px)}
+.ph>.btn{display:none}/* Zurück übernimmt MENU am Rad */
+.ph{min-height:40px}
 .ph h2{margin:0;font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
@@ -364,7 +366,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 30 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 31 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
