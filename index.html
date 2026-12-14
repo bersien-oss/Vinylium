@@ -283,13 +283,12 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
   <div class="ph"><h2 id="mT">iNyl</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
-    <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="srchB">Sammlung durchsuchen</button>
+    <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="addB">Platte +</button>
-    <button class="mi" id="manB">Von Hand eintragen</button>
-    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
+    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
     <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
@@ -427,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 77 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 78 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -814,7 +813,7 @@ function openEdit(id,preset){
   checkFormDup();open('edit');
   if(!id)setTimeout(()=>$('f_artist').focus(),50);
 }
-$('manB').onclick=()=>openEdit(null);
+
 async function toJpeg(file,max,square){
   const u=URL.createObjectURL(file);
   try{
@@ -1497,8 +1496,8 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopPropagation();openPicker(se);
 },true);
 // Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
-let srchFromFull=false;
-$('srchB').onclick=()=>{close('menuS');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
+let srchFromFull=false,srchFromMenu=false;
+$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
 // x im Suchfeld: alles löschen, Fokus bleibt im Feld
 ['q','oQ','aQ'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='clr';i.parentNode.insertBefore(w,i);w.appendChild(i);
   const x=document.createElement('button');x.type='button';x.className='clrB';x.textContent='×';x.hidden=!i.value;x.setAttribute('aria-label',t('Eingabe löschen'));w.appendChild(x);
@@ -1509,7 +1508,11 @@ $('srchB').onclick=()=>{close('menuS');if(isFull()){srchFromFull=true;vmode='lis
 function endSearch(){if(!srchFromFull)return false;srchFromFull=false;
   const cur=listItems()[sel],id=cur&&cur.dataset.id;$('q').value='';vmode='full';applyMode();render();
   if(id){const i=listItems().findIndex(e=>e.dataset.id===id);if(i>=0&&i!==sel){sel=i;render()}}return true}
-$('q').addEventListener('blur',()=>setTimeout(()=>{if(srchFromFull&&!$('q').value.trim()&&document.activeElement!==$('q')&&!topSheet())endSearch()},150));
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===$('q'))return;if(topSheet()){srchFromMenu=false;return}
+  const empty=!$('q').value.trim();
+  if(empty&&srchFromFull)endSearch();
+  if(empty&&srchFromMenu){open('menuS');const it=itemsIn($('menuS')),i=it.indexOf($('srchB'));if(i>=0){navIdx.set('menuS',i);hl(it,i)}}
+  srchFromMenu=false},150));
 $('vmode').addEventListener('change',()=>{srchFromFull=false});
 /* Android-Zurück-Taste bzw. -Geste wirkt wie MENU, solange etwas offen ist */
 let popSkip=false;
