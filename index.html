@@ -217,6 +217,10 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .inf .ist{white-space:pre-line;font-size:15px;line-height:1.45}.inf .acts{justify-content:center;margin-top:14px}
+.nbig{position:absolute;inset:0;z-index:8;background:#000;overflow:hidden;cursor:pointer;animation:nbigIn .35s ease-out}
+.nbig i{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(24px) brightness(.55);transform:scale(1.1)}
+.nbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@keyframes nbigIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}#nowS:has(.nflip.on.ly) #nLy{display:block;color:var(--acc);background:var(--bg)}
 .nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
@@ -493,7 +497,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 121 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 122 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -510,7 +514,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
     <p class="lysrc" id="lySrc"></p></div></div>
   </div></div>
-</div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
+</div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
@@ -915,7 +919,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
   if($('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
-function spNowOpen(fromPlay){if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
+function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 /* Spulen: auf der Vorderseite am Rad drehen oder auf den Balken tippen */
 let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0;
@@ -999,7 +1003,13 @@ $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)retu
 function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findIndex(b=>b.classList.contains('cur'));
   tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
   const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){const top=el.offsetTop-box.scrollTop;if(top<30||top>box.clientHeight-60)box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
-$('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;lyFlip(undefined,backOn()?undefined:'tk')});
+/* Cover antippen: Cover über den ganzen Bildschirm; nochmal tippen oder MENU schließt */
+function bigCov(on){const b=$('nBig');if(!on){b.hidden=true;return}
+  const it=spSt&&spSt.item,im=it&&it.album&&(it.album.images||[])[0],u=im?safeUrl(im.url):'';if(!u)return;
+  $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
+$('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
+$('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;
+  if(!backOn()&&e.target.closest('#nCov')){tick();bigCov(true);return}lyFlip(undefined,backOn()?undefined:'tk')});
 function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
   for(const m of ts)out.push({t:(+m[1]*60+ +m[2])*1000,x:tx})}return out.sort((a,b)=>a.t-b.t)}
 const lyOwnKey=it=>'vin_ly_'+String(it.id||it.uri||'').replace(/[^\w:-]/g,'');
@@ -1965,7 +1975,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}
