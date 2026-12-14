@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 84 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 85 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1410,6 +1410,8 @@ const clickOn=()=>LS.get('vin_click')!=='0';
 function wakeAudio(){
   if(!clickOn())return;
   try{
+    // iOS: nach Hintergrund/Neustart bleibt ein alter Kontext oft „interrupted“ hängen – dann neu anlegen
+    if(ac&&ac.state==='interrupted'){try{ac.close()}catch(e){}ac=null}
     if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();
     if(ac.state!=='running'){
       ac.resume().catch(()=>{});
@@ -1470,7 +1472,12 @@ function tick(){
   }catch(e){ac=null}
 }
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wakeAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&ac.state==='running')ac.suspend().catch(()=>{})});
+// Im Hintergrund schließen statt nur pausieren: beim Zurückkommen gibt es einen frischen Kontext, den iOS zuverlässig freigibt
+function dropAudio(){if(ac){try{ac.close()}catch(e){}ac=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)dropAudio()});
+addEventListener('pagehide',dropAudio);
+addEventListener('pageshow',e=>{if(e.persisted)dropAudio()});
+['pointerup','touchend','click'].forEach(ev=>addEventListener(ev,()=>{if(ac&&ac.state!=='running'&&clickOn()){dropAudio();wakeAudio()}},{passive:true}));
 let adj=null;
 function sheetChanged(id){
   setTimeout(saveSpot,0);
