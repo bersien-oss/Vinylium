@@ -409,7 +409,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 59 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 60 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1444,7 +1444,14 @@ document.addEventListener('click',e=>{
   if(e.target.closest('input,textarea,a,button')&&!e.target.closest('select'))return;
   e.preventDefault();e.stopPropagation();openPicker(se);
 },true);
-$('srchB').onclick=()=>{close('menuS');if(isFull()){vmode='list';LS.set('vin_vmode',vmode);applyMode();render()}$('q').focus()};
+// Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
+let srchFromFull=false;
+$('srchB').onclick=()=>{close('menuS');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
+function endSearch(){if(!srchFromFull)return false;srchFromFull=false;
+  const cur=listItems()[sel],id=cur&&cur.dataset.id;$('q').value='';vmode='full';applyMode();render();
+  if(id){const i=listItems().findIndex(e=>e.dataset.id===id);if(i>=0&&i!==sel){sel=i;render()}}return true}
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(srchFromFull&&!$('q').value.trim()&&document.activeElement!==$('q')&&!topSheet())endSearch()},150));
+$('vmode').addEventListener('change',()=>{srchFromFull=false});
 /* Android-Zurück-Taste bzw. -Geste wirkt wie MENU, solange etwas offen ist */
 let popSkip=false;
 const armBack=()=>{if(popSkip){setTimeout(armBack,30);return}if(!(history.state&&history.state.vin))history.pushState({vin:1},'')};
@@ -1455,7 +1462,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
+function menuBtn(){if(aoHide())return;if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(adj){nav(d);return}
