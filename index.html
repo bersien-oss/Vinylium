@@ -211,13 +211,14 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
 .tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
-.tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.ninfo{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;background:none;color:#14151b;font:italic 800 14px/20px Georgia,serif;padding:0;cursor:pointer;opacity:.75}
+.tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.ninfo{position:absolute;top:2px;right:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;background:none;color:var(--mut);font:italic 800 14px/20px Georgia,serif;padding:0;cursor:pointer}
+#nowS .nflip.on:not(.y) .ninfo{display:none}.nflip.y .nbar.bk{width:calc(100% - 34px)}
 .ninfo[aria-pressed=true]{color:var(--acc);opacity:1}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .inf .ist{white-space:pre-line;font-size:15px;line-height:1.45}.inf .acts{justify-content:center;margin-top:14px}
 .nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}
-.nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:100%;max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
+.nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:19px;margin:12px 0 0}#nAr{margin:6px 0 0;font-weight:600}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
 .nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -486,12 +487,12 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 116 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 117 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
-  <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button><button class="ninfo" id="nInf" type="button" aria-label="Albuminfos anzeigen">i</button></div>
-  <div class="nflip" id="nFlip"><div class="ncard">
+  <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button></div>
+  <div class="nflip" id="nFlip"><button class="ninfo" id="nInf" type="button" aria-label="Albuminfos anzeigen">i</button><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3>
     <div class="nbar" id="nBar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div><p id="nAr"></p><p id="nAl"></p></div>
   <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
@@ -919,9 +920,9 @@ function scrubSet(on){scrubOn=on;
   document.documentElement.classList.toggle('sp-scrub',on);clearTimeout(scrubT);clearTimeout(scrubEnd);if(on){scrubPos=spPos();scrubEnd=setTimeout(()=>scrubSet(false),2000)}
   document.querySelector('#nowS .nowp').classList.toggle('scrub',on);spDraw()}
 let scrubLast=0,glA=0;
-// je schneller gedreht wird, desto größer der Sprung: langsam ~2 s, normal ~5 s, schnell bis 30 s pro Rad-Schritt
+// je schneller gedreht wird, desto größer der Sprung: langsam ~1 s, normal ~2 s, schnell bis 10 s pro Rad-Schritt
 function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.max(20,now-scrubLast);scrubLast=now;
-  const step=Math.max(2000,Math.min(30000,5000*150/dt));
+  const step=Math.max(1000,Math.min(10000,2000*150/dt));
   scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d*step));
   glA+=d*Math.min(120,12+step/1000*3);document.documentElement.style.setProperty('--gl',glA+'deg');spDraw();
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
