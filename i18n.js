@@ -374,7 +374,15 @@ window.VIN_I18N={
 "Lade die Titelliste …": "Loading tracks …",
 "Keine Titelliste gefunden.": "No track list found.",
 "Titelliste nicht verfügbar: {0}": "Track list not available: {0}",
-"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Track · Turn to seek · Centre pause/play · Platte + track list · L lyrics"
+"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Track · Turn to seek · Centre pause/play · Platte + track list · L lyrics",
+"Albuminfos": "Album info",
+"Albuminfos anzeigen": "Show album info",
+"Erschienen": "Released",
+"Anzahl Titel": "Tracks",
+"{0} Titel · {1} Min.": "{0} tracks · {1} min",
+"Nicht in deiner Sammlung.": "Not in your collection.",
+"Im Regal öffnen": "Open on the shelf",
+"Jahr": "Year"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -750,7 +758,15 @@ window.VIN_I18N={
 "Lade die Titelliste …": "Wczytuję listę utworów …",
 "Keine Titelliste gefunden.": "Nie znaleziono listy utworów.",
 "Titelliste nicht verfügbar: {0}": "Lista utworów niedostępna: {0}",
-"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Utwór · Obrót przewija · Środek pauza/start · Platte + lista utworów · L tekst"
+"⏮︎ ⏭︎ Titel · Drehen Spulen · Mitte Pause/Weiter · Platte + Titelliste · L Liedtext": "⏮︎ ⏭︎ Utwór · Obrót przewija · Środek pauza/start · Platte + lista utworów · L tekst",
+"Albuminfos": "Informacje o albumie",
+"Albuminfos anzeigen": "Pokaż informacje o albumie",
+"Erschienen": "Wydano",
+"Anzahl Titel": "Utwory",
+"{0} Titel · {1} Min.": "{0} utworów · {1} min",
+"Nicht in deiner Sammlung.": "Nie ma w Twojej kolekcji.",
+"Im Regal öffnen": "Otwórz na półce",
+"Jahr": "Rok"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1075,7 +1091,15 @@ window.VIN_I18N={
 "USA": "EE. UU.",
 "Neue Pressungen zuerst": "Primero las ediciones nuevas",
 "Deutschland": "Alemania",
-"Polen": "Polonia"
+"Polen": "Polonia",
+"Albuminfos": "Info del álbum",
+"Albuminfos anzeigen": "Mostrar info del álbum",
+"Erschienen": "Publicado",
+"Anzahl Titel": "Pistas",
+"{0} Titel · {1} Min.": "{0} pistas · {1} min",
+"Nicht in deiner Sammlung.": "No está en tu colección.",
+"Im Regal öffnen": "Abrir en la estantería",
+"Jahr": "Año"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1400,7 +1424,15 @@ window.VIN_I18N={
 "USA": "USA",
 "Neue Pressungen zuerst": "Prima le stampe nuove",
 "Deutschland": "Germania",
-"Polen": "Polonia"
+"Polen": "Polonia",
+"Albuminfos": "Info album",
+"Albuminfos anzeigen": "Mostra info album",
+"Erschienen": "Uscito",
+"Anzahl Titel": "Brani",
+"{0} Titel · {1} Min.": "{0} brani · {1} min",
+"Nicht in deiner Sammlung.": "Non è nella tua collezione.",
+"Im Regal öffnen": "Apri sullo scaffale",
+"Jahr": "Anno"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1725,7 +1757,15 @@ window.VIN_I18N={
 "USA": "États-Unis",
 "Neue Pressungen zuerst": "Nouveaux pressages d’abord",
 "Deutschland": "Allemagne",
-"Polen": "Pologne"
+"Polen": "Pologne",
+"Albuminfos": "Infos album",
+"Albuminfos anzeigen": "Afficher les infos album",
+"Erschienen": "Sortie",
+"Anzahl Titel": "Titres",
+"{0} Titel · {1} Min.": "{0} titres · {1} min",
+"Nicht in deiner Sammlung.": "Pas dans ta collection.",
+"Im Regal öffnen": "Ouvrir sur l’étagère",
+"Jahr": "Année"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2050,7 +2090,15 @@ window.VIN_I18N={
 "USA": "EUA",
 "Neue Pressungen zuerst": "Prensagens novas primeiro",
 "Deutschland": "Alemanha",
-"Polen": "Polónia"
+"Polen": "Polónia",
+"Albuminfos": "Info do álbum",
+"Albuminfos anzeigen": "Mostrar info do álbum",
+"Erschienen": "Lançado",
+"Anzahl Titel": "Faixas",
+"{0} Titel · {1} Min.": "{0} faixas · {1} min",
+"Nicht in deiner Sammlung.": "Não está na tua coleção.",
+"Im Regal öffnen": "Abrir na prateleira",
+"Jahr": "Ano"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2375,6 +2423,14 @@ window.VIN_I18N={
 "USA": "США",
 "Neue Pressungen zuerst": "Спочатку нові видання",
 "Deutschland": "Німеччина",
-"Polen": "Польща"
+"Polen": "Польща",
+"Albuminfos": "Про альбом",
+"Albuminfos anzeigen": "Показати інформацію про альбом",
+"Erschienen": "Вийшов",
+"Anzahl Titel": "Треки",
+"{0} Titel · {1} Min.": "{0} треків · {1} хв",
+"Nicht in deiner Sammlung.": "Немає у твоїй колекції.",
+"Im Regal öffnen": "Відкрити на полиці",
+"Jahr": "Рік"
 }
 };
