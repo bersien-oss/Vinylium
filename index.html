@@ -513,7 +513,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 124 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 125 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1030,7 +1030,8 @@ function bigCov(on){const b=$('nBig');if(!on){b.hidden=true;return}
   $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
 $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
 $('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;
-  if(!backOn()&&e.target.closest('#nCov')){tick();bigCov(true);return}lyFlip(undefined,backOn()?undefined:'tk')});
+  // Vorderseite: nur das Cover reagiert (groß anzeigen); die dunkle Fläche drumherum bleibt ruhig
+  if(!backOn()){if(e.target.closest('#nCov')){tick();bigCov(true)}return}lyFlip(undefined,backOn()?undefined:'tk')});
 function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
   for(const m of ts)out.push({t:(+m[1]*60+ +m[2])*1000,x:tx})}return out.sort((a,b)=>a.t-b.t)}
 const lyOwnKey=it=>'vin_ly_'+String(it.id||it.uri||'').replace(/[^\w:-]/g,'');
