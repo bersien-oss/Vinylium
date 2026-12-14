@@ -1,6 +1,6 @@
 # Vinylium
 
-Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt auf dem iPhone, ohne Claude und ohne App Store.
+Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt auf iPhone und Android, ohne Claude und ohne App Store.
 
 ## Was die App kann
 
@@ -18,11 +18,15 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 
 Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Konto.
 
-## Auf dem iPhone installieren
+## Installieren
+
+**iPhone:**
 
 1. Die App-Adresse in **Safari** öffnen (siehe unten, GitHub Pages).
 2. Teilen-Symbol → **Zum Home-Bildschirm**.
 3. Vinylium vom Home-Bildschirm starten – sie läuft dann wie eine normale App, auch ohne Internet (nur die Suche braucht Netz).
+
+**Android:** Die App-Adresse in **Chrome** öffnen → Menü **⋮** → **„App installieren“** (oder „Zum Startbildschirm hinzufügen“). Vinylium zeigt dafür auch einen Button „Jetzt installieren“. Die Zurück-Taste bzw. -Geste wirkt wie MENU; auf der Startseite verlässt sie die App. Das Rad gibt beim Drehen ein kurzes Vibrations-Feedback (mit dem Klickgeräusch abschaltbar). Sicherungen landen im Ordner **Downloads** (am besten nach Google Drive kopieren).
 
 Wichtig: Die installierte App hat ihren eigenen Speicher, getrennt vom Safari-Tab. Platten also in der App vom Home-Bildschirm eintragen.
 

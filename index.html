@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vinylium</title>
-<meta name="description" content="Schallplattensammlung dokumentieren – Barcode scannen, Daten von Discogs, Entstehungsgeschichte aus Wikipedia. Läuft eigenständig auf dem iPhone, auch offline.">
+<meta name="description" content="Schallplattensammlung dokumentieren – Barcode scannen, Daten von Discogs, Entstehungsgeschichte aus Wikipedia. Läuft eigenständig auf iPhone und Android, auch offline.">
 <meta name="theme-color" content="#e4e5e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2b30" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Vinylium">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{var v=localStorage.getItem('vin_shell');if(v)document.documentElement.dataset.shell=v}catch(e){}
-(function(){function f(){document.documentElement.style.setProperty('--fullh',Math.max(screen.height||0,innerHeight)+'px')}f();addEventListener('resize',f)})();</script>
+(function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);document.documentElement.dataset.os=ios?'ios':(/Android/.test(navigator.userAgent)?'android':'other');if(!ios)return;function f(){document.documentElement.style.setProperty('--fullh',Math.max(screen.height||0,innerHeight)+'px')}f();addEventListener('resize',f)})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
@@ -25,7 +25,9 @@
 --shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#9a9ea5 78%,#bcbfc4 100%);--shellc:#bcbfc4;--edge:#7d8189;--lbl:#eceef4}
 @media(prefers-color-scheme:dark){:root{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 48%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#2a2b30 0%,#3a3b41 22%,#1d1e22 45%,#2c2d32 62%,#141417 100%);--shellc:#141417;--edge:#000}}
 *{box-sizing:border-box;min-width:0}
-html{height:100%;min-height:var(--fullh,100%);overflow:hidden}
+html{height:100%;min-height:var(--fullh,100%);overflow:hidden;overscroll-behavior:none}
+body{overscroll-behavior:none}
+.ios-only,.android-only{display:none}html[data-os=ios] .ios-only{display:inline}html[data-os=android] .android-only{display:inline}
 body{height:100%}
 html{background:var(--shell);background-color:var(--shellc);background-size:500px 200px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat;background-blend-mode:overlay,soft-light,normal}
 
@@ -216,7 +218,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 <div class="screen" id="screen">
 <div class="bar"><span><span id="barT">Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
-<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>. Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen.</div><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
+<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only">Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only">Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
 
 <!-- Menü -->
 <div class="sheet" id="menuS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="panel">
@@ -333,15 +335,15 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Sicherung</h4>
-    <p class="note">Deine Platten liegen nur auf diesem Gerät. „Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>. Vinylium erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
+    <p class="note">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only">„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only">„Sicherung speichern“ legt die Datei <b>Vinylium-Sicherung.json</b> in den Ordner <b>Downloads</b>. Am besten von dort nach Google Drive kopieren; zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> Vinylium erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
     <div class="acts" style="margin-top:0"><button class="btn pri" id="bkE">Sicherung speichern</button><label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung laden<input type="file" id="bkI" accept=".json,application/json" hidden></label><button class="btn" id="csvE">CSV-Tabelle</button></div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="bkKeys"> Discogs-Token und Claude-Schlüssel mitsichern</label>
-    <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur anhaken, wenn die Datei privat bleibt (z. B. dein iCloud Drive).</p>
+    <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur anhaken, wenn die Datei privat bleibt (z. B. dein iCloud Drive oder Google Drive).</p>
     <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
-    <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses iPhone)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
+    <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
     <div id="cuBox" hidden>
       <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
@@ -356,7 +358,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note">Vinylium-Version 28 · 14.12.2026</p>
+  <p class="note">Vinylium-Version 29 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -470,8 +472,8 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 
 /* ================= Sheets ================= */
 let zTop=20;
-const open=id=>{const el=$(id);el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id)};
-const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();sheetChanged()};
+const open=id=>{const el=$(id);el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
+const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();if(s)close(s.id)}});
 [['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
@@ -899,6 +901,9 @@ function download(name,data,type){
 const b2d=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
 /* Sicherung: Datei wird vorbereitet, damit das Teilen-Menü sofort aufgeht (iOS verlangt das direkt nach dem Tippen) */
 let bkFile=null,bkBusy=null;
+/* Android/Chrome: eigener Installieren-Button */
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
 const SET_KEYS=['vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
@@ -945,6 +950,7 @@ function bkCheck(){
 }
 $('bkKeys').checked=LS.get('vin_bkkeys')==='1';$('bkKeys').onchange=()=>{LS.set('vin_bkkeys',$('bkKeys').checked?'1':'0');prepareBackup().catch(()=>{})};
 $('bkE').onclick=()=>{bkStatus('Wird vorbereitet …');runBackup().catch(e=>bkStatus('Sicherung fehlgeschlagen: '+e.message))};
+$('instB').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('instB').hidden=true};
 $('bkM').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkHintB').onclick=()=>runBackup().catch(e=>toast('Sicherung fehlgeschlagen: '+e.message));
 $('bkI').addEventListener('change',async e=>{
@@ -1036,6 +1042,7 @@ function wakeAudio(){
   }catch(e){ac=null}
 }
 function tick(){
+  if(clickOn()&&navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(4)}catch(e){}}
   if(!clickOn()||!ac)return;
   try{
     if(ac.state!=='running'){ac.resume().catch(()=>{});return}
@@ -1123,6 +1130,16 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopPropagation();openPicker(se);
 },true);
 $('srchB').onclick=()=>{close('menuS');if(isFull()){vmode='list';LS.set('vin_vmode',vmode);applyMode();render()}$('q').focus()};
+/* Android-Zurück-Taste bzw. -Geste wirkt wie MENU, solange etwas offen ist */
+let popSkip=false;
+const armBack=()=>{if(!(history.state&&history.state.vin))history.pushState({vin:1},'')};
+addEventListener('popstate',()=>{
+  if(popSkip){popSkip=false;return}
+  if(adj){setAdj(null);armBack();return}
+  const sh=topSheet();if(!sh)return;
+  close(sh.id);if(topSheet())armBack();
+});
+function disarmBack(){if(!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
 function menuBtn(){if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else open('menuS')}
 function skip(d){
   if(adj){nav(d);return}
@@ -1201,6 +1218,7 @@ $('shell').onchange=()=>setShell($('shell').value);
 /* Bildschirmecken: Rundung des Displays je iPhone (pt, nach öffentlichen Maßen, teils geschätzt), abzüglich Abstand zum Rand */
 const CORNER={p18:62,p17:62,air:62,i17:62,e17:47,p16:62,i16:55,e16:47};
 function autoCorner(){
+  if(/Android/.test(navigator.userAgent))return 44;
   if(!/iPhone/.test(navigator.userAgent))return null;
   const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),k=a+'x'+b;
   return {'402x874':62,'440x956':62,'420x912':62,'393x852':55,'430x932':55,'390x844':47,'428x926':53,'375x812':39,'414x896':41}[k]||null;
@@ -1266,7 +1284,7 @@ $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_cli
     $('empty').hidden=false;$('empty').innerHTML='<b>Speicher nicht verfügbar</b>Im privaten Surfmodus kann Vinylium nichts speichern. Bitte normal öffnen.';
   }
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))$('instHint').hidden=false;
+  if(!standalone&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent))$('instHint').hidden=false;
   if('serviceWorker' in navigator&&location.protocol==='https:'){
     const hadCtrl=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!reloaded){reloaded=true;location.reload()}});
