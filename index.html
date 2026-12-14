@@ -295,7 +295,7 @@ html.kb .wheelwrap{display:none}
 /* Plattenspieler-Teile: nur im Querformat */
 .tt{display:none}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .ipod>.wheelwrap{--tw:min(calc(100dvh - 60px - var(--st) - var(--sb)),40vw);position:relative;place-items:start;padding:14px calc(var(--tw)*.34) 14px 14px;border-radius:18px;
+  .ipod>.wheelwrap{--tw:min(calc(100dvh - 60px - var(--st) - var(--sb)),40vw);position:relative;place-items:start;padding:14px calc(var(--tw)*.24) 14px 14px;border-radius:18px;
     background:linear-gradient(145deg,#2c2c33,#16161a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
   .ipod>.wheelwrap .wheel{--w:var(--tw)}
   .tt{display:block;position:absolute;inset:0;pointer-events:none}
@@ -305,13 +305,7 @@ html.kb .wheelwrap{display:none}
   html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
   .tt::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
   html.sp-play .tt::before{opacity:1}
-  .rpm{position:absolute;left:34px;bottom:8px;display:flex;gap:6px;pointer-events:auto}
-  .rpm button{width:30px;height:22px;border-radius:5px;border:1px solid #4a4a52;background:#202026;color:#aaa;font:700 11px/1 system-ui;padding:0;cursor:pointer}
-  .rpm button[aria-pressed=true]{color:#fff;background:#3a3a44;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
-  .pitch{position:absolute;right:14px;bottom:14px;height:calc(var(--tw)*.46);width:calc(var(--tw)*.16);display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:2px;pointer-events:auto;color:#8a8a94;font:600 10px/1 system-ui}
-  .pitch input{writing-mode:vertical-lr;width:26px;height:100%;margin:0;accent-color:var(--acc);cursor:pointer}
-  .pitch b{color:#cfd0d6;font-size:10px;margin-top:3px;white-space:nowrap}
-  html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.34)}
+  html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.24)}
 }
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
 .wheel{--w:min(76vw,300px,39dvh);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
@@ -519,7 +513,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 123 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 124 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -555,8 +549,6 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="tt">
     <svg class="arm" viewBox="0 0 60 780" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#26262c" stroke="#5a5a64" stroke-width="3"/><rect x="20" y="0" width="20" height="16" rx="4" fill="#3a3a42"/><line x1="30" y1="30" x2="30" y2="680" stroke="#d8d9de" stroke-width="7" stroke-linecap="round"/><path d="M30 680 L22 700" stroke="#d8d9de" stroke-width="7" stroke-linecap="round"/><rect x="8" y="696" width="30" height="70" rx="5" fill="#2b2b31" stroke="#9a9aa4" stroke-width="2"/><rect x="18" y="760" width="8" height="12" fill="#c9c9cf"/><circle cx="30" cy="30" r="9" fill="#9a9aa4"/></svg>
     <i class="lamp" aria-hidden="true"></i>
-    <div class="rpm" role="group" aria-label="Geschwindigkeit"><button type="button" id="r33">33</button><button type="button" id="r45">45</button></div>
-    <label class="pitch"><span>−8</span><input type="range" id="pitch" min="-8" max="8" step="0.5" value="0" aria-label="Pitch"><span>+8</span><b id="pitchV">0.0 %</b></label>
   </div>
 </div>
 </div>
@@ -1641,7 +1633,7 @@ let bkFile=null,bkBusy=null;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('instB');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{$('instHint').hidden=true});
 /* Einstellungen, die mit in die Sicherung gehen; Schlüssel nur auf Wunsch */
-const SET_KEYS=['vin_sp_cid','vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr','vin_rpm','vin_pitch'],SECRET_KEYS=['vin_dgs','vin_key'];
+const SET_KEYS=['vin_sp_cid','vin_pref','vin_newf','vin_lang','vin_shell','vin_custom','vin_customs','vin_vmode','vin_click','vin_hap','vin_lefty','vin_sort','vin_genre','vin_view','vin_land','vin_corner','vin_cornerr'],SECRET_KEYS=['vin_dgs','vin_key'];
 LS.onset=k=>{if(SET_KEYS.includes(k)||SECRET_KEYS.includes(k)||k==='vin_bkkeys'){bkFile=null}};
 const BK_NAME='iNyl-Sicherung.json';
 function prepareBackup(){
@@ -2037,14 +2029,7 @@ function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und 
 if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySelector('.batt i');if(!i)return;
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
-/* Plattenspieler: 33/45 und Pitch ändern nur, wie schnell sich die Platte dreht (Spotify erlaubt kein anderes Tempo) */
-let rpm=+LS.get('vin_rpm')||33,pitch=+LS.get('vin_pitch')||0;
-function spinSec(){return 1.8*(100/3)/rpm/(1+pitch/100)}
-function ttDraw(){document.documentElement.style.setProperty('--spd',spinSec().toFixed(3)+'s');$('r33').setAttribute('aria-pressed',rpm===33);$('r45').setAttribute('aria-pressed',rpm===45);
-  $('pitch').value=pitch;$('pitchV').textContent=(pitch>0?'+':'')+pitch.toFixed(1)+' %'}
-$('r33').onclick=()=>{rpm=33;LS.set('vin_rpm',rpm);tick();ttDraw()};$('r45').onclick=()=>{rpm=45;LS.set('vin_rpm',rpm);tick();ttDraw()};
-$('pitch').oninput=()=>{pitch=+$('pitch').value;LS.set('vin_pitch',pitch);ttDraw()};$('pitch').ondblclick=()=>{pitch=0;LS.set('vin_pitch',0);ttDraw()};
-ttDraw();
+function spinSec(){return 1.8}
 $('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
