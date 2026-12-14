@@ -14,7 +14,7 @@ Eine eigenständige App für die eigene Schallplattensammlung – läuft direkt 
 - Rote, pulsierende Warnung, wenn eine Platte schon vorhanden ist.
 - Suche, Filter nach Genre, Sortierung, Bewertung.
 - Sicherung als Datei speichern und wieder laden (inkl. Einstellungen und eigener Farben), CSV-Export.
-- **Gehäusefarben** (Einstellungen → Aussehen): alle Farben der iPhones 16, 16 Plus, 16 Pro/Pro Max, 16e, 17, 17 Pro/Pro Max, 17e, Air und 18 Pro/Pro Max; dazu unter **Special** Gold, Kupfer und **Eigene Farbe** mit Farbton, Sättigung, Helligkeit, optionalem Farbverlauf, Lichtreflexen und gebürsteter Metall-Struktur. Eigene Farben lassen sich unter einem Namen speichern. Die iPhone-Farbtöne sind nach Fotos nachempfunden, Apple veröffentlicht keine exakten Werte.
+- **Gehäusefarben** (Einstellungen → Aussehen): alle Farben der iPhones 16, 16 Plus, 16 Pro/Pro Max, 16e, 17, 17 Pro/Pro Max, 17e, Air und 18 Pro/Pro Max; dazu unter **Special** Gold, Kupfer und **Eigene Farbe** mit Farbton, Sättigung, Helligkeit, optionalem Farbverlauf, Lichtreflexen und gebürsteter Metall-Struktur. Eigene Farben lassen sich unter einem Namen speichern. Die **Bildschirmecken** passen sich automatisch der Rundung des jeweiligen iPhones an oder lassen sich pro Modell bzw. frei einstellen. Die iPhone-Farbtöne sind nach Fotos nachempfunden, Apple veröffentlicht keine exakten Werte.
 
 Alle Daten bleiben auf dem Gerät (IndexedDB). Es gibt keinen Server und kein Konto.
 
