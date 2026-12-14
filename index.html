@@ -430,7 +430,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 90 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 91 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -1035,17 +1035,20 @@ async function pickRelease(x){
     await finishAdd(rec,img);
   }catch(e){msg(e.message)}
 }
+let addSaving=false,plusQueued=false;
 async function finishAdd(rec,imgUrl,blob){
   const d=findDup(rec.artist,rec.title,null,rec.discogsId);
   const go=async()=>{
-    showAdded(rec);msg(t('Wird gespeichert …'),true);
+    showAdded(rec);msg(t('Wird gespeichert …'),true);addSaving=true;
     if(blob){await covPut(rec.id,blob);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(blob))}
     else if(imgUrl){
       try{const b=await (await fetch(imgUrl,{referrerPolicy:'no-referrer'})).blob();if(!/^image\//.test(b.type))throw 0;await covPut(rec.id,b);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(b))}
       catch(e){rec.coverUrl=imgUrl}
     }
-    await save(rec);close('addS');toMain();
+    try{await save(rec)}finally{addSaving=false}close('addS');toMain();
     if(!inView(rec,view))setView(rec.wish?'w':'c');
+    // während des Speicherns „Platte +“ gedrückt: gleich die nächste Platte hinzufügen
+    if(plusQueued){plusQueued=false;openAdd();return}
     openView(rec.id);
   };
   if(!d)return go();
@@ -1654,7 +1657,9 @@ function skip(d){
   if(view==='c'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length)setLand(L[j]);else setView('w');return}
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
-function plus(){const sh=topSheet();
+function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
+  if(addSaving){plusQueued=true;tick();return}
+  const sh=topSheet();
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
   if(sh&&sh.id==='addS'){sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete('addS');
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});tick();return}document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
