@@ -426,7 +426,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 79 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 80 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -617,7 +617,7 @@ const setView=v=>{if(v==='l')v='c';
 function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
 /* Sortieren: eine Liste mit den Abschnitten SORTIEREN, GENRE und LAND */
 function openSortPick(){
-  $('pT').textContent=t('Sortieren');const L=$('pL');
+  $('pickS').dataset.kind='sort';$('pT').textContent=t('Sortieren');const L=$('pL');
   const build=keep=>{const pn=$('pickS').querySelector('.panel'),st=pn.scrollTop;L.innerHTML='';
     const sec=(txt,cur)=>{const h=document.createElement('p');h.className='pgh sec';h.textContent=txt;if(cur){const c=document.createElement('span');c.className='cur';c.textContent=cur;h.appendChild(c)}L.appendChild(h)};
     const item=(txt,on,fn,key)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(on?' on':'');b.dataset.k=key;
@@ -1352,14 +1352,24 @@ function reveal(el,first){
 function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.max(0,Math.min(sel,l.length-1));hl(l,sel,scroll);saveSpot()}
 /* Zuletzt gewähltes Album und offene Detailansicht merken – beim Neustart dorthin zurück */
 let spotReady=false;
+const SPOT_SHEETS=['view','menuS','setS','pickS'];
 function saveSpot(){if(!spotReady)return;const el=listItems()[sel];
-  LS.set('vin_spot',JSON.stringify({sel:el?el.dataset.id:'',open:$('view').classList.contains('open')&&current?current:''}))}
+  // offene Ebenen in ihrer Reihenfolge (Album, Menü, Einstellungen, Sortieren); Formulare werden nicht wiederhergestellt
+  const sh=[...document.querySelectorAll('.sheet.open')].filter(x=>SPOT_SHEETS.includes(x.id)&&(x.id!=='pickS'||x.dataset.kind==='sort')).sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
+  const top=sh[sh.length-1];
+  LS.set('vin_spot',JSON.stringify({sel:el?el.dataset.id:'',open:$('view').classList.contains('open')&&current?current:'',
+    sheets:sh.map(x=>x.id==='pickS'?'sort':x.id),idx:top?navIdx.get(top.id)??-1:-1,scr:top?top.querySelector('.panel').scrollTop:0}))}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSpot()});
 addEventListener('pagehide',saveSpot);
 function restoreSpot(){let sp=null;try{sp=JSON.parse(LS.get('vin_spot')||'null')}catch(e){}
   spotReady=true;if(!sp)return;
   const i=listItems().findIndex(e=>e.dataset.id===sp.sel);if(i>=0){sel=i;render();hlMain(true)}
-  if(sp.open&&recs.some(r=>r.id===sp.open))openView(sp.open)}
+  for(const id of (sp.sheets||[sp.open?'view':''])){
+    if(id==='view'){if(sp.open&&recs.some(r=>r.id===sp.open))openView(sp.open)}
+    else if(id==='menuS')open('menuS');else if(id==='setS')openSettings();else if(id==='sort')openSortPick()}
+  const top=topSheet();if(top&&(sp.sheets||[]).length){const it=itemsIn(top);
+    if(sp.idx>=0&&it[sp.idx]){navIdx.set(top.id,sp.idx);hl(it,sp.idx)}top.querySelector('.panel').scrollTop=sp.scr||0}
+  saveSpot()}
 /* Klickgeräusch: iOS legt Audio nach einiger Zeit schlafen – bei jeder Berührung wieder wecken */
 const clickOn=()=>LS.get('vin_click')!=='0';
 function wakeAudio(){
@@ -1428,6 +1438,7 @@ function tick(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&ac.state==='running')ac.suspend().catch(()=>{})});
 let adj=null;
 function sheetChanged(id){
+  setTimeout(saveSpot,0);
   if(adj)setAdj(null);
   const top=topSheet();
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
@@ -1482,6 +1493,7 @@ function choose(){
 }
 /* Eigene Auswahlliste statt iOS-Rädchen: so bleibt das Plattenrad bedienbar */
 function openPicker(se,title,onPick){
+  $('pickS').dataset.kind='';
   const lab=se.closest('label');
   $('pT').textContent=title?title:lab?([...lab.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim()||t('Auswahl')):t('Auswahl');
   const L=$('pL');L.innerHTML='';let cur=null;
