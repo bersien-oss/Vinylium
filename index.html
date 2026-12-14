@@ -135,6 +135,8 @@ button.mi[aria-pressed=true]::after{content:"✓";color:var(--acc);font-size:18p
 select{pointer-events:none}
 .pgh{margin:12px 12px 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .pgh.sec{margin:14px -12px 0;padding:7px 24px;background:var(--line);color:var(--ink);font-size:12px;letter-spacing:.1em}.pgh.sec:first-child{margin-top:0}
+.pgh.sec{display:flex;align-items:baseline;gap:10px}.pgh.sec .cur{margin-left:auto;color:var(--acc);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pL .mi.on{background:color-mix(in srgb,var(--acc) 20%,transparent);box-shadow:inset 5px 0 0 var(--acc);color:var(--ink)}#pL .mi.on .ok{font-size:20px}#pL .mi.on.wsel{background:var(--hl);color:#fff}
 .mi .mv{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pL .mi{justify-content:flex-start}.mi .ok{margin-left:auto;color:var(--acc);font-weight:800}.mi.wsel .ok{color:#fff}
 .rng{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:400;color:var(--ink)}
@@ -425,7 +427,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 76 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 77 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -618,19 +620,19 @@ function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
 function openSortPick(){
   $('pT').textContent=t('Sortieren');const L=$('pL');
   const build=keep=>{const pn=$('pickS').querySelector('.panel'),st=pn.scrollTop;L.innerHTML='';
-    const sec=txt=>{const h=document.createElement('p');h.className='pgh sec';h.textContent=txt;L.appendChild(h)};
-    const item=(txt,on,fn,key)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.dataset.k=key;
+    const sec=(txt,cur)=>{const h=document.createElement('p');h.className='pgh sec';h.textContent=txt;if(cur){const c=document.createElement('span');c.className='cur';c.textContent=cur;h.appendChild(c)}L.appendChild(h)};
+    const item=(txt,on,fn,key)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(on?' on':'');b.dataset.k=key;
       const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);
       if(on){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k)}
       b.onclick=()=>{fn();LS.set('vin_sort',$('sort').value);LS.set('vin_genre',$('genre').value);updBar();build(key)};L.appendChild(b)};
-    sec(t('Sortieren'));
-    [...$('sort').options].forEach(o=>item(o.textContent,o.value===$('sort').value,()=>{$('sort').value=o.value;sel=0;render()},'s:'+o.value));
-    sec(t('Genre'));
-    [...$('genre').options].forEach(o=>item(o.textContent,o.value===$('genre').value,()=>{$('genre').value=o.value;sel=0;render()},'g:'+o.value));
     const LL=landsList();
-    if(LL.length){sec(t('Land'));const tot=LL.reduce((a,x)=>a+x[1],0);
+    if(LL.length){const tot=LL.reduce((a,x)=>a+x[1],0);sec(t('Land'),land===ALL?t('Alle Länder'):dispLand(land));
       item(t('Alle Länder')+' ('+tot+')',land===ALL,()=>setLand(ALL),'l:'+ALL);
       LL.forEach(([l,n])=>item(dispLand(l)+' ('+n+')',l===land,()=>setLand(l),'l:'+l))}
+    sec(t('Genre'),$('genre').selectedOptions[0]?.textContent);
+    [...$('genre').options].forEach(o=>item(o.textContent,o.value===$('genre').value,()=>{$('genre').value=o.value;sel=0;render()},'g:'+o.value));
+    sec(t('Sortieren'),$('sort').selectedOptions[0]?.textContent);
+    [...$('sort').options].forEach(o=>item(o.textContent,o.value===$('sort').value,()=>{$('sort').value=o.value;sel=0;render()},'s:'+o.value));
     const it=itemsIn($('pickS'));let i=it.findIndex(b=>b.dataset.k===keep);if(i<0)i=Math.max(0,it.findIndex(b=>b.querySelector('.ok')));
     if(keep)pn.scrollTop=st;navIdx.set('pickS',i);hl(it,i,!keep)};
   open('pickS');build(null);
