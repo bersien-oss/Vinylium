@@ -81,8 +81,8 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .cov{aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .cov img{width:100%;height:100%;object-fit:cover;display:block}
 .disc{position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,#24242b 0 1.5px,var(--disc) 1.5px 3px)}
-.disc i{position:absolute;inset:34%;border-radius:50%;background:var(--lc)}
-.disc i::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--card)}
+.disc i{position:absolute;inset:34%;border-radius:50%;background:var(--lc);container-type:inline-size}
+.disc i::after{content:"iNyl";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:24cqw;letter-spacing:.02em}
 .stars{color:var(--acc);letter-spacing:1px}
 .empty{text-align:center;padding:28px 16px;color:var(--mut);font-size:15px}
 .empty .big{width:min(130px,40%);aspect-ratio:1;margin:0 auto 14px;position:relative}
@@ -249,9 +249,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wb.pz{color:var(--acc);transform:scale(.88)}
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
 .hub:active{filter:brightness(.9)}
-.lab{position:absolute;inset:0;border-radius:50%;display:block;rotate:var(--rot,0deg);background:radial-gradient(circle,#e6e6ec 0 6.5%,#8c8c95 7% 8.2%,transparent 8.6%)}
-.lab b{position:absolute;left:0;right:0;top:19%;text-align:center;font-size:calc(var(--w)*.066);font-weight:800;letter-spacing:.04em}
-.lab small{position:absolute;left:0;right:0;bottom:19%;text-align:center;font-size:calc(var(--w)*.03);letter-spacing:.12em;opacity:.85}
+.lab{position:absolute;inset:0;border-radius:50%;display:block;rotate:var(--rot,0deg)}
+.lab b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(var(--w)*.085);font-weight:800;letter-spacing:.02em;line-height:1}
 @media(prefers-reduced-motion:no-preference){.dup{animation:pulse 1.2s ease-in-out infinite}.dup b{animation:blink 1.2s ease-in-out infinite}.spin::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:r 1s linear infinite}.wheel.play .lab{animation:r 1.8s linear infinite}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,110,.6)}50%{box-shadow:0 0 0 8px rgba(255,90,110,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
@@ -415,7 +414,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 68 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 69 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
@@ -431,7 +430,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
     <button class="wb l" id="wPrev" tabindex="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14l-10-7z"/></svg></button>
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
     <button class="wb b" id="wPlus" tabindex="-1">PLATTE +</button>
-    <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><b>iNyl</b><small>33⅓</small></span></button>
+    <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><b>iNyl</b></span></button>
   </div>
 </div>
 </div>
