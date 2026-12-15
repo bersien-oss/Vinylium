@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 206 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 207 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1408,8 +1408,18 @@ function flapTo(el,ch){const b=el.firstChild;if(el._sp){el._want=ch;return}if(el
 function flapRow(row,str){const want=[...str].map(c=>c===':'?':':'f').join('');
   if(row.dataset.k!==want){row.dataset.k=want;row.innerHTML=[...str].map(c=>c===':'?'<span class="fsep">:</span>':'<span class="fp"><b> </b></span>').join('')}
   const ch=[...str].filter(c=>c!==':');[...row.querySelectorAll('.fp')].forEach((el,i)=>flapTo(el,ch[i]||' '))}
+// Rattern der Fallblätter: viele kurze Plastik-Klacker, die zum Schluss nach und nach verstummen
+function flapSnd(ms){if(!clickOn()||!ac)return;try{if(ac.state!=='running')ac.resume().catch(()=>{});
+  const sr=ac.sampleRate,T=ms/1000+.35,len=Math.round(sr*T),bf=ac.createBuffer(1,len,sr),d=bf.getChannelData(0),e0=ms/1000-.7,e1=ms/1000+.05;
+  let t=.02;while(t<T){const rate=t<e0?150:Math.max(0,150*(1-(t-e0)/(e1-e0)));if(rate<=2)break;
+    const st=Math.round(t*sr),a=.12+Math.random()*.3,tau=sr*(.0012+Math.random()*.0018),n=Math.round(tau*6),f=2*Math.PI*(900+Math.random()*900)/sr;
+    for(let k=0;k<n&&st+k<len;k++)d[st+k]+=a*Math.exp(-k/tau)*((Math.random()*2-1)*.7+Math.sin(f*k)*.5);
+    t+=(-Math.log(1-Math.random()))/rate}
+  for(let k=0;k<len;k++)d[k]=Math.max(-.9,Math.min(.9,d[k]));
+  const src=ac.createBufferSource();src.buffer=bf;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;const g=ac.createGain();g.gain.value=.55;
+  src.connect(hp).connect(g).connect(ac.destination);src.start()}catch(e){}}
 // Start wie am Flughafen: alle Klappen rattern ca. 3 s durcheinander und fallen dann nacheinander auf ihren Wert
-function flapSpin(ms){slpSpin=Date.now()+ms;const D='0123456789';
+function flapSpin(ms){slpSpin=Date.now()+ms;flapSnd(ms);const D='0123456789';
   document.querySelectorAll('[data-f] .fp').forEach((el,i,all)=>{clearTimeout(el._t);clearInterval(el._sv);el._sp=true;const b=el.firstChild,dig=el.closest('[data-f="big"]');
     const stop=ms-700+Math.round(i/Math.max(1,all.length-1)*500+Math.random()*200);const t0=Date.now();
     el._sv=setInterval(()=>{if(Date.now()-t0>=stop){clearInterval(el._sv);el._sp=false;el.dataset.c=dig?b.textContent:'#';const w=el._want;el._want=null;if(w!=null)flapTo(el,w);return}
