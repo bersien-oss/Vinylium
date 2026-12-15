@@ -448,6 +448,16 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec .cov{width:min(80cqw,80cqh);border-radius:2px;transform:rotate(-3.5deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{transform:rotate(2.5deg)}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{transform:rotate(-1.5deg)}
+  /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
+  html.bigon .screen{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+  html.bigon .screen::after,html.bigon .screen>.bar{display:none!important}
+  html.bigon .screen>*:not(#nowS){visibility:hidden}
+  html.bigon #nLike,html.bigon #nLy{visibility:hidden}
+  html.bigon #nowS,html.bigon #nowS .panel{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+  html.bigon #nowS .panel>*:not(.nbig){visibility:hidden}
+  html.bigon .nbig{background:transparent;overflow:visible;animation:none;container-type:size}
+  html.bigon .nbig i{display:none}
+  html.bigon .nbig img{inset:auto;left:50%;top:50%;width:min(80cqw,80cqh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-3.5deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
   .ipod>.wheelwrap{transition:transform .22s ease-in-out}
   .ipod>.wheelwrap.flp{transform:perspective(1100px) rotateY(90deg)}
@@ -710,7 +720,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 172 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 173 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1528,7 +1538,7 @@ function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findI
   tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
   const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){const top=el.offsetTop-box.scrollTop;if(top<30||top>box.clientHeight-60)box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
 /* Cover antippen: Cover über den ganzen Bildschirm; nochmal tippen oder MENU schließt */
-function bigCov(on){const b=$('nBig');if(!on){b.hidden=true;return}
+function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle('bigon',!!on);if(!on){b.hidden=true;return}
   const it=spSt&&spSt.item,im=it&&it.album&&(it.album.images||[])[0],u=im?safeUrl(im.url):'';if(!u)return;
   $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
 $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
