@@ -77,6 +77,12 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .grid{display:flex;flex-direction:column}
 .rec{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);padding:6px 6px 6px 10px;text-align:start;cursor:pointer}
 .rec .cov{width:44px;flex:none;border-radius:3px}
+.rec.dig .cov::after,#grid[data-v=a] .rec:not(.dig) .cov::after{content:'Digital';position:absolute;left:50%;transform:translateX(-50%);bottom:3px;padding:2px 4px;border-radius:5px;background:#1db954;color:#fff;font:800 8px/1 system-ui,-apple-system,sans-serif;letter-spacing:.03em;white-space:nowrap;text-transform:uppercase;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#grid[data-v=a] .rec:not(.dig) .cov::after{content:'Vinyl';background:var(--acc)}
+.rec.dig .cov{box-shadow:0 0 0 2px #1db954,0 2px 8px rgba(0,0,0,.4)}
+.rec .cov::after{display:none}.rec.dig .cov::after,#grid[data-v=a] .rec .cov::after{display:block}
+.grid:not(.m-grid):not(.m-full) .rec .cov::after{font-size:6.5px;padding:1px 3px;bottom:2px;letter-spacing:0}
+.grid.m-full .rec .cov::after{font-size:13px;padding:4px 9px;bottom:10px;border-radius:8px}
 .rec .rt{flex:1 1 auto}
 .rec h3{margin:0;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec p{margin:1px 0 0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -456,6 +462,8 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
     <button class="mi" id="srchB">Sammlung durchsuchen</button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
+    <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung</button>
+    <button class="mi" id="vA" aria-pressed="false">Alles zusammen</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
@@ -471,6 +479,9 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <div class="sheet" id="addS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="panel">
   <div class="ph"><h2 id="aT">Platte hinzufügen</h2><button class="btn" id="aX">‹ Zurück</button></div>
   <div id="aStart">
+    <div class="card2" id="oSpC" hidden><h4 data-i18n>Album von Spotify hinzufügen</h4>
+      <p class="note" style="margin:0 0 8px" data-i18n>In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.</p>
+      <div class="row"><input class="in" id="oSp" type="url" placeholder="https://open.spotify.com/album/…" autocomplete="off"><button class="btn pri" id="oSpB" data-i18n>Hinzufügen</button></div></div>
     <p class="note" id="aNoTok" hidden data-i18n>Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href="#" id="aTokL">Einstellungen</a>.</p>
     <div class="opt">
       <button class="btn pink" id="oScan">Barcode live scannen<small>Kamera auf den Strichcode der Rückseite halten</small></button>
@@ -620,7 +631,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 149 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 150 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -747,7 +758,7 @@ function fillOrigin(cur){
 }
 const ALL='*';
 // Land ist ein Filter auf die Sammlung (ALL = kein Filter)
-const inView=(r,v)=>v==='w'?!!r.wish:!r.wish&&(land===ALL||(landOf(r)||UNK)===land);
+const inView=(r,v)=>v==='a'?!r.wish:v==='d'?!!r.dig:r.dig?false:v==='w'?!!r.wish:!r.wish&&(land===ALL||(landOf(r)||UNK)===land);
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -782,8 +793,8 @@ async function save(r){
 }
 
 /* ================= Liste ================= */
-const card=r=>`<button class="rec" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
-function render(){
+const card=r=>`<button class="rec${r.dig?' dig':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
+function render(){$('grid').dataset.v=view;
   const q=$('q').value.trim().toLowerCase(),g=$('genre').value,s=$('sort').value;
   let list=recs.filter(r=>inView(r,view));
   if(g)list=list.filter(r=>(r.genre||'')===g);
@@ -801,11 +812,11 @@ function render(){
   }else $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
-  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
-  const own=recs.filter(r=>!r.wish);
+  else{e.hidden=false;e.innerHTML='<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>'+(view==='d'&&!recs.some(r=>r.dig)?t('<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.'):recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
+  const own=recs.filter(r=>!r.wish&&!r.dig);
   $('sN').textContent=own.length;
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
-  $('sW').textContent=recs.length-own.length;
+  $('sW').textContent=recs.filter(r=>r.wish&&!r.dig).length;
   const gs=[...new Set(recs.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
   const cur=$('genre').value;
   $('genre').innerHTML='<option value="">'+t('Alle Genres')+'</option>'+gs.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
@@ -819,7 +830,7 @@ function render(){
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Sammlung',w:'Wunschliste'};
+const VNAME={c:'Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Alles zusammen'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 function applyMode(){
@@ -834,15 +845,15 @@ function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n
   // Raster: Seitenpunkte unter den Alben
   const pages=vmode==='grid'?Math.ceil(n/GRID_PG):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
-const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
+const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
 function updBar(){const g=$('genre').value;
-  const parts=view==='w'?[t('Wunschliste')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
+  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Alles zusammen')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   $('barT').textContent=parts.join(' · ')||t(view==='c'&&isFull()?'Album':VNAME[view]);
-  const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view!=='w'?dispLand(land):''].filter(Boolean).join(' · ')}
+  const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
 const setView=v=>{if(v==='l')v='c';
   if(land!==ALL&&!landsList().some(x=>x[0]===land)){land=ALL;LS.set('vin_land',land)}
-  view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');render();updBar()};
+  view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');$('vD').setAttribute('aria-pressed',v==='d');$('vA').setAttribute('aria-pressed',v==='a');render();updBar()};
 function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
 /* Sortieren: eine Liste mit den Abschnitten SORTIEREN, GENRE und LAND */
 function openSortPick(){
@@ -877,7 +888,7 @@ function openDelPick(){
   L.innerHTML='';
   const mk=(txt,cls)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(cls?' '+cls:'');const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);L.appendChild(b);return b};
   const actB=mk('','delact'),allB=mk('');
-  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):t('Alben');L.appendChild(h);
+  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Alles zusammen'):t('Alben');L.appendChild(h);
   const rows=list.map(x=>{const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
     b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};return b});
   allB.onclick=()=>{const on=pk.size!==list.length;pk.clear();if(on)list.forEach(x=>pk.add(x.id));rows.forEach((b,i)=>mark(b,pk.has(list[i].id)));head()};
@@ -892,7 +903,7 @@ function openDelPick(){
   head();open('pickS');const it=itemsIn($('pickS'));navIdx.set('pickS',2<it.length?2:0);hl(it,navIdx.get('pickS'),true);$('pickS').querySelector('.panel').scrollTop=0;
 }
 $('delB').onclick=openDelPick;
-$('vC').onclick=()=>{land=ALL;LS.set('vin_land',land);setView('c')};$('vW').onclick=()=>setView('w');$('sortB').onclick=openSortPick;
+$('vC').onclick=()=>{land=ALL;LS.set('vin_land',land);setView('c')};$('vW').onclick=()=>setView('w');$('vD').onclick=()=>setView('d');$('vA').onclick=()=>setView('a');$('sortB').onclick=openSortPick;
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){sel=listItems().indexOf(b);hlMain();openView(b.dataset.id)}});
 
 /* ================= Sheets ================= */
@@ -915,7 +926,7 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 function findDup(artist,title,exceptId,discogsId){
   if(discogsId){const d=recs.find(x=>x.id!==exceptId&&x.discogsId&&String(x.discogsId)===String(discogsId));if(d)return d}
   const a=norm(artist),t=norm(title);if(!a||!t)return null;
-  return recs.find(x=>x.id!==exceptId&&norm(x.artist)===a&&(norm(x.title)===t||norm(x.title).startsWith(t+' ')||t.startsWith(norm(x.title)+' ')))||null;
+  return recs.find(x=>x.id!==exceptId&&!x.dig&&norm(x.artist)===a&&(norm(x.title)===t||norm(x.title).startsWith(t+' ')||t.startsWith(norm(x.title)+' ')))||null;
 }
 const dupText=d=>{const a=(d.artist||'')+(d.year?' ('+d.year+')':'');return d.wish?t('„{0}“ von {1} ist schon auf deiner Wunschliste.',d.title||'',a):t('„{0}“ von {1} ist schon in deiner Sammlung.',d.title||'',a)};
 
@@ -1504,7 +1515,7 @@ $('form').addEventListener('submit',async e=>{
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
     await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
-    if(!inView(r,view)){if(!r.wish&&view==='c'&&land!==ALL){land=landOf(r)||UNK;LS.set('vin_land',land)}setView(r.wish?'w':'c')}
+    if(!inView(r,view)){if(!r.wish&&view==='c'&&land!==ALL){land=landOf(r)||UNK;LS.set('vin_land',land)}setView(r.dig?'d':r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
 
@@ -1668,8 +1679,8 @@ async function pickRelease(x){
   }catch(e){msg(e.message)}
 }
 let addSaving=false,plusQueued=false;
-async function finishAdd(rec,imgUrl,blob){
-  const d=findDup(rec.artist,rec.title,null,rec.discogsId);
+async function finishAdd(rec,imgUrl,blob,noDup){
+  const d=noDup?null:findDup(rec.artist,rec.title,null,rec.discogsId);
   const go=async()=>{
     showAdded(rec);msg(t('Wird gespeichert …'),true);addSaving=true;
     if(blob){await covPut(rec.id,blob);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(blob))}
@@ -1678,7 +1689,7 @@ async function finishAdd(rec,imgUrl,blob){
       catch(e){rec.coverUrl=imgUrl}
     }
     try{await save(rec)}finally{addSaving=false}close('addS');toMain();
-    if(!inView(rec,view))setView(rec.wish?'w':'c');
+    if(!inView(rec,view))setView(rec.dig?'d':rec.wish?'w':'c');
     // während des Speicherns „Platte +“ gedrückt: gleich die nächste Platte hinzufügen
     if(plusQueued){plusQueued=false;openAdd();return}
     openView(rec.id);
@@ -1693,10 +1704,26 @@ async function finishAdd(rec,imgUrl,blob){
   $('dpA').onclick=()=>{$('aDup').hidden=true;go()};
 }
 
+/* Digitale Sammlung: Album per Spotify-Link */
+async function addDigital(){const v=$('oSp').value.trim();const m=v.match(/(album|track)[\/:]([A-Za-z0-9]{22})/);
+  if(!m){msg(t('Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.'));return}
+  if(!spOn()){msg(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
+  msg(t('Hole das Album von Spotify …'),true);
+  try{let a;if(m[1]==='track'){const tr=await spApi('GET','/tracks/'+m[2]);a=tr&&tr.album&&await spApi('GET','/albums/'+tr.album.id)}else a=await spApi('GET','/albums/'+m[2]);
+    if(!a||!a.uri)throw new Error(t('Album auf Spotify nicht gefunden.'));
+    const old=recs.find(x=>x.dig&&x.spUri===a.uri);if(old){msg('');close('addS');toMain();openView(old.id);toast(t('Dieses Album ist schon in deiner digitalen Sammlung.'));return}
+    const rec={id:uid(),added:Date.now(),artist:(a.artists||[]).map(x=>x.name).join(', '),title:a.name||'',year:String(a.release_date||'').slice(0,4),format:'Digital',label:a.label||'',cat:'',genre:((a.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:false,dig:true,origin:'',spUri:a.uri,srcNote:'Von Spotify'};
+    const img=((a.images||[])[0]||{}).url||null;
+    await finishAdd(rec,img,null,true)}
+  catch(e){msg(e.message||t('Album auf Spotify nicht gefunden.'))}}
+$('oSpB').onclick=e=>{e.preventDefault();addDigital()};
+$('oSp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addDigital()}});
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
   addBack=null;$('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
-  $('aNoTok').hidden=!!token();$('aNoKey').hidden=!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;$('aSrchW').hidden=true;qHistRender();
+  const dg=view==='d';$('oSpC').hidden=!(dg||view==='a');$('aT').textContent=t(dg?'Album hinzufügen':'Platte hinzufügen');$('oSp').value='';
+  $('aStart').querySelector('.opt').hidden=dg;
+  $('aNoTok').hidden=dg||!!token();$('aNoKey').hidden=dg||!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;$('aSrchW').hidden=true;qHistRender();
   open('addS');
 }
 $('addB').onclick=openAdd;
@@ -1975,10 +2002,10 @@ $('bkI').addEventListener('change',async e=>{
     let n=0,skip=0;
     for(const raw of list){
       if(!raw||typeof raw!=='object'||!(raw.title||raw.artist))continue;
-      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin','spUri'])if(raw[k]!==undefined)r[k]=raw[k];
+      const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin','spUri','dig'])if(raw[k]!==undefined)r[k]=raw[k];
       if(typeof r.pl!=='boolean')delete r.pl;
       for(const k of FIELDS)r[k]=r[k]==null?'':String(r[k]);
-      r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;r.added=+r.added||Date.now();
+      r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;if(r.dig)r.dig=true;else delete r.dig;r.added=+r.added||Date.now();
       if(!Array.isArray(r.sources))delete r.sources;else r.sources=r.sources.filter(s=>s&&safeUrl(s.u)).map(s=>({t:String(s.t||''),u:s.u}));
       if(r.coverUrl&&!safeUrl(r.coverUrl))delete r.coverUrl;
       if(recs.some(x=>x.id===r.id)){skip++;continue}
@@ -2299,6 +2326,7 @@ function skip(d){
   const L=[ALL,...landsList().map(x=>x[0])];
   // ⏮ ⏭: Sammlung → einzelne Länder → Wunschliste (und zurück)
   if(view==='c'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length)setLand(L[j]);else setView('w');return}
+  if(view==='w'&&d>0){setView('d');return}if(view==='d'){setView(d>0?'a':'w');return}if(view==='a'&&d<0){setView('d');return}
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
@@ -2319,7 +2347,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
 function spinSec(){return 3}
 document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
-$('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
 const CSS_SHELLS=['silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
@@ -2473,7 +2501,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
     applyMode();render();
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
-    {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='w'?'w':'c')}
+    {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(/^[wda]$/.test(v)?v:'c')}
     restoreSpot();
     spUi();spCallback();if(spOn())spRefresh();
     bkCheck();

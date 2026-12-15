@@ -449,7 +449,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Connecting to Spotify …",
 "Seite {0}": "Side {0}",
 "Platte {0} · Seite {1}": "Disc {0} · Side {1}",
-"(geschätzt)": "(estimated)"
+"(geschätzt)": "(estimated)",
+"Digitale Sammlung": "Digital collection",
+"Alles zusammen": "Everything",
+"Album von Spotify hinzufügen": "Add album from Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "In Spotify, tap “Share” → “Copy link” on the album and paste it here.",
+"Hinzufügen": "Add",
+"Album hinzufügen": "Add album",
+"Verbinde zuerst Spotify in den Einstellungen.": "Connect Spotify in Settings first.",
+"Hole das Album von Spotify …": "Fetching the album from Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "This album is already in your digital collection.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>No digital albums yet</b>Use “Record +” to paste a Spotify link."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -900,7 +910,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Łączę ze Spotify …",
 "Seite {0}": "Strona {0}",
 "Platte {0} · Seite {1}": "Płyta {0} · Strona {1}",
-"(geschätzt)": "(szacunkowo)"
+"(geschätzt)": "(szacunkowo)",
+"Digitale Sammlung": "Kolekcja cyfrowa",
+"Alles zusammen": "Wszystko razem",
+"Album von Spotify hinzufügen": "Dodaj album ze Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "W Spotify przy albumie stuknij „Udostępnij” → „Kopiuj link” i wklej tutaj.",
+"Hinzufügen": "Dodaj",
+"Album hinzufügen": "Dodaj album",
+"Verbinde zuerst Spotify in den Einstellungen.": "Najpierw połącz Spotify w ustawieniach.",
+"Hole das Album von Spotify …": "Pobieram album ze Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Ten album jest już w twojej kolekcji cyfrowej.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Brak albumów cyfrowych</b>Przez „Płyta +” wklej link ze Spotify."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1300,7 +1320,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Conectando con Spotify …",
 "Seite {0}": "Cara {0}",
 "Platte {0} · Seite {1}": "Disco {0} · Cara {1}",
-"(geschätzt)": "(estimado)"
+"(geschätzt)": "(estimado)",
+"Digitale Sammlung": "Colección digital",
+"Alles zusammen": "Todo junto",
+"Album von Spotify hinzufügen": "Añadir álbum de Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "En Spotify, toca «Compartir» → «Copiar enlace» en el álbum y pégalo aquí.",
+"Hinzufügen": "Añadir",
+"Album hinzufügen": "Añadir álbum",
+"Verbinde zuerst Spotify in den Einstellungen.": "Conecta primero Spotify en Ajustes.",
+"Hole das Album von Spotify …": "Obteniendo el álbum de Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Este álbum ya está en tu colección digital.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Aún no hay álbumes digitales</b>Con «Disco +» pega un enlace de Spotify."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1700,7 +1730,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Connessione a Spotify …",
 "Seite {0}": "Lato {0}",
 "Platte {0} · Seite {1}": "Disco {0} · Lato {1}",
-"(geschätzt)": "(stimato)"
+"(geschätzt)": "(stimato)",
+"Digitale Sammlung": "Collezione digitale",
+"Alles zusammen": "Tutto insieme",
+"Album von Spotify hinzufügen": "Aggiungi album da Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "In Spotify tocca «Condividi» → «Copia link» sull’album e incollalo qui.",
+"Hinzufügen": "Aggiungi",
+"Album hinzufügen": "Aggiungi album",
+"Verbinde zuerst Spotify in den Einstellungen.": "Collega prima Spotify nelle impostazioni.",
+"Hole das Album von Spotify …": "Recupero l’album da Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Questo album è già nella tua collezione digitale.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Ancora nessun album digitale</b>Con «Disco +» incolla un link di Spotify."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2100,7 +2140,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Connexion à Spotify …",
 "Seite {0}": "Face {0}",
 "Platte {0} · Seite {1}": "Disque {0} · Face {1}",
-"(geschätzt)": "(estimé)"
+"(geschätzt)": "(estimé)",
+"Digitale Sammlung": "Collection numérique",
+"Alles zusammen": "Tout ensemble",
+"Album von Spotify hinzufügen": "Ajouter un album depuis Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "Dans Spotify, touche « Partager » → « Copier le lien » sur l’album et colle-le ici.",
+"Hinzufügen": "Ajouter",
+"Album hinzufügen": "Ajouter un album",
+"Verbinde zuerst Spotify in den Einstellungen.": "Connecte d’abord Spotify dans les réglages.",
+"Hole das Album von Spotify …": "Récupération de l’album sur Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Cet album est déjà dans ta collection numérique.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Pas encore d’albums numériques</b>Avec « Disque + », colle un lien Spotify."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2500,7 +2550,17 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "A ligar ao Spotify …",
 "Seite {0}": "Lado {0}",
 "Platte {0} · Seite {1}": "Disco {0} · Lado {1}",
-"(geschätzt)": "(estimado)"
+"(geschätzt)": "(estimado)",
+"Digitale Sammlung": "Coleção digital",
+"Alles zusammen": "Tudo junto",
+"Album von Spotify hinzufügen": "Adicionar álbum do Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "No Spotify, toque em «Partilhar» → «Copiar link» no álbum e cole aqui.",
+"Hinzufügen": "Adicionar",
+"Album hinzufügen": "Adicionar álbum",
+"Verbinde zuerst Spotify in den Einstellungen.": "Liga primeiro o Spotify nas definições.",
+"Hole das Album von Spotify …": "A obter o álbum do Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Este álbum já está na tua coleção digital.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Ainda sem álbuns digitais</b>Com «Disco +» cola um link do Spotify."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2900,6 +2960,16 @@ window.VIN_I18N={
 "Verbinde mit Spotify …": "Підключаюся до Spotify …",
 "Seite {0}": "Сторона {0}",
 "Platte {0} · Seite {1}": "Платівка {0} · Сторона {1}",
-"(geschätzt)": "(приблизно)"
+"(geschätzt)": "(приблизно)",
+"Digitale Sammlung": "Цифрова колекція",
+"Alles zusammen": "Усе разом",
+"Album von Spotify hinzufügen": "Додати альбом зі Spotify",
+"In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen und hier einfügen.": "У Spotify на альбомі торкнись «Поділитися» → «Копіювати посилання» і встав сюди.",
+"Hinzufügen": "Додати",
+"Album hinzufügen": "Додати альбом",
+"Verbinde zuerst Spotify in den Einstellungen.": "Спочатку підключи Spotify у налаштуваннях.",
+"Hole das Album von Spotify …": "Отримую альбом зі Spotify …",
+"Dieses Album ist schon in deiner digitalen Sammlung.": "Цей альбом уже є у твоїй цифровій колекції.",
+"<b>Noch keine digitalen Alben</b>Mit „Platte +“ einen Spotify-Link einfügen.": "<b>Ще немає цифрових альбомів</b>Через «Платівка +» встав посилання Spotify."
 }
 };
