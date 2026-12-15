@@ -615,7 +615,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 143 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 144 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2136,6 +2136,8 @@ function sheetChanged(id){
   $('wheel').classList.toggle('play',!!top&&top.id==='view');
   if(id){const sh=$(id);sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete(id);
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
+    // Albumansicht: „▶ Abspielen“ ist gleich markiert – Radmitte drücken spielt
+    if(id==='view')setTimeout(()=>{if(topSheet()!==sh||$('dPlay').hidden)return;const it=itemsIn(sh),i=it.indexOf($('dPlay'));if(i>=0&&!sh.querySelector('.wsel')){navIdx.set(id,i);hl(it,i)}},60);
     if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
