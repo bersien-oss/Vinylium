@@ -452,6 +452,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
+  html.fullcov:not(.bigon) main.m-full #pgDots i{background:#222;opacity:.22}html.fullcov:not(.bigon) main.m-full #pgDots i.on{opacity:.75}
   html.fullcov:not(.bigon) .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open)){background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
   html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))::after,html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))>.bar{display:none!important}
   html.fullcov main.m-full:has(.rec .cov){background:transparent}
@@ -742,7 +743,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 192 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 193 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -962,7 +963,8 @@ function applyMode(){
 }
 function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
-  const pages=vmode==='grid'?Math.ceil(n/GRID_PG):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
+  // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
+  const fl=isFull(),pages=vmode==='grid'?Math.ceil(n/GRID_PG):fl?Math.min(n,9):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=fl?Math.round(Math.min(sel,n-1)/Math.max(1,n-1)*(pages-1)):Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
