@@ -280,7 +280,8 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .toast{position:absolute;left:var(--scr-pad,8px);right:var(--scr-pad,8px);bottom:max(8px,calc(var(--scr-pad,8px)*.6));z-index:100001;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:18px;display:none;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .toast.on{display:flex}
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
-details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details{margin-top:12px}
+.howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
 /* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
 html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
@@ -318,8 +319,8 @@ background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.
 box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
 .wheel:active{cursor:grabbing}
 /* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
-.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.07) 30deg,rgba(255,255,255,0) 55deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.05) 210deg,rgba(255,255,255,0) 235deg)}
-@keyframes wob{0%,100%{transform:rotate(-3deg) scale(1)}25%{transform:rotate(0deg) scale(1.006)}50%{transform:rotate(3deg) scale(1)}75%{transform:rotate(0deg) scale(.994)}}
+.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
+@keyframes wob{0%,100%{transform:rotate(-12deg);opacity:.75}25%{transform:rotate(0deg);opacity:1}50%{transform:rotate(12deg);opacity:.8}75%{transform:rotate(0deg);opacity:1}}
 html.sp-play .wheel::before{opacity:1}
 @media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:wob var(--spd,3s) ease-in-out infinite}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
@@ -470,13 +471,16 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <div class="sheet" id="setS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
   <div class="ph"><h2 id="sT">Einstellungen</h2><button class="btn" id="sX">‹ Zurück</button></div>
   <div class="card2"><h4>Discogs (für Barcode und Suche)</h4>
-    <p class="note" data-i18n>Kostenlos: bei <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com → Einstellungen → Entwickler</a> anmelden und „Neuen Token generieren“ tippen. Den Token hier einfügen.</p>
+    <p class="note" data-i18n>Discogs ist die größte Plattendatenbank der Welt. iNyl holt von dort Cover, Titel, Label und Pressung, wenn du einen Barcode scannst oder suchst. Dafür brauchst du einen persönlichen Schlüssel (Token). Das kostet nichts und dauert etwa zwei Minuten.</p>
+    <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://www.discogs.com/users/create" target="_blank" rel="noopener">discogs.com</a> und lege ein kostenloses Konto an. Hast du schon eins, melde dich einfach an.</li><li data-i18n>Öffne danach <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Einstellungen → Entwickler</a>.</li><li data-i18n>Tippe auf <b>„Neuen Token generieren“</b>. Es erscheint eine lange Zeichenfolge aus Buchstaben und Zahlen: dein Token.</li><li data-i18n>Kopiere den Token, füge ihn unten in das Feld „Discogs-Token“ ein und tippe auf <b>Speichern</b>. Fertig.</li></ol><p class="note" data-i18n>Behandle den Token wie ein Passwort und gib ihn nicht weiter. Er bleibt nur auf diesem Gerät.</p></details>
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div>
     <p class="note" style="margin:14px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
     <div class="prefc"><label class="chk"><input type="checkbox" data-pf="DE"> Deutschland</label><label class="chk"><input type="checkbox" data-pf="PL"> Polen</label><label class="chk"><input type="checkbox" data-pf="EU"> Europa</label><label class="chk"><input type="checkbox" data-pf="UK"> Großbritannien</label><label class="chk"><input type="checkbox" data-pf="US"> USA</label></div>
     <label class="chk"><input type="checkbox" id="newF" switch> Neue Pressungen zuerst</label>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Spotify (Abspielen)</h4>
+    <p class="note" data-i18n>Dafür musst du einmalig bei Spotify eine kleine „App“ anlegen. Das klingt technisch, ist aber nur ein Formular und dauert etwa fünf Minuten. Du brauchst Spotify Premium und die Spotify-App auf diesem Gerät.</p>
+    <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> und melde dich mit deinem normalen Spotify-Konto an. Beim ersten Mal bestätigst du die Nutzungsbedingungen und eventuell deine E-Mail-Adresse.</li><li data-i18n>Tippe auf <b>„Create app“</b> und fülle das Formular aus: bei <b>App name</b> „iNyl“, bei <b>App description</b> zum Beispiel „Meine Plattensammlung“.</li><li data-i18n>Bei <b>Redirect URIs</b> fügst du die Adresse ein, die unten steht (mit „Kopieren“ übernehmen), und tippst auf <b>Add</b>. Sie muss genau übereinstimmen.</li><li data-i18n>Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.</li><li data-i18n>Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.</li><li data-i18n>Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.</li><li data-i18n>Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.</li></ol></details>
     <p class="note">Mit Spotify Premium startet iNyl deine Alben in der Spotify-App, und das Rad wird zur Fernbedienung. Dafür einmalig auf developer.spotify.com eine App anlegen und dort diese Redirect-URI eintragen:</p>
     <div class="row"><input class="in" id="spUri" readonly><button class="btn" id="spUriC">Kopieren</button></div>
     <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
@@ -519,7 +523,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 135 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 136 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1009,6 +1013,7 @@ $('nLy').onclick=e=>{e.stopPropagation();tick();if(lyOn())lyFlip(false);else lyF
 /* Albuminfos (i oben rechts): Spotify-Daten und, falls die Platte im Regal steht, deine Angaben */
 let infAlb='';
 $('nInf').onclick=e=>{e.stopPropagation();tick();if(backOn()&&nMode==='in')lyFlip(false);else lyFlip(true,'in')};
+function spRecOf(it){const al=it&&it.album;if(!al)return null;const artist=(al.artists||it.artists||[]).map(a=>a.name).join(', ');const n=x=>String(x||'').toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9ąćęłńóśźż]+/g,'');return recs.find(x=>x.spUri&&x.spUri===al.uri)||recs.find(x=>n(x.title)&&n(x.title)===n(al.name)&&n(x.artist)&&n(artist).includes(n(x.artist).slice(0,12)))||null}
 async function infLoad(it,force){const al=it&&it.album;const id=al?al.id||al.uri:'';if(!id){$('inH').textContent='';$('inf').innerHTML='<p class="lyh">'+esc(t('Gerade läuft nichts auf Spotify.'))+'</p>';return}
   if(id===infAlb&&!force)return;infAlb=id;
   const artist=(al.artists||it.artists||[]).map(a=>a.name).join(', ');
@@ -1773,7 +1778,7 @@ const listItems=()=>[...$('grid').querySelectorAll('.rec')];
 const topSheet=()=>[...document.querySelectorAll('.sheet.open')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0)).pop()||null;
 const visible=el=>el.getClientRects().length>0;
 function itemsIn(sh){
-  return [...sh.querySelectorAll('.panel button,.panel a[href],.panel label.btn,.panel .mi,.panel input:not([type=file]):not([type=hidden]),.panel select,.panel textarea')]
+  return [...sh.querySelectorAll('.panel button,.panel summary,.panel a[href],.panel label.btn,.panel .mi,.panel input:not([type=file]):not([type=hidden]),.panel select,.panel textarea')]
     .filter(el=>visible(el)&&!el.closest('.ph')&&!el.disabled&&!(el.tagName==='SELECT'&&el.closest('.mi')))
     .map(el=>el.matches('input[type=checkbox],input[type=radio]')&&el.closest('label')||el)
     .filter((el,i,a)=>a.indexOf(el)===i);
@@ -1959,7 +1964,8 @@ function choose(){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
-  if(!sh&&spOn()&&$('lab').classList.contains('hasc')){spCmd('toggle');return}
+  /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
+  if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
   if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
