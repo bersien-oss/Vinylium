@@ -433,7 +433,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "The needle is in the run-out groove.",
 "Platte umdrehen": "Flip the record",
 "Noch einmal von vorn": "Play again from the start",
-"Aufhören": "Stop"
+"Aufhören": "Stop",
+"☰ Menü": "☰ Menu"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -868,7 +869,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "Igła jest w rowku wybiegowym.",
 "Platte umdrehen": "Odwróć płytę",
 "Noch einmal von vorn": "Jeszcze raz od początku",
-"Aufhören": "Zakończ"
+"Aufhören": "Zakończ",
+"☰ Menü": "☰ Menu"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1252,7 +1254,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "La aguja está en el surco de salida.",
 "Platte umdrehen": "Dar la vuelta al disco",
 "Noch einmal von vorn": "Otra vez desde el principio",
-"Aufhören": "Parar"
+"Aufhören": "Parar",
+"☰ Menü": "☰ Menú"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1636,7 +1639,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "La puntina è nel solco finale.",
 "Platte umdrehen": "Gira il disco",
 "Noch einmal von vorn": "Ancora dall’inizio",
-"Aufhören": "Smetti"
+"Aufhören": "Smetti",
+"☰ Menü": "☰ Menu"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2020,7 +2024,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "Le diamant est dans le sillon de fin.",
 "Platte umdrehen": "Retourner le disque",
 "Noch einmal von vorn": "Encore depuis le début",
-"Aufhören": "Arrêter"
+"Aufhören": "Arrêter",
+"☰ Menü": "☰ Menu"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2404,7 +2409,8 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "A agulha está no sulco final.",
 "Platte umdrehen": "Virar o disco",
 "Noch einmal von vorn": "Outra vez desde o início",
-"Aufhören": "Parar"
+"Aufhören": "Parar",
+"☰ Menü": "☰ Menu"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2788,6 +2794,7 @@ window.VIN_I18N={
 "Die Nadel läuft in der Auslaufrille.": "Голка у вихідній канавці.",
 "Platte umdrehen": "Перевернути платівку",
 "Noch einmal von vorn": "Ще раз спочатку",
-"Aufhören": "Зупинити"
+"Aufhören": "Зупинити",
+"☰ Menü": "☰ Меню"
 }
 };
