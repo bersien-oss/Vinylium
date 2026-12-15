@@ -457,12 +457,12 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov main.m-full:has(.rec .cov){background:transparent}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
   /* Papier-Innenhülle als zusätzlicher Schatten in Papierfarbe (läuft auch in Safari zuverlässig): sie ist an der offenen Seite rechts ein Stück herausgezogen */
-  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;--px:6.2cqw;--py:.5cqw;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:rotate(var(--rot));
+  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;--px:6.2cqw;--py:-1.9cqw;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:rotate(var(--rot));
     box-shadow:var(--px) var(--py) 0 -1.4cqw #f5f3ed,calc(var(--px) + 1px) calc(var(--py) + 2px) 3px -1.4cqw rgba(0,0,0,.28),calc(var(--px) + 4px) calc(var(--py) + 7px) 12px -1.4cqw rgba(0,0,0,.2),
       1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
-  html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg;--px:5.2cqw;--py:-.4cqw}
-  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg;--px:7.2cqw;--py:.9cqw}
+  html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg;--px:5.2cqw;--py:1.7cqw}
+  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg;--px:7.4cqw;--py:-2.4cqw}
   html.fullcov .grid.m-full .rec .cov img{border-radius:2px}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
   html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
@@ -476,7 +476,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.bigon .nbig{background:transparent;overflow:visible;animation:none;container-type:size}
   html.bigon .nbig i{display:none}
   html.bigon .nbig img{inset:auto;left:44%;top:52%;width:min(70cqw,76cqh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);
-    box-shadow:6.2cqw .5cqw 0 -1.4cqw #f5f3ed,calc(6.2cqw + 1px) calc(.5cqw + 2px) 3px -1.4cqw rgba(0,0,0,.28),calc(6.2cqw + 4px) calc(.5cqw + 7px) 12px -1.4cqw rgba(0,0,0,.2),
+    box-shadow:6.2cqw -1.9cqw 0 -1.4cqw #f5f3ed,calc(6.2cqw + 1px) calc(-1.9cqw + 2px) 3px -1.4cqw rgba(0,0,0,.28),calc(6.2cqw + 4px) calc(-1.9cqw + 7px) 12px -1.4cqw rgba(0,0,0,.2),
       1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
   .ipod>.wheelwrap{transition:transform .22s ease-in-out}
@@ -740,7 +740,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 186 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 187 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
