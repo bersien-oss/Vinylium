@@ -537,12 +537,12 @@ background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.
 box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
 .wheel:active{cursor:grabbing}
 /* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
-.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
-@keyframes wob{from{transform:rotate(-11deg);opacity:.8}to{transform:rotate(11deg);opacity:1}}
-html.sp-play .wheel::before{opacity:1}
-@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) infinite alternate;will-change:transform,opacity}}
+.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
+@keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+/* das Licht ist immer gleich hell; beim Anhalten bleibt der Reflex einfach stehen, statt zu verschwinden oder zurückzuspringen */
+@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
-html.sp-scrub .wheel::before{animation:none!important;opacity:1}
+html.sp-scrub .wheel::before{animation-play-state:paused!important}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
 /* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
 .labc{position:absolute;inset:0;border-radius:50%;will-change:transform;backface-visibility:hidden;background:center/cover no-repeat;display:none}
@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 203 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 204 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
