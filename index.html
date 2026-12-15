@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 201 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 202 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2458,7 +2458,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx'))['--fx','--fr','--ff','--fz','--fo'].forEach(k=>st.removeProperty(k));continue}
     st.setProperty('--fx',(-p*w).toFixed(1)+'px');
     if(p<0){st.setProperty('--fr',Math.max(-89,p*100).toFixed(1)+'deg');st.setProperty('--ff','brightness('+(1+p*.35).toFixed(3)+') opacity('+Math.min(1,Math.max(0,(1+p)*8)).toFixed(3)+')');st.setProperty('--fz','3');st.setProperty('--fo',(1+p*1.6).toFixed(3))}
-    else{st.setProperty('--fr','0deg');st.setProperty('--ff','brightness('+(1-p*.45).toFixed(3)+')');st.setProperty('--fz','0');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
+    else{st.setProperty('--fr','0deg');st.setProperty('--ff','brightness('+(1-p*.45).toFixed(3)+')');st.setProperty('--fz',p<.5?'2':'0');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
   $('grid').addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(flip)},{passive:true});}
 {let t;$('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
 addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
