@@ -355,6 +355,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .armrest{position:absolute;left:calc(14px + var(--tw)*1.085);top:calc(14px + var(--tw)*.6);width:calc(var(--tw)*.03);height:calc(var(--tw)*.05);border-radius:3px;background:#1c1c21;box-shadow:inset 0 0 0 1px #3a3a42}
   .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
   html.sp-play .arm{transform:rotate(var(--arm,23deg))}
+  html.armlift .arm{filter:drop-shadow(11px 16px 7px rgba(0,0,0,.38));transition:transform 1.1s cubic-bezier(.45,.05,.3,1),filter .25s}
   .lamp{position:absolute;left:12px;bottom:12px;width:calc(var(--tw)*.11);height:calc(var(--tw)*.07);min-width:26px;min-height:17px;padding:0;border:0;border-radius:4px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
   .lamp::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:40%;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3C/svg%3E") center/contain no-repeat}
   html.sp-play:not([data-deck=dj]) .lamp::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3C/svg%3E")}
@@ -737,7 +738,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 179 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 180 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1429,17 +1430,21 @@ function spDraw(){const s=spSt,it=s&&s.item;
   armSet(it,sp);sideWatch(it,pos,!!(s&&s.is_playing));
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 /* Tonarm folgt dem Fortschritt des ganzen Albums: außen beim ersten Titel, innen am Etikett beim letzten */
-function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);let f=0;
+let armHold=0;
+// Anteil der Plattenseite bis Titel i an Stelle pos (0 = ganz außen, 1 = ganz innen)
+function armF(it,ci,pos){const S=ci>=0?sideMap(it):null,on=i=>!S||S[i]===S[ci];let tot=0,b=0;
+  tkList.forEach((x,i)=>{if(!on(i))return;tot+=x.duration_ms||0;if(i<ci)b+=x.duration_ms||0});return tot?Math.max(0,Math.min(1,(b+pos)/tot)):0}
+function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
-    const S=ci>=0?sideMap(it):null,on=i=>!S||S[i]===S[ci];
-    let tot=0,b=0;tkList.forEach((x,i)=>{if(!on(i))return;tot+=x.duration_ms||0;if(i<ci)b+=x.duration_ms||0});
-    if(ci>=0&&tot)f=(b+pos)/tot}
+    if(ci>=0)f=armF(it,ci,pos)}
   else if(it.duration_ms)f=pos/it.duration_ms;
   f=Math.max(0,Math.min(1,f));document.documentElement.style.setProperty('--arm',armDeg(f).toFixed(2)+'deg')}
-/* Rille → Tonarmwinkel. Die Rille ist eine Spirale mit gleichem Abstand: in gleicher Zeit wird außen weniger Radius
-   verbraucht als innen (r² nimmt gleichmäßig ab). Dann den Winkel suchen, bei dem die Nadel genau auf diesem Radius sitzt.
-   Maße in Plattentellerbreiten: Drehpunkt (1.1|.16), Tellermitte (.5|.5), Armlänge .72 */
+/* Titelwechsel von Hand: erst hebt sich der Arm und setzt am Anfang des neuen Titels auf, dann spielt das Lied */
+async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
+  if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
+  armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
+  await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
 function armDeg(f){const Ro=.485,Ri=.236,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
   const d=t=>{const a=t*Math.PI/180,x=1.1-.72*Math.sin(a)-.5,y=.16+.72*Math.cos(a)-.5;return Math.hypot(x,y)};
   let lo=10,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(d(m)>r)lo=m;else hi=m}return (lo+hi)/2}
@@ -1469,7 +1474,9 @@ $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
-    else await spApi('POST','/me/player/'+(c>0?'next':'previous'));
+    else{const it=spSt&&spSt.item,ci=it?tkList.findIndex(x=>x.id===it.id||x.uri===it.uri):-1;
+      if(ci>=0)await armFirst(c>0?ci+1:(spPos()>3000?ci:ci-1));
+      await spApi('POST','/me/player/'+(c>0?'next':'previous'))}
     setTimeout(spRefresh,600)}
   catch(e){spErr(e)}}
 /* Liedtext von LRCLIB (frei, ohne Anmeldung); zeitgenaue Texte laufen mit */
@@ -1565,7 +1572,7 @@ function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.
   if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}
 let tkScrolled=false;
 async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
-  try{await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
+  try{await armFirst(i);await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
 $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
 function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findIndex(b=>b.classList.contains('cur'));
   tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
