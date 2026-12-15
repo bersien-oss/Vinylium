@@ -460,12 +460,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   .vkr i{position:absolute;left:50%;top:5%;width:3.4%;height:30%;margin-left:-1.7%;border-radius:2px;background:var(--ptr)}
   .vkl{font:800 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:.3em;color:var(--lbl);margin-top:2px}
   .vkv{font:600 10px/1 ui-monospace,Menlo,monospace;color:var(--lbl);opacity:.7}
-  .vksc{margin-top:4px;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.8);font:700 8px/1 system-ui,-apple-system,sans-serif;letter-spacing:.16em;padding:5px 8px;border-radius:4px;cursor:pointer}
-  .vksc.on{background:#2e7d32;color:#fff}
-  .scov{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;border-radius:inherit;background:rgba(8,8,12,.95);color:#fff;font-size:12px;line-height:1.35;text-align:left;overflow:auto}
-  .scov[hidden]{display:none}
-  .scov ol{margin:0;padding-left:18px}.scov li{margin:0 0 3px}.scov p{margin:0;color:#b9bcc6}
-  .scov .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.scov .btn{font-size:12px;padding:6px 10px}
+  .vkcs{margin-top:3px;font:800 8px/1 system-ui,-apple-system,sans-serif;letter-spacing:.22em;color:var(--lbl);opacity:.55;border:1px solid currentColor;border-radius:3px;padding:3px 6px}
   html[data-deck=dj] .mixp{--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#151517}
   html[data-deck=silver] .mixp{--sk:radial-gradient(circle,#b9bcc2 0 60%,#7d8086 62%,#a7aab0 72%,#6d7076);--ptr:#c8102e;--dot:#2b2c30;--lbl:#2b2c30}
   html[data-deck=wood] .mixp{--sk:radial-gradient(circle,transparent 0 58%,rgba(0,0,0,.35) 60%,transparent 64%),repeating-radial-gradient(circle at 30% 40%,#6b3f1d 0 3px,#7d4a22 3px 7px,#5c3416 7px 9px);--cap:radial-gradient(circle at 40% 35%,#f6e3a8,#c9a24a 55%,#8c6a24);--ptr:#3a2410;--dot:#f3e3c3;--lbl:#f3e3c3}
@@ -704,7 +699,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 165 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 166 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -756,14 +751,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="deckn" id="deckN" type="button" tabindex="-1">Studio</button>
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1">MIXER</button>
-  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><button class="vksc" id="vkSc" type="button" tabindex="-1"></button>
-    <div class="scov" id="scOv" hidden><b data-i18n>Lautstärke über Kurzbefehl</b>
-      <ol><li data-i18n>Kurzbefehle-App öffnen, oben auf <b>+</b> tippen.</li>
-      <li data-i18n>Den Kurzbefehl <b>iNyl Lautstärke</b> nennen (genau so).</li>
-      <li data-i18n>Aktion <b>Berechnen</b> hinzufügen: <b>Kurzbefehleingabe ÷ 100</b>.</li>
-      <li data-i18n>Aktion <b>Lautstärke festlegen</b> hinzufügen und als Wert <b>Rechenergebnis</b> wählen.</li></ol>
-      <p data-i18n>Danach öffnet iNyl beim Loslassen des Reglers kurz die Kurzbefehle-App. Zurück kommst du oben links mit „◀ iNyl“.</p>
-      <div class="acts"><button class="btn" id="scApp" type="button" data-i18n>Kurzbefehle öffnen</button><button class="btn pri" id="scOn" type="button" data-i18n>Einschalten</button><button class="btn" id="scX" type="button" data-i18n>Abbrechen</button></div></div></div>
+  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
 </div>
 
@@ -1196,32 +1184,22 @@ $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0
 let vkA=0,vkWarn=false,vkT=0,vkLast=-1;
 function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$('vK').style.setProperty('--va',vkA+'deg');$('mixP').style.setProperty('--va',vkA+'deg');$('vKv').textContent=v;$('vK').setAttribute('aria-valuenow',v);LS.set('vin_vol',String(v));
   const st=Math.floor(v/10);if(st!==vkLast){if(vkLast>=0)tick();vkLast=st}return v}
-function vkSend(v){clearTimeout(vkT);if(!spOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){if(!vkWarn&&!vkSc()){vkWarn=true;toast(t('Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.'))}}},250)}
+function vkSend(v){clearTimeout(vkT);if(!spOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){}},250)}
 function mixFlip(){const w=document.querySelector('.ipod>.wheelwrap');tick();w.classList.add('flp');
   setTimeout(()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':'MIXER';
     if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv)}
     w.classList.remove('flp')},230)}
 $('mixF').onclick=e=>{e.stopPropagation();mixFlip()};
-/* Umweg für die Handy-Lautstärke (iPhone, AirPlay, Bluetooth): beim Loslassen den Kurzbefehl „iNyl Lautstärke“ mit dem Wert starten */
-const vkSc=()=>LS.get('vin_volsc')==='1';
-function vkScUi(){const b=$('vkSc');b.textContent=t(vkSc()?'Kurzbefehl an':'Kurzbefehl aus').toUpperCase();b.classList.toggle('on',vkSc())}
-function vkScRun(v){if(!vkSc())return;location.href='shortcuts://run-shortcut?name='+encodeURIComponent('iNyl Lautstärke')+'&input=text&text='+v}
-$('vkSc').onclick=e=>{e.stopPropagation();tick();if(vkSc()){LS.set('vin_volsc','');vkScUi()}else $('scOv').hidden=false};
-$('scOn').onclick=e=>{e.stopPropagation();LS.set('vin_volsc','1');$('scOv').hidden=true;vkScUi()};
-$('scX').onclick=e=>{e.stopPropagation();$('scOv').hidden=true};
-$('scApp').onclick=e=>{e.stopPropagation();location.href='shortcuts://create-shortcut'};
-$('scOv').addEventListener('pointerdown',e=>e.stopPropagation());
-vkScUi();
-(function(){const k=$('vK');let v0='',on=false,pa=0,mode='',sx=0,sy=0,lx=0,ly=0,moved=false;
+(function(){const k=$('vK');let on=false,pa=0,mode='',sx=0,sy=0,lx=0,ly=0,moved=false;
   const ctr=()=>{const b=k.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2,b.width/2]};
   const ang=(x,y)=>{const c=ctr();return Math.atan2(x-c[0],-(y-c[1]))*180/Math.PI};
   const apply=d=>{if(!d)return;const v=vkSet(((Math.max(-135,Math.min(135,vkA+d)))+135)/270*100);vkSend(v)};
   /* außen am Rand: im Kreis drehen; auf der Kappe: hoch/rechts = lauter, runter/links = leiser; kurzer Tipp: links leiser, rechts lauter */
-  const down=(x,y)=>{const c=ctr(),r=Math.hypot(x-c[0],y-c[1]);on=true;v0=$('vKv').textContent;moved=false;mode=r>c[2]*.62?'rot':'lin';pa=ang(x,y);sx=lx=x;sy=ly=y};
+  const down=(x,y)=>{const c=ctr(),r=Math.hypot(x-c[0],y-c[1]);on=true;moved=false;mode=r>c[2]*.62?'rot':'lin';pa=ang(x,y);sx=lx=x;sy=ly=y};
   const move=(x,y)=>{if(!on)return;if(Math.hypot(x-sx,y-sy)>6)moved=true;
     if(mode==='rot'){const a=ang(x,y);let d=a-pa;if(d>180)d-=360;if(d<-180)d+=360;pa=a;apply(d)}
     else{apply(((x-lx)-(y-ly))*1.1)}lx=x;ly=y};
-  const up=()=>{if(on&&!moved){const c=ctr();apply(lx<c[0]?-13.5:13.5)}const was=on;on=false;const v=$('vKv').textContent;if(was&&v!==v0)setTimeout(()=>vkScRun(v),350)};
+  const up=()=>{if(on&&!moved){const c=ctr();apply(lx<c[0]?-13.5:13.5)}on=false};
   if(window.PointerEvent){k.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();try{k.setPointerCapture(e.pointerId)}catch(_){}down(e.clientX,e.clientY)});
     k.addEventListener('pointermove',e=>{e.preventDefault();move(e.clientX,e.clientY)});k.addEventListener('pointerup',up);k.addEventListener('pointercancel',()=>{on=false})}
   else{k.addEventListener('touchstart',e=>{e.stopPropagation();e.preventDefault();const t0=e.touches[0];down(t0.clientX,t0.clientY)},{passive:false});

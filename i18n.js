@@ -470,17 +470,7 @@ window.VIN_I18N={
 "DJ-Deck": "DJ Deck",
 "Gesamte Sammlung": "Entire collection",
 "Wähle zuerst ein Album aus.": "Select an album first.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show.",
-"Lautstärke über Kurzbefehl": "Volume via Shortcut",
-"Kurzbefehle-App öffnen, oben auf <b>+</b> tippen.": "Open the Shortcuts app and tap <b>+</b> at the top.",
-"Den Kurzbefehl <b>iNyl Lautstärke</b> nennen (genau so).": "Name the shortcut <b>iNyl Lautstärke</b> (exactly like that).",
-"Aktion <b>Berechnen</b> hinzufügen: <b>Kurzbefehleingabe ÷ 100</b>.": "Add the action <b>Calculate</b>: <b>Shortcut Input ÷ 100</b>.",
-"Aktion <b>Lautstärke festlegen</b> hinzufügen und als Wert <b>Rechenergebnis</b> wählen.": "Add the action <b>Set Volume</b> and choose <b>Calculation Result</b> as the value.",
-"Danach öffnet iNyl beim Loslassen des Reglers kurz die Kurzbefehle-App. Zurück kommst du oben links mit „◀ iNyl“.": "After that, iNyl briefly opens the Shortcuts app when you let go of the knob. Tap “◀ iNyl” at the top left to come back.",
-"Kurzbefehle öffnen": "Open Shortcuts",
-"Einschalten": "Turn on",
-"Kurzbefehl an": "Shortcut on",
-"Kurzbefehl aus": "Shortcut off"
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -952,17 +942,7 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Cała kolekcja",
 "Wähle zuerst ein Album aus.": "Najpierw wybierz album.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem.",
-"Lautstärke über Kurzbefehl": "Głośność przez Skrót",
-"Kurzbefehle-App öffnen, oben auf <b>+</b> tippen.": "Otwórz aplikację Skróty i stuknij <b>+</b> u góry.",
-"Den Kurzbefehl <b>iNyl Lautstärke</b> nennen (genau so).": "Nazwij skrót <b>iNyl Lautstärke</b> (dokładnie tak).",
-"Aktion <b>Berechnen</b> hinzufügen: <b>Kurzbefehleingabe ÷ 100</b>.": "Dodaj akcję <b>Oblicz</b>: <b>Dane wejściowe skrótu ÷ 100</b>.",
-"Aktion <b>Lautstärke festlegen</b> hinzufügen und als Wert <b>Rechenergebnis</b> wählen.": "Dodaj akcję <b>Ustaw głośność</b> i jako wartość wybierz <b>Wynik obliczeń</b>.",
-"Danach öffnet iNyl beim Loslassen des Reglers kurz die Kurzbefehle-App. Zurück kommst du oben links mit „◀ iNyl“.": "Potem po puszczeniu pokrętła iNyl na chwilę otworzy aplikację Skróty. Wrócisz, stukając „◀ iNyl” w lewym górnym rogu.",
-"Kurzbefehle öffnen": "Otwórz Skróty",
-"Einschalten": "Włącz",
-"Kurzbefehl an": "Skrót wł.",
-"Kurzbefehl aus": "Skrót wył."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
