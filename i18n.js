@@ -397,7 +397,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "When asked which API you use, tick <b>Web API</b>. Then accept the terms and tap <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "In your new app, open <b>Settings</b>. The <b>Client ID</b> is shown there. Copy it, but <b>not</b> the “Client secret”, you don’t need that.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Paste the Client ID below and tap <b>Connect</b>. Spotify asks whether iNyl may access your account: <b>Agree</b>. You then return here automatically.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Done: open an album and tap <b>▶ Play</b>. Open the Spotify app briefly beforehand so your phone is ready as a playback device."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Done: open an album and tap <b>▶ Play</b>. Open the Spotify app briefly beforehand so your phone is ready as a playback device.",
+"Falsches Album? Spotify-Link einfügen": "Wrong album? Paste a Spotify link",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "In Spotify, on the right album tap ··· → Share → Copy link and paste the link here.",
+"Spotify-Link zum Album": "Spotify link to the album",
+"Zuordnen": "Assign",
+"Noch kein Spotify-Album zugeordnet.": "No Spotify album assigned yet.",
+"Aktuell zugeordnet: {0}": "Currently assigned: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "That’s not a Spotify album link. In Spotify, tap “Share” → “Copy link” on the album.",
+"Zugeordnet: {0}": "Assigned: {0}",
+"Album auf Spotify nicht gefunden.": "Album not found on Spotify."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -796,7 +805,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "Przy pytaniu, z jakiego API korzystasz, zaznacz <b>Web API</b>. Potem zaakceptuj warunki i stuknij <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "W nowej aplikacji otwórz <b>Settings</b>. Znajdziesz tam <b>Client ID</b>. Skopiuj go, ale <b>nie</b> „Client secret” – ten nie jest potrzebny.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Wklej Client ID poniżej i stuknij <b>Połącz</b>. Spotify zapyta, czy iNyl może uzyskać dostęp: <b>Zgadzam się</b>. Potem automatycznie wrócisz tutaj.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Gotowe: otwórz album i stuknij <b>▶ Odtwórz</b>. Wcześniej otwórz na chwilę aplikację Spotify, żeby telefon był gotowy jako urządzenie odtwarzające."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Gotowe: otwórz album i stuknij <b>▶ Odtwórz</b>. Wcześniej otwórz na chwilę aplikację Spotify, żeby telefon był gotowy jako urządzenie odtwarzające.",
+"Falsches Album? Spotify-Link einfügen": "Zły album? Wklej link ze Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "W Spotify przy właściwym albumie stuknij ··· → Udostępnij → Kopiuj link i wklej link tutaj.",
+"Spotify-Link zum Album": "Link Spotify do albumu",
+"Zuordnen": "Przypisz",
+"Noch kein Spotify-Album zugeordnet.": "Nie przypisano jeszcze albumu Spotify.",
+"Aktuell zugeordnet: {0}": "Obecnie przypisany: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "To nie jest link do albumu Spotify. W Spotify stuknij przy albumie „Udostępnij” → „Kopiuj link”.",
+"Zugeordnet: {0}": "Przypisano: {0}",
+"Album auf Spotify nicht gefunden.": "Nie znaleziono albumu w Spotify."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1144,7 +1162,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "Cuando pregunte qué API usas, marca <b>Web API</b>. Luego acepta las condiciones y toca <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "En tu nueva app abre <b>Settings</b>. Allí aparece el <b>Client ID</b>. Cópialo, pero <b>no</b> el «Client secret», no lo necesitas.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Pega el Client ID abajo y toca <b>Conectar</b>. Spotify pregunta si iNyl puede acceder: <b>Aceptar</b>. Después vuelves aquí automáticamente.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Listo: abre un álbum y toca <b>▶ Reproducir</b>. Abre antes un momento la app de Spotify para que tu móvil esté listo como dispositivo de reproducción."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Listo: abre un álbum y toca <b>▶ Reproducir</b>. Abre antes un momento la app de Spotify para que tu móvil esté listo como dispositivo de reproducción.",
+"Falsches Album? Spotify-Link einfügen": "¿Álbum equivocado? Pega un enlace de Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "En Spotify, en el álbum correcto toca ··· → Compartir → Copiar enlace y pega el enlace aquí.",
+"Spotify-Link zum Album": "Enlace de Spotify al álbum",
+"Zuordnen": "Asignar",
+"Noch kein Spotify-Album zugeordnet.": "Aún no hay ningún álbum de Spotify asignado.",
+"Aktuell zugeordnet: {0}": "Asignado ahora: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Eso no es un enlace de álbum de Spotify. En Spotify toca «Compartir» → «Copiar enlace» en el álbum.",
+"Zugeordnet: {0}": "Asignado: {0}",
+"Album auf Spotify nicht gefunden.": "Álbum no encontrado en Spotify."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1492,7 +1519,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "Alla domanda su quale API usi, spunta <b>Web API</b>. Poi accetta i termini e tocca <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "Nella tua nuova app apri <b>Settings</b>. Lì trovi il <b>Client ID</b>. Copialo, ma <b>non</b> il «Client secret», non serve.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Incolla il Client ID qui sotto e tocca <b>Connetti</b>. Spotify chiede se iNyl può accedere: <b>Accetta</b>. Poi torni qui automaticamente.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Fatto: apri un album e tocca <b>▶ Riproduci</b>. Prima apri un attimo l’app Spotify, così il telefono è pronto come dispositivo di riproduzione."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Fatto: apri un album e tocca <b>▶ Riproduci</b>. Prima apri un attimo l’app Spotify, così il telefono è pronto come dispositivo di riproduzione.",
+"Falsches Album? Spotify-Link einfügen": "Album sbagliato? Incolla un link di Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "In Spotify, sull’album giusto tocca ··· → Condividi → Copia link e incolla il link qui.",
+"Spotify-Link zum Album": "Link Spotify all’album",
+"Zuordnen": "Assegna",
+"Noch kein Spotify-Album zugeordnet.": "Nessun album Spotify ancora assegnato.",
+"Aktuell zugeordnet: {0}": "Assegnato ora: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Non è un link a un album Spotify. In Spotify tocca «Condividi» → «Copia link» sull’album.",
+"Zugeordnet: {0}": "Assegnato: {0}",
+"Album auf Spotify nicht gefunden.": "Album non trovato su Spotify."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1840,7 +1876,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "À la question de l’API utilisée, coche <b>Web API</b>. Accepte ensuite les conditions et touche <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "Dans ta nouvelle app, ouvre <b>Settings</b>. Le <b>Client ID</b> y figure. Copie-le, mais <b>pas</b> le « Client secret », il n’est pas nécessaire.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Colle le Client ID ci-dessous et touche <b>Connecter</b>. Spotify demande si iNyl peut accéder à ton compte : <b>Accepter</b>. Tu reviens ensuite ici automatiquement.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "C’est fait : ouvre un album et touche <b>▶ Lire</b>. Ouvre d’abord brièvement l’app Spotify pour que ton téléphone soit prêt comme appareil de lecture."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "C’est fait : ouvre un album et touche <b>▶ Lire</b>. Ouvre d’abord brièvement l’app Spotify pour que ton téléphone soit prêt comme appareil de lecture.",
+"Falsches Album? Spotify-Link einfügen": "Mauvais album ? Colle un lien Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "Dans Spotify, sur le bon album, touche ··· → Partager → Copier le lien et colle le lien ici.",
+"Spotify-Link zum Album": "Lien Spotify vers l’album",
+"Zuordnen": "Associer",
+"Noch kein Spotify-Album zugeordnet.": "Aucun album Spotify associé pour l’instant.",
+"Aktuell zugeordnet: {0}": "Actuellement associé : {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Ce n’est pas un lien d’album Spotify. Dans Spotify, touche « Partager » → « Copier le lien » sur l’album.",
+"Zugeordnet: {0}": "Associé : {0}",
+"Album auf Spotify nicht gefunden.": "Album introuvable sur Spotify."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2188,7 +2233,16 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "Quando perguntar que API usas, marca <b>Web API</b>. Depois aceita os termos e toca em <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "Na tua nova app abre <b>Settings</b>. Lá aparece o <b>Client ID</b>. Copia-o, mas <b>não</b> o «Client secret», não precisas dele.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Cola o Client ID abaixo e toca em <b>Ligar</b>. O Spotify pergunta se o iNyl pode aceder: <b>Aceitar</b>. Depois voltas aqui automaticamente.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Pronto: abre um álbum e toca em <b>▶ Reproduzir</b>. Antes, abre rapidamente a app Spotify para que o telemóvel esteja pronto como dispositivo de reprodução."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Pronto: abre um álbum e toca em <b>▶ Reproduzir</b>. Antes, abre rapidamente a app Spotify para que o telemóvel esteja pronto como dispositivo de reprodução.",
+"Falsches Album? Spotify-Link einfügen": "Álbum errado? Cola um link do Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "No Spotify, no álbum certo toca em ··· → Partilhar → Copiar link e cola o link aqui.",
+"Spotify-Link zum Album": "Link do Spotify para o álbum",
+"Zuordnen": "Associar",
+"Noch kein Spotify-Album zugeordnet.": "Ainda não há nenhum álbum do Spotify associado.",
+"Aktuell zugeordnet: {0}": "Associado agora: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Isso não é um link de álbum do Spotify. No Spotify toca em «Partilhar» → «Copiar link» no álbum.",
+"Zugeordnet: {0}": "Associado: {0}",
+"Album auf Spotify nicht gefunden.": "Álbum não encontrado no Spotify."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2536,6 +2590,15 @@ window.VIN_I18N={
 "Bei der Frage, welche API du nutzt, kreuzt du <b>Web API</b> an. Dann die Bedingungen bestätigen und <b>Save</b> tippen.": "На питання, який API ти використовуєш, познач <b>Web API</b>. Потім прийми умови й натисни <b>Save</b>.",
 "Öffne in deiner neuen App <b>Settings</b>. Dort steht die <b>Client ID</b>. Kopiere sie, aber <b>nicht</b> das „Client secret“, das brauchst du nicht.": "У новому застосунку відкрий <b>Settings</b>. Там є <b>Client ID</b>. Скопіюй його, але <b>не</b> «Client secret» – він не потрібен.",
 "Füge die Client ID unten ein und tippe auf <b>Verbinden</b>. Spotify fragt, ob iNyl zugreifen darf: <b>Zustimmen</b>. Danach kommst du automatisch hierher zurück.": "Встав Client ID нижче й натисни <b>Підключити</b>. Spotify запитає, чи може iNyl отримати доступ: <b>Погодитися</b>. Потім ти автоматично повернешся сюди.",
-"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Готово: відкрий альбом і натисни <b>▶ Відтворити</b>. Перед цим ненадовго відкрий застосунок Spotify, щоб телефон був готовий як пристрій відтворення."
+"Fertig: Öffne ein Album und tippe auf <b>▶ Abspielen</b>. Öffne die Spotify-App vorher einmal kurz, damit dein Handy als Abspielgerät bereitsteht.": "Готово: відкрий альбом і натисни <b>▶ Відтворити</b>. Перед цим ненадовго відкрий застосунок Spotify, щоб телефон був готовий як пристрій відтворення.",
+"Falsches Album? Spotify-Link einfügen": "Не той альбом? Встав посилання зі Spotify",
+"In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.": "У Spotify на потрібному альбомі натисни ··· → Поділитися → Копіювати посилання й встав його сюди.",
+"Spotify-Link zum Album": "Посилання Spotify на альбом",
+"Zuordnen": "Призначити",
+"Noch kein Spotify-Album zugeordnet.": "Альбом Spotify ще не призначено.",
+"Aktuell zugeordnet: {0}": "Зараз призначено: {0}",
+"Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Це не посилання на альбом Spotify. У Spotify на альбомі натисни «Поділитися» → «Копіювати посилання».",
+"Zugeordnet: {0}": "Призначено: {0}",
+"Album auf Spotify nicht gefunden.": "Альбом не знайдено в Spotify."
 }
 };
