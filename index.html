@@ -740,7 +740,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 182 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 183 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2598,7 +2598,10 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();
+  // aus „Jetzt läuft“ führt MENU immer ins Hauptmenü – nicht schrittweise zurück durch alle offenen Fenster
+  if(sh&&sh.id==='nowS'){[...document.querySelectorAll('.sheet.open')].forEach(x=>{if(x.id!=='menuS')close(x.id)});if(!$('menuS').classList.contains('open'))open('menuS');else{$('menuS').style.zIndex=++zTop}return}
+  if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if((topSheet()||{}).id==='nowS'){spCmd(d);return}
