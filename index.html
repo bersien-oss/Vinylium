@@ -283,6 +283,14 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .toast.on{display:flex}
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
 details{margin-top:12px}
+.credb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 10px;font-size:14px}.credb dt{color:var(--mut)}.credb dd{margin:0}.credb h5{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.sideov{position:absolute;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;background:rgba(8,8,12,.94);color:#fff}
+.sideov b{font-size:19px}.sideov p{margin:0 0 6px;color:#b9bcc6;font-size:14px;max-width:30ch}.sideov .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sideov .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.sdisc{width:96px;height:96px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--acc) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#1b1b20 0 1px,#0b0b0e 1px 2.4px);box-shadow:0 0 0 2px #2a2a30;position:relative;animation:dspin 3s linear infinite}
+.sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
+html.flipping .wheel{animation:recflip .9s cubic-bezier(.45,0,.25,1)}
+@keyframes recflip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(90deg) scale(.96)}100%{transform:perspective(900px) rotateY(0)}}
 .spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
@@ -389,7 +397,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 </head>
 <body>
 <div class="ipod">
-<div class="screen" id="screen">
+<div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
 <div class="bar"><span><span id="barT">Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div></main>
@@ -486,6 +494,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
         <p class="txt" id="dSt" hidden></p><div class="src" id="dSrc" hidden></div>
         <div class="acts" style="margin-top:8px"><button class="btn pri" id="dStB">Aus Wikipedia laden</button><a class="btn" id="dWk" target="_blank" rel="noopener">Wikipedia-Suche</a></div>
       </div>
+      <details class="howto cred" id="dCred"><summary>Rückseite: Credits</summary><div id="dCredB" class="credb"></div></details>
       <div class="shops" id="dOwn" style="margin-top:16px"><a class="spot" id="dSpot" target="_blank" rel="noopener">Spotify<small>anhören</small></a><a class="dgs" id="dDg" target="_blank" rel="noopener">Discogs<small>Pressung</small></a></div>
       <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
       <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800">Kaufen</h4><div class="shops" id="dShops"></div></div>
@@ -522,6 +531,8 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="row"><input class="in" id="spUri" readonly><button class="btn" id="spUriC">Kopieren</button></div>
     <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
     <p class="note" id="spSt" style="margin-bottom:0"></p>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet" switch> Seitenwechsel wie bei einer Schallplatte</label>
+    <p class="note" style="margin-bottom:0">Am Ende von Seite A hält die Musik an, die Nadel knistert in der Auslaufrille, und du drehst die Platte um.</p>
     <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Herkunftsländer</h4>
@@ -561,7 +572,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 139 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 140 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -952,6 +963,77 @@ function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anh�
 /* falsch zugeordnetes Spotify-Album selbst korrigieren: Link zum Album (oder zu einem Titel daraus) einfügen */
 var spFixId=null;
 
+/* ---------- Rückseite: Credits von Discogs (wer spielt was, Studio, Produktion) ---------- */
+async function dgInfo(r){if(!r)return null;if(r.dg&&r.dg.v===1)return r.dg;if(!token())return null;
+  let id=r.discogsId;
+  if(!id){try{const q=await dgs('/database/search',{artist:r.artist||'',release_title:r.title||'',type:'release',format:'Vinyl',per_page:1});id=q&&q.results&&q.results[0]&&q.results[0].id}catch(e){return null}}
+  if(!id)return null;
+  const d=await dgs('/releases/'+id);
+  const tl=(d.tracklist||[]).filter(x=>!x.type_||x.type_==='track');
+  const cr=[];const add=(a,pos)=>{const role=String(a.role||'').trim(),name=clean(a.anv||a.name);if(!role||!name)return;let c=cr.find(x=>x.role===role&&x.name===name);if(!c){c={role,name,tr:[]};cr.push(c)}if(pos&&!c.tr.includes(pos))c.tr.push(pos)};
+  (d.extraartists||[]).forEach(a=>add(a,''));tl.forEach(x=>(x.extraartists||[]).forEach(a=>add(a,x.position||'')));
+  r.dg={v:1,sides:tl.map(x=>((String(x.position||'').match(/^([A-Za-z])/)||[])[1]||'').toUpperCase()),credits:cr.slice(0,80),
+    companies:(d.companies||[]).map(c=>({type:c.entity_type_name||'',name:clean(c.name)})).filter(c=>c.type&&c.name).slice(0,30)};
+  try{await dbPut(r)}catch(e){}return r.dg}
+function credHTML(g){if(!g)return '';const by=new Map();
+  for(const c of g.credits){const k=c.role;if(!by.has(k))by.set(k,[]);by.get(k).push(c.name+(c.tr.length&&c.tr.length<6?' ('+c.tr.join(', ')+')':''))}
+  let h='';if(by.size)h+='<h5>'+esc(t('Musiker und Mitwirkende'))+'</h5><dl>'+[...by].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v.join(', '))}</dd>`).join('')+'</dl>';
+  const cb=new Map();for(const c of g.companies){if(!cb.has(c.type))cb.set(c.type,[]);if(!cb.get(c.type).includes(c.name))cb.get(c.type).push(c.name)}
+  if(cb.size)h+='<h5>'+esc(t('Studios und Firmen'))+'</h5><dl>'+[...cb].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v.join(', '))}</dd>`).join('')+'</dl>';
+  return h||'<p class="note">'+esc(t('Discogs hat zu dieser Pressung keine Credits.'))+'</p>'}
+async function credFill(r,box){if(!r){box.innerHTML='';return}
+  if(!token()&&!(r.dg&&r.dg.v===1)){box.innerHTML='<p class="note">'+esc(t('Für die Credits braucht iNyl den Discogs-Zugang (Einstellungen).'))+'</p>';return}
+  box.innerHTML='<p class="note">'+esc(t('Lade die Credits von Discogs …'))+'</p>';
+  try{const g=await dgInfo(r);box.innerHTML=g?credHTML(g):'<p class="note">'+esc(t('Keine Discogs-Daten zu dieser Platte gefunden.'))+'</p>'}catch(e){box.innerHTML='<p class="note">'+esc(e.message)+'</p>'}}
+$('dCred').addEventListener('toggle',()=>{if($('dCred').open){const r=recs.find(x=>x.id===current);credFill(r,$('dCredB'))}});
+
+/* ---------- Seitenwechsel: Seite A zu Ende → Auslaufrille knistert → Platte umdrehen ---------- */
+const flipOn=()=>LS.get('vin_flip')!=='0';
+$('flipSet').checked=flipOn();$('flipSet').onchange=()=>LS.set('vin_flip',$('flipSet').checked?'1':'0');
+let sideT=0,sideKey='',sideNext=-1,sideCtx='',sideDgAsk='';
+function sideMap(it){const n=tkList.length;if(n<2)return null;const r=spRecOf(it);
+  if(r&&r.dg&&r.dg.v===1){const L=r.dg.sides;if(L.length===n&&L.every(Boolean))return L}
+  else if(r&&token()&&sideDgAsk!==r.id){sideDgAsk=r.id;dgInfo(r).catch(()=>{})}
+  if(n<4)return null;
+  // ohne Discogs-Seiten: in der Mitte der Spielzeit teilen
+  const tot=tkList.reduce((a,x)=>a+(x.duration_ms||0),0);let acc=0;return tkList.map(x=>{const s=acc<tot/2?'A':'B';acc+=x.duration_ms||0;return s})}
+function sideWatch(it,pos,playing){
+  const off=()=>{clearTimeout(sideT);sideT=0;sideKey=''};
+  if(!flipOn()||!it||!playing||!tkList.length||!$('sideOv').hidden)return off();
+  const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri);if(ci<0)return off();
+  const S=sideMap(it);if(!S)return off();
+  const last=ci===tkList.length-1,edge=!last&&S[ci]!==S[ci+1];if(!last&&!edge)return off();
+  const rem=it.duration_ms-pos,key=it.id+'|'+Math.round((Date.now()+rem)/1000);if(key===sideKey)return;
+  clearTimeout(sideT);sideKey=key;
+  sideT=setTimeout(async()=>{sideT=0;const s=spSt;if(!s||!s.item||s.item.id!==it.id||!s.is_playing)return;
+    try{await spApi('PUT','/me/player/pause')}catch(e){}
+    if(spSt){spSt.progress_ms=it.duration_ms;spSt.at=Date.now();spSt.is_playing=false}spPlayUi();
+    sideCtx=it.album?it.album.uri:'';sideNext=last?0:ci+1;sideShow(last?'':S[ci],last?'':S[ci+1])},Math.max(0,rem-700))}
+function sideShow(from,to){
+  $('sideT').textContent=from?t('Seite {0} ist zu Ende',from):t('Die Platte ist zu Ende');
+  $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
+  $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
+  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true)}
+function sideHide(){$('sideOv').hidden=true;crackle(false)}
+async function sideGo(){const i=sideNext,x=tkList[i];sideHide();if(!x)return;tick();
+  document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),950);
+  await new Promise(r=>setTimeout(r,700));
+  try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
+$('sideGo').onclick=e=>{e.stopPropagation();sideGo()};$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
+/* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
+let crSrc=null,crT=0;
+function crackle(on){clearTimeout(crT);
+  if(crSrc){try{crSrc.stop()}catch(e){}crSrc=null}
+  if(!on)return;
+  try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+    const sr=ac.sampleRate,len=Math.round(sr*1.8),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*.006;
+    const pop=(at,amp,dec)=>{const s0=Math.round(at*sr);for(let k=0;k<sr*.03&&s0+k<len;k++)d[s0+k]+=(Math.random()*2-1)*amp*Math.exp(-k/(sr*dec))};
+    pop(.02,.55,.004);pop(.05,.25,.006);for(let k=0;k<14;k++)pop(Math.random()*1.75,.05+Math.random()*.14,.0008+Math.random()*.0015);
+    const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3800;const g=ac.createGain();g.gain.value=.9;
+    src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>crackle(false),90000)}catch(e){crSrc=null}}
+
+
 /* Plattenspieler-Modell fürs Querformat */
 const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['pop','Pop-Art'],['glass','Glas']];
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckN').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -1037,7 +1119,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
   const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
   if($('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
-  armSet(it,sp);
+  armSet(it,sp);sideWatch(it,pos,!!(s&&s.is_playing));
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 /* Tonarm folgt dem Fortschritt des ganzen Albums: außen beim ersten Titel, innen am Etikett beim letzten */
 function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);let f=0;
@@ -1103,10 +1185,12 @@ async function infLoad(it,force){const al=it&&it.album;const id=al?al.id||al.uri
     if(r){h+=dl([[t('Jahr'),r.year],[t('Herkunft'),landOf(r)?dispLand(landOf(r)):''],[t('Format'),r.format],[t('Label'),r.label],[t('Kat.-Nr.'),r.cat],[t('Genre'),r.genre],[t('Pressung'),r.country],[t('Platte'),r.media],[t('Hülle'),r.sleeve],[t('Gekauft bei'),r.shop],[t('Bewertung'),r.rating?'★'.repeat(r.rating):'']]);
       if(r.notes)h+='<p class="ist" style="margin-top:10px">'+esc(r.notes)+'</p>';
       if(r.story)h+='<h4>'+esc(t('Entstehungsgeschichte'))+'</h4><p class="ist">'+esc(r.story)+'</p>';
+      h+='<h4>'+esc(t('Credits'))+'</h4><div class="credb" id="inCred"></div>';
       h+='<div class="acts"><button class="btn" type="button" id="inOpen">'+esc(t('Im Regal öffnen'))+'</button></div>'}
     else h+='<p class="lyh" style="text-align:left">'+esc(t('Nicht in deiner Sammlung.'))+'</p>';
     $('inH').textContent='';$('inf').innerHTML=h;
-    const o=$('inOpen');if(o)o.onclick=e=>{e.stopPropagation();close('nowS');openView(r.id)}};
+    const o=$('inOpen');if(o)o.onclick=e=>{e.stopPropagation();close('nowS');openView(r.id)};
+    if(r&&$('inCred'))credFill(r,$('inCred'))};
   draw(null);
   if(al.id)try{const d=await spApi('GET','/albums/'+encodeURIComponent(al.id));draw(d)}catch(e){}}
 /* Titelliste des laufenden Albums; aktueller Titel rosa mit Fortschritt, Rad wählt, Mitte spielt */
@@ -2037,6 +2121,7 @@ function nav(d){
 }
 function choose(){
   if(aoHide())return;
+  if(!$('sideOv').hidden){sideGo();return}
   if(topSheet()?.id==='nowS'&&!$('nLinkP').hidden){if($('nLinkIn').value.trim())nLinkGo();else $('nLinkIn').focus();return}
   if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
@@ -2106,7 +2191,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}
