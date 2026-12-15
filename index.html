@@ -313,9 +313,10 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 /* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
-  .ipod{--tw:min(calc(100dvh - 60px - var(--st) - var(--sb)),40vw)}
+  /* erst das Display (Cover) – höchstens die halbe nutzbare Breite –, der Plattenspieler bekommt den Rest */
+  .ipod{--scw:min(calc(100dvh - 20px - var(--st) - var(--sb)),calc((100vw - var(--sl) - var(--sr) - 28px)*.52));--twb:max(120px,min(calc(100dvh - 60px - var(--st) - var(--sb)),40vw,calc((100vw - var(--sl) - var(--sr) - 28px - var(--scw) - clamp(14px,3vw,40px) - 28px)/1.26),calc(var(--scw)*.92)));--tw:var(--twb)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
-  .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:min(calc(100dvh - 20px - var(--st) - var(--sb)),calc(100vw - var(--tw)*1.26 - 56px - clamp(14px,3vw,40px) - var(--sl) - var(--sr)))}
+  .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scw)}
   .ipod{justify-content:center}
   .ipod>.wheelwrap{padding-top:0;flex:none}
   .wheelwrap .wheel{--w:min(calc(100dvh - 24px - var(--st) - var(--sb)),46vw)}
@@ -383,7 +384,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
 
   /* Plattenspieler-Modelle (eigene Entwürfe im Stil der 60er/70er) – Namensschild unten rechts wechselt */
   .deckn{position:absolute;right:12px;bottom:9px;pointer-events:auto;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.7);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
-  html[data-deck=wood] .ipod>.wheelwrap{border:11px solid transparent;--tw:min(calc(100dvh - 82px - var(--st) - var(--sb)),38vw);
+  html[data-deck=wood] .ipod>.wheelwrap{border:11px solid transparent;--tw:calc(var(--twb) - 22px);
     background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.12)) padding-box,repeating-linear-gradient(90deg,#d4d6da 0 1px,#c4c7cc 1px 2px,#cfd1d5 2px 4px) padding-box,
       linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.3)) border-box,repeating-linear-gradient(97deg,#6e3f1e 0 3px,#5b3216 3px 6px,#7a4a26 6px 8px,#4f2a12 8px 13px,#66391b 13px 17px) border-box;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 6px rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.4)}
@@ -632,7 +633,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 152 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 153 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
