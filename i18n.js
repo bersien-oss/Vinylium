@@ -434,7 +434,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Flip the record",
 "Noch einmal von vorn": "Play again from the start",
 "Aufhören": "Stop",
-"☰ Menü": "☰ Menu"
+"☰ Menü": "☰ Menu",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "If a record has no barcode, just take a photo of the cover and Claude recognises the album. For this you need your own key (API key) from Anthropic, the company behind Claude. It costs a few cents per photo. A Claude subscription doesn’t cover this; it’s billed separately.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Open <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> and create an account or log in.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "Under <b>Billing</b>, add a small credit, for example 5 US dollars. That’s enough for many photos.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Open <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> and tap <b>Create Key</b>. You can enter “iNyl” as the name.",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copy the key right away. It starts with “sk-ant-” and is shown only once.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Paste it below and tap <b>Save</b>. Done: when adding a record you can now take a photo of the cover.",
+"Claude (mit Fotos vom Cover)": "Claude (with cover photos)"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -870,7 +877,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Odwróć płytę",
 "Noch einmal von vorn": "Jeszcze raz od początku",
 "Aufhören": "Zakończ",
-"☰ Menü": "☰ Menu"
+"☰ Menü": "☰ Menu",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Jeśli płyta nie ma kodu kreskowego, po prostu sfotografuj okładkę, a Claude rozpozna album. Potrzebujesz do tego własnego klucza (klucz API) od Anthropic, firmy stojącej za Claude. Kosztuje kilka centów za zdjęcie. Subskrypcja Claude tego nie obejmuje, rozliczenie jest osobne.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Otwórz <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> i załóż konto lub się zaloguj.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "W <b>Billing</b> doładuj niewielką kwotę, na przykład 5 dolarów. To wystarczy na wiele zdjęć.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Otwórz <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> i stuknij <b>Create Key</b>. Jako nazwę możesz wpisać „iNyl”.",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Od razu skopiuj klucz. Zaczyna się od „sk-ant-” i jest wyświetlany tylko raz.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Wklej go poniżej i stuknij <b>Zapisz</b>. Gotowe: przy dodawaniu płyty możesz teraz sfotografować okładkę.",
+"Claude (mit Fotos vom Cover)": "Claude (ze zdjęciami okładek)"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1255,7 +1269,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Dar la vuelta al disco",
 "Noch einmal von vorn": "Otra vez desde el principio",
 "Aufhören": "Parar",
-"☰ Menü": "☰ Menú"
+"☰ Menü": "☰ Menú",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Si un disco no tiene código de barras, haz una foto de la portada y Claude reconocerá el álbum. Para ello necesitas tu propia clave (clave API) de Anthropic, la empresa detrás de Claude. Cuesta unos céntimos por foto. Una suscripción a Claude no lo incluye; se factura aparte.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Abre <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> y crea una cuenta o inicia sesión.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "En <b>Billing</b> añade un pequeño saldo, por ejemplo 5 dólares. Basta para muchas fotos.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Abre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> y toca <b>Create Key</b>. Como nombre puedes poner «iNyl».",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia la clave enseguida. Empieza por «sk-ant-» y solo se muestra una vez.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Pégala abajo y toca <b>Guardar</b>. Listo: al añadir un disco ya puedes fotografiar la portada.",
+"Claude (mit Fotos vom Cover)": "Claude (con fotos de la portada)"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1640,7 +1661,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Gira il disco",
 "Noch einmal von vorn": "Ancora dall’inizio",
 "Aufhören": "Smetti",
-"☰ Menü": "☰ Menu"
+"☰ Menü": "☰ Menu",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Se un disco non ha il codice a barre, fotografa la copertina e Claude riconosce l’album. Ti serve una chiave personale (chiave API) di Anthropic, l’azienda dietro Claude. Costa pochi centesimi per foto. Un abbonamento a Claude non basta: viene fatturato a parte.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Apri <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> e crea un account o accedi.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "In <b>Billing</b> ricarica un piccolo credito, per esempio 5 dollari. Basta per molte foto.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Apri <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> e tocca <b>Create Key</b>. Come nome puoi inserire «iNyl».",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia subito la chiave. Inizia con «sk-ant-» e viene mostrata una sola volta.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Incollala qui sotto e tocca <b>Salva</b>. Fatto: quando aggiungi un disco ora puoi fotografare la copertina.",
+"Claude (mit Fotos vom Cover)": "Claude (con foto della copertina)"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2025,7 +2053,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Retourner le disque",
 "Noch einmal von vorn": "Encore depuis le début",
 "Aufhören": "Arrêter",
-"☰ Menü": "☰ Menu"
+"☰ Menü": "☰ Menu",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Si un disque n’a pas de code-barres, photographie simplement la pochette et Claude reconnaît l’album. Il te faut pour cela ta propre clé (clé API) d’Anthropic, l’entreprise derrière Claude. Cela coûte quelques centimes par photo. Un abonnement Claude ne suffit pas : c’est facturé à part.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Ouvre <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> et crée un compte ou connecte-toi.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "Dans <b>Billing</b>, ajoute un petit crédit, par exemple 5 dollars. Cela suffit pour beaucoup de photos.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Ouvre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> et touche <b>Create Key</b>. Tu peux saisir « iNyl » comme nom.",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copie la clé tout de suite. Elle commence par « sk-ant- » et ne s’affiche qu’une seule fois.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Colle-la ci-dessous et touche <b>Enregistrer</b>. C’est fait : en ajoutant un disque, tu peux maintenant photographier la pochette.",
+"Claude (mit Fotos vom Cover)": "Claude (avec photos de pochette)"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2410,7 +2445,14 @@ window.VIN_I18N={
 "Platte umdrehen": "Virar o disco",
 "Noch einmal von vorn": "Outra vez desde o início",
 "Aufhören": "Parar",
-"☰ Menü": "☰ Menu"
+"☰ Menü": "☰ Menu",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Se um disco não tiver código de barras, basta fotografar a capa e o Claude reconhece o álbum. Para isso precisas da tua própria chave (chave API) da Anthropic, a empresa por trás do Claude. Custa alguns cêntimos por foto. Uma subscrição do Claude não inclui isto; é cobrado à parte.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Abre <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> e cria uma conta ou inicia sessão.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "Em <b>Billing</b> carrega um pequeno saldo, por exemplo 5 dólares. Chega para muitas fotos.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Abre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> e toca em <b>Create Key</b>. Como nome podes escrever «iNyl».",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia a chave de imediato. Começa por «sk-ant-» e só é mostrada uma vez.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Cola-a abaixo e toca em <b>Guardar</b>. Pronto: ao adicionar um disco já podes fotografar a capa.",
+"Claude (mit Fotos vom Cover)": "Claude (com fotos da capa)"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2795,6 +2837,13 @@ window.VIN_I18N={
 "Platte umdrehen": "Перевернути платівку",
 "Noch einmal von vorn": "Ще раз спочатку",
 "Aufhören": "Зупинити",
-"☰ Menü": "☰ Меню"
+"☰ Menü": "☰ Меню",
+"Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.": "Якщо на платівці немає штрихкоду, просто сфотографуй обкладинку, і Claude розпізнає альбом. Для цього потрібен власний ключ (API-ключ) від Anthropic – компанії, що створила Claude. Це коштує кілька центів за фото. Підписка Claude цього не покриває, оплата окрема.",
+"Öffne <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> und lege ein Konto an oder melde dich an.": "Відкрий <a href=\"https://console.anthropic.com\" target=\"_blank\" rel=\"noopener\">console.anthropic.com</a> і створи обліковий запис або увійди.",
+"Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.": "У розділі <b>Billing</b> поповни невеликий баланс, наприклад 5 доларів. Цього вистачить на багато фото.",
+"Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Відкрий <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> і натисни <b>Create Key</b>. Як назву можна ввести «iNyl».",
+"Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Одразу скопіюй ключ. Він починається з «sk-ant-» і показується лише один раз.",
+"Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Встав його нижче й натисни <b>Зберегти</b>. Готово: тепер під час додавання платівки можна сфотографувати обкладинку.",
+"Claude (mit Fotos vom Cover)": "Claude (з фото обкладинки)"
 }
 };

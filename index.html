@@ -582,7 +582,9 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="acts" style="margin-top:0"><button class="btn pri" id="orB">Herkunftsländer ergänzen</button></div>
     <p class="note" id="orMsg" style="margin-top:8px"></p>
   </div>
-  <div class="card2" style="margin-top:12px"><h4>Claude (für Fotos vom Cover)</h4>
+  <div class="card2" style="margin-top:12px"><h4>Claude (mit Fotos vom Cover)</h4>
+    <p class="note" data-i18n>Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.</p>
+    <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> und lege ein Konto an oder melde dich an.</li><li data-i18n>Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.</li><li data-i18n>Öffne <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.</li><li data-i18n>Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.</li><li data-i18n>Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.</li></ol></details>
     <p class="note" data-i18n>Eigener API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.</p>
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
   </div>
@@ -614,7 +616,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 141 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 142 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
