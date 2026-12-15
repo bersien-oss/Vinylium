@@ -77,12 +77,12 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .grid{display:flex;flex-direction:column}
 .rec{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);padding:6px 6px 6px 10px;text-align:start;cursor:pointer}
 .rec .cov{width:44px;flex:none;border-radius:3px}
-.rec.dig .cov::after,#grid[data-v=a] .rec:not(.dig) .cov::after{content:'Digital';position:absolute;left:50%;transform:translateX(-50%);bottom:3px;padding:2px 4px;border-radius:5px;background:#1db954;color:#fff;font:800 8px/1 system-ui,-apple-system,sans-serif;letter-spacing:.03em;white-space:nowrap;text-transform:uppercase;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-#grid[data-v=a] .rec:not(.dig) .cov::after{content:'Vinyl';background:var(--acc)}
+/* Etiketten Digital/Vinyl: gleiche Größe, Digital im Stil einer LCD-Anzeige */
+.rec.dig .cov::after,.rec.vin .cov::after{content:'Vinyl';position:absolute;left:50%;transform:translateX(-50%);bottom:3px;box-sizing:border-box;width:58%;max-width:90px;text-align:center;padding:2px 0;border-radius:4px;background:var(--acc);color:#fff;font:800 8px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rec.dig .cov::after{content:'DIGITAL';background:#0a0f0a;color:#4dff88;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45),0 1px 3px rgba(0,0,0,.5)}
 .rec.dig .cov{box-shadow:0 0 0 2px #1db954,0 2px 8px rgba(0,0,0,.4)}
-.rec .cov::after{display:none}.rec.dig .cov::after,#grid[data-v=a] .rec .cov::after{display:block}
-.grid:not(.m-grid):not(.m-full) .rec .cov::after{font-size:6.5px;padding:1px 3px;bottom:2px;letter-spacing:0}
-.grid.m-full .rec .cov::after{font-size:13px;padding:4px 9px;bottom:10px;border-radius:8px}
+.grid:not(.m-grid):not(.m-full) .rec.dig .cov::after,.grid:not(.m-grid):not(.m-full) .rec.vin .cov::after{font-size:6px;width:92%;padding:1px 0;bottom:2px;letter-spacing:.02em}
+.grid.m-full .rec.dig .cov::after,.grid.m-full .rec.vin .cov::after{font-size:13px;width:34%;max-width:150px;padding:4px 0;bottom:10px;border-radius:7px}
 .rec .rt{flex:1 1 auto}
 .rec h3{margin:0;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec p{margin:1px 0 0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -234,7 +234,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ninfo[aria-pressed=true]{color:var(--acc);opacity:1}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.inf .ist{white-space:pre-line;font-size:15px;line-height:1.45}.inf .acts{justify-content:center;margin-top:14px}
+.inf .ist{white-space:pre-line;font-size:15px;line-height:1.45}.inf .wksrc{margin:10px 0 0;font-size:12px;color:var(--mut)}.inf .wksrc a{color:var(--mut)}.inf .acts{justify-content:center;margin-top:14px}
 .nbig{position:absolute;inset:0;z-index:8;background:#000;overflow:hidden;cursor:pointer;animation:nbigIn .35s ease-out}
 .nbig i{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(24px) brightness(.55);transform:scale(1.1)}
 .nbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -452,7 +452,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <body>
 <div class="ipod">
 <div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
-<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
+<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Analoge Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div></main>
 
@@ -461,11 +461,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="ph"><h2 id="mT">iNyl</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="nowB" hidden>Jetzt läuft</button>
-    <button class="mi" id="vC" aria-pressed="true">Sammlung</button>
-    <button class="mi" id="srchB">Sammlung durchsuchen</button>
+    <button class="mi" id="vC" aria-pressed="true">Analoge Sammlung</button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung</button>
-    <button class="mi" id="vA" aria-pressed="false">Alles zusammen</button>
+    <button class="mi" id="srchB">Sammlungen durchsuchen</button>
+    <button class="mi" id="vA" aria-pressed="false">Alle Sammlungen</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
@@ -633,7 +633,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 153 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 154 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -795,7 +795,7 @@ async function save(r){
 }
 
 /* ================= Liste ================= */
-const card=r=>`<button class="rec${r.dig?' dig':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
+const card=r=>`<button class="rec${r.dig?' dig':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
 function render(){$('grid').dataset.v=view;
   const q=$('q').value.trim().toLowerCase(),g=$('genre').value,s=$('sort').value;
   let list=recs.filter(r=>inView(r,view));
@@ -832,7 +832,7 @@ function render(){$('grid').dataset.v=view;
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Alles zusammen'};
+const VNAME={c:'Analoge Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Alle Sammlungen'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 function applyMode(){
@@ -850,7 +850,7 @@ const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
 function updBar(){const g=$('genre').value;
-  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Alles zusammen')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
+  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Alle Sammlungen')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   $('barT').textContent=parts.join(' · ')||t(view==='c'&&isFull()?'Album':VNAME[view]);
   const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
 const setView=v=>{if(v==='l')v='c';
@@ -890,7 +890,7 @@ function openDelPick(){
   L.innerHTML='';
   const mk=(txt,cls)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(cls?' '+cls:'');const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);L.appendChild(b);return b};
   const actB=mk('','delact'),allB=mk('');
-  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Alles zusammen'):t('Alben');L.appendChild(h);
+  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Alle Sammlungen'):t('Alben');L.appendChild(h);
   const rows=list.map(x=>{const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
     b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};return b});
   allB.onclick=()=>{const on=pk.size!==list.length;pk.clear();if(on)list.forEach(x=>pk.add(x.id));rows.forEach((b,i)=>mark(b,pk.has(list[i].id)));head()};
@@ -1269,10 +1269,11 @@ async function infLoad(it,force){const al=it&&it.album;const id=al?al.id||al.uri
     const rd=(d&&d.release_date)||al.release_date||'',m=rd.match(/^(\d{4})-(\d{2})-(\d{2})$/),rel=m?m[3]+'.'+m[2]+'.'+m[1]:rd;
     const tr=d&&d.tracks&&d.tracks.items||[],ms=tr.reduce((a,x)=>a+(x.duration_ms||0),0),cnt=(d&&d.total_tracks)||al.total_tracks||tr.length;
     let h=`<h3>${esc(al.name)}</h3><p class="ia">${esc(artist)}</p>`+dl([[t('Erschienen'),rel],[t('Label'),d&&d.label],[t('Anzahl Titel'),cnt?(ms&&tr.length>=cnt?t('{0} Titel · {1} Min.',cnt,Math.round(ms/60000)):String(cnt)):''],['©',d&&(d.copyrights||[]).map(c=>c.text).filter(Boolean)[0]]]);
+    h+='<div id="inWiki">'+(wikiCache.has(id)?wikiHTML(wikiCache.get(id),r):'<p class="lyh" style="text-align:left">'+esc(t('Lade Infos von Wikipedia …'))+'</p>')+'</div>';
     h+='<h4>'+esc(t('In deinem Regal'))+'</h4>';
     if(r){h+=dl([[t('Jahr'),r.year],[t('Herkunft'),landOf(r)?dispLand(landOf(r)):''],[t('Format'),r.format],[t('Label'),r.label],[t('Kat.-Nr.'),r.cat],[t('Genre'),r.genre],[t('Pressung'),r.country],[t('Platte'),r.media],[t('Hülle'),r.sleeve],[t('Gekauft bei'),r.shop],[t('Bewertung'),r.rating?'★'.repeat(r.rating):'']]);
       if(r.notes)h+='<p class="ist" style="margin-top:10px">'+esc(r.notes)+'</p>';
-      if(r.story)h+='<h4>'+esc(t('Entstehungsgeschichte'))+'</h4><p class="ist">'+esc(r.story)+'</p>';
+      if(r.story&&!(wikiCache.get(id)||{}).story)h+='<h4>'+esc(t('Entstehungsgeschichte'))+'</h4><p class="ist">'+esc(r.story)+'</p>';
       h+='<h4>'+esc(t('Credits'))+'</h4><div class="credb" id="inCred"></div>';
       h+='<div class="acts"><button class="btn" type="button" id="inOpen">'+esc(t('Im Regal öffnen'))+'</button></div>'}
     else h+='<p class="lyh" style="text-align:left">'+esc(t('Nicht in deiner Sammlung.'))+'</p>';
@@ -1280,7 +1281,39 @@ async function infLoad(it,force){const al=it&&it.album;const id=al?al.id||al.uri
     const o=$('inOpen');if(o)o.onclick=e=>{e.stopPropagation();close('nowS');openView(r.id)};
     if(r&&$('inCred'))credFill(r,$('inCred'))};
   draw(null);
+  if(!wikiCache.has(id))wikiLoad(al.name,artist,(al.artists||it.artists||[])[0]).then(w=>{wikiCache.set(id,w);if(infAlb===id&&$('inWiki'))$('inWiki').innerHTML=wikiHTML(w,r)}).catch(()=>{if(infAlb===id&&$('inWiki'))$('inWiki').innerHTML=''});
   if(al.id)try{const d=await spApi('GET','/albums/'+encodeURIComponent(al.id));draw(d)}catch(e){}}
+/* Wikipedia: Album, Entstehungsgeschichte und Künstler – in der App-Sprache, sonst Englisch */
+const wikiCache=new Map();
+const wkN=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9ąćęłńóśźżа-яіїєґ]+/g,'');
+async function wkGet(lang,p){const r=await fetch('https://'+lang+'.wikipedia.org/w/api.php?'+new URLSearchParams(Object.assign({action:'query',format:'json',origin:'*'},p)));if(!r.ok)throw new Error(r.status);return r.json()}
+async function wkFind(lang,q,ok){const d=await wkGet(lang,{list:'search',srsearch:q,srlimit:'6'});return ((d.query&&d.query.search)||[]).map(h=>h.title).find(ok)||''}
+async function wkText(lang,title){const d=await wkGet(lang,{prop:'extracts',explaintext:'1',exsectionformat:'wiki',redirects:'1',titles:title});
+  const p=Object.values((d.query&&d.query.pages)||{})[0];return (p&&p.extract)||''}
+function wkSplit(txt){const out={intro:'',sec:[]};const parts=String(txt).split(/^(==+)\s*(.+?)\s*==+\s*$/m);out.intro=parts[0].trim();
+  for(let i=1;i<parts.length;i+=3)out.sec.push({lv:parts[i].length,h:parts[i+1],b:(parts[i+2]||'').trim()});return out}
+const wkCut=(x,n)=>{x=String(x||'').replace(/\n{3,}/g,'\n\n').trim();if(x.length<=n)return x;const c=x.slice(0,n);const k=Math.max(c.lastIndexOf('. '),c.lastIndexOf('.\n'));return (k>n*.5?c.slice(0,k+1):c)+' …'};
+const WK_STORY=/entstehung|hintergrund|aufnahme|produktion|geschichte|background|recording|production|history|conception|composition|powstanie|nagrani|historia|geneza|kontekst|grabaci|antecedente|registrazion|storia|enregistrement|historique|gravação|antecedentes|запис|історія|створення/i;
+async function wikiLoad(album,artist,a0){
+  const al=String(album||'').replace(/\s*[\(\[][^\)\]]*[\)\]]\s*/g,' ').replace(/\s+-\s+.*$/,'').trim(),ar=(a0&&a0.name)||String(artist||'').split(',')[0].trim();
+  const langs=[...new Set([LANG,'en'])],res={};
+  for(const lang of langs){try{
+      if(!res.album){const ti=await wkFind(lang,al+' '+ar,x=>wkN(x).includes(wkN(al))&&wkN(al).length>1);
+        if(ti){const sp=wkSplit(await wkText(lang,ti));
+          res.album={lang,title:ti,text:wkCut(sp.intro,900)};
+          const st=sp.sec.filter(x=>WK_STORY.test(x.h)&&x.b.length>80);if(st.length)res.story={lang,title:ti,text:wkCut(st.slice(0,2).map(x=>x.b).join('\n\n'),1600)}}}
+      if(!res.artist&&ar){const ti=await wkFind(lang,ar,x=>wkN(x).startsWith(wkN(ar)));
+        if(ti){const sp=wkSplit(await wkText(lang,ti));if(sp.intro)res.artist={lang,title:ti,name:ar,text:wkCut(sp.intro,900)}}}
+    }catch(e){}
+    if(res.album&&res.artist)break}
+  return res}
+function wikiHTML(w,r){if(!w||(!w.album&&!w.artist))return '';
+  const link=x=>'<a href="https://'+x.lang+'.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_'))+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(t('Wikipedia: „{0}“',x.title))+'</a>';
+  let h='';
+  if(w.album)h+='<h4>'+esc(t('Über das Album'))+'</h4><p class="ist">'+esc(w.album.text)+'</p>';
+  if(w.story)h+='<h4>'+esc(t('Entstehungsgeschichte'))+'</h4><p class="ist">'+esc(w.story.text)+'</p>';
+  if(w.artist)h+='<h4>'+esc(t('Über {0}',w.artist.name))+'</h4><p class="ist">'+esc(w.artist.text)+'</p>';
+  h+='<p class="wksrc">'+[w.album,w.artist].filter(Boolean).map(link).join(' · ')+'</p>';return h}
 /* Titelliste des laufenden Albums; aktueller Titel rosa mit Fortschritt, Rad wählt, Mitte spielt */
 let tkAlb='',tkList=[],tkSel=-1;
 async function tkLoad(it){const al=it&&it.album;const id=al?al.id||al.uri:'';if(!id||id===tkAlb)return;tkAlb=id;tkList=[];tkSel=-1;tkSideSig='';tkScrolled=false;
@@ -2286,7 +2319,7 @@ document.addEventListener('click',e=>{
 },true);
 // Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
 let srchFromFull=false,srchFromMenu=false;
-$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
+$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
 // x im Suchfeld: alles löschen, Fokus bleibt im Feld
 ['q','oQ','aQ'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='clr';i.parentNode.insertBefore(w,i);w.appendChild(i);
   const x=document.createElement('button');x.type='button';x.className='clrB';x.textContent='×';x.hidden=!i.value;x.setAttribute('aria-label',t('Eingabe löschen'));w.appendChild(x);
@@ -2505,7 +2538,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
     applyMode();render();
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
-    {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(/^[wda]$/.test(v)?v:'c')}
+    {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='s'?'a':/^[wda]$/.test(v)?v:'c')}
     restoreSpot();
     spUi();spCallback();if(spOn())spRefresh();
     bkCheck();
