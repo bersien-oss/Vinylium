@@ -470,7 +470,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ Deck",
 "Gesamte Sammlung": "Entire collection",
 "Wähle zuerst ein Album aus.": "Select an album first.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify is slowing things down because there were too many requests. Please try again in {0} seconds."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -942,7 +943,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Cała kolekcja",
 "Wähle zuerst ein Album aus.": "Najpierw wybierz album.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify chwilowo hamuje, bo było za dużo zapytań. Spróbuj ponownie za {0} s."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1363,7 +1365,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Colección completa",
 "Wähle zuerst ein Album aus.": "Elige primero un álbum.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify no permite cambiar el volumen a distancia en este dispositivo: aquí el mando es solo un efecto."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify no permite cambiar el volumen a distancia en este dispositivo: aquí el mando es solo un efecto.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1784,7 +1787,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Collezione completa",
 "Wähle zuerst ein Album aus.": "Scegli prima un album.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify non consente di regolare il volume a distanza su questo dispositivo: qui la manopola è solo un effetto."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify non consente di regolare il volume a distanza su questo dispositivo: qui la manopola è solo un effetto.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2205,7 +2209,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Collection complète",
 "Wähle zuerst ein Album aus.": "Choisis d’abord un album.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify ne permet pas de régler le volume à distance sur cet appareil – ici, le bouton n’est qu’un effet."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify ne permet pas de régler le volume à distance sur cet appareil – ici, le bouton n’est qu’un effet.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2626,7 +2631,8 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Coleção completa",
 "Wähle zuerst ein Album aus.": "Escolhe primeiro um álbum.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "O Spotify não permite controlar o volume à distância neste dispositivo – aqui o botão é só efeito."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "O Spotify não permite controlar o volume à distância neste dispositivo – aqui o botão é só efeito.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -3047,6 +3053,7 @@ window.VIN_I18N={
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Уся колекція",
 "Wähle zuerst ein Album aus.": "Спочатку вибери альбом.",
-"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify не дозволяє дистанційно змінювати гучність на цьому пристрої – тут регулятор лише для ефекту."
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify не дозволяє дистанційно змінювати гучність на цьому пристрої – тут регулятор лише для ефекту.",
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify гальмує, бо було забагато запитів. Спробуй ще раз через {0} с."
 }
 };

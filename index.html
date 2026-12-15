@@ -699,7 +699,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 166 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 167 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1073,14 +1073,20 @@ let spRef=null;
 async function spAccess(){let tk=spTokGet();if(!tk)throw new Error(t('Nicht mit Spotify verbunden.'));
   if(Date.now()>tk.e-60000){if(!spRef)spRef=spTokReq({grant_type:'refresh_token',refresh_token:tk.r}).finally(()=>{spRef=null});tk=await spRef}
   return tk.a}
+/* Spotify-Bremse (429): Wartezeit merken, solange nicht abfragen */
+let spHold=0,spLastErr='';
+const spHeld=()=>Date.now()<spHold;
 async function spApi(m,path,body,retry){const a=await spAccess();
   const r=await fetch('https://api.spotify.com/v1'+path,{method:m,headers:{Authorization:'Bearer '+a,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   if(r.status===401&&!retry){const tk=spTokGet();if(tk){tk.e=0;LS.set('vin_sp_tok',JSON.stringify(tk))}return spApi(m,path,body,true)}
   if(r.status===204||r.status===202)return null;
+  if(r.status===429){const ra=Math.max(5,Math.min(3600,+(r.headers.get('Retry-After')||30)||30));spHold=Date.now()+ra*1000}
   const j=await r.json().catch(()=>null);
-  if(!r.ok){const e=new Error((j&&j.error&&(j.error.message||j.error))||('Spotify '+r.status));e.status=r.status;e.reason=j&&j.error&&j.error.reason;throw e}
+  if(!r.ok){const e=new Error((j&&j.error&&(j.error.message||j.error))||('Spotify '+r.status));e.status=r.status;e.reason=j&&j.error&&j.error.reason;spLastErr=String(r.status)+(e.reason?' '+e.reason:'');throw e}
   return j}
+function spWaitS(){return Math.max(1,Math.ceil((spHold-Date.now())/1000))}
 function spErr(e){
+  if(e.status===429){toast(t('Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.',spWaitS()));return}
   if(e.status===403)toast(t('Spotify lehnt das ab ({0}). Ist Premium aktiv?',e.reason||e.message));
   else if(e.status===404)toast('Kein aktives Spotify gefunden. Öffne kurz die Spotify-App und versuch es noch mal.');
   else toast(t('Spotify: {0}',e.message))}
@@ -1253,7 +1259,7 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
   r.spUri=it[0].uri;try{await dbPut(r)}catch(e){}return r.spUri}
 // Spotify schläft auf dem iPhone: einmal öffnen lassen, beim Zurückkommen startet das Album von selbst
 let spPend=null;
-function spWake(r,uri){npForce=0;spPlayUi();spPend={r,ts:Date.now()};
+function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPend={r,ts:Date.now()};
   toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen')}
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPend||Date.now()-spPend.ts>300000)return;const r=spPend.r;spPend=null;
   toast('Verbinde mit Spotify …');
@@ -1261,6 +1267,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPe
     try{const dv=await spApi('GET','/me/player/devices');if(((dv&&dv.devices)||[]).some(x=>/smartphone/i.test(x.type))){spPlay(r);return}}catch(e){}}
   spPlay(r)});
 async function spPlay(r){
+  if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
     if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
@@ -1277,7 +1284,7 @@ async function spPlay(r){
         if(k){await new Promise(z=>setTimeout(z,1500));
           try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));if(p)did=p.id}catch(e){}}
         try{if(k===1)await spApi('PUT','/me/player',{device_ids:[did],play:false});
-          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){}}
+          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){if(e.status===429)break}}
       if(!ok){spWake(r,uri);return}
       LS.set('vin_spdev',did)}
     if(d)LS.set('vin_spdev',d.id);
@@ -1292,10 +1299,10 @@ function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.document
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
-setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},10000);
+setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
 const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-async function spRefresh(){try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
+async function spRefresh(){if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 function spDraw(){const s=spSt,it=s&&s.item;
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
