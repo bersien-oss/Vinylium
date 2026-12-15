@@ -241,6 +241,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nowp>*{flex-shrink:0}.nowp{padding-bottom:6px!important;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
 .nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:14px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:24px;height:24px;line-height:20px;bottom:max(16px,calc(var(--scr-pad,10px)*.6 + 10px));margin-left:10px}
+.nflip:not(.ly):not(.y) .nbar.bk{display:none}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
 .tkl .tk{display:grid;grid-template-columns:1.8em 1fr auto;align-items:center;gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid rgba(127,127,127,.15);background:none;color:var(--ink);text-align:left;font:inherit;font-size:16px;position:relative;cursor:pointer;border-radius:8px}
 .lyoff{display:flex;align-items:center;gap:6px;justify-content:center;position:sticky;top:10px;z-index:2;margin:-2px auto 8px;padding:4px;width:max-content;max-width:100%;border-radius:12px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25)}.lyoff .btn{font-size:12px;padding:5px 9px;min-height:0}#lyOv{min-width:4.2em;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
@@ -757,7 +758,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 196 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 197 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1403,8 +1404,10 @@ function slpRest(kind){const s=spSt,it=s&&s.item;if(!it||!s.is_playing||!tkList.
   const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri);if(ci<0)return 0;const S=kind==='side'?sideMap(it):null;
   let ms=it.duration_ms-spPos();for(let j=ci+1;j<tkList.length;j++){if(S&&S[j]!==S[ci])break;ms+=tkList[j].duration_ms||0}return ms}
 function slpSave(){LS.set('vin_sleep',slpEnd?JSON.stringify({end:slpEnd,kind:slpKind}):'')}
-function slpSet(kind,ms){slpKind=kind;slpEnd=Date.now()+ms;slpSave();slpLock(true);clearInterval(slpIv);slpIv=setInterval(slpTick,1000);slpRs=Date.now();slpDraw()}
-function slpOff(){slpEnd=0;slpKind='';slpSave();clearInterval(slpIv);slpIv=0;slpLock(false);$('slpN').hidden=true;slpDraw()}
+function slpRun(){clearTimeout(slpIv);if(!slpEnd)return;const r=slpEnd-Date.now();slpIv=setTimeout(()=>{slpTick();slpRun()},Math.max(30,(r%1000)+15))}
+function slpShowN(){const n=$('slpN');if(n.parentNode!==document.body)document.body.appendChild(n);n.hidden=false;slpDraw()}
+function slpSet(kind,ms){slpKind=kind;slpEnd=Date.now()+ms;slpSave();slpLock(true);slpRs=Date.now();slpDraw();slpRun();slpShowN()}
+function slpOff(){slpEnd=0;slpKind='';slpSave();clearTimeout(slpIv);slpIv=0;slpLock(false);$('slpN').hidden=true;slpDraw()}
 async function slpFire(late){slpOff();let did=false;
   try{if(spOn()&&(!late||(spSt&&spSt.is_playing))){await spApi('PUT','/me/player/pause');did=true;if(spSt){spSt.progress_ms=spPos();spSt.at=Date.now();spSt.is_playing=false}spPlayUi()}}catch(e){}
   if(did||!late)toast('Gute Nacht – die Musik ist aus.')}
@@ -1415,15 +1418,15 @@ function slpTick(){if(!slpEnd)return;const now=Date.now();
 $('slpB').onclick=()=>{open('slpS');slpDraw();const it=itemsIn($('slpS'));navIdx.set('slpS',0);hl(it,0,true)};
 $('slpL').addEventListener('click',async e=>{const b=e.target.closest('.mi');if(!b)return;const m=b.dataset.m;tick();
   if(m==='off'){slpOff();toast('Sleep-Timer aus.');return}
-  if(m==='night'){const n=$('slpN');if(n.parentNode!==document.body)document.body.appendChild(n);n.hidden=false;slpDraw();return}
+  if(m==='night'){slpShowN();return}
   if((m==='side'||m==='album')&&!spSt)try{await spRefresh()}catch(e){}
   if((m==='side'||m==='album')&&!tkList.length&&spSt&&spSt.item){try{await tkLoad(spSt.item)}catch(e){}for(let k=0;k<15&&!tkList.length;k++)await new Promise(z=>setTimeout(z,200))}
   if(m==='side'||m==='album'){const r=slpRest(m);if(!r){toast('Dafür muss gerade ein Album laufen.');return}slpSet(m,Math.max(0,r-1200))}
   else slpSet('min',(+m)*60000);
-  toast(t('Sleep-Timer läuft: {0}',slpFmt(slpEnd-Date.now())))});
+  });
 $('slpN').onclick=()=>{$('slpN').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!slpEnd)return;if(Date.now()>=slpEnd)slpFire(true);else slpLock(true)});
-try{const j=JSON.parse(LS.get('vin_sleep')||'null');if(j&&j.end){if(j.end>Date.now()){slpKind=j.kind;slpEnd=j.end;slpLock(true);slpIv=setInterval(slpTick,1000);slpDraw()}else{LS.set('vin_sleep','');if(Date.now()-j.end<1800000)setTimeout(()=>slpFire(true),4000)}}}catch(e){}
+try{const j=JSON.parse(LS.get('vin_sleep')||'null');if(j&&j.end){if(j.end>Date.now()){slpKind=j.kind;slpEnd=j.end;slpLock(true);slpDraw();slpRun()}else{LS.set('vin_sleep','');if(Date.now()-j.end<1800000)setTimeout(()=>slpFire(true),4000)}}}catch(e){}
 slpDraw();
 // Album auf Spotify finden (Treffer wird beim Album gemerkt)
 async function spFindAlbum(r){if(r.spUri)return r.spUri;
