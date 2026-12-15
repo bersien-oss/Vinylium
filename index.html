@@ -323,7 +323,7 @@ html.fullcov .grid.m-full .rec .rt{display:none}
 html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
 html.fullcov .grid.m-full .rec .cov{width:min(100cqw,100cqh);border-radius:0;box-shadow:none}
 @keyframes covdrop{
-  0%{opacity:0;transform:translate(-10%,-16%) scale(1.22) rotate(calc(var(--rot) - 12deg));box-shadow:20px 40px 50px rgba(0,0,0,.12)}
+  0%{opacity:.35;transform:translate(-10%,-16%) scale(1.22) rotate(calc(var(--rot) - 12deg));box-shadow:20px 40px 50px rgba(0,0,0,.12)}
   25%{opacity:1}
   70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
   100%{transform:rotate(var(--rot))}}
@@ -446,13 +446,19 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
-  html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)){background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
-  html.fullcov .screen:not(:has(.sheet.open))::after,html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
-  html.fullcov main.m-full{background:transparent}
+  html.fullcov:not(.bigon) .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open)){background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+  html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))::after,html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))>.bar{display:none!important}
+  html.fullcov main.m-full:has(.rec .cov){background:transparent}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
-  html.fullcov .grid.m-full .rec .cov{--rot:-3.5deg;width:min(80cqw,80cqh);border-radius:2px;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
-  html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:2.5deg}
-  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-1.5deg}
+  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
+  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
+  html.fullcov .grid.m-full .rec .cov img{border-radius:2px}
+  /* weiße Innenhülle aus Papier, die an der offenen Seite ein Stück herausschaut */
+  html.fullcov .grid.m-full .rec:not(.dig) .cov::before{content:"";position:absolute;z-index:-1;top:3.5%;bottom:4.5%;left:14%;right:-11%;border-radius:1px 3px 3px 1px;
+    background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);transform:rotate(3deg);transform-origin:0 50%;
+    box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
+  html.fullcov .grid.m-full .rec:nth-child(even):not(.dig) .cov::before{transform:rotate(-2.5deg);top:6%;bottom:2.5%}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
   html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
   /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
@@ -727,7 +733,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 176 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 177 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1347,8 +1353,7 @@ let spDiag='';
 function spPendSet(r,uri){spPend={r,uri,ts:Date.now()};LS.set('vin_sppend',JSON.stringify({id:r.id,uri,ts:spPend.ts}))}
 function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPendSet(r,uri);
   // wie am Anfang: direkt zu Spotify springen, dort startet das Album; beim Zurückkommen geht es gleich zu „Jetzt läuft“
-  toast('Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.',()=>{spPendSet(r,uri);location.href=uri},'Spotify öffnen',spDiag);
-  setTimeout(()=>{if(spPend&&spPend.r===r&&!document.hidden)location.href=uri},900)}
+  toast('Öffne Spotify …');location.href=uri}
 // Rückkehr aus Spotify: läuft das Album dort schon, direkt „Jetzt läuft“ zeigen – sonst hier starten.
 // Auch nach einem Neuladen der Seite (iOS lädt Web-Apps im Hintergrund oft neu) über den gemerkten Auftrag.
 async function spResume(){
@@ -1377,7 +1382,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
     // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
     if(!d&&!ds.some(x=>x.is_active)){try{await spApi('PUT','/me/player/play',{context_uri:uri});
       const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w);return}catch(e){spDiag+=' · Fehler '+(e.status||'?')}}
-    if(!did){spWake(r,uri);return}
+    if(!d){spWake(r,uri);return}
     if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
     else{// Handy nicht in der Liste: mehrmals still versuchen (Übertragen weckt Spotify oft), erst dann Bescheid geben
       let ok=false;

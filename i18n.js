@@ -484,7 +484,8 @@ window.VIN_I18N={
 "Suche das Album auf Apple Music …": "Looking for the album on Apple Music …",
 "Album auf Apple Music nicht gefunden.": "Album not found on Apple Music.",
 "iPhone": "iPhone",
-"Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.": "Spotify is asleep – opening the album in Spotify. Then just swipe back."
+"Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.": "Spotify is asleep – opening the album in Spotify. Then just swipe back.",
+"Öffne Spotify …": "Opening Spotify …"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -970,7 +971,8 @@ window.VIN_I18N={
 "Suche das Album auf Apple Music …": "Szukam albumu w Apple Music …",
 "Album auf Apple Music nicht gefunden.": "Nie znaleziono albumu w Apple Music.",
 "iPhone": "iPhone",
-"Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.": "Spotify śpi – otwieram album w Spotify. Potem po prostu wróć."
+"Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.": "Spotify śpi – otwieram album w Spotify. Potem po prostu wróć.",
+"Öffne Spotify …": "Otwieram Spotify …"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
