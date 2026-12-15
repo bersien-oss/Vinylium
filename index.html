@@ -133,7 +133,7 @@ main.m-full .hint{display:none}
 .grid.m-full .rec .cov{width:min(86cqw,calc(100cqh - 128px));border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 /* Umblättern: das Cover dreht sich um seine linke Kante weg wie eine Buchseite, das nächste liegt schon darunter */
 .grid.m-full .rec{position:relative;z-index:var(--fz,1)}
-.grid.m-full .rec .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg));transform-origin:0 50%;filter:brightness(var(--fb,1));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.grid.m-full .rec .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg));transform-origin:0 50%;filter:var(--ff,none)}
 .grid.m-full .rec .rt{transform:translateX(var(--fx,0px));opacity:var(--fo,1)}
 .grid.m-full .rec .rt{flex:none;width:100%;text-align:center}
 .grid.m-full .rec h3{font-size:17px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -354,7 +354,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .armbase{position:absolute;left:calc(14px + var(--tw)*1.01);top:calc(14px + var(--tw)*.07);width:calc(var(--tw)*.18);height:calc(var(--tw)*.18);filter:drop-shadow(2px 4px 4px rgba(0,0,0,.45))}
   .armrest{position:absolute;left:calc(14px + var(--tw)*1.085);top:calc(14px + var(--tw)*.6);width:calc(var(--tw)*.03);height:calc(var(--tw)*.05);border-radius:3px;background:#1c1c21;box-shadow:inset 0 0 0 1px #3a3a42}
   .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
-  html.sp-play .arm{transform:rotate(var(--arm,23deg))}
+  html.sp-play .arm,html.armin .arm{transform:rotate(var(--arm,23deg))}
   html.armlift .arm{filter:drop-shadow(11px 16px 7px rgba(0,0,0,.38));transition:transform 1.1s cubic-bezier(.45,.05,.3,1),filter .25s}
   .lamp{position:absolute;left:12px;bottom:12px;width:calc(var(--tw)*.11);height:calc(var(--tw)*.07);min-width:26px;min-height:17px;padding:0;border:0;border-radius:4px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
   .lamp::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:40%;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3C/svg%3E") center/contain no-repeat}
@@ -458,12 +458,14 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
-  html.fullcov .grid.m-full .rec .cov img{border-radius:2px}
+  html.fullcov .grid.m-full .rec .cov img{border-radius:2px;position:relative;z-index:1}
+  html.fullcov .grid.m-full .rec .cov{background:transparent}
+  html.fullcov .grid.m-full .rec .cov::after{z-index:2}
   /* weiße Innenhülle aus Papier, die an der offenen Seite ein Stück herausschaut */
-  html.fullcov .grid.m-full .rec:not(.dig) .cov::before{content:"";position:absolute;z-index:-1;top:-5%;bottom:11%;left:14%;right:-11%;border-radius:1px 3px 3px 1px;
+  html.fullcov .grid.m-full .rec .cov::before{content:"";position:absolute;z-index:0;top:-5%;bottom:11%;left:14%;right:-11%;border-radius:1px 3px 3px 1px;
     background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);transform:rotate(3deg);transform-origin:0 50%;
     box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
-  html.fullcov .grid.m-full .rec:nth-child(even):not(.dig) .cov::before{transform:rotate(-2.5deg);top:-3%;bottom:13%}
+  html.fullcov .grid.m-full .rec:nth-child(even) .cov::before{transform:rotate(-2.5deg);top:-3%;bottom:13%}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
   html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
   /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
@@ -738,7 +740,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 181 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 182 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1309,9 +1311,14 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   const go=()=>{volLast=Date.now();VOL.setVolume({value:v/100}).catch(()=>{})};
   if(now-volLast>80)go();else volT=setTimeout(go,80)}
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
-$('ssB').onclick=e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
-  if(spSt&&spSt.item){spCmd('toggle');return}
-  const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(r)spPlay(r);else toast(t('Wähle zuerst ein Album aus.'))};
+$('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
+  const h=document.documentElement,pl=!!(spSt&&spSt.is_playing);
+  // wie beim echten Plattenspieler: erst schwenkt der Tonarm ein und setzt auf, dann beginnt die Musik
+  const armIn=async a=>{if(a!=null){armHold=Date.now()+1800;h.style.setProperty('--arm',armDeg(a).toFixed(2)+'deg')}
+    h.classList.add('armin');await new Promise(z=>setTimeout(z,1300));setTimeout(()=>h.classList.remove('armin'),6000)};
+  if(spSt&&spSt.item){if(!pl)await armIn(null);spCmd('toggle');return}
+  const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(!r){toast(t('Wähle zuerst ein Album aus.'));return}
+  await armIn(0);spPlay(r)};
 setDeck(LS.get('vin_deck'));
 
 async function spCurShow(){const r=recs.find(x=>x.id===current),el=$('dSpCur');if(!r)return;
@@ -1408,7 +1415,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
 // Jetzt läuft
 let spSt=null,spPoll=0;
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
-function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);if(!pl&&window.labReset)labReset();
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
@@ -2316,10 +2323,10 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
 {let fr=0;const flip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
   for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
-    if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx'))['--fx','--fr','--fb','--fz','--fo'].forEach(k=>st.removeProperty(k));continue}
+    if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx'))['--fx','--fr','--ff','--fz','--fo'].forEach(k=>st.removeProperty(k));continue}
     st.setProperty('--fx',(-p*w).toFixed(1)+'px');
-    if(p<0){st.setProperty('--fr',Math.max(-100,p*100).toFixed(1)+'deg');st.setProperty('--fb',(1+p*.35).toFixed(3));st.setProperty('--fz','3');st.setProperty('--fo',(1+p*1.6).toFixed(3))}
-    else{st.setProperty('--fr','0deg');st.setProperty('--fb',(1-p*.45).toFixed(3));st.setProperty('--fz','2');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
+    if(p<0){st.setProperty('--fr',Math.max(-89,p*100).toFixed(1)+'deg');st.setProperty('--ff','brightness('+(1+p*.35).toFixed(3)+')');st.setProperty('--fz','3');st.setProperty('--fo',(1+p*1.6).toFixed(3))}
+    else{st.setProperty('--fr','0deg');st.setProperty('--ff','brightness('+(1-p*.45).toFixed(3)+')');st.setProperty('--fz','2');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
   $('grid').addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(flip)},{passive:true});}
 {let t;$('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
 addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
