@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 204 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 205 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1398,9 +1398,9 @@ $('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null
 $('dSpot').addEventListener('click',e=>{if(!spOn())return;e.preventDefault();const r=recs.find(x=>x.id===current);if(r)spPlay(r)});
 $('nowB').onclick=()=>spNowOpen();
 /* ===== Sleep-Timer im Stil einer Abflugtafel ===== */
-let slpEnd=0,slpKind='',slpIv=0,slpWL=null,slpRs=0;
+let slpEnd=0,slpKind='',slpIv=0,slpWL=null,slpRs=0,slpSpin=0,slpDur=0;
 const FLAPS=' ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ0123456789-.';
-function flapTo(el,ch){const b=el.firstChild;if(el.dataset.c===ch)return;clearTimeout(el._t);
+function flapTo(el,ch){const b=el.firstChild;if(el._sp){el._want=ch;return}if(el.dataset.c===ch)return;clearTimeout(el._t);
   const cur=el.dataset.c||' ',d=/\d/;let seq=[];
   if(d.test(cur)&&d.test(ch))seq=[ch];// Ziffern: ein ruhiges Umklappen pro Sekunde
   else{for(let k=0;k<3;k++)seq.push(FLAPS[1+Math.floor(Math.random()*(FLAPS.length-1))]);seq.push(ch)}
@@ -1408,8 +1408,14 @@ function flapTo(el,ch){const b=el.firstChild;if(el.dataset.c===ch)return;clearTi
 function flapRow(row,str){const want=[...str].map(c=>c===':'?':':'f').join('');
   if(row.dataset.k!==want){row.dataset.k=want;row.innerHTML=[...str].map(c=>c===':'?'<span class="fsep">:</span>':'<span class="fp"><b> </b></span>').join('')}
   const ch=[...str].filter(c=>c!==':');[...row.querySelectorAll('.fp')].forEach((el,i)=>flapTo(el,ch[i]||' '))}
+// Start wie am Flughafen: alle Klappen rattern ca. 3 s durcheinander und fallen dann nacheinander auf ihren Wert
+function flapSpin(ms){slpSpin=Date.now()+ms;const D='0123456789';
+  document.querySelectorAll('[data-f] .fp').forEach((el,i,all)=>{clearTimeout(el._t);clearInterval(el._sv);el._sp=true;const b=el.firstChild,dig=el.closest('[data-f="big"]');
+    const stop=ms-700+Math.round(i/Math.max(1,all.length-1)*500+Math.random()*200);const t0=Date.now();
+    el._sv=setInterval(()=>{if(Date.now()-t0>=stop){clearInterval(el._sv);el._sp=false;el.dataset.c=dig?b.textContent:'#';const w=el._want;el._want=null;if(w!=null)flapTo(el,w);return}
+      el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');const c=dig?D[Math.floor(Math.random()*10)]:FLAPS[1+Math.floor(Math.random()*(FLAPS.length-1))];setTimeout(()=>{b.textContent=c},60)},140)})}
 function slpFmt(ms){const s=Math.ceil(ms/1000),m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
-function slpDraw(){const on=!!slpEnd,rem=on?Math.max(0,slpEnd-Date.now()):0;
+function slpDraw(){const on=!!slpEnd;let rem=on?Math.max(0,slpEnd-Date.now()):0;if(on&&Date.now()<slpSpin+1200&&slpDur)rem=Math.min(rem,slpDur);
   const lab=(on?t(slpKind==='side'?'SEITENENDE':slpKind==='album'?'ALBUMENDE':'SCHLAF IN'):t('TIMER AUS')).toUpperCase().padEnd(10,' ').slice(0,10);
   const big=on?slpFmt(rem):'--:--';
   document.querySelectorAll('[data-f="lab"]').forEach(r=>flapRow(r,lab));document.querySelectorAll('[data-f="big"]').forEach(r=>flapRow(r,big));
@@ -1421,8 +1427,8 @@ function slpRest(kind){const s=spSt,it=s&&s.item;if(!it||!s.is_playing||!tkList.
 function slpSave(){LS.set('vin_sleep',slpEnd?JSON.stringify({end:slpEnd,kind:slpKind}):'')}
 function slpRun(){clearTimeout(slpIv);if(!slpEnd)return;const r=slpEnd-Date.now();slpIv=setTimeout(()=>{slpTick();slpRun()},Math.max(30,(r%1000)+15))}
 function slpShowN(){const n=$('slpN');if(n.parentNode!==$('screen'))$('screen').appendChild(n);n.hidden=false;slpDraw()}
-function slpSet(kind,ms){slpKind=kind;slpEnd=Date.now()+ms;slpSave();slpLock(true);slpRs=Date.now();slpDraw();slpRun();slpShowN()}
-function slpOff(){slpEnd=0;slpKind='';slpSave();clearTimeout(slpIv);slpIv=0;slpLock(false);$('slpN').hidden=true;slpDraw()}
+function slpSet(kind,ms){const SP=3000;slpKind=kind;slpDur=ms;slpEnd=Date.now()+ms+(kind==='min'?SP+1000:0);slpSave();slpLock(true);slpRs=Date.now();slpShowN();flapSpin(SP);slpDraw();slpRun()}
+function slpOff(){slpSpin=0;document.querySelectorAll('[data-f] .fp').forEach(el=>{if(el._sp){clearInterval(el._sv);el._sp=false;el.dataset.c='#'}});slpEnd=0;slpKind='';slpSave();clearTimeout(slpIv);slpIv=0;slpLock(false);$('slpN').hidden=true;slpDraw()}
 async function slpFire(late){slpOff();let did=false;
   try{if(spOn()&&(!late||(spSt&&spSt.is_playing))){await spApi('PUT','/me/player/pause');did=true;if(spSt){spSt.progress_ms=spPos();spSt.at=Date.now();spSt.is_playing=false}spPlayUi()}}catch(e){}
   if(did||!late)toast('Gute Nacht – die Musik ist aus.')}
