@@ -471,7 +471,9 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))::after,html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))>.bar{display:none!important}
   html.fullcov main.m-full:has(.rec .cov){background:transparent}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
-  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) .grid.m-full{margin:calc(-1*var(--gT,0px)) calc(-1*var(--gR,0px)) calc(-1*var(--gB,0px)) calc(-1*var(--gL,0px))}
+  html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) main.m-full{overflow:visible}
+  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-2cqw;top:2.5cqh;width:min(calc(var(--recd,9999px)*1.02),83cqh,82cqw);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
@@ -492,9 +494,9 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.bigon #nowS .panel>*:not(.nbig){visibility:hidden}
   html.bigon .nbig{background:transparent;overflow:visible;animation:none;container-type:size}
   html.bigon .nbig i{display:none}
-  html.bigon .nbig img{inset:auto;left:44%;top:52%;width:min(70cqw,76cqh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.bigon .nbig img{inset:auto;left:49%;top:52%;width:min(calc(var(--recd,9999px)*1.03),calc((100dvh - 10px)*.89));height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   /* dieselbe Innenhülle hinter dem großen Cover (liegt im Fenster vor dem Bild, also darunter) */
-  html.bigon .nbig::before{content:"";position:absolute;left:44%;top:52%;width:min(70cqw,76cqh);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
+  html.bigon .nbig::before{content:"";position:absolute;left:49%;top:52%;width:min(calc(var(--recd,9999px)*1.03),calc((100dvh - 10px)*.89));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
   /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
   .ipod>.wheelwrap{transition:transform .22s ease-in-out}
   .ipod>.wheelwrap.flp{transform:perspective(1100px) rotateY(90deg)}
@@ -758,7 +760,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 197 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 198 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -988,7 +990,15 @@ function applyMode(){
   if(typeof updBar==='function'&&$('genre'))try{updBar()}catch(e){}
 }
 const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');try{LANDQ.addEventListener('change',()=>updPos())}catch(e){LANDQ.addListener(()=>updPos())}
-function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
+// Querformat-Vollbild: Cover so groß wie die Platte auf dem Plattenspieler (Hülle etwas größer als die Platte)
+function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR'].forEach(k=>h.removeProperty(k));return}
+  const w=$('wheel').getBoundingClientRect(),sc=$('screen').getBoundingClientRect(),cs=getComputedStyle(document.documentElement),sl=parseFloat(cs.getPropertyValue('--sl'))||0;
+  if(!w.width||!sc.width)return;const B=7,lefty=w.left<sc.left;
+  h.setProperty('--recd',w.width+'px');h.setProperty('--gT',Math.max(0,sc.top+B)+'px');h.setProperty('--gB',Math.max(0,innerHeight-sc.bottom+B)+'px');
+  if(lefty){h.setProperty('--gL',Math.max(0,sc.left+B-w.right-8)+'px');h.setProperty('--gR',Math.max(0,innerWidth-sc.right+B-(parseFloat(cs.getPropertyValue('--sr'))||0))+'px')}
+  else{h.setProperty('--gL',Math.max(0,sc.left+B-sl)+'px');h.setProperty('--gR',Math.max(0,w.left-sc.right+B-8)+'px')}}
+addEventListener('resize',()=>setTimeout(covFit,60));
+function updPos(){covFit();const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
   // Vollbild hochkant: Punkte außerhalb des Fensters, zwischen Fenster und Rad
