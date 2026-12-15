@@ -215,6 +215,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:14px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:24px;height:24px;line-height:20px;bottom:max(16px,calc(var(--scr-pad,10px)*.6 + 10px));margin-left:10px}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
 .tkl .tk{display:grid;grid-template-columns:1.8em 1fr auto;align-items:center;gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid rgba(127,127,127,.15);background:none;color:var(--ink);text-align:left;font:inherit;font-size:16px;position:relative;cursor:pointer;border-radius:8px}
+.lyoff{display:flex;align-items:center;gap:6px;justify-content:center;position:sticky;top:10px;z-index:2;margin:-2px auto 8px;padding:4px;width:max-content;max-width:100%;border-radius:12px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25)}.lyoff .btn{font-size:12px;padding:5px 9px;min-height:0}#lyOv{min-width:4.2em;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
 .tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
@@ -315,20 +316,20 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 }
 html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto}
 /* Plattenspieler-Teile: nur im Querformat */
-.tt{display:none}
+.ttd{display:none}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod>.wheelwrap{position:relative;align-self:center;place-items:start;padding:14px calc(var(--tw)*.26) 14px 14px;border-radius:18px;
     background:linear-gradient(145deg,#2c2c33,#16161a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
   .ipod>.wheelwrap .wheel{--w:var(--tw)}
-  .tt{display:block;position:absolute;inset:0;pointer-events:none}
+  .ttd{display:block;position:absolute;inset:0;pointer-events:none}
   .armbase{position:absolute;left:calc(14px + var(--tw)*1.01);top:calc(14px + var(--tw)*.07);width:calc(var(--tw)*.18);height:calc(var(--tw)*.18);filter:drop-shadow(2px 4px 4px rgba(0,0,0,.45))}
   .armrest{position:absolute;left:calc(14px + var(--tw)*1.085);top:calc(14px + var(--tw)*.6);width:calc(var(--tw)*.03);height:calc(var(--tw)*.05);border-radius:3px;background:#1c1c21;box-shadow:inset 0 0 0 1px #3a3a42}
   .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
   html.sp-play .arm{transform:rotate(var(--arm,23deg))}
   .lamp{position:absolute;left:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
   html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
-  .tt::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
-  html.sp-play .tt::before{opacity:1}
+  .ttd::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
+  html.sp-play .ttd::before{opacity:1}
 
   .wdeco{display:none;position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:center/cover no-repeat}
   html[data-deck=pizza] .wdeco,html[data-deck=opart] .wdeco,html[data-deck=psy] .wdeco,html[data-deck=mod] .wdeco{display:block}
@@ -618,7 +619,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 145 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 146 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -629,7 +630,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
     <div id="tkV"><p class="lyh" id="tkH"></p><div class="tkl" id="tkl"></div></div>
     <div id="inV" hidden><p class="lyh" id="inH"></p><div class="inf" id="inf"></div></div>
-    <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyr" id="lyr"></div>
+    <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyoff" id="lyOff" hidden><button class="btn" type="button" id="lyOm" data-i18n>− Text früher</button><span id="lyOv">0,0 s</span><button class="btn" type="button" id="lyOp" data-i18n>Text später +</button></div><div class="lyr" id="lyr"></div>
     <div class="lyed" id="lyEd" hidden><textarea class="in" id="lyTx" rows="12" placeholder="Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit."></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="lySv">Speichern</button><button class="btn" id="lyCa">Abbrechen</button><button class="btn del" id="lyDl" hidden>Eigenen Text löschen</button></div></div>
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
@@ -651,7 +652,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="wb b" id="wPlus" tabindex="-1"><span class="pt">PLATTE +</span><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"></i><b>iNyl</b></span></button>
   </div>
-  <div class="tt">
+  <div class="ttd">
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
@@ -1286,7 +1287,7 @@ async function lyLoad(it){const key=it.id||it.uri;if(lyCache.has(key))return lyC
   const ar=(it.artists||[])[0]?.name||'',al=it.album?.name||'',du=Math.round((it.duration_ms||0)/1000);let d=null;
   try{const r=await fetch('https://lrclib.net/api/get?'+new URLSearchParams({artist_name:ar,track_name:it.name,album_name:al,duration:du}));if(r.ok)d=await r.json()}catch(e){}
   if(!d||(!d.syncedLyrics&&!d.plainLyrics&&!d.instrumental)){try{const r=await fetch('https://lrclib.net/api/search?'+new URLSearchParams({track_name:it.name,artist_name:ar}));
-    if(r.ok){const l=await r.json();d=(l||[]).find(x=>x.syncedLyrics&&Math.abs((x.duration||du)-du)<4)||(l||[]).find(x=>x.syncedLyrics)||(l||[]).find(x=>x.plainLyrics)||d}}catch(e){}}
+    if(r.ok){const l=await r.json();const sy=(l||[]).filter(x=>x.syncedLyrics).sort((a,b)=>Math.abs((a.duration||du)-du)-Math.abs((b.duration||du)-du));d=sy[0]||(l||[]).find(x=>x.plainLyrics)||d}}catch(e){}}
   const v=d?{sync:d.syncedLyrics?lyParse(d.syncedLyrics):null,plain:d.plainLyrics||'',instr:!!d.instrumental,own:false}:{sync:null,plain:'',instr:false,own:false};
   lyCache.set(key,v);return v}
 let lyIt=null;
@@ -1300,9 +1301,16 @@ async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyI
   const has=!!((v.sync&&v.sync.length)||v.plain);
   $('lyEdB').textContent=t(v.own?'✎ Eigenen Liedtext bearbeiten':has?'✎ Liedtext korrigieren':'✎ Liedtext selbst eintragen');
   $('lySrc').textContent=has?t(v.own?'Eigener Liedtext':'Liedtext: lrclib.net'):'';
+  $('lyOff').hidden=!lyLines.length;lyOffDraw();
   L.closest('.nback').scrollTop=0}
+/* Liedtext zeitlich verschieben, falls er nicht zur Aufnahme passt (pro Titel gemerkt) */
+const lyOffKey=()=>'vin_lyo_'+String(lyIt&&(lyIt.id||lyIt.uri)||'').replace(/[^\w:-]/g,'');
+function lyOffGet(){return lyIt?(+LS.get(lyOffKey())||0):0}
+function lyOffDraw(){const v=lyOffGet()/1000;$('lyOv').textContent=(v>0?'+':'')+v.toFixed(1).replace('.',',')+' s'}
+function lyOffAdd(d){if(!lyIt)return;tick();const v=Math.max(-30000,Math.min(30000,lyOffGet()+d));if(v)LS.set(lyOffKey(),String(v));else localStorage.removeItem(lyOffKey());lyOffDraw();$('lyr').querySelectorAll('.cur').forEach(p=>p.classList.remove('cur'));lyCur=-2}
+$('lyOm').onclick=e=>{e.stopPropagation();lyOffAdd(-500)};$('lyOp').onclick=e=>{e.stopPropagation();lyOffAdd(500)};
 /* Liedtext selbst eintragen oder korrigieren (bleibt auf dem Gerät und kommt mit in die Sicherung) */
-function lyEdit(on){$('lyEd').hidden=!on;$('lyr').hidden=on;$('lyActs').hidden=on||!lyIt;
+function lyEdit(on){$('lyEd').hidden=!on;if(on)$('lyOff').hidden=true;else if(lyLines.length)$('lyOff').hidden=false;$('lyr').hidden=on;$('lyActs').hidden=on||!lyIt;
   if(on&&lyIt){const mine=LS.get(lyOwnKey(lyIt)),v=lyCache.get(lyIt.id||lyIt.uri);
     $('lyTx').value=mine||(v?(v.sync?v.sync.map(l=>'['+String(Math.floor(l.t/60000)).padStart(2,'0')+':'+((l.t%60000)/1000).toFixed(2).padStart(5,'0')+'] '+l.x).join('\n'):v.plain):'');
     $('lyDl').hidden=!mine;$('lyEd').closest('.nback').scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
@@ -1314,7 +1322,7 @@ $('lySv').onclick=e=>{e.stopPropagation();if(!lyIt)return;const tx=$('lyTx').val
   bkChanged();lyReload();toast(tx?'Liedtext gespeichert.':'Eigener Liedtext gelöscht.')};
 $('lyDl').onclick=e=>{e.stopPropagation();if(!lyIt||!confirm(t('Eigenen Liedtext löschen?')))return;localStorage.removeItem(lyOwnKey(lyIt));bkChanged();lyReload();toast('Eigener Liedtext gelöscht.')};
 $('lyEd').addEventListener('click',e=>e.stopPropagation());
-function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyEd').hidden)return;
+function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyEd').hidden)return;pos-=lyOffGet();
   let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos+250)i=k;else break}
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');
@@ -1889,7 +1897,7 @@ function prepareBackup(){
     const out=[];for(const r of recs){const o={...r};if(r.hasCover){const b=await covGet(r.id).catch(()=>null);if(b)o.coverData=await b2d(b)}out.push(o)}
     const settings={};for(const k of SET_KEYS){const v=LS.get(k);if(v)settings[k]=v}
     const data={app:'iNyl',version:2,exported:new Date().toISOString(),settings,records:out};
-    {const ly={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('vin_ly_'))ly[k]=localStorage.getItem(k)}if(Object.keys(ly).length)data.lyrics=ly}
+    {const ly={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^vin_lyo?_/.test(k))ly[k]=localStorage.getItem(k)}if(Object.keys(ly).length)data.lyrics=ly}
     if(LS.get('vin_bkkeys')==='1'){data.keys={};for(const k of SECRET_KEYS){const v=LS.get(k);if(v)data.keys[k]=v}}
     const js=JSON.stringify(data);let f=new File([js],BK_NAME,{type:'application/json'});
     // Chrome auf Android teilt keine .json-Dateien – dann als .txt, so erscheint Google Drive & Co. im Teilen-Menü
@@ -1952,7 +1960,7 @@ $('bkI').addEventListener('change',async e=>{
       await dbPut(r);recs.push(r);n++;
     }
     let extra='';
-    if(data&&data.lyrics&&typeof data.lyrics==='object'){for(const [k,v] of Object.entries(data.lyrics))if(/^vin_ly_[\w:-]+$/.test(k)&&typeof v==='string'&&v.length<60000)LS.set(k,v)}
+    if(data&&data.lyrics&&typeof data.lyrics==='object'){for(const [k,v] of Object.entries(data.lyrics))if(/^vin_lyo?_[\w:-]+$/.test(k)&&typeof v==='string'&&v.length<60000)LS.set(k,v)}
     if(data&&data.settings&&typeof data.settings==='object'){
       for(const k of SET_KEYS){const v=data.settings[k];if(typeof v==='string'&&v.length<20000)LS.set(k,v)}
       try{cu=Object.assign(cu,JSON.parse(LS.get('vin_custom')||'{}'))}catch(e){}
