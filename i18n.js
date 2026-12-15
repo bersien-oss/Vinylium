@@ -489,7 +489,8 @@ window.VIN_I18N={
 "Starte das Album …": "Starting the album …",
 "Spotify antwortet nicht. Tippe in Spotify einmal auf Play.": "Spotify is not responding. Tap Play once in Spotify.",
 "Öffne Spotify … – einfach zurückwischen, iNyl startet das Album.": "Opening Spotify … – just swipe back, iNyl starts the album.",
-"Das ist der letzte Song des Albums.": "This is the last song of the album."
+"Das ist der letzte Song des Albums.": "This is the last song of the album.",
+"Das ist der letzte Song von Seite {0}. Dreh die Platte um, dann geht es mit Seite {1} weiter.": "This is the last song of side {0}. Flip the record to continue with side {1}."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -980,7 +981,8 @@ window.VIN_I18N={
 "Starte das Album …": "Uruchamiam album …",
 "Spotify antwortet nicht. Tippe in Spotify einmal auf Play.": "Spotify nie odpowiada. Naciśnij raz Play w Spotify.",
 "Öffne Spotify … – einfach zurückwischen, iNyl startet das Album.": "Otwieram Spotify … – po prostu wróć, iNyl uruchomi album.",
-"Das ist der letzte Song des Albums.": "To ostatni utwór albumu."
+"Das ist der letzte Song des Albums.": "To ostatni utwór albumu.",
+"Das ist der letzte Song von Seite {0}. Dreh die Platte um, dann geht es mit Seite {1} weiter.": "To ostatni utwór strony {0}. Odwróć płytę, aby przejść do strony {1}."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",

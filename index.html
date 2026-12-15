@@ -742,7 +742,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 189 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 190 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1486,7 +1486,8 @@ async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
     else{const it=spSt&&spSt.item,ci=it?tkList.findIndex(x=>x.id===it.id||x.uri===it.uri):-1;
-      if(c>0&&ci>=0&&ci===tkList.length-1){toast('Das ist der letzte Song des Albums.');return}
+      if(c>0&&ci>=0){const S=sideMap(it);if(ci===tkList.length-1){toast('Das ist der letzte Song des Albums.');return}
+        if(S&&S[ci]!==S[ci+1]){toast(t('Das ist der letzte Song von Seite {0}. Dreh die Platte um, dann geht es mit Seite {1} weiter.',S[ci],S[ci+1]),()=>{sideCtx=it.album?it.album.uri:'';sideNext=ci+1;sideGo()},'Platte umdrehen');return}}
       if(ci>=0)await armFirst(c>0?ci+1:(spPos()>3000?ci:ci-1));
       await spApi('POST','/me/player/'+(c>0?'next':'previous'))}
     setTimeout(spRefresh,600)}
