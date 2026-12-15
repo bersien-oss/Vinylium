@@ -53,8 +53,11 @@ a{color:var(--link)}
 /* ---------- Gehäuse ---------- */
 .ipod{--ww:min(78vw,330px,40dvh);height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + var(--st)) 14px calc(22px + var(--sb))}
 /* Bildschirm quadratisch wie ein Plattencover: so breit wie möglich, aber nie höher als der Platz über dem Rad */
-.screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 1px 0 1px rgba(255,255,255,.55)}
-.screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.075) 0 30%,transparent 30.3%)}
+.screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.22)}
+.screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;border-radius:max(0px,calc(var(--scr-r,14px) - 7px));
+  /* gewölbtes Glas: heller Bogen oben, Lichtbrechung an den Kanten, leichte Abdunklung zum Rand */
+  background:radial-gradient(120% 75% at 22% -18%,rgba(255,255,255,.2),rgba(255,255,255,.06) 48%,transparent 62%),radial-gradient(140% 120% at 50% 50%,transparent 62%,rgba(0,0,0,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1.5px rgba(255,255,255,.5),inset 2px 0 3px rgba(255,255,255,.14),inset -2px 0 3px rgba(255,255,255,.1),inset 0 -2px 4px rgba(0,0,0,.4),inset 0 0 12px 5px rgba(255,255,255,.05)}
 .bar,.ph{background:linear-gradient(#f3f4f8,#c3c6cf);color:#14151b;border-bottom:1px solid #000}
 .bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px var(--bar-pad,var(--scr-pad,10px));font-weight:800;font-size:15px;line-height:1.3}
 .bar .bt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -707,7 +710,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 171 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 172 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1318,13 +1321,22 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
 // Spotify schläft auf dem iPhone: einmal öffnen lassen, beim Zurückkommen startet das Album von selbst
 let spPend=null;
 let spDiag='';
-function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPend={r,ts:Date.now()};
-  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen',spDiag)}
-document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPend||Date.now()-spPend.ts>300000)return;const r=spPend.r;spPend=null;
+function spPendSet(r,uri){spPend={r,uri,ts:Date.now()};LS.set('vin_sppend',JSON.stringify({id:r.id,uri,ts:spPend.ts}))}
+function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPendSet(r,uri);
+  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPendSet(r,uri);location.href=uri},'Spotify öffnen',spDiag)}
+// Rückkehr aus Spotify: läuft das Album dort schon, direkt „Jetzt läuft“ zeigen – sonst hier starten.
+// Auch nach einem Neuladen der Seite (iOS lädt Web-Apps im Hintergrund oft neu) über den gemerkten Auftrag.
+async function spResume(){
+  if(!spPend){try{const j=JSON.parse(LS.get('vin_sppend')||'null');const r=j&&recs.find(x=>x.id===j.id);if(r)spPend={r,uri:j.uri,ts:j.ts}}catch(e){}}
+  if(!spPend||Date.now()-spPend.ts>300000){spPend=null;LS.set('vin_sppend','');return}
+  const {r,uri}=spPend;spPend=null;LS.set('vin_sppend','');
   toast('Verbinde mit Spotify …');
   for(let k=0;k<6;k++){await new Promise(z=>setTimeout(z,k?1200:600));
+    try{const st=await spApi('GET','/me/player');
+      if(st&&st.is_playing&&uri&&st.context&&st.context.uri===uri){$('toast').classList.remove('on');spNowOpen(true);return}}catch(e){}
     try{const dv=await spApi('GET','/me/player/devices');if(((dv&&dv.devices)||[]).some(x=>/smartphone/i.test(x.type))){spPlay(r);return}}catch(e){}}
-  spPlay(r)});
+  spPlay(r)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()});
 async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
@@ -2713,7 +2725,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='s'?'a':/^[wda]$/.test(v)?v:'c')}
     restoreSpot();
-    spUi();spCallback();if(spOn())spRefresh();
+    spUi();spCallback();if(spOn())spRefresh();if(spOn()&&!amOn()&&LS.get('vin_sppend'))spResume();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
