@@ -441,7 +441,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Open <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> and tap <b>Create Key</b>. You can enter “iNyl” as the name.",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copy the key right away. It starts with “sk-ant-” and is shown only once.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Paste it below and tap <b>Save</b>. Done: when adding a record you can now take a photo of the cover.",
-"Claude (mit Fotos vom Cover)": "Claude (with cover photos)"
+"Claude (mit Fotos vom Cover)": "Claude (with cover photos)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -884,7 +885,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Otwórz <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> i stuknij <b>Create Key</b>. Jako nazwę możesz wpisać „iNyl”.",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Od razu skopiuj klucz. Zaczyna się od „sk-ant-” i jest wyświetlany tylko raz.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Wklej go poniżej i stuknij <b>Zapisz</b>. Gotowe: przy dodawaniu płyty możesz teraz sfotografować okładkę.",
-"Claude (mit Fotos vom Cover)": "Claude (ze zdjęciami okładek)"
+"Claude (mit Fotos vom Cover)": "Claude (ze zdjęciami okładek)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1276,7 +1278,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Abre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> y toca <b>Create Key</b>. Como nombre puedes poner «iNyl».",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia la clave enseguida. Empieza por «sk-ant-» y solo se muestra una vez.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Pégala abajo y toca <b>Guardar</b>. Listo: al añadir un disco ya puedes fotografiar la portada.",
-"Claude (mit Fotos vom Cover)": "Claude (con fotos de la portada)"
+"Claude (mit Fotos vom Cover)": "Claude (con fotos de la portada)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1668,7 +1671,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Apri <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> e tocca <b>Create Key</b>. Come nome puoi inserire «iNyl».",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia subito la chiave. Inizia con «sk-ant-» e viene mostrata una sola volta.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Incollala qui sotto e tocca <b>Salva</b>. Fatto: quando aggiungi un disco ora puoi fotografare la copertina.",
-"Claude (mit Fotos vom Cover)": "Claude (con foto della copertina)"
+"Claude (mit Fotos vom Cover)": "Claude (con foto della copertina)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2060,7 +2064,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Ouvre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> et touche <b>Create Key</b>. Tu peux saisir « iNyl » comme nom.",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copie la clé tout de suite. Elle commence par « sk-ant- » et ne s’affiche qu’une seule fois.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Colle-la ci-dessous et touche <b>Enregistrer</b>. C’est fait : en ajoutant un disque, tu peux maintenant photographier la pochette.",
-"Claude (mit Fotos vom Cover)": "Claude (avec photos de pochette)"
+"Claude (mit Fotos vom Cover)": "Claude (avec photos de pochette)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2452,7 +2457,8 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Abre <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> e toca em <b>Create Key</b>. Como nome podes escrever «iNyl».",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Copia a chave de imediato. Começa por «sk-ant-» e só é mostrada uma vez.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Cola-a abaixo e toca em <b>Guardar</b>. Pronto: ao adicionar um disco já podes fotografar a capa.",
-"Claude (mit Fotos vom Cover)": "Claude (com fotos da capa)"
+"Claude (mit Fotos vom Cover)": "Claude (com fotos da capa)",
+"Strawberry Mod": "Strawberry Mod"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2844,6 +2850,7 @@ window.VIN_I18N={
 "Öffne <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.": "Відкрий <a href=\"https://console.anthropic.com/settings/keys\" target=\"_blank\" rel=\"noopener\">API Keys</a> і натисни <b>Create Key</b>. Як назву можна ввести «iNyl».",
 "Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.": "Одразу скопіюй ключ. Він починається з «sk-ant-» і показується лише один раз.",
 "Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.": "Встав його нижче й натисни <b>Зберегти</b>. Готово: тепер під час додавання платівки можна сфотографувати обкладинку.",
-"Claude (mit Fotos vom Cover)": "Claude (з фото обкладинки)"
+"Claude (mit Fotos vom Cover)": "Claude (з фото обкладинки)",
+"Strawberry Mod": "Strawberry Mod"
 }
 };
