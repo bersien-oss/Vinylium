@@ -295,6 +295,8 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .qh .chip.wsel{background:var(--main);color:#fff}
 .toast{position:absolute;left:var(--scr-pad,8px);right:var(--scr-pad,8px);bottom:max(8px,calc(var(--scr-pad,8px)*.6));z-index:100001;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:18px;display:none;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .toast.on{display:flex}
+#tMsg{min-width:0;overflow-wrap:anywhere}
+#tMsg small{display:block;font-size:11px;opacity:.6;margin-top:4px}
 .toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer;flex-shrink:0;padding:0 2px;text-align:right;max-width:40%}
 details{margin-top:12px}
 .credb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 10px;font-size:14px}.credb dt{color:var(--mut)}.credb dd{margin:0}.credb h5{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
@@ -705,7 +707,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 170 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 171 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -991,8 +993,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();
 [['nX','nowS'],['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
-function toast(msg,undo,lab){msg=t(msg);
-  $('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('tUndo').textContent=t(lab||'Rückgängig');
+function toast(msg,undo,lab,sub){msg=t(msg);
+  $('tMsg').textContent=msg;if(sub){const e=document.createElement('small');e.textContent=sub;$('tMsg').appendChild(e)}$('tUndo').hidden=!undo;$('tUndo').textContent=t(lab||'Rückgängig');
   $('tUndo').onclick=async()=>{$('toast').classList.remove('on');try{await undo()}catch(e){}};
   $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),lab?9000:undo?6000:2600);
 }
@@ -1317,7 +1319,7 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
 let spPend=null;
 let spDiag='';
 function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPend={r,ts:Date.now()};
-  toast(t('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.')+(spDiag?' ['+spDiag+']':''),()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen')}
+  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen',spDiag)}
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPend||Date.now()-spPend.ts>300000)return;const r=spPend.r;spPend=null;
   toast('Verbinde mit Spotify …');
   for(let k=0;k<6;k++){await new Promise(z=>setTimeout(z,k?1200:600));
@@ -1333,7 +1335,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
     const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
     // ist das Handy gerade nicht in der Liste, das zuletzt benutzte versuchen – nie von selbst zu Spotify wechseln
     let did=d?d.id:LS.get('vin_spdev'),spErrN=0;
-    spDiag=ds.length?ds.map(x=>x.name+' ('+x.type+(x.is_active?', aktiv':'')+')').join(', '):'keine Geräte';
+    spDiag=ds.length?ds.map(x=>(x.name.length>18?x.name.slice(0,8)+'…':x.name)+' ('+x.type+(x.is_active?', aktiv':'')+')').join(', '):'keine Geräte';
     // Handy fehlt in der Liste: Spotify ohne Gerätewahl bitten – es nimmt dann das zuletzt aktive (meist das Handy).
     // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
     if(!d&&!ds.some(x=>x.is_active)){try{await spApi('PUT','/me/player/play',{context_uri:uri});
@@ -1347,7 +1349,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
           try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));if(p)did=p.id}catch(e){}}
         try{if(k===1)await spApi('PUT','/me/player',{device_ids:[did],play:false});
           await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){spErrN=e.status||'?';if(e.status===429)break}}
-      if(!ok&&spErrN)spDiag+=' · Fehler '+spErrN;
+      if(!ok&&spErrN&&spDiag.indexOf('Fehler '+spErrN)<0)spDiag+=' · Fehler '+spErrN;
       if(!ok){spWake(r,uri);return}
       LS.set('vin_spdev',did)}
     if(d)LS.set('vin_spdev',d.id);
