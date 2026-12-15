@@ -619,7 +619,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 146 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 147 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -684,7 +684,8 @@ const LOCALE={de:'de-DE',en:'en-GB',pl:'pl-PL',es:'es-ES',it:'it-IT',fr:'fr-FR',
 const LANG_DE={de:'Deutsch',en:'Englisch',pl:'Polnisch',es:'Spanisch',it:'Italienisch',fr:'Französisch',pt:'Portugiesisch',uk:'Ukrainisch'};
 const DICT=(window.VIN_I18N&&window.VIN_I18N[LANG])||{};
 const i18nKey=x=>String(x).replace(/\s+/g,' ').trim();
-function t(k,...a){let x=LANG==='de'?k:(DICT[i18nKey(k)]??k);return a.length?String(x).replace(/\{(\d)\}/g,(m,i)=>a[+i]??''):x}
+function nz(a,b){return a===undefined||a===null?b:a}
+function t(k,...a){let x=LANG==='de'?k:nz(DICT[i18nKey(k)],k);return a.length?String(x).replace(/\{(\d)\}/g,(m,i)=>nz(a[+i],'')):x}
 const langName=l=>{try{return new Intl.DisplayNames([LOCALE],{type:'language'}).of(l)}catch(e){return l}};
 const WIKI_LANGS=()=>[...new Set([LANG,'en','de'])];
 const W_ALBUM={de:'Album',en:'album',pl:'album',es:'álbum',it:'album',fr:'album',pt:'álbum',uk:'альбом'};
@@ -711,7 +712,7 @@ translateDOM(document.body);
 {
 /* ================= Grundlagen ================= */
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(nz(s,'')).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -793,7 +794,7 @@ function render(){
     $('grid').innerHTML=pg.join('');
   }else if(s==='land'){
     // Sortierung „Nach Land“: nach Land gruppiert, innerhalb des Landes nach Interpret
-    const ord=new Map(landsList().map((x,i)=>[x[0],i]));const k=r=>ord.get(landOf(r)||UNK)??1e9;
+    const ord=new Map(landsList().map((x,i)=>[x[0],i]));const k=r=>nz(ord.get(landOf(r)||UNK),1e9);
     list.sort((a,b)=>k(a)-k(b));let prev=null;
     $('grid').innerHTML=list.map(r=>{const l=landOf(r)||UNK;const h=l!==prev?`<div class="lh">${esc(dispLand(l))}</div>`:'';prev=l;return h+card(r)}).join('');
   }else $('grid').innerHTML=list.map(card).join('');
@@ -855,9 +856,9 @@ function openSortPick(){
     if(LL.length){const tot=LL.reduce((a,x)=>a+x[1],0);sec(t('Land'),land===ALL?t('Alle Länder'):dispLand(land));
       item(t('Alle Länder')+' ('+tot+')',land===ALL,()=>setLand(ALL),'l:'+ALL);
       LL.forEach(([l,n])=>item(dispLand(l)+' ('+n+')',l===land,()=>setLand(l),'l:'+l))}
-    sec(t('Genre'),$('genre').selectedOptions[0]?.textContent);
+    sec(t('Genre'),($('genre').options[$('genre').selectedIndex]||{}).textContent);
     [...$('genre').options].forEach(o=>item(o.textContent,o.value===$('genre').value,()=>{$('genre').value=o.value;sel=0;render()},'g:'+o.value));
-    sec(t('Sortieren'),$('sort').selectedOptions[0]?.textContent);
+    sec(t('Sortieren'),($('sort').options[$('sort').selectedIndex]||{}).textContent);
     [...$('sort').options].forEach(o=>item(o.textContent,o.value===$('sort').value,()=>{$('sort').value=o.value;sel=0;render()},'s:'+o.value));
     const it=itemsIn($('pickS'));let i=it.findIndex(b=>b.dataset.k===keep);if(i<0)i=Math.max(0,it.findIndex(b=>b.querySelector('.ok')));
     if(keep)pn.scrollTop=st;navIdx.set('pickS',i);hl(it,i,!keep)};
@@ -1119,7 +1120,7 @@ async function nLinkGo(){if(!nLinkRec)return;const a=await spAssign(nLinkRec,$('
 $('nLinkB').onclick=e=>{e.stopPropagation();tick();nLink($('nLinkP').hidden)};
 $('nLinkGo').onclick=e=>{e.stopPropagation();nLinkGo()};$('nLinkX').onclick=e=>{e.stopPropagation();nLink(false)};
 $('nLinkP').addEventListener('click',e=>e.stopPropagation());
-$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();document.querySelector('#view .np')?.classList.add('npplay');spPlay(r)};
+$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();(document.querySelector('#view .np')||document.createElement('i')).classList.add('npplay');spPlay(r)};
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
 $('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null;spPlayUi();spUi();toast('Spotify getrennt.')};
@@ -1278,13 +1279,13 @@ $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
 $('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;
   // Vorderseite: nur das Cover reagiert (groß anzeigen); die dunkle Fläche drumherum bleibt ruhig
   if(!backOn()){if(e.target.closest('#nCov')){tick();bigCov(true)}return}lyFlip(undefined,backOn()?undefined:'tk')});
-function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
+function lyParse(lrc){const out=[];for(const ln of String(lrc).split(/\r?\n/)){const ts=[];{const re=/\[(\d+):(\d+(?:\.\d+)?)\]/g;let q;while((q=re.exec(ln)))ts.push(q)}const tx=ln.replace(/\[[^\]]*\]/g,'').trim();
   for(const m of ts)out.push({t:(+m[1]*60+ +m[2])*1000,x:tx})}return out.sort((a,b)=>a.t-b.t)}
 const lyOwnKey=it=>'vin_ly_'+String(it.id||it.uri||'').replace(/[^\w:-]/g,'');
 function lyFromText(tx,own){const sync=/\[\d+:\d+(?:\.\d+)?\]/.test(tx)?lyParse(tx):null;return {sync:sync&&sync.length?sync:null,plain:sync&&sync.length?'':tx,instr:false,own}}
 async function lyLoad(it){const key=it.id||it.uri;if(lyCache.has(key))return lyCache.get(key);
   const mine=LS.get(lyOwnKey(it));if(mine){const v=lyFromText(mine,true);lyCache.set(key,v);return v}
-  const ar=(it.artists||[])[0]?.name||'',al=it.album?.name||'',du=Math.round((it.duration_ms||0)/1000);let d=null;
+  const ar=((it.artists||[])[0]||{}).name||'',al=(it.album||{}).name||'',du=Math.round((it.duration_ms||0)/1000);let d=null;
   try{const r=await fetch('https://lrclib.net/api/get?'+new URLSearchParams({artist_name:ar,track_name:it.name,album_name:al,duration:du}));if(r.ok)d=await r.json()}catch(e){}
   if(!d||(!d.syncedLyrics&&!d.plainLyrics&&!d.instrumental)){try{const r=await fetch('https://lrclib.net/api/search?'+new URLSearchParams({track_name:it.name,artist_name:ar}));
     if(r.ok){const l=await r.json();const sy=(l||[]).filter(x=>x.syncedLyrics).sort((a,b)=>Math.abs((a.duration||du)-du)-Math.abs((b.duration||du)-du));d=sy[0]||(l||[]).find(x=>x.plainLyrics)||d}}catch(e){}}
@@ -1445,7 +1446,7 @@ function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
   const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:'',...(preset&&preset.rec||{})};
   $('eT').textContent=id?t('Platte bearbeiten'):t('Neue Platte');
-  for(const f of FIELDS)$('f_'+f).value=r[f]??($('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
+  for(const f of FIELDS)$('f_'+f).value=nz(r[f],$('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
   $('f_wish').checked=!!r.wish;fillOrigin(landOf(r));originTouched=!!r.origin||!!id;rating=r.rating||0;drawRate();
   $('fCov').innerHTML=pendingBlob?`<img src="${URL.createObjectURL(pendingBlob)}" alt="">`:coverHTML(r);
   checkFormDup();open('edit');
@@ -1978,7 +1979,7 @@ $('bkI').addEventListener('change',async e=>{
 });
 $('csvE').onclick=()=>{
   const H=['Interpret','Titel','Erscheinungsjahr','Format','Label','Katalognummer','Genre','Land/Pressung','Barcode','Zustand Platte','Zustand Hülle','Gekauft bei','Bewertung','Wunschliste','Herkunftsland','Notizen'].map(x=>t(x));
-  const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const q=v=>{v=String(nz(v,''));return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const rows=[...recs].sort((a,b)=>(a.artist||'').localeCompare(b.artist||'','de')).map(r=>[r.artist,r.title,r.year,r.format,r.label,r.cat,r.genre,r.country,r.barcode,r.media,r.sleeve,r.shop,r.rating||'',r.wish?t('ja'):'',landOf(r)?dispLand(landOf(r)):'',r.notes]);
   download('iNyl-'+today()+'.csv','﻿'+[H,...rows].map(x=>x.map(q).join(';')).join('\r\n'),'text/csv');
 };
@@ -2052,7 +2053,7 @@ function saveSpot(){if(!spotReady)return;const el=listItems()[sel];
   const sh=[...document.querySelectorAll('.sheet.open')].filter(x=>SPOT_SHEETS.includes(x.id)&&(x.id!=='pickS'||x.dataset.kind==='sort')).sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
   const top=sh[sh.length-1];
   LS.set('vin_spot',JSON.stringify({sel:el?el.dataset.id:'',open:$('view').classList.contains('open')&&current?current:'',
-    sheets:sh.map(x=>x.id==='pickS'?'sort':x.id),idx:top?navIdx.get(top.id)??-1:-1,scr:top?top.querySelector('.panel').scrollTop:0}))}
+    sheets:sh.map(x=>x.id==='pickS'?'sort':x.id),idx:top?nz(navIdx.get(top.id),-1):-1,scr:top?top.querySelector('.panel').scrollTop:0}))}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSpot()});
 addEventListener('pagehide',saveSpot);
 function restoreSpot(){let sp=null;try{sp=JSON.parse(LS.get('vin_spot')||'null')}catch(e){}
@@ -2155,7 +2156,7 @@ function sheetChanged(id){
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
 function nav(d){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){if(!backOn()){if(!scrubOn)scrubSet(true);scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn()&&nMode==='in'){$('inf').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
+  if((topSheet()||{}).id==='nowS'){if(!backOn()){if(!scrubOn)scrubSet(true);scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn()&&nMode==='in'){$('inf').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
   if(adj){const mn=+adj.min,mx=+adj.max,st=+adj.step||1,wrap=/^cuH/.test(adj.id);let v=+adj.value+d*st;
     if(wrap)v=v>mx?mn:v<mn?mx:v;else v=Math.max(mn,Math.min(mx,v));
@@ -2188,8 +2189,8 @@ function nav(d){
 function choose(){
   if(aoHide())return;
   if(!$('sideOv').hidden){sideGo();return}
-  if(topSheet()?.id==='nowS'&&!$('nLinkP').hidden){if($('nLinkIn').value.trim())nLinkGo();else $('nLinkIn').focus();return}
-  if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
+  if((topSheet()||{}).id==='nowS'&&!$('nLinkP').hidden){if($('nLinkIn').value.trim())nLinkGo();else $('nLinkIn').focus();return}
+  if((topSheet()||{}).id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
   if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
@@ -2257,10 +2258,10 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
-  if(topSheet()?.id==='nowS'){spCmd(d);return}
+  if((topSheet()||{}).id==='nowS'){spCmd(d);return}
   if(adj){nav(d);return}
   const sh=topSheet();
   if(sh&&sh.id==='view'){
@@ -2278,11 +2279,11 @@ function skip(d){
 function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
   const spPl=document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
-  if(spPl&&topSheet()?.id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
+  if(spPl&&(topSheet()||{}).id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
   if(addSaving){plusQueued=true;tick();return}
   const sh=topSheet();
   // während Musik läuft: Titelliste statt „Platte +“ (Platte + bleibt im Menü)
-  if(spPl&&sh?.id!=='addS'){tick();spNowOpen();lyFlip(true,'tk');return}
+  if(spPl&&(sh||{}).id!=='addS'){tick();spNowOpen();lyFlip(true,'tk');return}
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
   if(sh&&sh.id==='addS'){sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete('addS');
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});tick();return}document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
@@ -2387,13 +2388,14 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;
   window.labReset=()=>{if(rot){rot=0;L.style.setProperty('--rot','0deg')}};
   const STEP=Math.PI/10,STEP_FULL=Math.PI/4;
-  W.addEventListener('pointerdown',e=>{
+  const PH={},onP=(n,f)=>{PH[n]=f;W.addEventListener(n,f)};
+  onP('pointerdown',e=>{
     if(e.target.closest('.hub'))return;
     const r=W.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     dr={cx,cy,R:r.width/2,a:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,moved:0,x:e.clientX,y:e.clientY};
     try{W.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();
   });
-  W.addEventListener('pointermove',e=>{
+  onP('pointermove',e=>{
     if(!dr)return;
     const a=Math.atan2(e.clientY-dr.cy,e.clientX-dr.cx);let d=a-dr.a;
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
@@ -2417,7 +2419,14 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const [id,fn]=deg>=-135&&deg<-45?['wMenu',menuBtn]:deg>=-45&&deg<45?['wNext',()=>skip(1)]:deg>=45&&deg<135?['wPlus',plus]:['wPrev',()=>skip(-1)];
     const b=$(id);b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
   };
-  W.addEventListener('pointerup',end);W.addEventListener('pointercancel',end);
+  onP('pointerup',end);onP('pointercancel',end);
+  // Ältere iPads (iOS 12) kennen keine Pointer Events: Touch auf dieselben Abläufe umleiten
+  if(!window.PointerEvent){const pe=(e,type)=>{const p=e.changedTouches[0];return {type,target:e.target,clientX:p.clientX,clientY:p.clientY,pointerId:0,preventDefault:()=>e.preventDefault()}};
+    const fire=(n,e)=>PH[n](pe(e,n));
+    W.addEventListener('touchstart',e=>{if(!e.target.closest('.hub'))fire('pointerdown',e)},{passive:false});
+    W.addEventListener('touchmove',e=>{if(dr){e.preventDefault();fire('pointermove',e)}},{passive:false});
+    W.addEventListener('touchend',e=>{if(dr){e.preventDefault();fire('pointerup',e)}},{passive:false});
+    W.addEventListener('touchcancel',e=>fire('pointercancel',e));}
   W.addEventListener('keydown',e=>{
     const k=e.key;
     if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();nav(1)}
