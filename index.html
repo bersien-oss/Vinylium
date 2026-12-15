@@ -720,7 +720,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 173 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 174 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1333,7 +1333,9 @@ let spPend=null;
 let spDiag='';
 function spPendSet(r,uri){spPend={r,uri,ts:Date.now()};LS.set('vin_sppend',JSON.stringify({id:r.id,uri,ts:spPend.ts}))}
 function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPendSet(r,uri);
-  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPendSet(r,uri);location.href=uri},'Spotify öffnen',spDiag)}
+  // wie am Anfang: direkt zu Spotify springen, dort startet das Album; beim Zurückkommen geht es gleich zu „Jetzt läuft“
+  toast('Spotify schläft – ich öffne das Album in Spotify. Danach einfach zurückwischen.',()=>{spPendSet(r,uri);location.href=uri},'Spotify öffnen',spDiag);
+  setTimeout(()=>{if(spPend&&spPend.r===r&&!document.hidden)location.href=uri},900)}
 // Rückkehr aus Spotify: läuft das Album dort schon, direkt „Jetzt läuft“ zeigen – sonst hier starten.
 // Auch nach einem Neuladen der Seite (iOS lädt Web-Apps im Hintergrund oft neu) über den gemerkten Auftrag.
 async function spResume(){
