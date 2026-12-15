@@ -234,7 +234,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .np.npplay::before,.np.npplay::after{left:50%}
 @keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 @keyframes dspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin var(--spd,3s) linear infinite;animation-delay:var(--gld,0s)}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
@@ -317,18 +317,19 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
 background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 28deg,rgba(255,255,255,0) 62deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 208deg,rgba(255,255,255,0) 242deg),repeating-radial-gradient(circle,#1a1a1f 0 1px,#0a0a0c 1px 2.6px);
 box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
 .wheel:active{cursor:grabbing}
-/* Lichtreflex, der beim Abspielen über die Rillen wandert: man sieht, dass sich die Platte dreht */
-.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%)}
+/* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
+.wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.07) 30deg,rgba(255,255,255,0) 55deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.05) 210deg,rgba(255,255,255,0) 235deg)}
+@keyframes wob{0%,100%{transform:rotate(-3deg) scale(1)}25%{transform:rotate(0deg) scale(1.006)}50%{transform:rotate(3deg) scale(1)}75%{transform:rotate(0deg) scale(.994)}}
 html.sp-play .wheel::before{opacity:1}
-@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
-/* beim Spulen folgen Lichtreflex und Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen */
-html.sp-scrub .wheel::before{animation:none!important;opacity:1;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out,opacity .3s}
+@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:wob var(--spd,3s) ease-in-out infinite}}
+/* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
+html.sp-scrub .wheel::before{animation:none!important;opacity:1}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
 /* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
 .labc{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin var(--spd,3s) linear infinite;animation-delay:var(--gld,0s)}}
 html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
 .wb svg{width:calc(var(--w)*.085);height:calc(var(--w)*.085);fill:currentColor}
@@ -518,7 +519,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 134 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 135 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2056,7 +2057,7 @@ function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und 
 if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySelector('.batt i');if(!i)return;
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
-function spinSec(){return 1.8}
+function spinSec(){return 3}
 document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW)$/.test(b.id))toMain()});
