@@ -126,6 +126,7 @@ main.m-grid .hint{display:none}
 .slpn{position:fixed;inset:0;z-index:200000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .slpn[hidden]{display:none}.slpn .sboard{background:#000;box-shadow:none;opacity:.6}.slpn .srow.sbig .fp{font-size:min(17vw,96px)}.slpn .fsep{font-size:min(14vw,80px)}.slpn .srow.slab .fp{font-size:min(4.4vw,22px)}
 .slpn p{color:#444;font-size:13px;margin:0}
+#pgDots.out{padding:0;gap:8px}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
 #pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
 .grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
 .grid.m-grid .rec{justify-content:center}
@@ -756,7 +757,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 194 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 195 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -985,9 +986,12 @@ function applyMode(){
   $('vmode').value=vmode;
   if(typeof updBar==='function'&&$('genre'))try{updBar()}catch(e){}
 }
+const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');try{LANDQ.addEventListener('change',()=>updPos())}catch(e){LANDQ.addListener(()=>updPos())}
 function updPos(){const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
+  // Vollbild hochkant: Punkte außerhalb des Fensters, zwischen Fenster und Rad
+  {const d=$('pgDots'),out=isFull()&&!LANDQ.matches;if(out&&d.parentNode!==$('screen').parentNode)$('screen').after(d);else if(!out&&d.parentNode!==$('main'))$('grid').after(d);d.classList.toggle('out',out)}
   const fl=isFull(),pages=vmode==='grid'?Math.ceil(n/GRID_PG):fl?Math.min(n,9):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=fl?Math.round(Math.min(sel,n-1)/Math.max(1,n-1)*(pages-1)):Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
