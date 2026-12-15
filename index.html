@@ -214,7 +214,9 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
 .tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.ninfo{position:absolute;top:2px;right:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;background:none;color:var(--mut);font:italic 800 14px/20px Georgia,serif;padding:0;cursor:pointer}
-#nowS .nflip.on:not(.y) .ninfo{display:none}.nflip.y .nbar.bk{width:calc(100% - 34px)}
+#nowS .nflip.on:not(.y) .ninfo{display:none}
+.nlinkb{position:absolute;top:2px;left:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:28px;height:28px;border:0;background:none;color:var(--mut);padding:2px;cursor:pointer}.nlinkb svg{width:100%;height:100%}#nowS .nflip.on .nlinkb{display:none}
+.nlinkp{position:absolute;inset:0;z-index:9;background:var(--bg);padding:14px 16px;overflow:auto;text-align:left}.nlinkp h3{margin:0 0 4px;font-size:17px}.nlinkp .nlt{margin:0 0 8px;font-weight:700;color:var(--acc)}.nlinkp .in{width:100%}.nlinkp .acts{margin-top:10px}.nlinkp .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.nflip.y .nbar.bk{width:calc(100% - 34px)}
 .ninfo[aria-pressed=true]{color:var(--acc);opacity:1}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
@@ -559,12 +561,12 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 138 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 139 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
   <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button></div>
-  <div class="nflip" id="nFlip"><button class="ninfo" id="nInf" type="button" aria-label="Albuminfos anzeigen">i</button><div class="ncard">
+  <div class="nflip" id="nFlip"><button class="ninfo" id="nInf" type="button" aria-label="Albuminfos anzeigen">i</button><button class="nlinkb" id="nLinkB" type="button" aria-label="Spotify-Album ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2M14 10.5a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3>
     <div class="nbar" id="nBar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div><p id="nAr"></p><p id="nAl"></p></div>
   <div class="nface nback"><div class="nbar bk"><i id="nPr2"></i></div>
@@ -576,7 +578,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
     <p class="lysrc" id="lySrc"></p></div></div>
   </div></div>
-</div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
+</div><div class="nlinkp" id="nLinkP" hidden><h3>Spotify-Album ändern</h3><p class="nlt" id="nLinkT"></p><p class="note" id="nLinkCur"></p><div id="nLinkF"><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><input class="in" id="nLinkIn" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acts"><button class="btn pri" id="nLinkGo" type="button">Zuordnen und abspielen</button></div></div><div class="acts"><button class="btn" id="nLinkX" type="button">Abbrechen</button></div></div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
 <div class="sheet" id="pickS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="panel">
   <div class="ph"><h2 id="pT">Auswahl</h2><button class="btn" id="pX">‹ Zurück</button></div>
   <div class="menu" id="pL"></div>
@@ -842,10 +844,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();
 [['nX','nowS'],['pX','pickS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
-function toast(msg,undo){msg=t(msg);
-  $('tMsg').textContent=msg;$('tUndo').hidden=!undo;
+function toast(msg,undo,lab){msg=t(msg);
+  $('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('tUndo').textContent=t(lab||'Rückgängig');
   $('tUndo').onclick=async()=>{$('toast').classList.remove('on');try{await undo()}catch(e){}};
-  $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2600);
+  $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),lab?9000:undo?6000:2600);
 }
 
 /* ================= Doppelte ================= */
@@ -961,14 +963,24 @@ async function spCurShow(){const r=recs.find(x=>x.id===current),el=$('dSpCur');i
   if(!r.spUri){el.textContent=t('Noch kein Spotify-Album zugeordnet.');return}
   el.textContent='…';try{const a=await spApi('GET','/albums/'+r.spUri.split(':').pop());el.textContent=t('Aktuell zugeordnet: {0}',a.name+' – '+(a.artists||[]).map(x=>x.name).join(', ')+(a.release_date?' ('+a.release_date.slice(0,4)+')':''))}catch(e){el.textContent=''}}
 $('dSpFixB').onclick=()=>{const R=$('dSpFixR');R.hidden=!R.hidden;if(!R.hidden){spCurShow();setTimeout(()=>$('dSpLink').focus(),50)}};
-$('dSpLinkS').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;const v=$('dSpLink').value.trim();
-  const m=v.match(/(album|track)[\/:]([A-Za-z0-9]{22})/);
-  if(!m){toast(t('Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.'));return}
+async function spAssign(r,v){const m=String(v||'').trim().match(/(album|track)[\/:]([A-Za-z0-9]{22})/);
+  if(!m){toast(t('Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.'));return null}
   try{let a;if(m[1]==='track'){const tr=await spApi('GET','/tracks/'+m[2]);a=tr&&tr.album}else a=await spApi('GET','/albums/'+m[2]);
-    if(!a||!a.uri)throw 0;
-    r.spUri=a.uri;await dbPut(r);$('dSpLink').value='';$('dSpFixR').hidden=true;
-    toast(t('Zugeordnet: {0}',a.name+' – '+(a.artists||[]).map(x=>x.name).join(', ')))}
-  catch(e){toast(t('Album auf Spotify nicht gefunden.'))}};
+    if(!a||!a.uri)throw 0;r.spUri=a.uri;await dbPut(r);
+    toast(t('Zugeordnet: {0}',a.name+' – '+(a.artists||[]).map(x=>x.name).join(', ')));return a}
+  catch(e){toast(t('Album auf Spotify nicht gefunden.'));return null}}
+$('dSpLinkS').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;if(await spAssign(r,$('dSpLink').value)){$('dSpLink').value='';$('dSpFixR').hidden=true}};
+/* „Jetzt läuft“: Link-Symbol oben links – falsches Album direkt beim Hören korrigieren und gleich das richtige spielen */
+let nLinkRec=null;
+async function nLink(on){const P=$('nLinkP');if(!on){P.hidden=true;$('nLinkIn').blur();return}
+  const it=spSt&&spSt.item;nLinkRec=it?spRecOf(it):null;P.hidden=false;$('nLinkIn').value='';
+  $('nLinkF').hidden=!nLinkRec;
+  $('nLinkCur').textContent=!it?t('Gerade läuft nichts auf Spotify.'):!nLinkRec?t('Dieses Album steht nicht in deinem Regal.'):t('Aktuell zugeordnet: {0}',it.album.name+' – '+(it.album.artists||it.artists||[]).map(x=>x.name).join(', '));
+  $('nLinkT').textContent=nLinkRec?[nLinkRec.artist,nLinkRec.title].filter(Boolean).join(' – '):''}
+async function nLinkGo(){if(!nLinkRec)return;const a=await spAssign(nLinkRec,$('nLinkIn').value);if(!a)return;nLink(false);spPlay(nLinkRec)}
+$('nLinkB').onclick=e=>{e.stopPropagation();tick();nLink($('nLinkP').hidden)};
+$('nLinkGo').onclick=e=>{e.stopPropagation();nLinkGo()};$('nLinkX').onclick=e=>{e.stopPropagation();nLink(false)};
+$('nLinkP').addEventListener('click',e=>e.stopPropagation());
 $('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();document.querySelector('#view .np')?.classList.add('npplay');spPlay(r)};
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
@@ -988,12 +1000,16 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
 async function spPlay(r){
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
-    if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden – ich öffne die Suche.');setTimeout(()=>{location.href='spotify:search:'+encodeURIComponent([r.artist,r.title].filter(Boolean).join(' '))},700);return}
+    if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
     // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
     const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
-    if(!d){npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht aktiv – ich öffne das Album in Spotify. Dort einmal Play drücken, danach steuert iNyl.');setTimeout(()=>{location.href=uri},900);return}
-    await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(d.id),{context_uri:uri});
+    // ist das Handy gerade nicht in der Liste, das zuletzt benutzte versuchen – nie von selbst zu Spotify wechseln
+    const did=d?d.id:LS.get('vin_spdev');
+    if(!did){npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.',()=>{location.href=uri},'Spotify öffnen');return}
+    try{await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri})}
+    catch(e){if(d)throw e;npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.',()=>{location.href=uri},'Spotify öffnen');return}
+    if(d)LS.set('vin_spdev',d.id);
     // erst die Platte herausgleiten lassen, dann „Jetzt läuft“ öffnen
     const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
   catch(e){npForce=0;spPlayUi();spErr(e)}}
@@ -2021,6 +2037,7 @@ function nav(d){
 }
 function choose(){
   if(aoHide())return;
+  if(topSheet()?.id==='nowS'&&!$('nLinkP').hidden){if($('nLinkIn').value.trim())nLinkGo();else $('nLinkIn').focus();return}
   if(topSheet()?.id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
@@ -2089,7 +2106,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
+function menuBtn(){if(aoHide())return;if(!$('nLinkP').hidden){nLink(false);return}if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if(topSheet()?.id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 function skip(d){
   if(aoHide())return;
   if(topSheet()?.id==='nowS'){spCmd(d);return}

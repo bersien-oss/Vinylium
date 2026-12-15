@@ -410,7 +410,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Turntable (landscape)",
 "Nussbaum": "Walnut",
 "Hi-Fi Silber": "Hi-Fi Silver",
-"Glas": "Glass"
+"Glas": "Glass",
+"Spotify öffnen": "Open Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify isn’t ready on the iPhone right now. Open the Spotify app briefly, then tap Play here again.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Album not found on Spotify. You can assign it yourself with a Spotify link.",
+"Spotify-Album ändern": "Change Spotify album",
+"Dieses Album steht nicht in deinem Regal.": "This album isn’t on your shelf.",
+"Zuordnen und abspielen": "Assign and play"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -822,7 +828,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Gramofon (poziomo)",
 "Nussbaum": "Orzech",
 "Hi-Fi Silber": "Hi-Fi Srebrny",
-"Glas": "Szkło"
+"Glas": "Szkło",
+"Spotify öffnen": "Otwórz Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify nie jest teraz gotowy na iPhonie. Otwórz na chwilę aplikację Spotify, a potem stuknij tu ponownie Odtwórz.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Nie znaleziono albumu w Spotify. Możesz przypisać go sam za pomocą linku ze Spotify.",
+"Spotify-Album ändern": "Zmień album Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Tego albumu nie ma na twojej półce.",
+"Zuordnen und abspielen": "Przypisz i odtwórz"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1183,7 +1195,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Tocadiscos (horizontal)",
 "Nussbaum": "Nogal",
 "Hi-Fi Silber": "Hi-Fi Plata",
-"Glas": "Cristal"
+"Glas": "Cristal",
+"Spotify öffnen": "Abrir Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify no está listo ahora en el iPhone. Abre un momento la app de Spotify y vuelve a tocar Reproducir aquí.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Álbum no encontrado en Spotify. Puedes asignarlo tú mismo con un enlace de Spotify.",
+"Spotify-Album ändern": "Cambiar álbum de Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Este álbum no está en tu estantería.",
+"Zuordnen und abspielen": "Asignar y reproducir"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1544,7 +1562,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Giradischi (orizzontale)",
 "Nussbaum": "Noce",
 "Hi-Fi Silber": "Hi-Fi Argento",
-"Glas": "Vetro"
+"Glas": "Vetro",
+"Spotify öffnen": "Apri Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify non è pronto sull’iPhone in questo momento. Apri un attimo l’app Spotify e poi tocca di nuovo Riproduci qui.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Album non trovato su Spotify. Puoi assegnarlo tu con un link di Spotify.",
+"Spotify-Album ändern": "Cambia album Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Questo album non è nel tuo scaffale.",
+"Zuordnen und abspielen": "Assegna e riproduci"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1905,7 +1929,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Platine (paysage)",
 "Nussbaum": "Noyer",
 "Hi-Fi Silber": "Hi-Fi Argent",
-"Glas": "Verre"
+"Glas": "Verre",
+"Spotify öffnen": "Ouvrir Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify n’est pas prêt sur l’iPhone pour le moment. Ouvre brièvement l’app Spotify, puis touche à nouveau Lire ici.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Album introuvable sur Spotify. Tu peux l’associer toi-même avec un lien Spotify.",
+"Spotify-Album ändern": "Changer l’album Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Cet album n’est pas dans ton étagère.",
+"Zuordnen und abspielen": "Associer et lire"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2266,7 +2296,13 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Gira-discos (horizontal)",
 "Nussbaum": "Nogueira",
 "Hi-Fi Silber": "Hi-Fi Prata",
-"Glas": "Vidro"
+"Glas": "Vidro",
+"Spotify öffnen": "Abrir o Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "O Spotify não está pronto no iPhone neste momento. Abre rapidamente a app Spotify e toca outra vez em Reproduzir aqui.",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Álbum não encontrado no Spotify. Podes associá-lo tu mesmo com um link do Spotify.",
+"Spotify-Album ändern": "Alterar álbum do Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Este álbum não está na tua prateleira.",
+"Zuordnen und abspielen": "Associar e reproduzir"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2627,6 +2663,12 @@ window.VIN_I18N={
 "Plattenspieler (Querformat)": "Програвач (горизонтально)",
 "Nussbaum": "Горіх",
 "Hi-Fi Silber": "Hi-Fi Срібний",
-"Glas": "Скло"
+"Glas": "Скло",
+"Spotify öffnen": "Відкрити Spotify",
+"Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.": "Spotify зараз не готовий на iPhone. Ненадовго відкрий застосунок Spotify, а потім знову натисни тут «Відтворити».",
+"Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.": "Альбом не знайдено в Spotify. Можеш призначити його сам за посиланням Spotify.",
+"Spotify-Album ändern": "Змінити альбом Spotify",
+"Dieses Album steht nicht in deinem Regal.": "Цього альбому немає на твоїй полиці.",
+"Zuordnen und abspielen": "Призначити й відтворити"
 }
 };
