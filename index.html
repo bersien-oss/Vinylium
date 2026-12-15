@@ -100,7 +100,7 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .empty{text-align:center;padding:28px 16px;color:var(--mut);font-size:15px}
 .empty .big{width:min(130px,40%);aspect-ratio:1;margin:0 auto 14px;position:relative}
 .empty .big .disc{inset:0}
-.empty .bigadd{display:block;border:0;padding:0;background:none;cursor:pointer;width:min(130px,38%)}.empty .bigadd b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;aspect-ratio:1;border-radius:50%;background:#1db954;color:#fff;font:300 clamp(34px,10vw,56px)/1 system-ui,-apple-system,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.5)}.empty .bigadd:active b{transform:translate(-50%,-50%) scale(.92)}
+.empty .bigadd{display:block;border:0;padding:0;background:none;cursor:pointer;width:min(130px,38%)}.empty .bigadd b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;aspect-ratio:1;border-radius:50%;font-size:0;color:transparent;background:linear-gradient(#fff,#fff) center/42% 9% no-repeat,linear-gradient(#fff,#fff) center/9% 42% no-repeat,radial-gradient(circle at 35% 30%,#ef3b45,#c8102e 60%,#9c0c22);box-shadow:0 0 0 4px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.5)}.empty .bigadd:active b{transform:translate(-50%,-50%) scale(.92)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 /* ---------- Ansichten: Raster und Vollbild ---------- */
 #barPos{font-weight:600;font-size:13px;margin-left:8px;opacity:.75}
@@ -632,7 +632,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 151 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 152 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -813,7 +813,7 @@ function render(){$('grid').dataset.v=view;
   }else $('grid').innerHTML=list.map(card).join('');
   const e=$('empty');
   if(list.length)e.hidden=true;
-  else{e.hidden=false;const dEmpty=view==='d'&&!recs.some(r=>r.dig);e.innerHTML=(dEmpty?'<button type="button" class="big bigadd" id="emptyAdd" aria-label="'+esc(t('Album hinzufügen'))+'"><div class="disc" style="--lc:#1db954"><i></i></div><b>+</b></button>':'<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>')+(dEmpty?t('<b>Noch keine digitalen Alben</b>Aufs Plus tippen oder die Radmitte drücken und einen Spotify-Link einfügen.'):recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
+  else{e.hidden=false;const dEmpty=view==='d'&&!recs.some(r=>r.dig);e.innerHTML=(dEmpty?'<button type="button" class="big bigadd" id="emptyAdd" aria-label="'+esc(t('Album hinzufügen'))+'"><div class="disc" style="--lc:#c8102e"><i></i></div><b>+</b></button>':'<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>')+(dEmpty?t('<b>Noch keine digitalen Alben</b>Aufs Plus tippen oder die Radmitte drücken und einen Spotify-Link einfügen.'):recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
   const own=recs.filter(r=>!r.wish&&!r.dig);
   $('sN').textContent=own.length;
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
