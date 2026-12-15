@@ -131,6 +131,10 @@ main.m-full .hint{display:none}
 .grid.m-full::-webkit-scrollbar{display:none}
 .grid.m-full .rec{flex:0 0 100%;height:100%;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:8px 16px;border:0;scroll-snap-align:center;scroll-snap-stop:always;background:none!important;color:var(--ink)!important}
 .grid.m-full .rec .cov{width:min(86cqw,calc(100cqh - 128px));border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+/* Umblättern: das Cover dreht sich um seine linke Kante weg wie eine Buchseite, das nächste liegt schon darunter */
+.grid.m-full .rec{position:relative;z-index:var(--fz,1)}
+.grid.m-full .rec .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg));transform-origin:0 50%;filter:brightness(var(--fb,1));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.grid.m-full .rec .rt{transform:translateX(var(--fx,0px));opacity:var(--fo,1)}
 .grid.m-full .rec .rt{flex:none;width:100%;text-align:center}
 .grid.m-full .rec h3{font-size:17px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .grid.m-full .rec p{font-size:15px;color:var(--mut)!important}.grid.m-full .rec .yr{color:var(--acc)!important}
@@ -450,15 +454,15 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))::after,html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))>.bar{display:none!important}
   html.fullcov main.m-full:has(.rec .cov){background:transparent}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
-  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:-6cqw;width:min(70cqw,76cqh);border-radius:2px;transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
   html.fullcov .grid.m-full .rec .cov img{border-radius:2px}
   /* weiße Innenhülle aus Papier, die an der offenen Seite ein Stück herausschaut */
-  html.fullcov .grid.m-full .rec:not(.dig) .cov::before{content:"";position:absolute;z-index:-1;top:3.5%;bottom:4.5%;left:14%;right:-11%;border-radius:1px 3px 3px 1px;
+  html.fullcov .grid.m-full .rec:not(.dig) .cov::before{content:"";position:absolute;z-index:-1;top:-5%;bottom:11%;left:14%;right:-11%;border-radius:1px 3px 3px 1px;
     background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);transform:rotate(3deg);transform-origin:0 50%;
     box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
-  html.fullcov .grid.m-full .rec:nth-child(even):not(.dig) .cov::before{transform:rotate(-2.5deg);top:6%;bottom:2.5%}
+  html.fullcov .grid.m-full .rec:nth-child(even):not(.dig) .cov::before{transform:rotate(-2.5deg);top:-3%;bottom:13%}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
   html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
   /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
@@ -733,7 +737,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 177 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 178 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2291,6 +2295,14 @@ $('f_origin').addEventListener('change',()=>{originTouched=true;if($('f_origin')
 
 $('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
 $('grid').addEventListener('touchstart',fsStop,{passive:true});
+/* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
+{let fr=0;const flip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
+  for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
+    if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx'))['--fx','--fr','--fb','--fz','--fo'].forEach(k=>st.removeProperty(k));continue}
+    st.setProperty('--fx',(-p*w).toFixed(1)+'px');
+    if(p<0){st.setProperty('--fr',Math.max(-100,p*100).toFixed(1)+'deg');st.setProperty('--fb',(1+p*.35).toFixed(3));st.setProperty('--fz','3');st.setProperty('--fo',(1+p*1.6).toFixed(3))}
+    else{st.setProperty('--fr','0deg');st.setProperty('--fb',(1-p*.45).toFixed(3));st.setProperty('--fz','2');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
+  $('grid').addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(flip)},{passive:true});}
 {let t;$('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}},90)},{passive:true})}
 addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
 // Raster: beim Wischen auf eine andere Seite springt die Auswahl auf deren erstes Album
