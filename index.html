@@ -311,6 +311,7 @@ html.flipping .wheel{animation:recflip .9s cubic-bezier(.45,0,.25,1)}
 /* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
 html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
 /* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
+.mixp,.mixf{display:none}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
@@ -336,9 +337,9 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
   html.sp-play .arm{transform:rotate(var(--arm,23deg))}
   .lamp{position:absolute;left:12px;bottom:12px;width:calc(var(--tw)*.11);height:calc(var(--tw)*.07);min-width:26px;min-height:17px;padding:0;border:0;border-radius:4px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
-  .lamp::after{content:"START · STOP";position:absolute;left:0;bottom:100%;margin-bottom:5px;white-space:nowrap;font:700 7px/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.6);pointer-events:none}
+  .lamp::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:40%;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3C/svg%3E") center/contain no-repeat}
+  html.sp-play:not([data-deck=dj]) .lamp::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.55%29%22/%3E%3C/svg%3E")}
   .lamp:active{transform:translateY(1px) scale(.97)}
-  html[data-deck=silver] .lamp::after,html[data-deck=opart] .lamp::after,html[data-deck=glass] .lamp::after,html[data-deck=pizza] .lamp::after{color:rgba(0,0,0,.6)}
   html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
   .ttd::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
   html.sp-play .ttd::before{opacity:1}
@@ -422,6 +423,46 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
+  /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
+  html.fullcov .screen{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+  html.fullcov .screen::after,html.fullcov .screen>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
+  html.fullcov main.m-full{background:transparent}
+  html.fullcov .grid.m-full .rec{padding:0}
+  html.fullcov .grid.m-full .rec .rt{display:none}
+  html.fullcov .grid.m-full .rec .cov{width:min(90cqw,90cqh);border-radius:2px;transform:rotate(-3.5deg);box-shadow:0 1px 1px rgba(0,0,0,.25),6px 14px 24px rgba(0,0,0,.45)}
+  html.fullcov .grid.m-full .rec:nth-child(even) .cov{transform:rotate(2.5deg)}
+  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{transform:rotate(-1.5deg)}
+  /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
+  .ipod>.wheelwrap{transition:transform .22s ease-in-out}
+  .ipod>.wheelwrap.flp{transform:perspective(1100px) rotateY(90deg)}
+  .mixf{display:block;position:absolute;left:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
+  html.lefty .mixf{left:auto;right:12px}
+  html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
+  html.mixon .mixp{display:flex}
+  .mixp{position:absolute;inset:0;z-index:6;border-radius:inherit;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:inherit;--sk:radial-gradient(circle,#1d1d21 0 60%,#0c0c0e 61%,#18181b 70%,#060607);--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#1b1b1e;--dot:#ececef;--lbl:rgba(255,255,255,.8)}
+  .vk{position:relative;width:calc(var(--tw)*.7);height:calc(var(--tw)*.7);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+  .vks{position:absolute;inset:0;width:100%;height:100%;fill:var(--dot);overflow:visible}
+  .vks text{font:700 7px system-ui,-apple-system,sans-serif;fill:var(--dot);text-anchor:middle}
+  .vkc{position:absolute;inset:15%;border-radius:50%;background:var(--sk);box-shadow:0 8px 18px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.08) inset;transform:rotate(var(--va,0deg))}
+  .vkc::before{content:"";position:absolute;left:50%;top:-1%;width:5%;height:9%;margin-left:-2.5%;border-radius:2px;background:var(--dot);clip-path:polygon(50% 100%,0 0,100% 0)}
+  .vk::after{content:"";position:absolute;inset:27%;border-radius:50%;background:var(--cap);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4);pointer-events:none}
+  .vkr{position:absolute;inset:27%;z-index:1;border-radius:50%;transform:rotate(var(--va,0deg));pointer-events:none}
+  .vkr i{position:absolute;left:50%;top:5%;width:3.4%;height:30%;margin-left:-1.7%;border-radius:2px;background:var(--ptr)}
+  .vkl{font:800 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:.3em;color:var(--lbl);margin-top:2px}
+  .vkv{font:600 10px/1 ui-monospace,Menlo,monospace;color:var(--lbl);opacity:.7}
+  html[data-deck=dj] .mixp{--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#151517}
+  html[data-deck=silver] .mixp{--sk:radial-gradient(circle,#b9bcc2 0 60%,#7d8086 62%,#a7aab0 72%,#6d7076);--ptr:#c8102e;--dot:#2b2c30;--lbl:#2b2c30}
+  html[data-deck=wood] .mixp{--sk:radial-gradient(circle,transparent 0 58%,rgba(0,0,0,.35) 60%,transparent 64%),repeating-radial-gradient(circle at 30% 40%,#6b3f1d 0 3px,#7d4a22 3px 7px,#5c3416 7px 9px);--cap:radial-gradient(circle at 40% 35%,#f6e3a8,#c9a24a 55%,#8c6a24);--ptr:#3a2410;--dot:#f3e3c3;--lbl:#f3e3c3}
+  html[data-deck=glass] .mixp{--sk:radial-gradient(circle at 40% 30%,rgba(255,255,255,.75),rgba(255,255,255,.28) 60%,rgba(255,255,255,.45));--cap:radial-gradient(circle at 40% 30%,#fff,rgba(220,240,236,.6));--ptr:#2b3a38;--dot:#2b3a38;--lbl:#2b3a38}
+  html[data-deck=scifi] .mixp{--sk:radial-gradient(circle,#0b1a22 0 60%,#00e6ff 61% 63%,#061018 64%);--cap:radial-gradient(circle at 40% 35%,#2a4a55,#06131a);--ptr:#00e6ff;--dot:#00e6ff;--lbl:#9ff6ff}
+  html[data-deck=scifi] .vkr i{box-shadow:0 0 8px 2px rgba(0,230,255,.8)}
+  html[data-deck=neon] .mixp{--sk:radial-gradient(circle,#1a0322 0 60%,#ff3fb4 61% 63%,#120018 64%);--cap:radial-gradient(circle at 40% 35%,#3a1050,#12001a);--ptr:#36f1ff;--dot:#ff3fb4;--lbl:#ffd1ee}
+  html[data-deck=neon] .vkc{box-shadow:0 0 22px 4px rgba(255,63,180,.45)}
+  html[data-deck=psy] .mixp{--sk:conic-gradient(#ff4f9a,#ffd23f,#3df2c8,#7b5cff,#ff4f9a);--cap:radial-gradient(circle,#fff 0 30%,#ffd23f 31% 50%,#ff4f9a 51% 70%,#7b2ff7 71%);--ptr:#fff;--dot:#fff;--lbl:#fff}
+  html[data-deck=opart] .mixp{--sk:repeating-conic-gradient(#111 0 10deg,#f5f5f5 10deg 20deg);--cap:repeating-radial-gradient(circle,#111 0 3px,#f5f5f5 3px 6px);--ptr:#e5484d;--dot:#111;--lbl:#111}
+  html[data-deck=pizza] .mixp{--sk:radial-gradient(circle at 40% 35%,#e7b267,#b8742e 70%,#8a5220);--cap:radial-gradient(circle at 30% 35%,#b0201e 0 9%,transparent 10%),radial-gradient(circle at 68% 40%,#b0201e 0 9%,transparent 10%),radial-gradient(circle at 48% 70%,#b0201e 0 9%,transparent 10%),radial-gradient(circle at 45% 40%,#fff3c4,#f4d37a 55%,#d9471f 78%,#c23a18);--ptr:#2f7d32;--dot:#8a1c12;--lbl:#5a2a10}
+  html[data-deck=mod] .mixp{--sk:radial-gradient(circle,#f7f3ea 0 60%,#1d3f9e 61% 70%,#f7f3ea 71%);--cap:radial-gradient(circle,#d81e2c 0 34%,#f7f3ea 35% 62%,#1d3f9e 63%);--ptr:transparent;--dot:#1d3f9e;--lbl:#1d3f9e}
+  html[data-deck=mod] .vkr i::after{content:"🍓";position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:calc(var(--tw)*.07);line-height:1}
 }
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
 .wheel{--w:var(--ww);width:var(--w);height:var(--w);position:relative;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline-offset:6px;
@@ -647,7 +688,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 161 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 162 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -698,6 +739,8 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1">Studio</button>
   </div>
+  <button class="mixf" id="mixF" type="button" tabindex="-1">MIXER</button>
+  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span></div>
 </div>
 </div>
 
@@ -851,7 +894,7 @@ let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode
 const isFull=()=>vmode==='full';
 function applyMode(){
   $('grid').className='grid'+(vmode==='list'?'':' m-'+vmode);
-  $('main').classList.toggle('m-full',isFull());
+  $('main').classList.toggle('m-full',isFull());document.documentElement.classList.toggle('fullcov',isFull());
   $('main').classList.toggle('m-grid',vmode==='grid');
   $('tools').hidden=isFull();
   $('vmode').value=vmode;
@@ -1124,6 +1167,28 @@ const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckN').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
 $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));setDeck(DECKS[(i+1)%DECKS.length][0])};
+/* Rückseite: Plattenspieler umklappen, großer Lautstärke-Regler (steuert Spotify, wo Spotify es erlaubt) */
+(function(){let d='';for(let i=0;i<11;i++){const a=(-135+i*27)*Math.PI/180,x=(Math.sin(a)*54).toFixed(1),y=(-Math.cos(a)*54).toFixed(1);d+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%5?2.2:3)+'"/>'}
+  d+='<text x="-40" y="52">0</text><text x="40" y="52">10</text>';$('vKs').innerHTML=d})();
+let vkA=0,vkWarn=false,vkT=0,vkLast=-1;
+function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$('vK').style.setProperty('--va',vkA+'deg');$('mixP').style.setProperty('--va',vkA+'deg');$('vKv').textContent=v;$('vK').setAttribute('aria-valuenow',v);LS.set('vin_vol',String(v));
+  const st=Math.floor(v/10);if(st!==vkLast){if(vkLast>=0)tick();vkLast=st}return v}
+function vkSend(v){clearTimeout(vkT);if(!spOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){if(!vkWarn){vkWarn=true;toast(t('Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.'))}}},250)}
+function mixFlip(){const w=document.querySelector('.ipod>.wheelwrap');tick();w.classList.add('flp');
+  setTimeout(()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':'MIXER';
+    if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv)}
+    w.classList.remove('flp')},230)}
+$('mixF').onclick=e=>{e.stopPropagation();mixFlip()};
+(function(){const k=$('vK');let on=false,pa=0;
+  const ang=(x,y)=>{const b=k.getBoundingClientRect();return Math.atan2(x-(b.left+b.width/2),-(y-(b.top+b.height/2)))*180/Math.PI};
+  const down=(x,y)=>{on=true;pa=ang(x,y)};
+  const move=(x,y)=>{if(!on)return;const a=ang(x,y);let d=a-pa;if(d>180)d-=360;if(d<-180)d+=360;pa=a;const v=vkSet(((Math.max(-135,Math.min(135,vkA+d)))+135)/270*100);vkSend(v)};
+  const up=()=>{on=false};
+  if(window.PointerEvent){k.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();k.setPointerCapture(e.pointerId);down(e.clientX,e.clientY)});
+    k.addEventListener('pointermove',e=>move(e.clientX,e.clientY));k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up)}
+  else{k.addEventListener('touchstart',e=>{e.stopPropagation();e.preventDefault();const t0=e.touches[0];down(t0.clientX,t0.clientY)},{passive:false});
+    k.addEventListener('touchmove',e=>{e.preventDefault();const t0=e.touches[0];move(t0.clientX,t0.clientY)},{passive:false});k.addEventListener('touchend',up)}
+  vkSet(+(LS.get('vin_vol')||50))})();
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
 $('ssB').onclick=e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   if(spSt&&spSt.item){spCmd('toggle');return}

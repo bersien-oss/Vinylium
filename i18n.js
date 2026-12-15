@@ -469,7 +469,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "All collections",
 "DJ-Deck": "DJ Deck",
 "Gesamte Sammlung": "Entire collection",
-"Wähle zuerst ein Album aus.": "Select an album first."
+"Wähle zuerst ein Album aus.": "Select an album first.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show."
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -940,7 +941,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "Wszystkie kolekcje",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Cała kolekcja",
-"Wähle zuerst ein Album aus.": "Najpierw wybierz album."
+"Wähle zuerst ein Album aus.": "Najpierw wybierz album.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem."
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1360,7 +1362,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "Todas las colecciones",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Colección completa",
-"Wähle zuerst ein Album aus.": "Elige primero un álbum."
+"Wähle zuerst ein Album aus.": "Elige primero un álbum.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify no permite cambiar el volumen a distancia en este dispositivo: aquí el mando es solo un efecto."
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1780,7 +1783,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "Tutte le collezioni",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Collezione completa",
-"Wähle zuerst ein Album aus.": "Scegli prima un album."
+"Wähle zuerst ein Album aus.": "Scegli prima un album.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify non consente di regolare il volume a distanza su questo dispositivo: qui la manopola è solo un effetto."
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2200,7 +2204,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "Toutes les collections",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Collection complète",
-"Wähle zuerst ein Album aus.": "Choisis d’abord un album."
+"Wähle zuerst ein Album aus.": "Choisis d’abord un album.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify ne permet pas de régler le volume à distance sur cet appareil – ici, le bouton n’est qu’un effet."
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2620,7 +2625,8 @@ window.VIN_I18N={
 "Alle Sammlungen": "Todas as coleções",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Coleção completa",
-"Wähle zuerst ein Album aus.": "Escolhe primeiro um álbum."
+"Wähle zuerst ein Album aus.": "Escolhe primeiro um álbum.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "O Spotify não permite controlar o volume à distância neste dispositivo – aqui o botão é só efeito."
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -3040,6 +3046,7 @@ window.VIN_I18N={
 "Alle Sammlungen": "Усі колекції",
 "DJ-Deck": "DJ-Deck",
 "Gesamte Sammlung": "Уся колекція",
-"Wähle zuerst ein Album aus.": "Спочатку вибери альбом."
+"Wähle zuerst ein Album aus.": "Спочатку вибери альбом.",
+"Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify не дозволяє дистанційно змінювати гучність на цьому пристрої – тут регулятор лише для ефекту."
 }
 };
