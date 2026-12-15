@@ -1,0 +1,8 @@
+{
+  "name": "inyl-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iPhone-Zusatzteile für iNyl: Handy-Lautstärke und Apple Music",
+  "capacitor": { "ios": { "src": "ios" } },
+  "files": ["ios/Sources", "Package.swift"]
+}

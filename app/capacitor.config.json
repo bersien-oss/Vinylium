@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.bersienoss.inyl",
+  "appName": "iNyl",
+  "webDir": "www",
+  "server": {
+    "url": "https://bersien-oss.github.io/iNyl/",
+    "allowNavigation": ["bersien-oss.github.io", "accounts.spotify.com", "api.spotify.com"]
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#111111",
+    "scheme": "iNyl"
+  }
+}

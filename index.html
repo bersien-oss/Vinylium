@@ -660,6 +660,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <p class="note" style="margin-bottom:0">Am Ende von Seite A hält die Musik an, die Nadel knistert in der Auslaufrille, und du drehst die Platte um.</p>
     <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
   </div>
+  <div class="card2" style="margin-top:12px" id="amC"><h4>Apple Music (Abspielen)</h4>
+    <p class="note" id="amN" data-i18n>Apple Music gibt es nur in der iNyl-App fürs iPhone – kommt bald.</p>
+    <div class="acts" id="amActs" hidden><button class="btn pri" id="amGo" type="button" data-i18n>Apple Music verbinden</button></div>
+    <label class="mi" id="srcL" hidden><span data-i18n>Abspielen mit</span><select id="srcSel" aria-label="Abspielen mit"><option value="sp">Spotify</option><option value="am">Apple Music</option></select></label>
+  </div>
   <div class="card2" style="margin-top:12px"><h4>Herkunftsländer</h4>
     <p class="note">Für „Nach Land“. Claude ergänzt das Herkunftsland von Interpret bzw. Band bei allen Platten, wo noch keins eingetragen ist (braucht den Claude-Schlüssel unten, kostet ein paar Cent). Neue Platten bekommen es automatisch. Selbst ändern: Platte → Bearbeiten → Herkunftsland.</p>
     <div class="acts" style="margin-top:0"><button class="btn pri" id="orB">Herkunftsländer ergänzen</button></div>
@@ -699,7 +704,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 167 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 168 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1044,7 +1049,11 @@ const SP_SCOPES='user-read-playback-state user-modify-playback-state user-read-c
 const spRedirect=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const spCid=()=>LS.get('vin_sp_cid').trim();
 const spTokGet=()=>{try{return JSON.parse(LS.get('vin_sp_tok')||'null')}catch(e){return null}};
-const spOn=()=>!!(spCid()&&spTokGet());
+/* iPhone-App (Capacitor): eigene Zusatzteile für Handy-Lautstärke und Apple Music */
+const NAT=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins)||null;
+const AM=NAT&&NAT.InylAppleMusic,VOL=NAT&&NAT.InylVolume;
+const amOn=()=>!!AM&&LS.get('vin_am')==='1'&&LS.get('vin_src')==='am';
+const spOn=()=>amOn()||!!(spCid()&&spTokGet());
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function spLogin(){const cid=$('spCid').value.trim();
   if(!/^[0-9a-f]{32}$/i.test(cid)){toast('Bitte die Client ID von Spotify einfügen (32 Zeichen).');return}
@@ -1190,10 +1199,10 @@ $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0
 let vkA=0,vkWarn=false,vkT=0,vkLast=-1;
 function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$('vK').style.setProperty('--va',vkA+'deg');$('mixP').style.setProperty('--va',vkA+'deg');$('vKv').textContent=v;$('vK').setAttribute('aria-valuenow',v);LS.set('vin_vol',String(v));
   const st=Math.floor(v/10);if(st!==vkLast){if(vkLast>=0)tick();vkLast=st}return v}
-function vkSend(v){clearTimeout(vkT);if(!spOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){}},250)}
+function vkSend(v){if(VOL){volSet(v);return}clearTimeout(vkT);if(!spOn()||amOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){}},250)}
 function mixFlip(){const w=document.querySelector('.ipod>.wheelwrap');tick();w.classList.add('flp');
   setTimeout(()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':'MIXER';
-    if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv)}
+    if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv);if(VOL)VOL.getVolume().then(i=>{volDrag=0;volShow(i)}).catch(()=>{})}
     w.classList.remove('flp')},230)}
 $('mixF').onclick=e=>{e.stopPropagation();mixFlip()};
 (function(){const k=$('vK');let on=false,pa=0,mode='',sx=0,sy=0,lx=0,ly=0,moved=false;
@@ -1213,6 +1222,52 @@ $('mixF').onclick=e=>{e.stopPropagation();mixFlip()};
   /* iOS: Wischen auf dem Regler darf die Seite nicht verschieben */
   k.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   vkSet(+(LS.get('vin_vol')||50))})();
+/* ---------- iPhone-App (Capacitor): Handy-Lautstärke und Apple Music ---------- */
+let amAlb='';
+function amUi(){const n=$('amN');if(!n)return;
+  if(!AM){$('amActs').hidden=true;$('srcL').hidden=true;return}
+  const on=LS.get('vin_am')==='1';
+  n.textContent=t(on?'Apple Music ist verbunden.':'Spielt deine Alben über die Musik-App ab. Du brauchst ein Apple-Music-Abo.');
+  $('amActs').hidden=on;$('srcL').hidden=!on;$('srcSel').value=LS.get('vin_src')==='am'?'am':'sp'}
+async function amConnect(){try{const r=await AM.authorize();
+    if(r.status!=='authorized'){toast(t('Apple Music wurde nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen → iNyl.'));return}
+    LS.set('vin_am','1');LS.set('vin_src','am');amUi();spPlayUi();
+    toast(t(r.canPlay?'Apple Music verbunden. Alben starten jetzt über Apple Music.':'Verbunden – aber ohne Apple-Music-Abo lassen sich keine Alben abspielen.'))}
+  catch(e){toast(t('Apple Music: {0}',e.message||e))}}
+function amNorm(x){return String(x||'').toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9ąćęłńóśźżäöüß]+/g,'')}
+async function amFind(r){const k='vin_amid_'+r.id,c=LS.get(k);if(c)return c;
+  const res=await AM.searchAlbums({term:[r.artist,r.title].filter(Boolean).join(' '),limit:10}),al=(res&&res.albums)||[];
+  if(!al.length)return '';
+  const nt=amNorm(r.title),na=amNorm(r.artist),extra=/deluxe|remaster|live|edition|anniversary/i;
+  const sc=a=>{const n=amNorm(a.title);return (n===nt?4:(n.includes(nt)||nt.includes(n))?2:0)+(amNorm(a.artist)===na?3:0)-(extra.test(a.title)&&!extra.test(r.title||'')?1:0)};
+  const best=al.slice().sort((a,b)=>sc(b)-sc(a))[0];if(sc(best)<3)return '';
+  LS.set(k,best.id);return best.id}
+async function amPlay(r){try{toast(t('Suche das Album auf Apple Music …'));
+    const id=await amFind(r);if(!id){npForce=0;spPlayUi();toast(t('Album auf Apple Music nicht gefunden.'));return}
+    await AM.playAlbum({id});amAlb=id;
+    const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
+  catch(e){npForce=0;spPlayUi();toast(t('Apple Music: {0}',e.message||e))}}
+async function amCmd(c){try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await (pl?AM.pause():AM.play());
+      if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
+    else await (c>0?AM.next():AM.previous());
+    setTimeout(spRefresh,500)}
+  catch(e){toast(t('Apple Music: {0}',e.message||e))}}
+async function amRefresh(){try{const n=await AM.nowPlaying();
+    spSt=n&&n.title?{is_playing:!!n.playing,progress_ms:n.ms||0,at:Date.now(),device:{name:'Apple Music',type:'Smartphone'},
+      item:{id:n.id||n.title,uri:'am:song:'+(n.id||''),name:n.title,duration_ms:n.duration||0,track_number:n.number||0,artists:[{name:n.artist||''}],
+        album:{id:'',name:n.album||'',uri:amAlb?'am:album:'+amAlb:'',images:n.artwork?[{url:n.artwork}]:[],artists:[{name:n.artist||''}]}}}:null}
+  catch(e){spSt=null}spDraw()}
+if(AM){$('amGo').onclick=e=>{e.stopPropagation();amConnect()};
+  $('srcSel').onchange=()=>{LS.set('vin_src',$('srcSel').value);spSt=null;spPlayUi();spRefresh()}}
+amUi();
+/* Handy-Lautstärke am großen Regler (nur in der iPhone-App) */
+let volDrag=0,volT=0,volLast=0;
+function volShow(i){if(!i)return;if(Date.now()-volDrag>600){vkLast=-1;vkSet(Math.round(i.value*100))}
+  const c=document.querySelector('.vkcs');if(c)c.textContent=(i.route||t('iPhone')).toUpperCase()}
+if(VOL){VOL.addListener('volumeChange',volShow);VOL.getVolume().then(volShow).catch(()=>{})}
+function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
+  const go=()=>{volLast=Date.now();VOL.setVolume({value:v/100}).catch(()=>{})};
+  if(now-volLast>80)go();else volT=setTimeout(go,80)}
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
 $('ssB').onclick=e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   if(spSt&&spSt.item){spCmd('toggle');return}
@@ -1266,7 +1321,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPe
   for(let k=0;k<6;k++){await new Promise(z=>setTimeout(z,k?1200:600));
     try{const dv=await spApi('GET','/me/player/devices');if(((dv&&dv.devices)||[]).some(x=>/smartphone/i.test(x.type))){spPlay(r);return}}catch(e){}}
   spPlay(r)});
-async function spPlay(r){
+async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
@@ -1302,7 +1357,7 @@ let npForce=0;
 setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
 const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-async function spRefresh(){if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
+async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 function spDraw(){const s=spSt,it=s&&s.item;
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
@@ -1328,7 +1383,7 @@ setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))retur
 /* Spulen: auf der Vorderseite am Rad drehen oder auf den Balken tippen */
 let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0;
 const spPos=()=>{const s=spSt;if(!s||!s.item)return 0;return Math.min(s.item.duration_ms,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0))};
-async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spSt.item.duration_ms-1000,Math.round(ms)));
+async function spSeek(ms){if(!spSt||!spSt.item)return;ms=Math.max(0,Math.min(spSt.item.duration_ms-1000,Math.round(ms)));if(amOn()){try{await AM.seek({ms});setTimeout(spRefresh,500)}catch(e){toast(t('Apple Music: {0}',e.message||e))}return}
   spSt.progress_ms=ms;spSt.at=Date.now();spDraw();
   try{await spApi('PUT','/me/player/seek?position_ms='+ms);setTimeout(spRefresh,800)}catch(e){spErr(e)}}
 function scrubSet(on){scrubOn=on;
@@ -1346,7 +1401,7 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
   spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
-async function spCmd(c){if(!spOn())return;
+async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await spApi('PUT','/me/player/'+(pl?'pause':'play'));
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
     else await spApi('POST','/me/player/'+(c>0?'next':'previous'));

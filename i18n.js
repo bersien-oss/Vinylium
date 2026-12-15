@@ -471,7 +471,19 @@ window.VIN_I18N={
 "Gesamte Sammlung": "Entire collection",
 "Wähle zuerst ein Album aus.": "Select an album first.",
 "Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify doesn’t allow remote volume on this device – here the knob is just for show.",
-"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify is slowing things down because there were too many requests. Please try again in {0} seconds."
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify is slowing things down because there were too many requests. Please try again in {0} seconds.",
+"Apple Music gibt es nur in der iNyl-App fürs iPhone – kommt bald.": "Apple Music is only available in the iNyl iPhone app – coming soon.",
+"Apple Music verbinden": "Connect Apple Music",
+"Abspielen mit": "Play with",
+"Apple Music ist verbunden.": "Apple Music is connected.",
+"Spielt deine Alben über die Musik-App ab. Du brauchst ein Apple-Music-Abo.": "Plays your albums through the Music app. You need an Apple Music subscription.",
+"Apple Music wurde nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen → iNyl.": "Apple Music access was not allowed. You can change this in iPhone Settings → iNyl.",
+"Apple Music verbunden. Alben starten jetzt über Apple Music.": "Apple Music connected. Albums now play through Apple Music.",
+"Verbunden – aber ohne Apple-Music-Abo lassen sich keine Alben abspielen.": "Connected – but without an Apple Music subscription, albums can’t be played.",
+"Apple Music: {0}": "Apple Music: {0}",
+"Suche das Album auf Apple Music …": "Looking for the album on Apple Music …",
+"Album auf Apple Music nicht gefunden.": "Album not found on Apple Music.",
+"iPhone": "iPhone"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -944,7 +956,19 @@ window.VIN_I18N={
 "Gesamte Sammlung": "Cała kolekcja",
 "Wähle zuerst ein Album aus.": "Najpierw wybierz album.",
 "Spotify lässt die Lautstärke auf diesem Gerät nicht fernsteuern – hier ist der Regler nur Effekt.": "Spotify nie pozwala zdalnie zmieniać głośności na tym urządzeniu – tutaj pokrętło jest tylko efektem.",
-"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify chwilowo hamuje, bo było za dużo zapytań. Spróbuj ponownie za {0} s."
+"Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify chwilowo hamuje, bo było za dużo zapytań. Spróbuj ponownie za {0} s.",
+"Apple Music gibt es nur in der iNyl-App fürs iPhone – kommt bald.": "Apple Music jest dostępne tylko w aplikacji iNyl na iPhone’a – wkrótce.",
+"Apple Music verbinden": "Połącz z Apple Music",
+"Abspielen mit": "Odtwarzaj przez",
+"Apple Music ist verbunden.": "Apple Music jest połączone.",
+"Spielt deine Alben über die Musik-App ab. Du brauchst ein Apple-Music-Abo.": "Odtwarza albumy przez aplikację Muzyka. Potrzebujesz subskrypcji Apple Music.",
+"Apple Music wurde nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen → iNyl.": "Nie zezwolono na Apple Music. Zmienisz to w Ustawieniach iPhone’a → iNyl.",
+"Apple Music verbunden. Alben starten jetzt über Apple Music.": "Połączono z Apple Music. Albumy będą teraz odtwarzane przez Apple Music.",
+"Verbunden – aber ohne Apple-Music-Abo lassen sich keine Alben abspielen.": "Połączono – ale bez subskrypcji Apple Music nie da się odtwarzać albumów.",
+"Apple Music: {0}": "Apple Music: {0}",
+"Suche das Album auf Apple Music …": "Szukam albumu w Apple Music …",
+"Album auf Apple Music nicht gefunden.": "Nie znaleziono albumu w Apple Music.",
+"iPhone": "iPhone"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",

@@ -1,0 +1,13 @@
+{
+  "name": "inyl-ios",
+  "version": "1.0.0",
+  "description": "iNyl als iPhone-App (Capacitor)",
+  "scripts": {},
+  "dependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "inyl-native": "file:inyl-native"
+  },
+  "private": true
+}
