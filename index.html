@@ -146,6 +146,7 @@ main.m-full .hint{display:none}
 .grid.m-full .rec .cov{width:min(86cqw,calc(100cqh - 128px));border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 /* Umblättern: das Cover dreht sich um seine linke Kante weg wie eine Buchseite, das nächste liegt schon darunter */
 .grid.m-full .rec{position:relative;z-index:var(--fz,1)}
+.grid.m-full{overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-y}
 .grid.m-full .rec .cov{transform-origin:0 50%;filter:var(--ff,none)}
 .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg))}
 .grid.m-full .rec .rt{transform:translateX(var(--fx,0px));opacity:var(--fo,1)}
@@ -760,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 200 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 201 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2425,8 +2426,34 @@ $('f_origin').addEventListener('change',()=>{originTouched=true;if($('f_origin')
 
 $('vmode').addEventListener('change',()=>{vmode=$('vmode').value;LS.set('vin_vmode',vmode);applyMode();render()});
 $('grid').addEventListener('touchstart',fsStop,{passive:true});
+/* Vollbild: eigenes Wischen statt nativem Scrollen – iOS scrollt sonst auf eigenem Takt, und das Umblättern hinkt sichtbar hinterher */
+{const g=$('grid');let d=null;
+  const pt=e=>e.touches?e.touches[0]:e;
+  const down=e=>{if(!isFull()||(e.button!==undefined&&e.button!==0&&!e.touches))return;const t=pt(e);fsStop();d={x:t.clientX,y:t.clientY,s:g.scrollLeft,i:Math.round(g.scrollLeft/Math.max(1,g.clientWidth)),mv:false,dir:0,hx:[[performance.now(),t.clientX]]}};
+  const move=e=>{if(!d)return;const t=pt(e),dx=t.clientX-d.x,dy=t.clientY-d.y;
+    if(!d.dir){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;d.dir=Math.abs(dx)>Math.abs(dy)?1:2}
+    if(d.dir!==1){d=null;return}
+    d.mv=true;fsDrag=true;if(e.cancelable)e.preventDefault();
+    const w=g.clientWidth,max=(listItems().length-1)*w;let x=d.s-dx;if(x<0)x*=.35;if(x>max)x=max+(x-max)*.35;
+    g.scrollLeft=x;window.fsFlip&&window.fsFlip();
+    d.hx.push([performance.now(),t.clientX]);if(d.hx.length>6)d.hx.shift()};
+  const up=()=>{if(!d)return;const dd=d;d=null;fsDrag=false;if(!dd.mv)return;g._noClick=Date.now();
+    const a=dd.hx[0],b=dd.hx[dd.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);// px/ms
+    const w=g.clientWidth,n=listItems().length;let f=g.scrollLeft/w;
+    let i=Math.abs(v)>.35?(v<0?Math.floor(f)+1:Math.ceil(f)-1):Math.round(f);
+    i=Math.max(dd.i-1,Math.min(dd.i+1,i));i=Math.max(0,Math.min(n-1,i));
+    const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}
+    fullTo(i)};
+  g.addEventListener('touchstart',down,{passive:true});g.addEventListener('touchmove',move,{passive:false});
+  g.addEventListener('touchend',up,{passive:true});g.addEventListener('touchcancel',up,{passive:true});
+  g.addEventListener('mousedown',down);addEventListener('mousemove',e=>{if(d&&!e.touches)move(e)});addEventListener('mouseup',up);
+  // Klick nach dem Wischen nicht als Antippen werten
+  g.addEventListener('click',e=>{if(g._noClick&&Date.now()-g._noClick<350){e.stopPropagation();e.preventDefault()}},true);
+  // Trackpad/Mausrad seitlich: ein Album pro Geste
+  let wl=0;g.addEventListener('wheel',e=>{if(!isFull()||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(Date.now()-wl<380||Math.abs(e.deltaX)<8)return;wl=Date.now();
+    const l=listItems(),i=Math.max(0,Math.min(l.length-1,sel+(e.deltaX>0?1:-1)));if(i!==sel){sel=i;l.forEach((x,k)=>x.classList.toggle('wsel',k===i));updPos();fullTo(i)}},{passive:false});}
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
-{let fr=0;const flip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
+{let fr=0;const flip=window.fsFlip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
   for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
     if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx'))['--fx','--fr','--ff','--fz','--fo'].forEach(k=>st.removeProperty(k));continue}
     st.setProperty('--fx',(-p*w).toFixed(1)+'px');
