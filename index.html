@@ -216,6 +216,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
 .tkl .tk{display:grid;grid-template-columns:1.8em 1fr auto;align-items:center;gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid rgba(127,127,127,.15);background:none;color:var(--ink);text-align:left;font:inherit;font-size:16px;position:relative;cursor:pointer;border-radius:8px}
 .lyoff{display:flex;align-items:center;gap:6px;justify-content:center;position:sticky;top:10px;z-index:2;margin:-2px auto 8px;padding:4px;width:max-content;max-width:100%;border-radius:12px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25)}.lyoff .btn{font-size:12px;padding:5px 9px;min-height:0}#lyOv{min-width:4.2em;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
+.tkl .tk[data-sh]{margin-top:30px}.tkl .tk[data-sh]::before{content:attr(data-sh);position:absolute;left:6px;top:-24px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}.tkl .tk[data-sh]:first-child{margin-top:24px}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
 .tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
@@ -619,7 +620,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 148 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 149 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1049,7 +1050,7 @@ const flipOn=()=>LS.get('vin_flip')!=='0';
 $('flipSet').checked=flipOn();$('flipSet').onchange=()=>LS.set('vin_flip',$('flipSet').checked?'1':'0');
 let sideT=0,sideKey='',sideNext=-1,sideCtx='',sideDgAsk='';
 function sideMap(it){const n=tkList.length;if(n<2)return null;const r=spRecOf(it);
-  if(r&&r.dg&&r.dg.v===1){const L=r.dg.sides;if(L.length===n&&L.every(Boolean))return L}
+  if(r&&r.dg&&r.dg.v===1){const L=r.dg.sides;if(L.length===n&&L.every(Boolean)){const o=L.slice();o.dg=true;return o}}
   else if(r&&token()&&sideDgAsk!==r.id){sideDgAsk=r.id;dgInfo(r).catch(()=>{})}
   if(n<4)return null;
   // ohne Discogs-Seiten: in der Mitte der Spielzeit teilen
@@ -1269,15 +1270,22 @@ async function infLoad(it,force){const al=it&&it.album;const id=al?al.id||al.uri
   if(al.id)try{const d=await spApi('GET','/albums/'+encodeURIComponent(al.id));draw(d)}catch(e){}}
 /* Titelliste des laufenden Albums; aktueller Titel rosa mit Fortschritt, Rad wählt, Mitte spielt */
 let tkAlb='',tkList=[],tkSel=-1;
-async function tkLoad(it){const al=it&&it.album;const id=al?al.id||al.uri:'';if(!id||id===tkAlb)return;tkAlb=id;tkList=[];tkSel=-1;tkScrolled=false;
+async function tkLoad(it){const al=it&&it.album;const id=al?al.id||al.uri:'';if(!id||id===tkAlb)return;tkAlb=id;tkList=[];tkSel=-1;tkSideSig='';tkScrolled=false;
   $('tkH').textContent=al.name+((al.artists||it.artists||[])[0]?' – '+(al.artists||it.artists)[0].name:'');$('tkl').innerHTML='<p class="lyh">'+esc(t('Lade die Titelliste …'))+'</p>';
   try{let url='/albums/'+encodeURIComponent(al.id)+'/tracks?limit=50',out=[];
     for(let k=0;k<4&&url;k++){const d=await spApi('GET',url);out=out.concat((d&&d.items)||[]);url=d&&d.next?d.next.replace('https://api.spotify.com/v1',''):''}
     if(tkAlb!==id)return;tkList=out;
     $('tkl').innerHTML=out.map((x,i)=>`<button type="button" class="tk" data-i="${i}"><span class="tn">${x.track_number||i+1}</span><span class="tt">${esc(x.name)}</span><span class="td">${fmtT(x.duration_ms||0)}</span><i class="tp"><b></b></i></button>`).join('')||'<p class="lyh">'+esc(t('Keine Titelliste gefunden.'))+'</p>'}
   catch(e){if(tkAlb===id){tkAlb='';$('tkl').innerHTML='<p class="lyh">'+esc(t('Titelliste nicht verfügbar: {0}',e.message))+'</p>'}}}
+/* Seiten-Überschriften in der Titelliste (Discogs-Pressung, sonst geschätzt) */
+let tkSideSig='';
+function tkSideMark(it){const S=tkList.length?sideMap(it):null,sig=S?S.join('')+(S.dg?'d':''):'';if(sig===tkSideSig)return;tkSideSig=sig;
+  const rows=[...$('tkl').querySelectorAll('.tk')],let_=S?[...new Set(S)]:[],multi=let_.length>2;
+  rows.forEach((b,i)=>{const l=S&&S[i];if(l&&(i===0||S[i-1]!==l)){const k=let_.indexOf(l);
+      b.dataset.sh=(multi?t('Platte {0} · Seite {1}',Math.floor(k/2)+1,l):t('Seite {0}',l))+(S.dg?'':' '+t('(geschätzt)'))}
+    else delete b.dataset.sh})}
 function tkDraw(){[...$('tkl').children].forEach((b,i)=>b.classList&&b.classList.toggle('sel',i===tkSel))}
-function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.length)return;
+function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.length)return;tkSideMark(it);
   const ci=it?tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)):-1,rows=$('tkl').children;
   for(let i=0;i<rows.length;i++){const on=i===ci;rows[i].classList.toggle('cur',on);if(on){const b=rows[i].querySelector('.tp b');if(b)b.style.width=(it.duration_ms?pos/it.duration_ms*100:0)+'%'}}
   if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}

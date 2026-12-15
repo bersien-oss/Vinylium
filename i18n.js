@@ -446,7 +446,10 @@ window.VIN_I18N={
 "− Text früher": "− Lyrics earlier",
 "Text später +": "Lyrics later +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify is asleep. Open it briefly and come back – the album will then start by itself.",
-"Verbinde mit Spotify …": "Connecting to Spotify …"
+"Verbinde mit Spotify …": "Connecting to Spotify …",
+"Seite {0}": "Side {0}",
+"Platte {0} · Seite {1}": "Disc {0} · Side {1}",
+"(geschätzt)": "(estimated)"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -894,7 +897,10 @@ window.VIN_I18N={
 "− Text früher": "− Tekst wcześniej",
 "Text später +": "Tekst później +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify teraz śpi. Otwórz go na chwilę i wróć – album uruchomi się sam.",
-"Verbinde mit Spotify …": "Łączę ze Spotify …"
+"Verbinde mit Spotify …": "Łączę ze Spotify …",
+"Seite {0}": "Strona {0}",
+"Platte {0} · Seite {1}": "Płyta {0} · Strona {1}",
+"(geschätzt)": "(szacunkowo)"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1291,7 +1297,10 @@ window.VIN_I18N={
 "− Text früher": "− Letra antes",
 "Text später +": "Letra después +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify está dormido. Ábrelo un momento y vuelve: el álbum empezará solo.",
-"Verbinde mit Spotify …": "Conectando con Spotify …"
+"Verbinde mit Spotify …": "Conectando con Spotify …",
+"Seite {0}": "Cara {0}",
+"Platte {0} · Seite {1}": "Disco {0} · Cara {1}",
+"(geschätzt)": "(estimado)"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1688,7 +1697,10 @@ window.VIN_I18N={
 "− Text früher": "− Testo prima",
 "Text später +": "Testo dopo +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify è in pausa. Aprilo un attimo e torna qui: l’album partirà da solo.",
-"Verbinde mit Spotify …": "Connessione a Spotify …"
+"Verbinde mit Spotify …": "Connessione a Spotify …",
+"Seite {0}": "Lato {0}",
+"Platte {0} · Seite {1}": "Disco {0} · Lato {1}",
+"(geschätzt)": "(stimato)"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2085,7 +2097,10 @@ window.VIN_I18N={
 "− Text früher": "− Paroles plus tôt",
 "Text später +": "Paroles plus tard +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify est en veille. Ouvre-le un instant puis reviens – l’album démarrera tout seul.",
-"Verbinde mit Spotify …": "Connexion à Spotify …"
+"Verbinde mit Spotify …": "Connexion à Spotify …",
+"Seite {0}": "Face {0}",
+"Platte {0} · Seite {1}": "Disque {0} · Face {1}",
+"(geschätzt)": "(estimé)"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2482,7 +2497,10 @@ window.VIN_I18N={
 "− Text früher": "− Letra antes",
 "Text später +": "Letra depois +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "O Spotify está adormecido. Abra-o por um momento e volte – o álbum começa sozinho.",
-"Verbinde mit Spotify …": "A ligar ao Spotify …"
+"Verbinde mit Spotify …": "A ligar ao Spotify …",
+"Seite {0}": "Lado {0}",
+"Platte {0} · Seite {1}": "Disco {0} · Lado {1}",
+"(geschätzt)": "(estimado)"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2879,6 +2897,9 @@ window.VIN_I18N={
 "− Text früher": "− Текст раніше",
 "Text später +": "Текст пізніше +",
 "Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify зараз спить. Відкрий його на мить і повернись – альбом запуститься сам.",
-"Verbinde mit Spotify …": "Підключаюся до Spotify …"
+"Verbinde mit Spotify …": "Підключаюся до Spotify …",
+"Seite {0}": "Сторона {0}",
+"Platte {0} · Seite {1}": "Платівка {0} · Сторона {1}",
+"(geschätzt)": "(приблизно)"
 }
 };
