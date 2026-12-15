@@ -444,7 +444,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (with cover photos)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Lyrics earlier",
-"Text später +": "Lyrics later +"
+"Text später +": "Lyrics later +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify is asleep. Open it briefly and come back – the album will then start by itself.",
+"Verbinde mit Spotify …": "Connecting to Spotify …"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -890,7 +892,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (ze zdjęciami okładek)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Tekst wcześniej",
-"Text später +": "Tekst później +"
+"Text später +": "Tekst później +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify teraz śpi. Otwórz go na chwilę i wróć – album uruchomi się sam.",
+"Verbinde mit Spotify …": "Łączę ze Spotify …"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1285,7 +1289,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (con fotos de la portada)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Letra antes",
-"Text später +": "Letra después +"
+"Text später +": "Letra después +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify está dormido. Ábrelo un momento y vuelve: el álbum empezará solo.",
+"Verbinde mit Spotify …": "Conectando con Spotify …"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1680,7 +1686,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (con foto della copertina)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Testo prima",
-"Text später +": "Testo dopo +"
+"Text später +": "Testo dopo +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify è in pausa. Aprilo un attimo e torna qui: l’album partirà da solo.",
+"Verbinde mit Spotify …": "Connessione a Spotify …"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2075,7 +2083,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (avec photos de pochette)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Paroles plus tôt",
-"Text später +": "Paroles plus tard +"
+"Text später +": "Paroles plus tard +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify est en veille. Ouvre-le un instant puis reviens – l’album démarrera tout seul.",
+"Verbinde mit Spotify …": "Connexion à Spotify …"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2470,7 +2480,9 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (com fotos da capa)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Letra antes",
-"Text später +": "Letra depois +"
+"Text später +": "Letra depois +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "O Spotify está adormecido. Abra-o por um momento e volte – o álbum começa sozinho.",
+"Verbinde mit Spotify …": "A ligar ao Spotify …"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2865,6 +2877,8 @@ window.VIN_I18N={
 "Claude (mit Fotos vom Cover)": "Claude (з фото обкладинки)",
 "Strawberry Mod": "Strawberry Mod",
 "− Text früher": "− Текст раніше",
-"Text später +": "Текст пізніше +"
+"Text später +": "Текст пізніше +",
+"Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.": "Spotify зараз спить. Відкрий його на мить і повернись – альбом запуститься сам.",
+"Verbinde mit Spotify …": "Підключаюся до Spotify …"
 }
 };

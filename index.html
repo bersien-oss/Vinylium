@@ -287,7 +287,7 @@ video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:
 .qh .chip.wsel{background:var(--main);color:#fff}
 .toast{position:absolute;left:var(--scr-pad,8px);right:var(--scr-pad,8px);bottom:max(8px,calc(var(--scr-pad,8px)*.6));z-index:100001;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:18px;display:none;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
 .toast.on{display:flex}
-.toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer}
+.toast button{background:none;border:0;color:#d4004f;font-weight:800;min-height:36px;cursor:pointer;flex-shrink:0;padding:0 2px;text-align:right;max-width:40%}
 details{margin-top:12px}
 .credb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 10px;font-size:14px}.credb dt{color:var(--mut)}.credb dd{margin:0}.credb h5{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .sideov{position:absolute;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;background:rgba(8,8,12,.94);color:#fff}
@@ -619,7 +619,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 147 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 148 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1136,6 +1136,15 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
   const sc=a=>{const n=norm(a.name);return (n===nt?4:(n.includes(nt)||nt.includes(n))?2:0)+((a.artists||[]).some(x=>norm(x.name)===na)?3:0)+(a.album_type==='album'?1:0)-(extra.test(a.name)&&!extra.test(r.title||'')?1:0)};
   it.sort((a,b)=>sc(b)-sc(a));if(sc(it[0])<3)return '';
   r.spUri=it[0].uri;try{await dbPut(r)}catch(e){}return r.spUri}
+// Spotify schläft auf dem iPhone: einmal öffnen lassen, beim Zurückkommen startet das Album von selbst
+let spPend=null;
+function spWake(r,uri){npForce=0;spPlayUi();spPend={r,ts:Date.now()};
+  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen')}
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPend||Date.now()-spPend.ts>300000)return;const r=spPend.r;spPend=null;
+  toast('Verbinde mit Spotify …');
+  for(let k=0;k<6;k++){await new Promise(z=>setTimeout(z,k?1200:600));
+    try{const dv=await spApi('GET','/me/player/devices');if(((dv&&dv.devices)||[]).some(x=>/smartphone/i.test(x.type))){spPlay(r);return}}catch(e){}}
+  spPlay(r)});
 async function spPlay(r){
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
@@ -1144,10 +1153,18 @@ async function spPlay(r){
     // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
     const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
     // ist das Handy gerade nicht in der Liste, das zuletzt benutzte versuchen – nie von selbst zu Spotify wechseln
-    const did=d?d.id:LS.get('vin_spdev');
-    if(!did){npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.',()=>{location.href=uri},'Spotify öffnen');return}
-    try{await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri})}
-    catch(e){if(d)throw e;npForce=0;spPlayUi();toast('Spotify ist auf dem iPhone gerade nicht bereit. Öffne die Spotify-App einmal kurz und tippe dann hier noch mal auf Abspielen.',()=>{location.href=uri},'Spotify öffnen');return}
+    let did=d?d.id:LS.get('vin_spdev');
+    if(!did){spWake(r,uri);return}
+    if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
+    else{// Handy nicht in der Liste: mehrmals still versuchen (Übertragen weckt Spotify oft), erst dann Bescheid geben
+      let ok=false;
+      for(let k=0;k<4&&!ok;k++){
+        if(k){await new Promise(z=>setTimeout(z,1500));
+          try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));if(p)did=p.id}catch(e){}}
+        try{if(k===1)await spApi('PUT','/me/player',{device_ids:[did],play:false});
+          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){}}
+      if(!ok){spWake(r,uri);return}
+      LS.set('vin_spdev',did)}
     if(d)LS.set('vin_spdev',d.id);
     // erst die Platte herausgleiten lassen, dann „Jetzt läuft“ öffnen
     const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
