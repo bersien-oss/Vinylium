@@ -467,7 +467,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipedia: “{0}”",
 "Sammlungen durchsuchen": "Search all collections",
 "Alle Sammlungen": "All collections",
-"DJ-Deck": "DJ Deck"
+"DJ-Deck": "DJ Deck",
+"Gesamte Sammlung": "Entire collection"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -936,7 +937,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipedia: „{0}”",
 "Sammlungen durchsuchen": "Przeszukaj kolekcje",
 "Alle Sammlungen": "Wszystkie kolekcje",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Cała kolekcja"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1354,7 +1356,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipedia: «{0}»",
 "Sammlungen durchsuchen": "Buscar en las colecciones",
 "Alle Sammlungen": "Todas las colecciones",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Colección completa"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1772,7 +1775,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipedia: «{0}»",
 "Sammlungen durchsuchen": "Cerca nelle collezioni",
 "Alle Sammlungen": "Tutte le collezioni",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Collezione completa"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -2190,7 +2194,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipédia : « {0} »",
 "Sammlungen durchsuchen": "Rechercher dans les collections",
 "Alle Sammlungen": "Toutes les collections",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Collection complète"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2608,7 +2613,8 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Wikipédia: «{0}»",
 "Sammlungen durchsuchen": "Pesquisar coleções",
 "Alle Sammlungen": "Todas as coleções",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Coleção completa"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -3026,6 +3032,7 @@ window.VIN_I18N={
 "Wikipedia: „{0}“": "Вікіпедія: «{0}»",
 "Sammlungen durchsuchen": "Шукати в колекціях",
 "Alle Sammlungen": "Усі колекції",
-"DJ-Deck": "DJ-Deck"
+"DJ-Deck": "DJ-Deck",
+"Gesamte Sammlung": "Уся колекція"
 }
 };

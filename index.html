@@ -476,7 +476,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung</button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
-    <button class="mi" id="vA" aria-pressed="false">Alle Sammlungen</button>
+    <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung</button>
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
@@ -644,7 +644,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 158 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 159 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -843,7 +843,7 @@ function render(){$('grid').dataset.v=view;
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Analoge Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Alle Sammlungen'};
+const VNAME={c:'Analoge Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 function applyMode(){
@@ -861,7 +861,7 @@ const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
 function updBar(){const g=$('genre').value;
-  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Alle Sammlungen')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
+  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Gesamte Sammlung')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   $('barT').textContent=parts.join(' · ')||t(view==='c'&&isFull()?'Album':VNAME[view]);
   const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
 const setView=v=>{if(v==='l')v='c';
@@ -901,7 +901,7 @@ function openDelPick(){
   L.innerHTML='';
   const mk=(txt,cls)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(cls?' '+cls:'');const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);L.appendChild(b);return b};
   const actB=mk('','delact'),allB=mk('');
-  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Alle Sammlungen'):t('Alben');L.appendChild(h);
+  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Gesamte Sammlung'):t('Alben');L.appendChild(h);
   const rows=list.map(x=>{const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
     b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};return b});
   allB.onclick=()=>{const on=pk.size!==list.length;pk.clear();if(on)list.forEach(x=>pk.add(x.id));rows.forEach((b,i)=>mark(b,pk.has(list[i].id)));head()};
