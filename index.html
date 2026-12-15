@@ -742,7 +742,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 191 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 192 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1368,7 +1368,16 @@ function spPendSet(r,uri){spPend={r,uri,ts:Date.now()};LS.set('vin_sppend',JSON.
 function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}
   if(Date.now()-spNoJump<20000){toast('Spotify antwortet nicht. Tippe in Spotify einmal auf Play.',()=>{location.href=uri},'Spotify öffnen');return}spPendSet(r,uri);
   // wie am Anfang: direkt zu Spotify springen, dort startet das Album; beim Zurückkommen geht es gleich zu „Jetzt läuft“
-  toast('Öffne Spotify … – einfach zurückwischen, iNyl startet das Album.');location.href=uri}
+  toast('Öffne Spotify … – einfach zurückwischen, iNyl startet das Album.');location.href=uri;spKick(uri)}
+// Während Spotify aufwacht, schon von hier aus starten (iOS lässt iNyl im Hintergrund oft noch ein paar Sekunden laufen):
+// dann spielt das Album, ohne dass in Spotify Play gedrückt werden muss.
+async function spKick(uri){for(let k=0;k<16;k++){await new Promise(z=>setTimeout(z,600));
+  if(!document.hidden&&k>=3)return;// wieder in iNyl: das übernimmt spResume
+  try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));
+    if(p){await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(p.id),{context_uri:uri});LS.set('vin_spdev',p.id);return}}catch(e){if(e&&e.status===429)return}}}
+// Prüfen, ob das Album wirklich läuft (Spotify meldet „ok“ auch, wenn nichts passiert)
+async function spRunning(uri){for(let k=0;k<4;k++){await new Promise(z=>setTimeout(z,700));
+  try{const st=await spApi('GET','/me/player');if(st&&st.is_playing&&st.context&&st.context.uri===uri)return true}catch(e){}}return false}
 // Rückkehr aus Spotify: läuft das Album dort schon, direkt „Jetzt läuft“ zeigen – sonst hier starten.
 // Auch nach einem Neuladen der Seite (iOS lädt Web-Apps im Hintergrund oft neu) über den gemerkten Auftrag.
 let spNoJump=0;
@@ -1397,6 +1406,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
     // Handy fehlt in der Liste: Spotify ohne Gerätewahl bitten – es nimmt dann das zuletzt aktive (meist das Handy).
     // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
     if(!d&&!ds.some(x=>x.is_active)){try{await spApi('PUT','/me/player/play',{context_uri:uri});
+      if(!await spRunning(uri)){spWake(r,uri);return}
       const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w);return}catch(e){spDiag+=' · Fehler '+(e.status||'?')}}
     if(!d){spWake(r,uri);return}
     if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
