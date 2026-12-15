@@ -322,6 +322,11 @@ html.fullcov .grid.m-full .rec{padding:0}
 html.fullcov .grid.m-full .rec .rt{display:none}
 html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
 html.fullcov .grid.m-full .rec .cov{width:min(100cqw,100cqh);border-radius:0;box-shadow:none}
+@keyframes covdrop{
+  0%{opacity:0;transform:translate(-10%,-16%) scale(1.22) rotate(calc(var(--rot) - 12deg));box-shadow:20px 40px 50px rgba(0,0,0,.12)}
+  25%{opacity:1}
+  70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
+  100%{transform:rotate(var(--rot))}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
@@ -445,9 +450,11 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .screen:not(:has(.sheet.open))::after,html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
   html.fullcov main.m-full{background:transparent}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
-  html.fullcov .grid.m-full .rec .cov{width:min(80cqw,80cqh);border-radius:2px;transform:rotate(-3.5deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
-  html.fullcov .grid.m-full .rec:nth-child(even) .cov{transform:rotate(2.5deg)}
-  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{transform:rotate(-1.5deg)}
+  html.fullcov .grid.m-full .rec .cov{--rot:-3.5deg;width:min(80cqw,80cqh);border-radius:2px;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:2.5deg}
+  html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-1.5deg}
+  /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
+  html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
   /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
   html.bigon .screen{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
   html.bigon .screen::after,html.bigon .screen>.bar{display:none!important}
@@ -720,7 +727,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 175 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 176 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -924,9 +931,15 @@ function render(){$('grid').dataset.v=view;
 const VNAME={c:'Analoge Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
+let covDropT=0;
+function covDrop(){const h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  h.classList.remove('covdrop');void h.offsetWidth;h.classList.add('covdrop');clearTimeout(covDropT);covDropT=setTimeout(()=>h.classList.remove('covdrop'),1100)}
+// auch beim Kippen ins Querformat wird das Cover hingelegt
+try{const mq=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),f=e=>{if(e.matches&&isFull())covDrop()};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f)}catch(e){}
 function applyMode(){
   $('grid').className='grid'+(vmode==='list'?'':' m-'+vmode);
-  $('main').classList.toggle('m-full',isFull());document.documentElement.classList.toggle('fullcov',isFull());
+  const wasFull=document.documentElement.classList.contains('fullcov');$('main').classList.toggle('m-full',isFull());document.documentElement.classList.toggle('fullcov',isFull());
+  if(isFull()&&!wasFull)covDrop();
   $('main').classList.toggle('m-grid',vmode==='grid');
   $('tools').hidden=isFull();
   $('vmode').value=vmode;
