@@ -312,6 +312,13 @@ html.flipping .wheel{animation:recflip .9s cubic-bezier(.45,0,.25,1)}
 html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
 /* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
 .mixp,.mixf{display:none}
+/* Vollbild: kein Bildschirmrahmen, nur das Cover */
+html.fullcov .screen{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+html.fullcov .screen::after,html.fullcov .screen>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
+html.fullcov main.m-full{background:transparent}
+html.fullcov .grid.m-full .rec{padding:0}
+html.fullcov .grid.m-full .rec .rt{display:none}
+html.fullcov .grid.m-full .rec .cov{width:min(96cqw,96cqh);border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.25),4px 12px 24px rgba(0,0,0,.45)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
   .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
@@ -424,11 +431,6 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
-  html.fullcov .screen{background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
-  html.fullcov .screen::after,html.fullcov .screen>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
-  html.fullcov main.m-full{background:transparent}
-  html.fullcov .grid.m-full .rec{padding:0}
-  html.fullcov .grid.m-full .rec .rt{display:none}
   html.fullcov .grid.m-full .rec .cov{width:min(90cqw,90cqh);border-radius:2px;transform:rotate(-3.5deg);box-shadow:0 1px 1px rgba(0,0,0,.25),6px 14px 24px rgba(0,0,0,.45)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{transform:rotate(2.5deg)}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{transform:rotate(-1.5deg)}
@@ -688,7 +690,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 162 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 163 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
