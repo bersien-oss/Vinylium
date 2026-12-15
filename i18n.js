@@ -406,7 +406,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Currently assigned: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "That’s not a Spotify album link. In Spotify, tap “Share” → “Copy link” on the album.",
 "Zugeordnet: {0}": "Assigned: {0}",
-"Album auf Spotify nicht gefunden.": "Album not found on Spotify."
+"Album auf Spotify nicht gefunden.": "Album not found on Spotify.",
+"Plattenspieler (Querformat)": "Turntable (landscape)",
+"Nussbaum": "Walnut",
+"Hi-Fi Silber": "Hi-Fi Silver",
+"Glas": "Glass"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -814,7 +818,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Obecnie przypisany: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "To nie jest link do albumu Spotify. W Spotify stuknij przy albumie „Udostępnij” → „Kopiuj link”.",
 "Zugeordnet: {0}": "Przypisano: {0}",
-"Album auf Spotify nicht gefunden.": "Nie znaleziono albumu w Spotify."
+"Album auf Spotify nicht gefunden.": "Nie znaleziono albumu w Spotify.",
+"Plattenspieler (Querformat)": "Gramofon (poziomo)",
+"Nussbaum": "Orzech",
+"Hi-Fi Silber": "Hi-Fi Srebrny",
+"Glas": "Szkło"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -1171,7 +1179,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Asignado ahora: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Eso no es un enlace de álbum de Spotify. En Spotify toca «Compartir» → «Copiar enlace» en el álbum.",
 "Zugeordnet: {0}": "Asignado: {0}",
-"Album auf Spotify nicht gefunden.": "Álbum no encontrado en Spotify."
+"Album auf Spotify nicht gefunden.": "Álbum no encontrado en Spotify.",
+"Plattenspieler (Querformat)": "Tocadiscos (horizontal)",
+"Nussbaum": "Nogal",
+"Hi-Fi Silber": "Hi-Fi Plata",
+"Glas": "Cristal"
 },
 "it": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -1528,7 +1540,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Assegnato ora: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Non è un link a un album Spotify. In Spotify tocca «Condividi» → «Copia link» sull’album.",
 "Zugeordnet: {0}": "Assegnato: {0}",
-"Album auf Spotify nicht gefunden.": "Album non trovato su Spotify."
+"Album auf Spotify nicht gefunden.": "Album non trovato su Spotify.",
+"Plattenspieler (Querformat)": "Giradischi (orizzontale)",
+"Nussbaum": "Noce",
+"Hi-Fi Silber": "Hi-Fi Argento",
+"Glas": "Vetro"
 },
 "fr": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -1885,7 +1901,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Actuellement associé : {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Ce n’est pas un lien d’album Spotify. Dans Spotify, touche « Partager » → « Copier le lien » sur l’album.",
 "Zugeordnet: {0}": "Associé : {0}",
-"Album auf Spotify nicht gefunden.": "Album introuvable sur Spotify."
+"Album auf Spotify nicht gefunden.": "Album introuvable sur Spotify.",
+"Plattenspieler (Querformat)": "Platine (paysage)",
+"Nussbaum": "Noyer",
+"Hi-Fi Silber": "Hi-Fi Argent",
+"Glas": "Verre"
 },
 "pt": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -2242,7 +2262,11 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Associado agora: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Isso não é um link de álbum do Spotify. No Spotify toca em «Partilhar» → «Copiar link» no álbum.",
 "Zugeordnet: {0}": "Associado: {0}",
-"Album auf Spotify nicht gefunden.": "Álbum não encontrado no Spotify."
+"Album auf Spotify nicht gefunden.": "Álbum não encontrado no Spotify.",
+"Plattenspieler (Querformat)": "Gira-discos (horizontal)",
+"Nussbaum": "Nogueira",
+"Hi-Fi Silber": "Hi-Fi Prata",
+"Glas": "Vidro"
 },
 "uk": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
@@ -2599,6 +2623,10 @@ window.VIN_I18N={
 "Aktuell zugeordnet: {0}": "Зараз призначено: {0}",
 "Das ist kein Spotify-Album-Link. In Spotify beim Album auf „Teilen“ → „Link kopieren“ tippen.": "Це не посилання на альбом Spotify. У Spotify на альбомі натисни «Поділитися» → «Копіювати посилання».",
 "Zugeordnet: {0}": "Призначено: {0}",
-"Album auf Spotify nicht gefunden.": "Альбом не знайдено в Spotify."
+"Album auf Spotify nicht gefunden.": "Альбом не знайдено в Spotify.",
+"Plattenspieler (Querformat)": "Програвач (горизонтально)",
+"Nussbaum": "Горіх",
+"Hi-Fi Silber": "Hi-Fi Срібний",
+"Glas": "Скло"
 }
 };

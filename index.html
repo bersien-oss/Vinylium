@@ -312,6 +312,39 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   html.sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fffbe8,#ffcf6b);box-shadow:0 0 0 3px #0e0e11,0 0 14px 6px rgba(255,214,120,.55)}
   .tt::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--tw)*.55);height:calc(var(--tw)*.55);border-radius:50%;background:radial-gradient(circle at 10% 90%,rgba(255,220,140,.28),transparent 60%);opacity:0;transition:opacity .6s}
   html.sp-play .tt::before{opacity:1}
+
+  /* Plattenspieler-Modelle (eigene Entwürfe im Stil der 60er/70er) – Namensschild unten rechts wechselt */
+  .deckn{position:absolute;right:12px;bottom:9px;pointer-events:auto;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.7);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
+  html[data-deck=wood] .ipod>.wheelwrap{border:11px solid transparent;--tw:min(calc(100dvh - 82px - var(--st) - var(--sb)),38vw);
+    background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.12)) padding-box,repeating-linear-gradient(90deg,#d4d6da 0 1px,#c4c7cc 1px 2px,#cfd1d5 2px 4px) padding-box,
+      linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.3)) border-box,repeating-linear-gradient(97deg,#6e3f1e 0 3px,#5b3216 3px 6px,#7a4a26 6px 8px,#4f2a12 8px 13px,#66391b 13px 17px) border-box;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 6px rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.4)}
+  html[data-deck=wood] .armrest{background:#2a2a2e}
+  html[data-deck=wood] .deckn{background:linear-gradient(#b58a3c,#8a6424);color:#2a1a08;box-shadow:inset 0 1px 0 rgba(255,240,200,.6)}
+  html[data-deck=wood] .lamp{box-shadow:0 0 0 3px #8a6424}
+  html[data-deck=wood].sp-play .lamp{box-shadow:0 0 0 3px #8a6424,0 0 14px 6px rgba(255,214,120,.55)}
+  html[data-deck=silver] .ipod>.wheelwrap{background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,#e4e6e9 0 1px,#cfd2d6 1px 2px,#dcdee2 2px 4px);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.3);border-radius:8px}
+  html[data-deck=silver] .arm,html[data-deck=silver] .armbase{filter:brightness(.42) contrast(1.3) drop-shadow(4px 7px 5px rgba(0,0,0,.4))}
+  html[data-deck=silver] .armrest{background:#18181c}
+  html[data-deck=silver] .deckn{background:#16161a;color:#e8e9ec}
+  html[data-deck=silver] .lamp{background:radial-gradient(circle at 40% 35%,#8a2a22,#3d0f0b);box-shadow:0 0 0 3px #9b9ea4}
+  html[data-deck=silver].sp-play .lamp{background:radial-gradient(circle at 40% 35%,#ffb3a6,#ff3b22);box-shadow:0 0 0 3px #9b9ea4,0 0 12px 5px rgba(255,70,40,.5)}
+  html[data-deck=pop] .ipod>.wheelwrap{border-radius:40px;background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),linear-gradient(160deg,#ff8a1f,#f0541b 55%,#c93a12);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(120,20,0,.35),0 14px 28px rgba(180,50,0,.35)}
+  html[data-deck=pop] .arm,html[data-deck=pop] .armbase{filter:grayscale(1) brightness(1.35) drop-shadow(4px 7px 5px rgba(90,20,0,.45))}
+  html[data-deck=pop] .armrest{background:#fff;box-shadow:inset 0 0 0 1px #f3c9a8}
+  html[data-deck=pop] .deckn{background:#fff;color:#e2481a;border-radius:20px}
+  html[data-deck=pop] .lamp{background:radial-gradient(circle at 40% 35%,#fff,#d9d9d9);box-shadow:0 0 0 3px #fff}
+  html[data-deck=pop].sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fff,#fff6c8);box-shadow:0 0 0 3px #fff,0 0 16px 7px rgba(255,250,210,.7)}
+  html[data-deck=glass] .ipod>.wheelwrap{border-radius:14px;-webkit-backdrop-filter:blur(2px) saturate(1.2);backdrop-filter:blur(2px) saturate(1.2);
+    background:radial-gradient(circle at 15px 15px,#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at calc(100% - 15px) 15px,#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at 15px calc(100% - 15px),#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#fafafa 0 3px,#8d9096 4px,transparent 5px),
+      linear-gradient(118deg,transparent 14%,rgba(255,255,255,.55) 17%,rgba(255,255,255,.12) 24%,transparent 30%,transparent 66%,rgba(255,255,255,.35) 68%,transparent 73%),rgba(150,215,205,.16);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 7px rgba(110,190,178,.38),inset 0 0 0 8.5px rgba(255,255,255,.55),inset 0 1px 14px rgba(255,255,255,.4),0 18px 30px rgba(0,0,0,.22)}
+  html[data-deck=glass] .armrest{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+  html[data-deck=glass] .deckn{right:28px;bottom:12px;background:rgba(255,255,255,.35);color:#2b3a38;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+  html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+  html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
 }
 .wheelwrap{flex:none;display:grid;place-items:center;padding-top:clamp(12px,3.2dvh,30px)}
@@ -321,14 +354,14 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wheel:active{cursor:grabbing}
 /* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
-@keyframes wob{0%,100%{transform:rotate(-12deg);opacity:.75}25%{transform:rotate(0deg);opacity:1}50%{transform:rotate(12deg);opacity:.8}75%{transform:rotate(0deg);opacity:1}}
+@keyframes wob{from{transform:rotate(-11deg);opacity:.8}to{transform:rotate(11deg);opacity:1}}
 html.sp-play .wheel::before{opacity:1}
-@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:wob var(--spd,3s) ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){html.sp-play .wheel::before{animation:wob calc(var(--spd,3s)/2) cubic-bezier(.37,0,.63,1) infinite alternate;will-change:transform,opacity}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
 html.sp-scrub .wheel::before{animation:none!important;opacity:1}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
 /* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
-.labc{position:absolute;inset:0;border-radius:50%;background:center/cover no-repeat;display:none}
+.labc{position:absolute;inset:0;border-radius:50%;will-change:transform;backface-visibility:hidden;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin var(--spd,3s) linear infinite;animation-delay:var(--gld,0s)}}
@@ -509,6 +542,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk" style="justify-content:space-between">Sprache · Language<select id="langSel" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski</option><option value="es">Español</option><option value="it">Italiano</option><option value="fr">Français</option><option value="pt">Português</option><option value="uk">Українська</option></select></label>
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
+    <label class="chk" style="justify-content:space-between">Plattenspieler (Querformat)<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="pop">Pop-Art</option><option value="glass">Glas</option></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
     <div id="cuBox" hidden>
       <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
@@ -525,7 +559,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 137 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 138 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -574,6 +608,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
       <rect x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
       <g transform="rotate(20 0 622)"><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/></g></svg>
     <i class="lamp" aria-hidden="true"></i>
+    <button class="deckn" id="deckN" type="button" tabindex="-1">Studio</button>
   </div>
 </div>
 </div>
@@ -914,6 +949,14 @@ function spUi(){
 function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn();$('dSpFix').hidden=!spOn();if(spFixId!==current){spFixId=current;$('dSpFixR').hidden=true;$('dSpLink').value=''}}
 /* falsch zugeordnetes Spotify-Album selbst korrigieren: Link zum Album (oder zu einem Titel daraus) einfügen */
 var spFixId=null;
+
+/* Plattenspieler-Modell fürs Querformat */
+const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['pop','Pop-Art'],['glass','Glas']];
+function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckN').textContent=t(DECKS.find(d=>d[0]===v)[1])}
+$('deckSel').onchange=()=>setDeck($('deckSel').value);
+$('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));setDeck(DECKS[(i+1)%DECKS.length][0])};
+setDeck(LS.get('vin_deck'));
+
 async function spCurShow(){const r=recs.find(x=>x.id===current),el=$('dSpCur');if(!r)return;
   if(!r.spUri){el.textContent=t('Noch kein Spotify-Album zugeordnet.');return}
   el.textContent='…';try{const a=await spApi('GET','/albums/'+r.spUri.split(':').pop());el.textContent=t('Aktuell zugeordnet: {0}',a.name+' – '+(a.artists||[]).map(x=>x.name).join(', ')+(a.release_date?' ('+a.release_date.slice(0,4)+')':''))}catch(e){el.textContent=''}}
