@@ -705,7 +705,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 169 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 170 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1315,8 +1315,9 @@ async function spFindAlbum(r){if(r.spUri)return r.spUri;
   r.spUri=it[0].uri;try{await dbPut(r)}catch(e){}return r.spUri}
 // Spotify schläft auf dem iPhone: einmal öffnen lassen, beim Zurückkommen startet das Album von selbst
 let spPend=null;
+let spDiag='';
 function spWake(r,uri){npForce=0;spPlayUi();if(spHeld()){spErr({status:429});return}spPend={r,ts:Date.now()};
-  toast('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.',()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen')}
+  toast(t('Spotify schläft gerade. Kurz öffnen und zurückkommen – dann startet das Album von selbst.')+(spDiag?' ['+spDiag+']':''),()=>{spPend={r,ts:Date.now()};location.href=uri},'Spotify öffnen')}
 document.addEventListener('visibilitychange',async()=>{if(document.hidden||!spPend||Date.now()-spPend.ts>300000)return;const r=spPend.r;spPend=null;
   toast('Verbinde mit Spotify …');
   for(let k=0;k<6;k++){await new Promise(z=>setTimeout(z,k?1200:600));
@@ -1331,7 +1332,12 @@ async function spPlay(r){if(amOn())return amPlay(r);
     // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
     const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
     // ist das Handy gerade nicht in der Liste, das zuletzt benutzte versuchen – nie von selbst zu Spotify wechseln
-    let did=d?d.id:LS.get('vin_spdev');
+    let did=d?d.id:LS.get('vin_spdev'),spErrN=0;
+    spDiag=ds.length?ds.map(x=>x.name+' ('+x.type+(x.is_active?', aktiv':'')+')').join(', '):'keine Geräte';
+    // Handy fehlt in der Liste: Spotify ohne Gerätewahl bitten – es nimmt dann das zuletzt aktive (meist das Handy).
+    // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
+    if(!d&&!ds.some(x=>x.is_active)){try{await spApi('PUT','/me/player/play',{context_uri:uri});
+      const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w);return}catch(e){spDiag+=' · Fehler '+(e.status||'?')}}
     if(!did){spWake(r,uri);return}
     if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
     else{// Handy nicht in der Liste: mehrmals still versuchen (Übertragen weckt Spotify oft), erst dann Bescheid geben
@@ -1340,7 +1346,8 @@ async function spPlay(r){if(amOn())return amPlay(r);
         if(k){await new Promise(z=>setTimeout(z,1500));
           try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));if(p)did=p.id}catch(e){}}
         try{if(k===1)await spApi('PUT','/me/player',{device_ids:[did],play:false});
-          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){if(e.status===429)break}}
+          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){spErrN=e.status||'?';if(e.status===429)break}}
+      if(!ok&&spErrN)spDiag+=' · Fehler '+spErrN;
       if(!ok){spWake(r,uri);return}
       LS.set('vin_spdev',did)}
     if(d)LS.set('vin_spdev',d.id);
