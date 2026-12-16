@@ -777,7 +777,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 222 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 223 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -834,7 +834,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
       <rect x="-6.5" y="12" width="13" height="590" rx="6" fill="url(#atb)" stroke="#6f727a" stroke-width="1"/>
       <path d="M-6 40 h12 M-6 80 h12 M-6 120 h12 M-6 160 h12 M-6 200 h12 M-6 240 h12 M-6 280 h12 M-6 320 h12 M-6 360 h12 M-6 400 h12 M-6 440 h12 M-6 480 h12 M-6 520 h12 M-6 560 h12" stroke="rgba(60,60,70,.35)" stroke-width="5"/>
       <rect x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
-      <g transform="rotate(20 0 622)"><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/></g></svg>
+      <g transform="rotate(20 0 622)"><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/><circle class="armtip" cx="0.5" cy="672" r="1" fill="none"/></g><circle class="armpv" cx="0" cy="0" r="1" fill="none"/></svg>
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
@@ -1632,7 +1632,19 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
   await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
-function armDeg(f){const Ro=VG.Ro/200,Ri=VG.Ri/200,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
+// Nadelspitze genau auf den Rillen-Radius: Drehpunkt, Armlänge und Kröpfung werden am gezeichneten Tonarm gemessen
+function armDeg(f){const rr=VG.Ro*VG.Ro-f*(VG.Ro*VG.Ro-VG.Ri*VG.Ri),R=Math.sqrt(Math.max(0,rr));
+  try{const W=$('wheel'),arm=document.querySelector('.ipod .arm')||document.querySelector('.arm'),tp=arm&&arm.querySelector('.armtip'),pv=arm&&arm.querySelector('.armpv');
+    const wr=W.getBoundingClientRect();if(!tp||!wr.width)throw 0;const a=tp.getBoundingClientRect(),b=pv.getBoundingClientRect();if(!a.width&&!a.height)throw 0;
+    const m=new DOMMatrix(getComputedStyle(arm).transform);const th0=Math.atan2(m.b,m.a);
+    const P={x:b.left+b.width/2,y:b.top+b.height/2},T={x:a.left+a.width/2,y:a.top+a.height/2},C={x:wr.left+wr.width/2,y:wr.top+wr.height/2};
+    const L=Math.hypot(T.x-P.x,T.y-P.y),a0=Math.atan2(T.y-P.y,T.x-P.x)-th0,D=Math.hypot(C.x-P.x,C.y-P.y),be=Math.atan2(C.y-P.y,C.x-P.x),Rp=R*wr.width/200;
+    const c=(L*L+D*D-Rp*Rp)/(2*L*D);if(c<-1||c>1)throw 0;const ph=Math.acos(c);
+    const norm=x=>{x=x*180/Math.PI;while(x>180)x-=360;while(x<-180)x+=360;return x};
+    const cands=[norm(be-ph-a0),norm(be+ph-a0)].filter(x=>x>-5&&x<90);if(!cands.length)throw 0;return Math.min(...cands)}
+  catch(e){}
+  return armDegOld(f)}
+function armDegOld(f){const Ro=VG.Ro/200,Ri=VG.Ri/200,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
   const d=t=>{const a=t*Math.PI/180,x=1.1-.72*Math.sin(a)-.5,y=.16+.72*Math.cos(a)-.5;return Math.hypot(x,y)};
   let lo=10,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(d(m)>r)lo=m;else hi=m}return (lo+hi)/2}
 function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
