@@ -339,8 +339,8 @@ details{margin-top:12px}
 .sideov .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
 .sdisc{width:96px;height:96px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--acc) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#1b1b20 0 1px,#0b0b0e 1px 2.4px);box-shadow:0 0 0 2px #2a2a30;position:relative;animation:dspin 1.8s linear infinite}
 .sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
-html.flipping .wheel{animation:recflip .9s cubic-bezier(.45,0,.25,1)}
-@keyframes recflip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(90deg) scale(.96)}100%{transform:perspective(900px) rotateY(0)}}
+html.flipping .wheel{animation:recflip 1.3s cubic-bezier(.45,0,.25,1)}
+@keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,180deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,360deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,360deg)}}
 .spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
@@ -779,7 +779,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 225 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 226 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1258,15 +1258,27 @@ function sideMap(it){const n=tkList.length;if(n<2)return null;const r=spRecOf(it
   if(n<4)return null;
   // ohne Discogs-Seiten: Spielzeit gleichmäßig auf die Seiten verteilen (Doppel-LP: A–D)
   const k=r&&r.format==='Doppel-LP'&&n>=8?4:2,tot=tkList.reduce((a,x)=>a+(x.duration_ms||0),0);let acc=0;return tkList.map(x=>{const s='ABCD'[Math.min(k-1,Math.floor(acc/tot*k+1e-9))];acc+=x.duration_ms||0;return s})}
+// Titel der Spotify-Meldung in der Titelliste finden (Spotify liefert manchmal eine andere ID für denselben Song)
+function tkIdx(it){if(!it||!tkList.length)return -1;const lf=it.linked_from||{};
+  let i=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(lf.id&&x.id===lf.id)||(lf.uri&&x.uri===lf.uri));
+  if(i<0)i=tkList.findIndex(x=>x.name===it.name&&(!x.track_number||!it.track_number||x.track_number===it.track_number));return i}
+let sideLast=null,sideUser=0;
 function sideWatch(it,pos,playing){
+  // Sicherheitsnetz: ist Spotify trotzdem über die Seitengrenze gelaufen, sofort anhalten und fragen
+  {const ci=tkIdx(it),S=ci>=0?sideMap(it):null,alb=it&&it.album?it.album.uri:'';
+    if(flipOn()&&playing&&S&&sideLast&&sideLast.alb===alb&&ci===sideLast.ci+1&&S[ci]!==S[sideLast.ci]&&Date.now()-sideUser>8000&&$('sideOv').hidden){
+      const from=S[sideLast.ci],to=S[ci];sideLast={alb,ci};
+      (async()=>{try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
+        sideCtx=alb;sideNext=ci;sideShow(from,to)})();return}
+    if(ci>=0)sideLast={alb,ci}}
   const off=()=>{clearTimeout(sideT);sideT=0;sideKey=''};
   if(!flipOn()||!it||!playing||!tkList.length||!$('sideOv').hidden)return off();
-  const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri);if(ci<0)return off();
+  const ci=tkIdx(it);if(ci<0)return off();
   const S=sideMap(it);if(!S)return off();
   const last=ci===tkList.length-1,edge=!last&&S[ci]!==S[ci+1];if(!last&&!edge)return off();
   const rem=it.duration_ms-pos,key=it.id+'|'+Math.round((Date.now()+rem)/1000);if(key===sideKey)return;
   clearTimeout(sideT);sideKey=key;
-  sideT=setTimeout(async()=>{sideT=0;const s=spSt;if(!s||!s.item||s.item.id!==it.id||!s.is_playing)return;
+  sideT=setTimeout(async()=>{sideT=0;const s=spSt;if(!s||!s.item||tkIdx(s.item)!==ci||!s.is_playing)return;
     try{await spApi('PUT','/me/player/pause')}catch(e){}
     if(spSt){spSt.progress_ms=it.duration_ms;spSt.at=Date.now();spSt.is_playing=false}spPlayUi();
     sideCtx=it.album?it.album.uri:'';sideNext=last?0:ci+1;sideShow(last?'':S[ci],last?'':S[ci+1])},Math.max(0,rem-700))}
@@ -1276,9 +1288,9 @@ function sideShow(from,to){
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
   const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true)}
 function sideHide(){$('sideOv').hidden=true;crackle(false)}
-async function sideGo(){const i=sideNext,x=tkList[i];sideHide();if(!x)return;tick();
-  document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),950);
-  await new Promise(r=>setTimeout(r,700));
+async function sideGo(){const i=sideNext,x=tkList[i];sideHide();if(!x)return;tick();sideUser=Date.now();
+  document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),1350);
+  await new Promise(r=>setTimeout(r,1100));
   try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
 $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
@@ -1681,7 +1693,7 @@ function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null
     setTimeout(()=>h.classList.remove('armlift'),220);buzz(12);
     if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}
     armHold=Date.now()+3500;
-    const t=armToPos(rr);if(!t||!spOn())return;
+    const t=armToPos(rr);if(!t||!spOn())return;sideUser=Date.now();
     try{if(t.cur||amOn()){await spSeek(t.ms);if(!(spSt&&spSt.is_playing))await spCmd('toggle')}
       else{const ctx=spSt.item.album.uri;await spApi('PUT','/me/player/play',{context_uri:ctx,offset:{uri:tkList[t.i].uri},position_ms:Math.round(t.ms)});setTimeout(spRefresh,700)}}
     catch(err){spErr(err)}};
@@ -1828,7 +1840,7 @@ function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.
   for(let i=0;i<rows.length;i++){const on=i===ci;rows[i].classList.toggle('cur',on);if(on){const b=rows[i].querySelector('.tp b');if(b)b.style.width=(it.duration_ms?pos/it.duration_ms*100:0)+'%'}}
   if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}
 let tkScrolled=false;
-async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
+async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;sideUser=Date.now();const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
   try{await armFirst(i);await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
 $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
 function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findIndex(b=>b.classList.contains('cur'));
