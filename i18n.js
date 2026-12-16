@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Zum Abspielen zuerst Spotify verbinden (Einstellungen).": "Connect Spotify first to play (Settings).",
 "Stöbern": "Crate digging",
 "Tonarm": "Tonearm",
 "Gerade (Standard)": "Straight (default)",
@@ -643,6 +644,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Zum Abspielen zuerst Spotify verbinden (Einstellungen).": "Aby odtwarzać, najpierw połącz Spotify (Ustawienia).",
 "Stöbern": "Przeglądanie skrzynki",
 "Tonarm": "Ramię",
 "Gerade (Standard)": "Proste (standard)",

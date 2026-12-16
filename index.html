@@ -162,6 +162,10 @@ main.m-full .hint{display:none}
 .grid.m-full .rec .cov{transform-origin:0 50%;filter:var(--ff,none)}
 .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg))}
 .grid.m-full .rec .rt{transform:translateX(var(--fx,0px));opacity:var(--fo,1)}
+.liftgh{position:fixed;z-index:100001;pointer-events:none;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:scale(1.06) rotate(-2deg);transition:transform .2s,box-shadow .2s;border-radius:2px}.liftgh.ondeck{transform:scale(.9) rotate(0);box-shadow:0 0 0 4px rgba(255,255,255,.6),0 18px 40px rgba(0,0,0,.45)}
+.rec.lifted .cov{opacity:0}
+html.crate main.m-full #pgDots{position:relative;z-index:50}.wheel.droptgt{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 40px rgba(255,255,255,.35)!important}
+.grid.m-full .rec,.grid.m-full .rec img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 100%;transform:translateX(var(--fx,0px)) translateY(var(--cy,0px)) perspective(900px) rotateX(var(--cx,0deg)) scale(var(--cs,.8))}html.crate .grid.m-full .rec .rt{opacity:0}
 .grid.m-full .rec .rt{flex:none;width:100%;text-align:center}
 .grid.m-full .rec h3{font-size:17px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -481,7 +485,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
   html.lefty .wheelwrap{padding:14px 14px 14px calc(var(--tw)*.26)}
-  html.fullcov:not(.bigon) main.m-full #pgDots i{background:#222;opacity:.22}html.fullcov:not(.bigon) main.m-full #pgDots i.on{opacity:.75}
+  html.fullcov:not(.bigon) main.m-full #pgDots i{background:#222;opacity:.3}html.fullcov:not(.bigon) main.m-full #pgDots i.on{opacity:.75}
   html.fullcov:not(.bigon) .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open)){background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
   html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))::after,html.fullcov .screen:has(.grid.m-full .rec .cov):not(:has(.sheet.open))>.bar{display:none!important}
   html.fullcov main.m-full:has(.rec .cov){background:transparent}
@@ -492,7 +496,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   /* Stöbern (Plattenkiste) */
   /* Querformat: Alben liegen als Stapel neben dem Plattenspieler, das obere wird zur Seite geschoben */
-  html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg));animation:none}
+  html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg)) scale(.9);animation:none}
   html.fullcov.crate .grid.m-full .rec .cov::before{display:none}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
@@ -620,11 +624,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="menu" id="menu">
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="nowB" hidden>Jetzt läuft</button>
-    <button class="mi" id="vC" aria-pressed="true">Plattenregal</button>
-    <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
-    <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung</button>
+    <button class="mi" id="vC" aria-pressed="true">Plattenregal<span class="mv" id="nC"></span></button>
+    <button class="mi" id="vW" aria-pressed="false">Wunschliste<span class="mv" id="nW"></span></button>
+    <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung<span class="mv" id="nD"></span></button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
-    <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung</button>
+    <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung<span class="mv" id="nA"></span></button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option><option value="crate">Stöbern</option></select></label>
@@ -804,7 +808,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 254 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 256 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1004,6 +1008,7 @@ function render(){setTimeout(nrShow,0);setTimeout(plMark,0);setTimeout(()=>windo
   else{e.hidden=false;const dEmpty=view==='d'&&!recs.some(r=>r.dig);e.innerHTML=(dEmpty?'<button type="button" class="big bigadd" id="emptyAdd" aria-label="'+esc(t('Album hinzufügen'))+'"><div class="disc" style="--lc:#c8102e"><i></i></div><b>+</b></button>':'<div class="big"><div class="disc" style="--lc:var(--acc)"><i></i></div></div>')+(dEmpty?t('<b>Noch keine digitalen Alben</b>Aufs Plus tippen oder die Radmitte drücken und einen Spotify-Link einfügen.'):recs.some(r=>inView(r,view))?t('<b>Nichts gefunden</b>Andere Suche oder anderes Genre probieren.'):view==='c'&&land!==ALL?t('<b>Keine Platten aus diesem Land</b>Über MENU → Sortieren ein anderes Land wählen. Das Herkunftsland lässt sich beim Bearbeiten einer Platte einstellen.'):view==='w'?t('<b>Die Wunschliste ist leer</b>Platten, die du suchst, mit „Platte +“ eintragen, während die Wunschliste offen ist.'):t('<b>Das Regal ist noch leer</b>Tippe auf „Platte +“ und scanne den Barcode auf der Rückseite.'))}
   const own=recs.filter(r=>!r.wish&&!r.dig);
   $('sN').textContent=own.length;
+  {const c=f=>recs.filter(f).length;$('nC').textContent=c(r=>!r.dig&&!r.wish);$('nW').textContent=c(r=>!r.dig&&!!r.wish);$('nD').textContent=c(r=>!!r.dig);$('nA').textContent=c(r=>!r.wish)}
   $('sA').textContent=new Set(own.map(r=>(r.artist||'').trim().toLowerCase()).filter(Boolean)).size;
   $('sW').textContent=recs.filter(r=>r.wish&&!r.dig).length;
   const gs=[...new Set(recs.map(r=>r.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
@@ -2894,15 +2899,29 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
 /* Vollbild: eigenes Wischen statt nativem Scrollen – iOS scrollt sonst auf eigenem Takt, und das Umblättern hinkt sichtbar hinterher */
 {const g=$('grid');let d=null;
   const pt=e=>e.touches?e.touches[0]:e;
-  const down=e=>{if(!isFull()||(e.button!==undefined&&e.button!==0&&!e.touches))return;const t=pt(e);fsStop();d={x:t.clientX,y:t.clientY,s:g.scrollLeft,i:Math.round(g.scrollLeft/Math.max(1,g.clientWidth)),mv:false,dir:0,hx:[[performance.now(),t.clientX]]}};
-  const move=e=>{if(!d)return;const t=pt(e),dx=t.clientX-d.x,dy=t.clientY-d.y;
-    if(!d.dir){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;d.dir=Math.abs(dx)>Math.abs(dy)?1:2}
+  /* Querformat: Album gedrückt halten und auf den Plattenspieler ziehen = Platte auflegen und abspielen */
+  const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let lp=0,lift=null;
+  const overDeck=(x,y)=>{const r=$('wheel').getBoundingClientRect();return Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<r.width*.55};
+  const liftStart=(el,x,y)=>{const img=el.querySelector('.cov img')||el.querySelector('.cov');if(!img)return;const r=img.getBoundingClientRect();
+    const gh=img.cloneNode(true);gh.className='liftgh';Object.assign(gh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(gh);
+    lift={el,gh,ox:x-r.left,oy:y-r.top,w:r.width,id:el.dataset.id};el.classList.add('lifted');document.documentElement.classList.add('lifting');tick();if(navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(10)}catch(_){}}};
+  const liftMove=(x,y)=>{const L=lift;L.gh.style.left=(x-L.ox)+'px';L.gh.style.top=(y-L.oy)+'px';const on=overDeck(x,y);L.on=on;$('wheel').classList.toggle('droptgt',on);L.gh.classList.toggle('ondeck',on)};
+  const liftEnd=()=>{const L=lift;lift=null;$('wheel').classList.remove('droptgt');document.documentElement.classList.remove('lifting');
+    const done=()=>{L.gh.remove();L.el.classList.remove('lifted')};
+    if(L.on){const r=$('wheel').getBoundingClientRect(),s=r.width*.5;Object.assign(L.gh.style,{transition:'all .45s cubic-bezier(.3,.7,.3,1)',left:(r.left+r.width/2-s/2)+'px',top:(r.top+r.height/2-s/2)+'px',width:s+'px',height:s+'px',opacity:'0',borderRadius:'50%'});
+      setTimeout(done,470);const rec=recs.find(x=>x.id===L.id);if(!rec)return;const l=listItems(),i=l.indexOf(L.el);if(i>=0&&i!==sel){sel=i;hlMain(true)}
+      if(!spOn()&&!amOn()){toast(t('Zum Abspielen zuerst Spotify verbinden (Einstellungen).'));return}npForce=Date.now();spPlay(rec);return}
+    const r=L.el.querySelector('.cov').getBoundingClientRect();Object.assign(L.gh.style,{transition:'all .3s ease-out',left:r.left+'px',top:r.top+'px'});setTimeout(done,320)};
+  const down=e=>{if(!isFull()||(e.button!==undefined&&e.button!==0&&!e.touches))return;const t=pt(e);fsStop();d={x:t.clientX,y:t.clientY,s:g.scrollLeft,i:Math.round(g.scrollLeft/Math.max(1,g.clientWidth)),mv:false,dir:0,hx:[[performance.now(),t.clientX]]};
+    clearTimeout(lp);if(LQ.matches){const el=e.target.closest&&e.target.closest('.rec'),x=t.clientX,y=t.clientY;if(el)lp=setTimeout(()=>{if(d&&!d.dir){d=null;liftStart(el,x,y)}},380)}};
+  const move=e=>{if(lift){const t=pt(e);if(e.cancelable)e.preventDefault();liftMove(t.clientX,t.clientY);return}if(!d)return;const t=pt(e),dx=t.clientX-d.x,dy=t.clientY-d.y;
+    if(!d.dir){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;clearTimeout(lp);d.dir=Math.abs(dx)>Math.abs(dy)?1:2}
     if(d.dir!==1){d=null;return}
     d.mv=true;fsDrag=true;if(e.cancelable)e.preventDefault();
     const w=g.clientWidth,max=(listItems().length-1)*w;let x=d.s-dx;if(x<0)x*=.35;if(x>max)x=max+(x-max)*.35;
     g.scrollLeft=x;window.fsFlip&&window.fsFlip();
     d.hx.push([performance.now(),t.clientX]);if(d.hx.length>6)d.hx.shift()};
-  const up=()=>{if(!d)return;const dd=d;d=null;fsDrag=false;if(!dd.mv)return;g._noClick=Date.now();
+  const up=()=>{clearTimeout(lp);if(lift){g._noClick=Date.now();liftEnd();return}if(!d)return;const dd=d;d=null;fsDrag=false;if(!dd.mv)return;g._noClick=Date.now();
     const a=dd.hx[0],b=dd.hx[dd.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);// px/ms
     const w=g.clientWidth,n=listItems().length;let f=g.scrollLeft/w;
     let i=Math.abs(v)>.35?(v<0?Math.floor(f)+1:Math.ceil(f)-1):Math.round(f);
@@ -2911,7 +2930,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     fullTo(i)};
   g.addEventListener('touchstart',down,{passive:true});g.addEventListener('touchmove',move,{passive:false});
   g.addEventListener('touchend',up,{passive:true});g.addEventListener('touchcancel',up,{passive:true});
-  g.addEventListener('mousedown',down);addEventListener('mousemove',e=>{if(d&&!e.touches)move(e)});addEventListener('mouseup',up);
+  g.addEventListener('mousedown',down);addEventListener('mousemove',e=>{if((d||lift)&&!e.touches)move(e)});addEventListener('mouseup',up);
   // Klick nach dem Wischen nicht als Antippen werten
   g.addEventListener('click',e=>{if(g._noClick&&Date.now()-g._noClick<350){e.stopPropagation();e.preventDefault()}},true);
   // Trackpad/Mausrad seitlich: ein Album pro Geste
@@ -2932,7 +2951,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
       st.setProperty('--fx',(-p*w).toFixed(1)+'px');
       if(p<=-1.02||p>=5.02){st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
       if(p<0){st.setProperty('--sx',(p*w*1.15).toFixed(1)+'px');st.setProperty('--sy','0px');st.setProperty('--cr',(r0+p*10).toFixed(2)+'deg');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*2.5)).toFixed(3)+')')}
-      else{const q=Math.min(p,4.5);st.setProperty('--sx',(q*3).toFixed(1)+'px');st.setProperty('--sy',(q*3).toFixed(1)+'px');st.setProperty('--cr',(p<.02?0:r0*Math.min(1,p)).toFixed(2)+'deg');st.setProperty('--fz',String(20-Math.round(p*3)));
+      else{const q=Math.min(p,4.5);st.setProperty('--sx',(-q*3).toFixed(1)+'px');st.setProperty('--sy',(q*3).toFixed(1)+'px');st.setProperty('--cr',(p<.02?0:r0*Math.min(1,p)).toFixed(2)+'deg');st.setProperty('--fz',String(20-Math.round(p*3)));
         st.setProperty('--ff','brightness('+(1-Math.min(.5,q*.12)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
   const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
   const flip=window.fsFlip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
