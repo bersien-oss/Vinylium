@@ -1,6 +1,11 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Land hinzufügen": "Add country",
+"Auswählen …": "Choose …",
+"Noch kein Land gewählt.": "No country chosen yet.",
+"Entfernen": "Remove",
+"Suche": "Search",
 "Staubige Platte – mit dem Finger sauber wischen": "Dusty record – wipe it clean with your finger",
 "Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.": "Freshly placed records have dust near the edge and crackle. Wipe across the record with your finger until it is clean.",
 "Die Platte ist sauber.": "The record is clean.",
@@ -666,6 +671,11 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Land hinzufügen": "Dodaj kraj",
+"Auswählen …": "Wybierz …",
+"Noch kein Land gewählt.": "Nie wybrano jeszcze kraju.",
+"Entfernen": "Usuń",
+"Suche": "Wyszukiwanie",
 "Staubige Platte – mit dem Finger sauber wischen": "Zakurzona płyta – wytrzyj ją palcem",
 "Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.": "Świeżo położone płyty mają kurz przy brzegu i trzeszczą. Przetrzyj płytę palcem, aż będzie czysta.",
 "Die Platte ist sauber.": "Płyta jest czysta.",

@@ -620,11 +620,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 @media (orientation:portrait) and (min-width:600px){.ipod{max-width:calc(100dvh*.56);--ww:min(72vw,40dvh,calc(100dvh*.56*.76))}.ipod>.wheelwrap{display:grid;place-items:center}}
 
 /* Einheitliche Schalter für alle Ein/Aus-Optionen (Länderliste bleibt Häkchen) */
-.chk:has(>input[type=checkbox]):not(.prefc .chk){justify-content:space-between;gap:14px;line-height:1.3;padding:6px 0}
-.chk:not(.prefc .chk)>input[type=checkbox]{-webkit-appearance:none;appearance:none;order:2;flex:none;width:51px!important;height:31px!important;margin:0 0 0 auto;border-radius:16px;background:rgba(120,120,128,.36);position:relative;cursor:pointer;transition:background .2s;outline-offset:3px}
-.chk:not(.prefc .chk)>input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}
-.chk:not(.prefc .chk)>input[type=checkbox]:checked{background:#34c759}
-.chk:not(.prefc .chk)>input[type=checkbox]:checked::before{transform:translateX(20px)}
+.chk:has(>input[type=checkbox]){justify-content:space-between;gap:14px;line-height:1.3;padding:6px 0}
+.chk>input[type=checkbox]{-webkit-appearance:none;appearance:none;order:2;flex:none;width:51px!important;height:31px!important;margin:0 0 0 auto;border-radius:16px;background:rgba(120,120,128,.36);position:relative;cursor:pointer;transition:background .2s;outline-offset:3px}
+.chk>input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}
+.chk>input[type=checkbox]:checked{background:#34c759}
+.chk>input[type=checkbox]:checked::before{transform:translateX(20px)}
 .chk.wsel{outline:0!important;background:color-mix(in srgb,var(--hl) 35%,transparent);border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
 .chk>select{min-width:0!important;max-width:52%;flex:0 1 auto}
 .screen:has(.sheet.open) .grid.m-full .rec:not(.wsel){visibility:hidden}
@@ -635,6 +635,8 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 .dustc{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.dusty:not(.norec) .dustc{opacity:1}}
 html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear infinite}
+.prefc{display:flex;flex-direction:column;flex-wrap:nowrap}.prefc .chk{min-height:44px}
+.pfrow{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}.pfx{border:0;background:none;color:var(--mut);font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}.pfx:hover{color:#e5484d}.pfadd{justify-content:space-between}
 </style>
 </head>
 <body>
@@ -797,7 +799,7 @@ html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear in
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://www.discogs.com/users/create" target="_blank" rel="noopener">discogs.com</a> und lege ein kostenloses Konto an. Hast du schon eins, melde dich einfach an.</li><li data-i18n>Öffne danach <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Einstellungen → Entwickler</a>.</li><li data-i18n>Tippe auf <b>„Neuen Token generieren“</b>. Es erscheint eine lange Zeichenfolge aus Buchstaben und Zahlen: dein Token.</li><li data-i18n>Kopiere den Token, füge ihn unten in das Feld „Discogs-Token“ ein und tippe auf <b>Speichern</b>. Fertig.</li></ol><p class="note" data-i18n>Behandle den Token wie ein Passwort und gib ihn nicht weiter. Er bleibt nur auf diesem Gerät.</p></details>
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div><p class="note cst" id="dgSt"></p>
     <p class="note" style="margin:14px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
-    <div class="prefc"><label class="chk"><input type="checkbox" data-pf="DE"> Deutschland</label><label class="chk"><input type="checkbox" data-pf="PL"> Polen</label><label class="chk"><input type="checkbox" data-pf="EU"> Europa</label><label class="chk"><input type="checkbox" data-pf="UK"> Großbritannien</label><label class="chk"><input type="checkbox" data-pf="US"> USA</label></div>
+    <div class="prefc"><div id="pfList"></div><label class="chk pfadd">Land hinzufügen<select id="pfAdd" aria-label="Land hinzufügen"></select></label></div>
     <label class="chk"><input type="checkbox" id="newF"> Neue Pressungen zuerst</label>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Spotify (Abspielen)</h4>
@@ -853,7 +855,7 @@ html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear in
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 268 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 269 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2302,10 +2304,14 @@ function mapFormat(fs){
   return qty>=2?'Doppel-LP':'LP';
 }
 /* Bevorzugte Länder und neue Pressungen zuerst */
-const PF_RX={DE:/germany/i,PL:/poland/i,EU:/europe|^eu$/i,UK:/^uk\b|united kingdom/i,US:/^us$|^usa\b|^us &/i};
-const prefList=()=>{const v=LS.get('vin_pref');if(v!==null&&v!==undefined){try{return JSON.parse(v)}catch(e){}}return LANG==='de'||LANG==='pl'?['DE','PL','EU']:[]};
+const PF_C=[['Germany','Deutschland','Niemcy'],['Poland','Polen','Polska'],['Europe','Europa','Europa'],['UK','Großbritannien','Wielka Brytania'],['US','USA','USA'],['France','Frankreich','Francja'],['Italy','Italien','Włochy'],['Netherlands','Niederlande','Holandia'],['Spain','Spanien','Hiszpania'],['Austria','Österreich','Austria'],['Switzerland','Schweiz','Szwajcaria'],['Belgium','Belgien','Belgia'],['Sweden','Schweden','Szwecja'],['Denmark','Dänemark','Dania'],['Norway','Norwegen','Norwegia'],['Finland','Finnland','Finlandia'],['Czech Republic','Tschechien','Czechy'],['Czechoslovakia','Tschechoslowakei','Czechosłowacja'],['German Democratic Republic (GDR)','DDR','NRD'],['Hungary','Ungarn','Węgry'],['Ukraine','Ukraine','Ukraina'],['Russia','Russland','Rosja'],['USSR','UdSSR','ZSRR'],['Yugoslavia','Jugoslawien','Jugosławia'],['Greece','Griechenland','Grecja'],['Portugal','Portugal','Portugalia'],['Ireland','Irland','Irlandia'],['Turkey','Türkei','Turcja'],['Israel','Israel','Izrael'],['Japan','Japan','Japonia'],['Canada','Kanada','Kanada'],['Mexico','Mexiko','Meksyk'],['Brazil','Brasilien','Brazylia'],['Argentina','Argentinien','Argentyna'],['Australia','Australien','Australia'],['South Africa','Südafrika','RPA']];
+const PF_OLD={DE:'Germany',PL:'Poland',EU:'Europe',UK:'UK',US:'US'};
+const pfName=n=>{const c=PF_C.find(x=>x[0]===n);return c?(LANG==='de'?c[1]:LANG==='pl'?c[2]:c[0]):n};
+const PF_RX={Europe:/europe|^eu$/i,UK:/^uk\b|united kingdom/i,US:/^us$|^usa\b|^us &/i};
+const pfMatch=(n,c)=>PF_RX[n]?PF_RX[n].test(c):(c.toLowerCase()===n.toLowerCase()||c.toLowerCase().startsWith(n.toLowerCase()+' &'));
+const prefList=()=>{const v=LS.get('vin_pref');if(v!==null&&v!==undefined){try{return JSON.parse(v).map(x=>PF_OLD[x]||x)}catch(e){}}return LANG==='de'||LANG==='pl'?['Germany','Poland','Europe']:[]};
 const newFirst=()=>LS.get('vin_newf')!=='0';
-const prefRank=c=>{const l=prefList();c=String(c||'');for(let i=0;i<l.length;i++)if(PF_RX[l[i]]&&PF_RX[l[i]].test(c))return i;return 99};
+const prefRank=c=>{const l=prefList();c=String(c||'');for(let i=0;i<l.length;i++)if(pfMatch(l[i],c))return i;return 99};
 const yrOf=x=>parseInt(String(x.year||x.released||'').slice(0,4))||0;
 function rankPress(list){const nf=newFirst();
   return list.map((x,i)=>({x,i,p:prefRank(x.country)})).sort((a,b)=>((a.p<99?0:1)-(b.p<99?0:1))||(nf?yrOf(b.x)-yrOf(a.x):0)||(a.p-b.p)||a.i-b.i).map(o=>o.x)}
@@ -2891,7 +2897,9 @@ $('setB').onclick=openSettings;
     [$('clk').closest('label'),$('hap').closest('label')].forEach(x=>x&&vis.appendChild(x));
     const mk=(h,els)=>{const c=document.createElement('div');c.className='card2';c.style.marginTop='12px';c.innerHTML='<h4>'+esc(t(h))+'</h4>';els.forEach(x=>x&&c.appendChild(x));return c};
     const bed=mk('Bedienung',[$('lefty').closest('label')]),spr=mk('Sprache',[$('langSel').closest('label')]);
-    const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr)}})();
+    // Bevorzugte Pressungen gehören zur Suche, nicht zu den Verbindungen
+    const pc=document.querySelector('.prefc'),pn=pc&&pc.previousElementSibling,sch=mk('Suche',[pn,pc,$('newF').closest('label')]);
+    const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr);spr.after(sch)}})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 $('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
@@ -3519,8 +3527,14 @@ applyCorner();
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
 function applyHand(){document.documentElement.classList.toggle('lefty',LS.get('vin_lefty')==='1');$('lefty').checked=LS.get('vin_lefty')==='1'}
 applyHand();$('lefty').onchange=()=>{LS.set('vin_lefty',$('lefty').checked?'1':'0');applyHand();setTimeout(()=>window.cusPos&&cusPos(),60)};
-function applyPref(){const l=prefList();document.querySelectorAll('[data-pf]').forEach(i=>i.checked=l.includes(i.dataset.pf));$('newF').checked=newFirst()}
-applyPref();document.querySelectorAll('[data-pf]').forEach(i=>i.onchange=()=>LS.set('vin_pref',JSON.stringify([...document.querySelectorAll('[data-pf]')].filter(x=>x.checked).map(x=>x.dataset.pf))));
+// Bevorzugte Länder: Liste in Reihenfolge (oben = zuerst), weitere über das Auswahlmenü hinzufügen
+function applyPref(){const l=prefList(),box=$('pfList');box.innerHTML='';
+  l.forEach((n,i)=>{const row=document.createElement('div');row.className='pfrow';row.innerHTML='<span>'+(i+1)+'. '+esc(pfName(n))+'</span><button type="button" class="pfx" aria-label="'+esc(t('Entfernen'))+'">✕</button>';
+    row.querySelector('.pfx').onclick=e=>{e.stopPropagation();tick();LS.set('vin_pref',JSON.stringify(prefList().filter(x=>x!==n)));applyPref()};box.appendChild(row)});
+  if(!l.length){const p=document.createElement('p');p.className='note';p.style.margin='4px 0';p.textContent=t('Noch kein Land gewählt.');box.appendChild(p)}
+  const sel=$('pfAdd');sel.innerHTML='<option value="">'+esc(t('Auswählen …'))+'</option>'+PF_C.filter(c=>!l.includes(c[0])).map(c=>[c[0],pfName(c[0])]).sort((a,b)=>a[1].localeCompare(b[1],LANG)).map(c=>'<option value="'+esc(c[0])+'">'+esc(c[1])+'</option>').join('');
+  $('newF').checked=newFirst()}
+applyPref();$('pfAdd').onchange=()=>{const v=$('pfAdd').value;if(!v)return;LS.set('vin_pref',JSON.stringify([...prefList(),v]));applyPref()};
 $('newF').onchange=()=>LS.set('vin_newf',$('newF').checked?'1':'0');
 $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checked?'1':'0');if($('hap').checked)haptic(10,true)};
 {
