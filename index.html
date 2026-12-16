@@ -760,7 +760,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 211 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 212 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -822,7 +822,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1">Studio</button>
   </div>
-  <button class="mixf" id="mixF" type="button" tabindex="-1" data-i18n>LAUTSTÄRKE</button>
+  <button class="mixf" id="mixF" type="button" tabindex="-1">VOLUME</button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
 </div>
@@ -1290,7 +1290,7 @@ function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$(
   const st=Math.floor(v/10);if(st!==vkLast){if(vkLast>=0)tick();vkLast=st}return v}
 function vkSend(v){if(VOL){volSet(v);return}clearTimeout(vkT);if(!spOn()||amOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){}},250)}
 function mixFlip(){const w=document.querySelector('.ipod>.wheelwrap');tick();w.classList.add('flp');
-  setTimeout(()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':t('LAUTSTÄRKE');
+  setTimeout(()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':'VOLUME';
     if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv);if(VOL)VOL.getVolume().then(i=>{volDrag=0;volShow(i)}).catch(()=>{})}
     w.classList.remove('flp')},230)}
 $('mixF').onclick=e=>{e.stopPropagation();mixFlip()};
