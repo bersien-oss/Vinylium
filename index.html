@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 209 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 210 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1535,7 +1535,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
 // Jetzt läuft
 let spSt=null,spPoll=0,spExp=null;// spExp: nach Play/Pause kurz den erwarteten Zustand halten – Spotify meldet anfangs oft noch den alten
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
-function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&window.landChk)landChk();document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
@@ -1718,11 +1718,15 @@ function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle(
   $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
 $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
 // Handy quer drehen, während ein Album läuft: gleich die große Cover-Ansicht am Plattenspieler; Cover antippen zeigt „Jetzt läuft“. Zurück ins Hochformat stellt den vorigen Zustand wieder her.
-let landAuto=null;
-try{const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),f=e=>{
-  if(e.matches){const it=spSt&&spSt.item;if(!it||!spOn()||!$('nBig').hidden||!$('addOk').hidden)return;
-    landAuto={now:$('nowS').classList.contains('open')};spNowOpen();bigCov(true);if($('nBig').hidden){landAuto=null}}
-  else if(landAuto){const a=landAuto;landAuto=null;if(!$('nBig').hidden)bigCov(false);if(!a.now&&$('nowS').classList.contains('open')&&topSheet()&&topSheet().id==='nowS')close('nowS')}};
+let landAuto=null,landAlb='';
+const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
+function landShow(){const it=spSt&&spSt.item;if(!it||!spOn()||!$('nBig').hidden||!$('addOk').hidden)return;
+  landAlb=(it.album&&it.album.uri)||it.uri||'';const was=$('nowS').classList.contains('open');spNowOpen();bigCov(true);if(!$('nBig').hidden&&!landAuto)landAuto={now:was}}
+// auch wenn die App schon quer liegt oder ein Album erst im Querformat startet (einmal pro Album, nicht bei jedem Pause/Weiter)
+window.landChk=()=>{if(!LQ.matches)return;const it=spSt&&spSt.item;if(!it||!spSt.is_playing)return;const a=(it.album&&it.album.uri)||it.uri||'';if(a&&a!==landAlb)setTimeout(landShow,0)};
+try{const f=e=>{
+  if(e.matches)landShow();
+  else if(landAuto){const a=landAuto;landAuto=null;landAlb='';if(!$('nBig').hidden)bigCov(false);if(!a.now&&$('nowS').classList.contains('open')&&topSheet()&&topSheet().id==='nowS')close('nowS')}};
   LQ.addEventListener?LQ.addEventListener('change',f):LQ.addListener(f)}catch(e){}
 $('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;
   // Vorderseite: nur das Cover reagiert (groß anzeigen); die dunkle Fläche drumherum bleibt ruhig
