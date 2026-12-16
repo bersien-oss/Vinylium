@@ -782,7 +782,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 234 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 235 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3306,7 +3306,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     if(e.deltaMode===1||e.deltaMode===2||Math.abs(v)>=50){if(now-wT<60){wT=now;return}wT=now;wAcc=0;nav(v>0?1:-1);return}
     // Trackpad: Markierung folgt den Fingern (zwei Finger nach unten = weiter nach unten)
     wT=now;wAcc-=v;
-    if(document.documentElement.classList.contains('sp-play')){rot+=v*.4;L.style.setProperty('--rot',rot+'deg')}
+    // Platte dreht nur mit, wenn direkt über dem Rad gescrollt wird und kein Menü offen ist
+    if(document.documentElement.classList.contains('sp-play')&&e.currentTarget===W&&!topSheet()){rot-=v*.4;L.style.setProperty('--rot',rot+'deg')}
     const S=isFull()&&!topSheet()&&!adj?60:30;
     while(wAcc>S){nav(1);wAcc-=S}while(wAcc<-S){nav(-1);wAcc+=S}};
   W.addEventListener('wheel',onWheel,{passive:false});
