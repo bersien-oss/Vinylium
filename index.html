@@ -101,6 +101,14 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .disc i::after{content:"iNyl";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:24cqw;letter-spacing:.02em}
 .stars{color:var(--acc);letter-spacing:1px}
 .empty{text-align:center;padding:28px 16px;color:var(--mut);font-size:15px}
+.nr{padding:8px 12px 28px}.nr h4{margin:6px 0 2px;font-size:18px;font-weight:800}.nr .nrs{margin:0 0 10px;color:var(--mut);font-size:13px}
+.nr .acts{margin:0 0 10px}.nrf{border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;margin:0 0 12px}.nrf b{display:block;margin:6px 0 6px;font-size:14px}
+.nrc{display:flex;flex-wrap:wrap;gap:6px}.nrc label{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:16px;border:1px solid rgba(127,127,127,.4);font-size:14px;cursor:pointer}
+.nr .nrc label{position:relative;display:inline-flex;width:auto;margin:0;min-height:0}.nr .nrc input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.nrc label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.nrl{display:grid;gap:10px}.nri{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;padding:8px;border-radius:12px;background:rgba(127,127,127,.1)}
+.nri img,.nri .ni{width:64px;height:64px;border-radius:6px;object-fit:cover;background:#222}.nri h5{margin:0;font-size:15px}.nri p{margin:2px 0 6px;color:var(--mut);font-size:13px}
+.nri .shops{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.nri .shops a,.nri .shops button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:9px}
+.nri .shops button{border:0;background:var(--ink,#444);color:var(--bg,#fff);font-weight:600;cursor:pointer}
 .empty .big{width:min(130px,40%);aspect-ratio:1;margin:0 auto 14px;position:relative}
 .empty .big .disc{inset:0}
 .empty .bigadd{display:block;border:0;padding:0;background:none;cursor:pointer;width:min(130px,38%)}.empty .bigadd b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;aspect-ratio:1;border-radius:50%;font-size:0;color:transparent;background:linear-gradient(#fff,#fff) center/42% 9% no-repeat,linear-gradient(#fff,#fff) center/9% 42% no-repeat,radial-gradient(circle at 35% 30%,#ef3b45,#c8102e 60%,#9c0c22);box-shadow:0 0 0 4px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.5)}.empty .bigadd:active b{transform:translate(-50%,-50%) scale(.92)}
@@ -576,7 +584,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
 <div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Analoge Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
-<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div></main>
+<main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div><section class="nr" id="nr" hidden></section></main>
 
 <!-- Menü -->
 <div class="sheet" id="menuS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="panel">
@@ -761,7 +769,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 216 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 217 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -936,7 +944,7 @@ async function save(r){
 
 /* ================= Liste ================= */
 const card=r=>`<button class="rec${r.dig?' dig':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
-function render(){$('grid').dataset.v=view;
+function render(){setTimeout(nrShow,0);$('grid').dataset.v=view;
   const q=$('q').value.trim().toLowerCase(),g=$('genre').value,s=$('sort').value;
   let list=recs.filter(r=>inView(r,view));
   if(g)list=list.filter(r=>(r.genre||'')===g);
@@ -1115,8 +1123,8 @@ function openView(id){setTimeout(saveSpot,0);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dBuy').hidden=!r.wish;
-  if(r.wish){const slug=q.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-|-$/g,'');
-    $('dShops').innerHTML=[['Discogs',t('Marktplatz'),'https://www.discogs.com/de/sell/list?format=Vinyl&q='+e(q)],['eBay',t('neu & gebraucht'),'https://www.ebay.de/sch/i.html?_nkw='+e(q+' vinyl')],['Kleinanzeigen',t('privat'),'https://www.kleinanzeigen.de/s-'+e(slug+'-vinyl')+'/k0'],['Amazon',t('neu'),'https://www.amazon.de/s?k='+e(q+' vinyl')]].map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>${s}</small></a>`).join('')}
+  if(r.wish){
+    $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>${s}</small></a>`).join('')}
   $('dM').hidden=!r.wish;
   open('view');
 }
@@ -2098,6 +2106,65 @@ async function pickRelease(x){
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
     await finishAdd(rec,img);
   }catch(e){msg(e.message)}
+}
+/* ================= Kauflinks und Partnerprogramme =================
+   Hier später die Partner-Kennungen eintragen; sie werden an alle Kauflinks der App angehängt.
+   Beispiel Amazon: amazon:'tag=meintag-21'  ·  eBay Partner Network: ebay:'mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=1234567890&toolid=10001&mkevt=1' */
+const AFF={discogs:'',ebay:'',kleinanzeigen:'',amazon:''};
+const affUrl=(shop,u)=>AFF[shop]?u+(u.includes('?')?'&':'?')+AFF[shop]:u;
+function shopLinks(q){const e=encodeURIComponent,slug=q.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-|-$/g,'');
+  return [['Discogs',t('Marktplatz'),affUrl('discogs','https://www.discogs.com/de/sell/list?format=Vinyl&q='+e(q))],['eBay',t('neu & gebraucht'),affUrl('ebay','https://www.ebay.de/sch/i.html?_nkw='+e(q+' vinyl'))],['Kleinanzeigen',t('privat'),affUrl('kleinanzeigen','https://www.kleinanzeigen.de/s-'+e(slug+'-vinyl')+'/k0')],['Amazon',t('neu'),affUrl('amazon','https://www.amazon.de/s?k='+e(q+' vinyl'))]]}
+/* ================= Neuerscheinungen (Wunschliste) =================
+   Quelle: Discogs-Datenbank, Vinyl-Veröffentlichungen aus diesem Jahr passend zu den Interessen. */
+const NR_GENRES=['Rock','Pop','Electronic','Jazz','Hip Hop','Funk / Soul','Blues','Folk, World, & Country','Classical','Reggae','Latin','Stage & Screen'];
+const NR_LANDS=[['Germany','Deutschland'],['Poland','Polen'],['Austria','Österreich'],['Switzerland','Schweiz'],['UK','Großbritannien'],['US','USA'],['Europe','Europa'],['France','Frankreich'],['Italy','Italien'],['Netherlands','Niederlande'],['Sweden','Schweden'],['Japan','Japan']];
+let nrOpen=false,nrBusy=false,nrErr='';
+const nrPref=()=>{try{const p=JSON.parse(LS.get('vin_nrpref')||'null');if(p)return p}catch(e){}
+  // Ohne eigene Auswahl: die zwei häufigsten Genres der Sammlung
+  const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const g=NR_GENRES.find(x=>x===r.genre);if(g)m.set(g,(m.get(g)||0)+1)});
+  return {g:[...m].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]),c:[],auto:true}};
+const nrCache=()=>{try{return JSON.parse(LS.get('vin_nr')||'null')}catch(e){return null}};
+async function nrLoad(){if(nrBusy)return;const p=nrPref();nrBusy=true;nrErr='';nrShow();
+  try{const y=new Date().getFullYear(),gs=p.g.length?p.g:[''],cs=p.c.length?p.c:[''],combos=[];
+    gs.forEach(g=>cs.forEach(c=>combos.push([g,c])));
+    const seen=new Set(),out=[];
+    for(const [g,c] of combos.slice(0,6)){
+      for(const yr of [y,y-1]){
+        const prm={type:'release',format:'Vinyl',year:String(yr),per_page:'15',sort:'date_added',sort_order:'desc'};if(g)prm.genre=g;if(c)prm.country=c;
+        const j=await dgs('/database/search',prm);
+        for(const x of j.results||[]){const k=x.master_id||('r'+x.id);if(seen.has(k))continue;seen.add(k);
+          const m=String(x.title||'').split(' - ');const artist=clean(m.length>1?m[0]:''),title=(m.length>1?m.slice(1).join(' - '):m[0]).trim();
+          out.push({id:x.id,artist,title,year:x.year||'',country:x.country||'',label:clean((x.label||[])[0]),genre:(x.genre||[])[0]||g,img:safeUrl(x.cover_image)||safeUrl(x.thumb)||''})}
+        if(out.length>=8*combos.length)break}}
+    LS.set('vin_nr',JSON.stringify({at:Date.now(),key:JSON.stringify([p.g,p.c]),items:out.slice(0,40)}))
+  }catch(e){nrErr=e.message||String(e)}finally{nrBusy=false;nrShow()}}
+function nrShow(){const el=$('nr');if(!el)return;
+  if(view!=='w'||isFull()){el.hidden=true;return}el.hidden=false;
+  const p=nrPref(),c=nrCache(),key=JSON.stringify([p.g,p.c]);
+  // einmal am Tag oder nach geänderten Interessen selbst neu laden
+  if(token()&&!nrBusy&&!nrErr&&(!c||c.key!==key||Date.now()-c.at>864e5)){setTimeout(nrLoad,0)}
+  const intr=[...p.g.map(g=>t(g)),...p.c.map(x=>t((NR_LANDS.find(l=>l[0]===x)||[x,x])[1]))];
+  let h=`<h4>${t('Neuerscheinungen')}</h4><p class="nrs">${intr.length?esc(intr.join(' · ')):t('Alle Genres')}${p.auto&&intr.length?' '+t('(aus deiner Sammlung)'):''}</p>`;
+  h+=`<div class="acts"><button class="btn" id="nrI">${t('Interessen')}</button><button class="btn" id="nrR"${nrBusy||!token()?' disabled':''}>${nrBusy?t('Lädt …'):t('Aktualisieren')}</button></div>`;
+  if(nrOpen)h+=`<div class="nrf"><b>${t('Genre')}</b><div class="nrc">${NR_GENRES.map(g=>`<label><input type="checkbox" data-g="${esc(g)}"${p.g.includes(g)?' checked':''}>${esc(t(g))}</label>`).join('')}</div>
+    <b>${t('Land der Veröffentlichung')}</b><div class="nrc">${NR_LANDS.map(([k,v])=>`<label><input type="checkbox" data-c="${esc(k)}"${p.c.includes(k)?' checked':''}>${esc(t(v))}</label>`).join('')}</div>
+    <div class="acts" style="margin-top:10px"><button class="btn pri" id="nrS">${t('Übernehmen')}</button></div></div>`;
+  if(!token())h+=`<p class="nrs">${t('Für Neuerscheinungen braucht iNyl den Discogs-Token (Einstellungen).')}</p>`;
+  else if(nrErr)h+=`<p class="nrs">${esc(nrErr)}</p>`;
+  const items=c&&c.key===key?c.items:[];
+  if(items.length){
+    const own=it=>findDup(it.artist,it.title,null,it.id);
+    h+='<div class="nrl">'+items.filter(it=>!own(it)).map(it=>{const q=[it.artist,it.title].filter(Boolean).join(' ');
+      return `<div class="nri"><div>${it.img?`<img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ni"></div>'}</div><div><h5>${esc(it.artist?it.artist+' – '+it.title:it.title)}</h5><p>${esc([it.year,it.country,it.label,t(it.genre)].filter(Boolean).join(' · '))}</p>
+      <div class="shops"><a class="spot" href="https://open.spotify.com/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">Spotify</a>${shopLinks(q).map(([n,,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}</a>`).join('')}<button type="button" data-add="${esc(it.id)}">+ ${t('Wunschliste')}</button></div></div></div>`}).join('')+'</div>';
+    h+=`<p class="nrs" style="margin-top:10px">${t('Quelle: Discogs, Vinyl aus {0} und {1}. Stand: {2}. Preise und Verfügbarkeit stehen erst im Shop.',String(new Date().getFullYear()),String(new Date().getFullYear()-1),new Date(c.at).toLocaleDateString(LOCALE))}</p>`}
+  else if(token()&&!nrBusy&&!nrErr&&c&&c.key===key)h+=`<p class="nrs">${t('Keine Neuerscheinungen gefunden. Andere Interessen probieren.')}</p>`;
+  el.innerHTML=h;
+  $('nrI').onclick=()=>{nrOpen=!nrOpen;nrShow()};
+  if($('nrR'))$('nrR').onclick=()=>nrLoad();
+  if($('nrS'))$('nrS').onclick=()=>{const g=[...el.querySelectorAll('input[data-g]:checked')].map(x=>x.dataset.g),cc=[...el.querySelectorAll('input[data-c]:checked')].map(x=>x.dataset.c);
+    LS.set('vin_nrpref',JSON.stringify({g,c:cc}));nrOpen=false;nrErr='';nrShow()};
+  el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const it=items.find(x=>String(x.id)===b.dataset.add);if(it){b.disabled=true;pickRelease({id:it.id,cover_image:it.img})}});
 }
 let addSaving=false,plusQueued=false;
 async function finishAdd(rec,imgUrl,blob,noDup){
