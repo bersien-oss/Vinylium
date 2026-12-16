@@ -786,7 +786,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 242 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 243 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1230,7 +1230,7 @@ function navHdr(){const sh=[...document.querySelectorAll('.sheet.open')].sort((a
   sh.forEach((x,i)=>{const ph=x.querySelector('.ph');if(!ph)return;let b=ph.querySelector('.navb');
     if(!b){b=document.createElement('button');b.type='button';b.className='navb';b.onclick=e=>{e.stopPropagation();tick();if(b.dataset.go){goOrigin(b.dataset.go,b.dataset.rid);return}menuBtn()};ph.insertBefore(b,ph.firstChild);
       const r=document.createElement('span');r.className='phr';const pb=document.createElement('button');pb.type='button';pb.className='navp';pb.setAttribute('aria-label',t('Jetzt läuft'));pb.onclick=e=>{e.stopPropagation();tick();spNowOpen()};r.appendChild(pb);ph.appendChild(r)}
-    let prev=i>0?(sh[i-1].querySelector('.ph h2')||{}).textContent:$('barT').textContent;
+    let prev=i>0?(sh[i-1].id==='menuS'?t('Menü'):(sh[i-1].querySelector('.ph h2')||{}).textContent):$('barT').textContent;
     // „Jetzt läuft“: zeigt, woher das laufende Album stammt, und springt direkt dorthin
     delete b.dataset.go;delete b.dataset.rid;
     if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(v==='c'?'Plattenregal':VNAME[v])}}
