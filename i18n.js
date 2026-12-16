@@ -510,7 +510,8 @@ window.VIN_I18N={
 "Gute Nacht – die Musik ist aus.": "Good night – the music is off.",
 "Sleep-Timer aus.": "Sleep timer off.",
 "Dafür muss gerade ein Album laufen.": "An album needs to be playing for this.",
-"Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
+"Sleep-Timer läuft: {0}": "Sleep timer running: {0}",
+"LAUTSTÄRKE": "VOLUME"
 },
 "pl": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Zainstaluj jako aplikację: w Safari stuknij <b>Udostępnij</b>, potem <b>„Do ekranu początkowego”</b>.",
@@ -1022,7 +1023,8 @@ window.VIN_I18N={
 "Gute Nacht – die Musik ist aus.": "Dobranoc – muzyka wyłączona.",
 "Sleep-Timer aus.": "Wyłącznik czasowy wyłączony.",
 "Dafür muss gerade ein Album laufen.": "Do tego musi grać album.",
-"Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
+"Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}",
+"LAUTSTÄRKE": "GŁOŚNOŚĆ"
 },
 "es": {
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
