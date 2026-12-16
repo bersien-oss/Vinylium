@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Steht auf der Wunschliste": "On your wishlist",
 "Klang": "Sound",
 "Einlaufrille mit Knistern vor dem ersten Lied": "Lead-in groove with crackle before the first song",
 "Backup": "Backup",
@@ -662,6 +663,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Steht auf der Wunschliste": "Jest na liście życzeń",
 "Klang": "Dźwięk",
 "Einlaufrille mit Knistern vor dem ersten Lied": "Rowek wejściowy z trzaskami przed pierwszym utworem",
 "Backup": "Kopia zapasowa",

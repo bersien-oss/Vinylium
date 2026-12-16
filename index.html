@@ -347,6 +347,8 @@ details{margin-top:12px}
 .sdisc{width:96px;height:96px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--acc) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#1b1b20 0 1px,#0b0b0e 1px 2.4px);box-shadow:0 0 0 2px #2a2a30;position:relative;animation:dspin 1.8s linear infinite}
 .sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
 html.flipping .wheel .grv,html.flipping .wheel .hub{animation:recflip 1.3s cubic-bezier(.45,0,.25,1)}
+/* Dicke der Platte beim Umdrehen: Ober- und Unterseite liegen um die echte Stärke auseinander (12": ca. 1,8 mm bei 30,2 cm, 7": ca. 1,5 mm bei 17,5 cm) */
+html.flipping .wheel .grv{transform-style:preserve-3d}html.flipping .wheel .grv::before,html.flipping .wheel .grv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;box-shadow:0 0 0 .5px #050506}html.flipping .wheel .grv::before{transform:translateZ(var(--rt,1px))}html.flipping .wheel .grv::after{transform:translateZ(calc(-1*var(--rt,1px)))}
 @keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,90deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,180deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,180deg)}}
 .spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -846,7 +848,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 266 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 267 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1372,8 +1374,9 @@ function sideShow(from,to){
   const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true);document.documentElement.classList.remove('armpause');
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
 function sideHide(){$('sideOv').hidden=true;crackle(false)}
+function recThick(){const g=$('grv');if(!g)return;const w=g.offsetWidth||300,seven=String(VG.key||'').startsWith('7|');document.documentElement.style.setProperty('--rt',(w*(seven?1.5/175:1.8/302)/2).toFixed(2)+'px')}
 async function sideGo(){const i=sideNext,x=i>=0?tkList[i]:null;sideHide();tick();sideUser=Date.now();
-  document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),1350);
+  recThick();document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),1350);
   await new Promise(r=>setTimeout(r,1100));if(!x)return;
   try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
 $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
@@ -1785,7 +1788,7 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   {const ci=it&&tkList.length?tkIdx(it):-1,S=ci>=0?sideMap(it):null;
     if(S&&i>=0&&i<tkList.length&&S[i]!==S[ci]&&flipOn()){const W=ms=>new Promise(z=>setTimeout(z,ms));sideUser=Date.now();armHold=Date.now()+9000;
       h.classList.add('armlift','armrest');try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
-      await W(1250);tick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
+      await W(1250);tick();recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
       h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');h.classList.add('armin');h.classList.remove('armrest');
       await W(1200);h.classList.remove('armlift');if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}await W(300);
       setTimeout(()=>h.classList.remove('armin'),5000);armHold=Date.now()+2500;sideUser=Date.now();return}}
@@ -2066,8 +2069,10 @@ let likeId='',liked=false;
 // „+“ neben dem Herz: laufendes Album mit einem Tipp auf die Wunschliste
 function addDraw(it){const b=$('nAdd');if(!b)return;const r=it?spRecOf(it):null;
   // nur für Alben, die weder in der Sammlung noch auf der Wunschliste stehen
-  if(!it||!it.album||(r&&!r.dig)){b.hidden=true;return}
-  b.hidden=false;b.textContent='+';b.setAttribute('aria-label',t('Auf die Wunschliste'))}
+  if(!it||!it.album||(r&&!r.dig&&!r.wish)){b.hidden=true;b.classList.remove('on');return}
+  // steht schon auf der Wunschliste: Häkchen statt Plus, damit man sieht, dass es schon dort ist
+  if(r&&r.wish){b.hidden=false;b.textContent='✓';b.classList.add('on');b.setAttribute('aria-label',t('Steht auf der Wunschliste'));return}
+  b.hidden=false;b.classList.remove('on');b.textContent='+';b.setAttribute('aria-label',t('Auf die Wunschliste'))}
 $('nAdd').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item,a=it&&it.album;if(!a)return;tick();
   const b=$('nAdd');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),220);
   const r=spRecOf(it);
