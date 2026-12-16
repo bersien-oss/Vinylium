@@ -782,7 +782,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 235 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 236 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3266,6 +3266,18 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   const W=$('wheel'),L=$('lab');let rot=0,dr=null;
   window.labReset=()=>{if(rot){rot=0;L.style.setProperty('--rot','0deg')}};
   const STEP=Math.PI/10,STEP_FULL=Math.PI/4;
+  /* Platte von Hand drehen (Querformat, Musik läuft, kein Menü offen): wie bei einer echten Platte im Song vor- und zurück.
+     Langsam gedreht = echter Maßstab (33⅓ U/min: eine Umdrehung 1,8 s, 45 U/min: 1,33 s), schneller gedreht geht es zügiger. */
+  const LAND=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
+  const skMode=()=>document.documentElement.classList.contains('sp-play')&&LAND.matches&&!adj&&$('sideOv').hidden&&(()=>{const sh=topSheet();return !sh||(sh.id==='nowS'&&!backOn()&&$('nBig').hidden)})()&&spSt&&spSt.item;
+  let skT=0;
+  const skTurn=d=>{if(!scrubOn)scrubSet(true);clearTimeout(scrubEnd);clearTimeout(scrubT);
+    const now=performance.now(),dt=Math.max(16,now-skT);skT=now;
+    const rps=Math.abs(d)/(2*Math.PI)/(dt/1000),mult=rps<=1?1:Math.min(40,1+(rps-1)*13);
+    const r=spRecOf(spSt.item),revMs=vinylSize(r)===7?1333:1800;
+    scrubPos=Math.max(0,Math.min(spSt.item.duration_ms-1000,scrubPos+d/(2*Math.PI)*revMs*mult));scrubDirty=true;
+    glA+=d*180/Math.PI;document.documentElement.style.setProperty('--gl',glA+'deg');spDraw()};
+  const skCommit=()=>{clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false)};
   const PH={},onP=(n,f)=>{PH[n]=f;W.addEventListener(n,f)};
   onP('pointerdown',e=>{
     if(e.target.closest('.hub'))return;
@@ -3278,7 +3290,9 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const a=Math.atan2(e.clientY-dr.cy,e.clientX-dr.cx);let d=a-dr.a;
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
     if(Math.hypot(e.clientX-dr.cx,e.clientY-dr.cy)<dr.R*.18){dr.a=a;return}
-    dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
+    dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;
+    if(dr.sk||(dr.sk==null&&dr.moved>.05&&skMode())){dr.sk=true;skTurn(d);return}
+    if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
     // Vollbild: das Cover folgt dem Rad stufenlos; beim Loslassen rastet es auf dem nächsten Album ein
     if(isFull()&&!topSheet()&&!adj){const l=listItems();if(!l.length)return;
       if(dr.f==null){dr.f=sel;fsDrag=true}
@@ -3290,6 +3304,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   });
   const end=e=>{
     if(!dr)return;const t=dr;dr=null;
+    if(t.sk){skCommit();return}
     if(t.f!=null){fsDrag=false;fullTo(sel);return}
     if(e.type!=='pointerup'||t.moved>.12||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
     const dx=e.clientX-t.cx,dy=e.clientY-t.cy;if(Math.hypot(dx,dy)<t.R*.34)return;
@@ -3301,6 +3316,9 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   // Trackpad/Mausrad am Computer: mit zwei Fingern über dem Rad schieben = Rad drehen
   let wAcc=0,wT=0;const onWheel=e=>{e.preventDefault();if(dr)return;
     const dx=e.deltaX,dy=e.deltaY,v=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+    // über der Platte, Musik läuft, kein Menü: Scrollen dreht die Platte und spult im Song (Loslassen = Sprung)
+    if(e.currentTarget===W&&skMode()){const notch=e.deltaMode!==0||Math.abs(v)>=50;
+      skTurn(notch?(v>0?1:-1)*Math.PI/6:-v*Math.PI/300);scrubT=setTimeout(skCommit,450);return}
     const now=Date.now();if(now-wT>250||v*wAcc>0)wAcc=0;
     // Mausrad: eine Raste = ein Schritt (Trackpads liefern viele kleine Werte)
     if(e.deltaMode===1||e.deltaMode===2||Math.abs(v)>=50){if(now-wT<60){wT=now;return}wT=now;wAcc=0;nav(v>0?1:-1);return}
