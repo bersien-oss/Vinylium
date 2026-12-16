@@ -1,6 +1,17 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Format": "Format",
+"Jahrzehnt des Original-Albums": "Decade of the original album",
+"Sonderausgaben": "Special editions",
+"Labels": "Labels",
+"z. B. Blue Note, Mute, Warp": "e.g. Blue Note, Mute, Warp",
+"Farbiges Vinyl": "Coloured vinyl",
+"Limitiert": "Limited",
+"Erstveröffentlichung": "First release",
+"Reissue": "Reissue",
+"Original {0}": "original {0}",
+"Box-Set": "Box set",
 "Neuerscheinungen aktualisiert – nichts Neues dabei": "New releases updated – nothing new",
 "Test-Mitteilung senden": "Send test notification",
 "Dieser Browser kann keine Mitteilungen anzeigen. Auf dem iPhone geht es nur, wenn iNyl vom Home-Bildschirm gestartet wird.": "This browser cannot show notifications. On iPhone it only works when iNyl is started from the Home Screen.",
@@ -604,6 +615,17 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Format": "Format",
+"Jahrzehnt des Original-Albums": "Dekada oryginalnego albumu",
+"Sonderausgaben": "Wydania specjalne",
+"Labels": "Wytwórnie",
+"z. B. Blue Note, Mute, Warp": "np. Blue Note, Mute, Warp",
+"Farbiges Vinyl": "Kolorowy winyl",
+"Limitiert": "Limitowane",
+"Erstveröffentlichung": "Pierwsze wydanie",
+"Reissue": "Reedycja",
+"Original {0}": "oryginał {0}",
+"Box-Set": "Box set",
 "Neuerscheinungen aktualisiert – nichts Neues dabei": "Nowości zaktualizowane – nic nowego",
 "Test-Mitteilung senden": "Wyślij powiadomienie testowe",
 "Dieser Browser kann keine Mitteilungen anzeigen. Auf dem iPhone geht es nur, wenn iNyl vom Home-Bildschirm gestartet wird.": "Ta przeglądarka nie wyświetla powiadomień. Na iPhonie działa to tylko, gdy iNyl jest uruchamiany z ekranu początkowego.",
