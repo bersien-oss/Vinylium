@@ -529,7 +529,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.bigon .nbig i{display:none}
   html.bigon .nbig img{inset:auto;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covs,min(70cqw,76cqh));height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   /* dieselbe Innenhülle hinter dem großen Cover (liegt im Fenster vor dem Bild, also darunter) */
-  html.bigon .nbig::before{content:"";position:absolute;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covs,min(70cqw,76cqh));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
+  html.bigon .nbig::before{content:"";position:absolute;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covs,min(70cqw,76cqh));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(-12.5%,-8%) rotate(-3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
   /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
   /* Umklappen in 3D: das Gerät hat Seitenwände, die beim Drehen sichtbar werden */
   .ipod>.wheelwrap.flp{transform-style:preserve-3d;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -637,6 +637,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear infinite}
 .prefc{display:flex;flex-direction:column;flex-wrap:nowrap}.prefc .chk{min-height:44px}
 .pfrow{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}.pfx{border:0;background:none;color:var(--mut);font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}.pfx:hover{color:#e5484d}.pfadd{justify-content:space-between}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html.lefty.bigon .nbig::before{transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94)}html.bigon .nbig img,html.bigon .nbig::before{left:var(--covcxb,var(--covcx,49%))}}
 </style>
 </head>
 <body>
@@ -855,7 +856,7 @@ html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear in
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 269 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 270 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1091,17 +1092,20 @@ function applyMode(){
 }
 const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');try{LANDQ.addEventListener('change',()=>updPos())}catch(e){LANDQ.addListener(()=>updPos())}
 // Querformat-Vollbild: Cover so groß wie die Platte auf dem Plattenspieler (Hülle etwas größer als die Platte)
-function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR','--covs','--covcx','--covcy'].forEach(k=>h.removeProperty(k));return}
+function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR','--covs','--covcx','--covcxb','--covcy'].forEach(k=>h.removeProperty(k));return}
   const w=$('wheel').getBoundingClientRect(),sc=$('screen').getBoundingClientRect(),cs=getComputedStyle(document.documentElement),sl=parseFloat(cs.getPropertyValue('--sl'))||0;
   if(!w.width||!sc.width)return;const B=7,lefty=w.left<sc.left;
   const fl=lefty?w.right+8:sl+8,fr=lefty?innerWidth-(parseFloat(cs.getPropertyValue('--sr'))||0)-8:w.left-10,aw=fr-fl,ah=innerHeight-10;
-  const cv=Math.max(120,Math.min(w.width*1.02,aw/1.27,ah/1.18));h.setProperty('--covs',cv+'px');
+  const cv=Math.max(120,Math.min(w.width*1.02,(aw-16)/1.36,ah/1.18));/* Platz für gedrehtes Cover plus herausragendes Papier */h.setProperty('--covs',cv+'px');
   // Mitte des Covers (Papier ragt rechts heraus, darum etwas nach links)
-  h.setProperty('--covcx',(fl+aw/2-cv*.07-sc.left-B)+'px');h.setProperty('--covcy',(innerHeight/2+cv*.03-sc.top-B)+'px');
+  h.setProperty('--covcx',(fl+aw/2-cv*.07-sc.left-B)+'px');{// großes Cover (läuft gerade): gedrehtes Cover braucht ca. 0,56×Breite zu jeder Seite, das Papier ragt zur freien Seite heraus – nie über den Plattenspieler
+    const hw=cv*.6,pap=cv*.14;let c=fl+aw/2;if(!lefty)c=Math.min(Math.max(c,fl+hw+pap),fr-hw-8);else c=Math.max(Math.min(c,fr-hw-pap),fl+hw+8);h.setProperty('--covcxb',(c-sc.left-B)+'px')}h.setProperty('--covcy',(innerHeight/2+cv*.03-sc.top-B)+'px');
   h.setProperty('--recd',w.width+'px');h.setProperty('--gT',Math.max(0,sc.top+B)+'px');h.setProperty('--gB',Math.max(0,innerHeight-sc.bottom+B)+'px');
   if(lefty){h.setProperty('--gL',Math.max(0,sc.left+B-w.right-8)+'px');h.setProperty('--gR',Math.max(0,innerWidth-sc.right+B-(parseFloat(cs.getPropertyValue('--sr'))||0))+'px')}
   else{h.setProperty('--gL',Math.max(0,sc.left+B-sl)+'px');h.setProperty('--gR',Math.max(0,w.left-sc.right+B-8)+'px')}}
-addEventListener('resize',()=>setTimeout(covFit,60));
+// iOS misst beim Drehen oft Zwischenstände: mehrmals nachmessen, bis alles an seinem Platz ist (Ursache für Cover über dem Plattenspieler)
+{let tm=[];const again=()=>{tm.forEach(clearTimeout);tm=[60,300,800,1300].map(d=>setTimeout(covFit,d))};addEventListener('resize',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});
+  if(window.ResizeObserver){let rf=0;const ro=new ResizeObserver(()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;covFit()})});ro.observe($('wheel'));ro.observe($('screen'))}}
 function updPos(){covFit();const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
@@ -2036,7 +2040,7 @@ function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findI
   tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
   const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){const top=el.offsetTop-box.scrollTop;if(top<30||top>box.clientHeight-60)box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
 /* Cover antippen: Cover über den ganzen Bildschirm; nochmal tippen oder MENU schließt */
-function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle('bigon',!!on);if(!on){b.hidden=true;return}
+function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle('bigon',!!on);if(!on){b.hidden=true;return}covFit();
   const it=spSt&&spSt.item,im=it&&it.album&&(it.album.images||[])[0],u=im?safeUrl(im.url):'';if(!u)return;
   $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
 $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
@@ -3525,7 +3529,7 @@ $('corner').onchange=()=>{LS.set('vin_corner',$('corner').value);if($('corner').
 $('crR').addEventListener('input',()=>{LS.set('vin_cornerr',$('crR').value);applyCorner()});
 applyCorner();
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
-function applyHand(){document.documentElement.classList.toggle('lefty',LS.get('vin_lefty')==='1');$('lefty').checked=LS.get('vin_lefty')==='1'}
+function applyHand(){document.documentElement.classList.toggle('lefty',LS.get('vin_lefty')==='1');$('lefty').checked=LS.get('vin_lefty')==='1';setTimeout(covFit,50)}
 applyHand();$('lefty').onchange=()=>{LS.set('vin_lefty',$('lefty').checked?'1':'0');applyHand();setTimeout(()=>window.cusPos&&cusPos(),60)};
 // Bevorzugte Länder: Liste in Reihenfolge (oben = zuerst), weitere über das Auswahlmenü hinzufügen
 function applyPref(){const l=prefList(),box=$('pfList');box.innerHTML='';
