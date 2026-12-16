@@ -1,6 +1,9 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Staubige Platte – mit dem Finger sauber wischen": "Dusty record – wipe it clean with your finger",
+"Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.": "Freshly placed records have dust near the edge and crackle. Wipe across the record with your finger until it is clean.",
+"Die Platte ist sauber.": "The record is clean.",
 "Steht auf der Wunschliste": "On your wishlist",
 "Klang": "Sound",
 "Einlaufrille mit Knistern vor dem ersten Lied": "Lead-in groove with crackle before the first song",
@@ -663,6 +666,9 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Staubige Platte – mit dem Finger sauber wischen": "Zakurzona płyta – wytrzyj ją palcem",
+"Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.": "Świeżo położone płyty mają kurz przy brzegu i trzeszczą. Przetrzyj płytę palcem, aż będzie czysta.",
+"Die Platte ist sauber.": "Płyta jest czysta.",
 "Steht auf der Wunschliste": "Jest na liście życzeń",
 "Klang": "Dźwięk",
 "Einlaufrille mit Knistern vor dem ersten Lied": "Rowek wejściowy z trzaskami przed pierwszym utworem",

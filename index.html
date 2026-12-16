@@ -630,6 +630,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .screen:has(.sheet.open) .grid.m-full .rec:not(.wsel){visibility:hidden}
 html.armrest .arm{transform:rotate(0deg)!important}
 html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:transform}
+
+/* Staubige Platte */
+.dustc{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html.dusty:not(.norec) .dustc{opacity:1}}
+html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear infinite}
 </style>
 </head>
 <body>
@@ -767,7 +772,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 <div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
-  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte – mit dem Finger sauber wischen</label><p class="note" style="margin:0">Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
 <div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
@@ -848,7 +853,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 267 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 268 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1644,10 +1649,42 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()
 /* Einlaufrille: Tonarm setzt außen auf, ein paar Sekunden leises Knistern (passend zur Nadel), dann beginnt das erste Lied */
 async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   // 1. Platte läuft an  2. Tonarm schwenkt ein und senkt sich  3. etwa 3 Sekunden leises Knistern  4. das Lied beginnt
+  if(window.dustNew)dustNew();
   armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
-  h.classList.remove('armlift');await W(200);crackle(true,.45);await W(3000);crackle(false);
+  h.classList.remove('armlift');await W(200);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
   setTimeout(()=>h.classList.remove('armin','spinup'),4000)}
+/* Staubige Platte: Staub liegt am Rand (Einlaufrille), mit dem Finger wegwischen; solange Staub drauf ist, knistert es leise mit */
+{const W=$('wheel'),cv=document.createElement('canvas');cv.className='dustc';cv.setAttribute('aria-hidden','true');W.insertBefore(cv,W.children[1]||null);
+  let specks=[],n0=0,humOn=false;const h=document.documentElement;
+  const on=()=>LS.get('vin_dust')==='1';
+  const size=()=>{const r=W.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),px=Math.round(r.width*dp);if(cv.width!==px){cv.width=cv.height=px}return px};
+  const draw=()=>{const px=size(),c=cv.getContext('2d');c.clearRect(0,0,px,px);
+    for(const p of specks){c.globalAlpha=p.a;c.strokeStyle=c.fillStyle=p.c;
+      if(p.f){c.lineWidth=p.w*px;c.beginPath();c.moveTo((.5+p.x)*px,(.5+p.y)*px);c.quadraticCurveTo((.5+p.x+p.dx*.6+p.k)*px,(.5+p.y+p.dy*.4-p.k)*px,(.5+p.x+p.dx)*px,(.5+p.y+p.dy)*px);c.stroke()}
+      else{c.beginPath();c.arc((.5+p.x)*px,(.5+p.y)*px,p.r*px,0,7);c.fill()}}c.globalAlpha=1};
+  const lvl=()=>n0?specks.length/n0:0;
+  const hum=()=>{const want=on()&&specks.length>0&&h.classList.contains('sp-play')&&!h.classList.contains('norec');
+    if(want&&!humOn){humOn=true;crackle(true,.12+.3*lvl())}else if(!want&&humOn){humOn=false;crackle(false)}};
+  window.dustLvl=lvl;window.dustHum=hum;
+  window.dustNew=()=>{if(!on()){specks=[];h.classList.remove('dusty');return}specks=[];
+    const N=260+Math.round(Math.random()*120);
+    for(let i=0;i<N;i++){const ang=Math.random()*Math.PI*2,rr=.30+Math.pow(Math.random(),.6)*.165,x=Math.cos(ang)*rr,y=Math.sin(ang)*rr,f=Math.random()<.09;
+      specks.push({x,y,a:.35+Math.random()*.5,c:Math.random()<.8?'#d9d6cf':'#a9a49a',r:(.0012+Math.random()*.0035)*(Math.random()<.06?2.4:1),f,w:.0012,dx:(Math.random()-.5)*.05,dy:(Math.random()-.5)*.05,k:(Math.random()-.5)*.02})}
+    n0=specks.length;h.classList.add('dusty');draw()};
+  // Wischen: Fingerposition in die gedrehte Platte zurückrechnen und Staub in der Nähe entfernen
+  const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
+  window.dustWipe=(e,dr)=>{if(!on()||!specks.length||h.classList.contains('norec')||!LQ.matches)return false;
+    const m=getComputedStyle(cv).transform,ang=m&&m!=='none'?Math.atan2(+m.split(',')[1],+m.split('(')[1].split(',')[0]):0;
+    const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,ca=Math.cos(-ang),sa=Math.sin(-ang);
+    const x=dx*ca-dy*sa,y=dx*sa+dy*ca,R=.09;const before=specks.length;
+    specks=specks.filter(p=>Math.hypot(p.x-x,p.y-y)>R*(.6+Math.random()*.6));
+    if(specks.length!==before){if(lvl()<.18){specks=[];h.classList.remove('dusty');tick();toast(t('Die Platte ist sauber.'))}draw();if(humOn){humOn=false;crackle(false);hum()}}
+    return true};
+  $('dustSet').checked=on();$('dustSet').onchange=()=>{LS.set('vin_dust',$('dustSet').checked?'1':'0');if(on())dustNew();else{specks=[];h.classList.remove('dusty');draw();hum()}};
+  new MutationObserver(()=>hum()).observe(h,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',()=>setTimeout(draw,200))}
+
 async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
@@ -3515,6 +3552,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
     if(Math.hypot(e.clientX-dr.cx,e.clientY-dr.cy)<dr.R*.18){dr.a=a;return}
     dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;
+    if(window.dustWipe&&dustWipe(e,dr)){dr.wiped=(dr.wiped||0)+1;return}
     if(dr.sk||(dr.sk==null&&dr.moved>.05&&skMode())){dr.sk=true;skTurn(d);return}
     if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
     // Vollbild: das Cover folgt dem Rad stufenlos; beim Loslassen rastet es auf dem nächsten Album ein
@@ -3529,6 +3567,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   });
   const end=e=>{
     if(!dr)return;const t=dr;dr=null;
+    if(t.wiped>2)return;
     if(t.sk){skCommit();return}
     if(t.f!=null){fsDrag=false;fullTo(sel);return}
     if(e.type!=='pointerup'||t.moved>.12||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
@@ -3633,6 +3672,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   }
 })();
 }
+
 </script>
 </body>
 </html>
