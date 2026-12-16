@@ -108,6 +108,7 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .nr .acts{margin:0 0 10px}.nrf{border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;margin:0 0 12px}.nrf b{display:block;margin:6px 0 6px;font-size:14px}
 .nrc{display:flex;flex-wrap:wrap;gap:6px}.nrc label{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:16px;border:1px solid rgba(127,127,127,.4);font-size:14px;cursor:pointer}
 .nr .nrc label{position:relative;display:inline-flex;width:auto;margin:0;min-height:0}.nr .nrc input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.nrc label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.nrfa .fa{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;border-radius:16px;background:#e0245e;color:#fff;font-size:14px}.nrfa .fa.auto{background:rgba(127,127,127,.35);padding-right:10px}.nrfa .fa button{border:0;background:transparent;color:inherit;font-size:16px;line-height:1;padding:0 4px;cursor:pointer}
 .nrl{display:grid;gap:10px}.nri{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;padding:8px;border-radius:12px;background:rgba(127,127,127,.1)}
 .nri img,.nri .ni{width:64px;height:64px;border-radius:6px;object-fit:cover;background:#222}.nri h5{margin:0;font-size:15px}.nrb{display:inline-block;margin:0 6px 3px 0;padding:1px 7px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700}.nrb.fav{background:#e0245e}.nri p{margin:2px 0 6px;color:var(--mut);font-size:13px}
 .nri .shops{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.nri .shops a,.nri .shops button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:9px}
@@ -780,7 +781,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 227 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 228 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2256,7 +2257,7 @@ function shopLinks(q){const e=encodeURIComponent,slug=q.toLowerCase().replace(/[
 const NR_GENRES=['Rock','Pop','Electronic','Jazz','Hip Hop','Funk / Soul','Blues','Folk, World, & Country','Classical','Reggae','Latin','Stage & Screen'];
 const NR_LANDS=[['Germany','Deutschland'],['Poland','Polen'],['Austria','Österreich'],['Switzerland','Schweiz'],['UK','Großbritannien'],['US','USA'],['Europe','Europa'],['France','Frankreich'],['Italy','Italien'],['Netherlands','Niederlande'],['Sweden','Schweden'],['Japan','Japan']];
 const NR_DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
-let nrOpen=false,nrBusy=false,nrErr='';
+let nrOpen=false,nrBusy=false,nrErr='',nrFa=null;
 const nrTopGenres=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const g=NR_GENRES.find(x=>x===r.genre);if(g)m.set(g,(m.get(g)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])};
 // Lieblingskünstler aus der Sammlung: am häufigsten vorhanden, bei Gleichstand die besser bewerteten
 const nrCollArtists=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig||!r.artist)return;const k=r.artist.trim();const o=m.get(k)||{n:0,s:0};o.n++;o.s+=r.rating||0;m.set(k,o)});
@@ -2290,7 +2291,7 @@ async function nrLoad(auto){if(nrBusy)return;const p=nrPref(),prev=nrCache();nrB
     const items=out.slice(0,60),old=new Set(((prev&&prev.items)||[]).map(x=>x.mid||('r'+x.id)));
     const fresh=prev&&prev.items?items.filter(x=>!old.has(x.mid||('r'+x.id))&&!findDup(x.artist,x.title,null,x.id)):[];
     LS.set('vin_nr',JSON.stringify({at:Date.now(),key:nrKey(p),items,fresh:fresh.map(x=>x.mid||('r'+x.id))}));
-    if(fresh.length)nrNotify(fresh)
+    if(fresh.length)nrNotify(fresh);else toast(t('Neuerscheinungen aktualisiert – nichts Neues dabei'))
   }catch(e){nrErr=e.message||String(e)}finally{nrBusy=false;nrShow()}}
 // Meldung in der App und – falls erlaubt – als Mitteilung des Systems
 async function nrNotify(fresh){const fav=fresh.filter(x=>x.fav);
@@ -2309,12 +2310,15 @@ function nrShow(){const el=$('nr');if(!el)return;
   let h=`<h4>${t('Neuerscheinungen')}</h4><p class="nrs">${intr.length?esc(intr.join(' · ')):t('Alle Genres')}${p.auto&&intr.length?' '+t('(aus deiner Sammlung)'):''}${arts.length?'<br>♥ '+esc(arts.join(', ')):''}<br>${t('Aktualisierung')}: ${esc(when)}</p>`;
   h+=`<div class="acts"><button class="btn" id="nrI">${t('Interessen')}</button><button class="btn" id="nrR"${nrBusy||!token()?' disabled':''}>${nrBusy?t('Lädt …'):t('Aktualisieren')}</button></div>`;
   if(nrOpen){const ca=nrCollArtists();
-    h+=`<div class="nrf"><b>${t('Lieblingskünstler')}</b><input class="in" id="nrFa" placeholder="${esc(t('z. B. Bob Dylan, Nick Cave'))}" value="${esc(p.fa.join(', '))}">
-    <label class="chk" style="margin-top:6px"><input type="checkbox" id="nrFs"${p.fs?' checked':''}> ${t('Dazu die Künstler, von denen ich am meisten habe')}${ca.length?' ('+esc(ca.join(', '))+')':''}</label>
+    if(!nrFa)nrFa=[...p.fa];
+    h+=`<div class="nrf"><b>${t('Lieblingskünstler')}</b><div class="nrc nrfa">${nrFa.map((a,i)=>`<span class="fa">♥ ${esc(a)}<button type="button" data-rm="${i}" aria-label="${esc(t('Entfernen'))}">×</button></span>`).join('')}${p.fs?ca.filter(a=>!nrFa.some(x=>norm(x)===norm(a))).map(a=>`<span class="fa auto" title="${esc(t('aus deiner Sammlung'))}">♥ ${esc(a)}</span>`).join(''):''}</div>
+    <div class="row" style="margin-top:6px"><input class="in" id="nrFa" placeholder="${esc(t('Name eintippen, dann Enter'))}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn" id="nrFaA" type="button">${t('Hinzufügen')}</button></div>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="nrFs"${p.fs?' checked':''}> ${t('Dazu die Künstler, von denen ich am meisten habe (grau)')}</label>
     <b>${t('Genre')}</b><div class="nrc">${NR_GENRES.map(g=>`<label><input type="checkbox" data-g="${esc(g)}"${p.g.includes(g)?' checked':''}>${esc(t(g))}</label>`).join('')}</div>
     <b>${t('Land der Veröffentlichung')}</b><div class="nrc">${NR_LANDS.map(([k,v])=>`<label><input type="checkbox" data-c="${esc(k)}"${p.c.includes(k)?' checked':''}>${esc(t(v))}</label>`).join('')}</div>
     <b>${t('Aktualisierung')}</b><div class="row"><select class="in" id="nrDay"><option value="-1">${t('Täglich')}</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${p.day===d?' selected':''}>${t(['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][d])}</option>`).join('')}</select><input class="in" type="time" id="nrTime" value="${esc(p.time)}" style="max-width:130px"></div>
-    ${window.Notification&&Notification.permission!=='granted'?`<div class="acts" style="margin-top:8px"><button class="btn" id="nrNo">${t('Mitteilungen erlauben')}</button></div>`:''}
+    <div class="acts" style="margin-top:8px">${window.Notification&&Notification.permission!=='granted'?`<button class="btn" id="nrNo">${t('Mitteilungen erlauben')}</button>`:''}<button class="btn" id="nrTest" type="button">${t('Test-Mitteilung senden')}</button></div>
+    <p class="nrs">${!window.Notification?t('Dieser Browser kann keine Mitteilungen anzeigen. Auf dem iPhone geht es nur, wenn iNyl vom Home-Bildschirm gestartet wird.'):Notification.permission==='granted'?t('Mitteilungen: erlaubt'):Notification.permission==='denied'?t('Mitteilungen: blockiert – in den Website-Einstellungen des Browsers erlauben'):t('Mitteilungen: noch nicht erlaubt')}</p>
     <div class="acts" style="margin-top:10px"><button class="btn pri" id="nrS">${t('Übernehmen')}</button></div></div>`}
   if(!token())h+=`<p class="nrs">${t('Für Neuerscheinungen braucht iNyl den Discogs-Token (Einstellungen).')}</p>`;
   else if(nrErr)h+=`<p class="nrs">${esc(nrErr)}</p>`;
@@ -2328,12 +2332,23 @@ function nrShow(){const el=$('nr');if(!el)return;
     h+=`<p class="nrs" style="margin-top:10px">${t('Quelle: Discogs, Vinyl aus {0} und {1}. Stand: {2}. Preise und Verfügbarkeit stehen erst im Shop.',String(new Date().getFullYear()),String(new Date().getFullYear()-1),new Date(c.at).toLocaleString(LOCALE,{dateStyle:'short',timeStyle:'short'}))}</p>`}
   else if(token()&&!nrBusy&&!nrErr&&c&&c.key===key)h+=`<p class="nrs">${t('Keine Neuerscheinungen gefunden. Andere Interessen probieren.')}</p>`;
   el.innerHTML=h;
-  $('nrI').onclick=()=>{nrOpen=!nrOpen;nrShow()};
+  $('nrI').onclick=()=>{nrOpen=!nrOpen;nrFa=null;nrShow()};
   if($('nrR'))$('nrR').onclick=()=>nrLoad();
+  if($('nrTest'))$('nrTest').onclick=async()=>{let ok=false;try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission();
+      if(window.Notification&&Notification.permission==='granted'){const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body:t('So sieht die Mitteilung aus, wenn neue Vinyls da sind.'),icon:'icons/icon-192.png',tag:'inyl-test'};if(reg)await reg.showNotification(t('Frischgepresste Vinyls warten auf dich'),o);else new Notification(t('Frischgepresste Vinyls warten auf dich'),o);ok=true}}catch(e){}
+    toast(ok?t('Test-Mitteilung gesendet'):t('Mitteilung nicht möglich – bitte im Browser erlauben'));nrShow()};
   if($('nrNo'))$('nrNo').onclick=async()=>{try{const r=await Notification.requestPermission();toast(r==='granted'?t('Mitteilungen sind erlaubt'):t('Mitteilungen wurden nicht erlaubt'))}catch(e){}nrShow()};
   if($('nrS'))$('nrS').onclick=()=>{const g=[...el.querySelectorAll('input[data-g]:checked')].map(x=>x.dataset.g),cc=[...el.querySelectorAll('input[data-c]:checked')].map(x=>x.dataset.c);
-    const fa=$('nrFa').value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
-    LS.set('vin_nrpref',JSON.stringify({g,c:cc,fa,fs:$('nrFs').checked,day:+$('nrDay').value,time:$('nrTime').value||'08:00'}));nrOpen=false;nrErr='';nrShow()};
+    nrFaAdd();const fa=nrFa||[];
+    LS.set('vin_nrpref',JSON.stringify({g,c:cc,fa,fs:$('nrFs').checked,day:+$('nrDay').value,time:$('nrTime').value||'08:00'}));nrOpen=false;nrFa=null;nrErr='';nrShow();toast(t('Interessen gespeichert'))};
+  // Lieblingskünstler als Chips: Enter, Komma oder „Hinzufügen“ übernimmt, × entfernt
+  function nrFaAdd(){const i=$('nrFa');if(!i||!nrFa)return false;const v=i.value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);if(!v.length)return false;
+    v.forEach(a=>{if(!nrFa.some(x=>norm(x)===norm(a)))nrFa.push(a)});i.value='';return true}
+  if($('nrFa')){const keep=()=>{const g2=[...el.querySelectorAll('input[data-g]:checked')].map(x=>x.dataset.g),c2=[...el.querySelectorAll('input[data-c]:checked')].map(x=>x.dataset.c);return {g2,c2}};
+    const rerender=()=>{const k=keep();nrShow();el.querySelectorAll('input[data-g]').forEach(x=>x.checked=k.g2.includes(x.dataset.g));el.querySelectorAll('input[data-c]').forEach(x=>x.checked=k.c2.includes(x.dataset.c));setTimeout(()=>$('nrFa')&&$('nrFa').focus(),0)};
+    $('nrFa').onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();if(nrFaAdd())rerender()}};
+    $('nrFaA').onclick=()=>{if(nrFaAdd())rerender()};
+    el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{nrFa.splice(+b.dataset.rm,1);rerender()})}
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const it=items.find(x=>String(x.id)===b.dataset.add);if(it){b.disabled=true;pickRelease({id:it.id,cover_image:it.img})}});
 }
 // solange die App offen ist: jede Minute schauen, ob der gewählte Zeitpunkt erreicht ist
