@@ -457,6 +457,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
     background:radial-gradient(circle at 15px 15px,#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at calc(100% - 15px) 15px,#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at 15px calc(100% - 15px),#fafafa 0 3px,#8d9096 4px,transparent 5px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#fafafa 0 3px,#8d9096 4px,transparent 5px),
       linear-gradient(118deg,transparent 14%,rgba(255,255,255,.55) 17%,rgba(255,255,255,.12) 24%,transparent 30%,transparent 66%,rgba(255,255,255,.35) 68%,transparent 73%),rgba(150,215,205,.16);
     box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 7px rgba(110,190,178,.38),inset 0 0 0 8.5px rgba(255,255,255,.55),inset 0 1px 14px rgba(255,255,255,.4),0 18px 30px rgba(0,0,0,.22)}
+  .deckn{display:flex;align-items:center;gap:0}.deckn .dka{font:700 13px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:0;padding:0 6px;margin:-5px 0;opacity:.85}.deckn .dka:first-child{margin-left:-6px}.deckn .dka:last-child{margin-right:-6px}
   html[data-deck=glass] .deckn{right:28px;bottom:12px;background:rgba(255,255,255,.35);color:#2b3a38;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
   html[data-deck=glass] .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   html[data-deck=glass].sp-play .lamp{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px 6px rgba(255,214,120,.55)}
@@ -760,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 214 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 215 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -819,7 +820,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
       <rect x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
       <g transform="rotate(20 0 622)"><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/></g></svg>
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
-    <button class="deckn" id="deckN" type="button" tabindex="-1">Studio</button>
+    <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1">VOLUME</button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
@@ -1108,7 +1109,7 @@ function openView(id){setTimeout(saveSpot,0);
   showStory(r);
   const q=[r.artist,r.title].filter(Boolean).join(' ');const e=encodeURIComponent;
   $('dWk').href='https://de.wikipedia.org/w/index.php?search='+e([r.title,r.artist].filter(Boolean).join(' '));
-  $('dOwn').hidden=!!r.wish;
+  $('dOwn').hidden=false;$('dDg').hidden=!!r.wish;
   $('dSpot').href='https://open.spotify.com/search/'+e(q);spViewBtn();setTimeout(spPlayUi,0);
   $('sAm').href='https://music.apple.com/de/search?term='+e(q);$('sDz').href='https://www.deezer.com/search/'+e(q);$('sSc').href='https://soundcloud.com/search?q='+e(q);$('sBp').href='https://www.beatport.com/search?q='+e(q);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
@@ -1278,9 +1279,9 @@ function crackle(on){clearTimeout(crT);
 
 /* Plattenspieler-Modell fürs Querformat */
 const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass','Glas'],['scifi','Sci-Fi'],['neon','Neon City'],['psy','Psychedelic'],['opart','Op-Art'],['pizza','Pizza'],['mod','Strawberry Mod'],['dj','DJ-Deck']];
-function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckN').textContent=t(DECKS.find(d=>d[0]===v)[1])}
+function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
-$('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));setDeck(DECKS[(i+1)%DECKS.length][0])};
+$('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));const a=e.target.closest&&e.target.closest('.dka'),d=a?+a.dataset.d:1;setDeck(DECKS[(i+d+DECKS.length)%DECKS.length][0])};
 /* Rückseite: Plattenspieler umklappen, großer Lautstärke-Regler (steuert Spotify, wo Spotify es erlaubt) */
 (function(){let d='';for(let i=0;i<11;i++){const a=(-135+i*27)*Math.PI/180,x=(Math.sin(a)*54).toFixed(1),y=(-Math.cos(a)*54).toFixed(1);d+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%5?2.2:3)+'"/>'}
   d+='<text x="-40" y="52">0</text><text x="40" y="52">10</text>';$('vKs').innerHTML=d})();
@@ -1580,7 +1581,7 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
   await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
-function armDeg(f){const Ro=.485,Ri=.236,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
+function armDeg(f){const Ro=document.documentElement.dataset.deck==='dj'?.405:.462,Ri=.236,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
   const d=t=>{const a=t*Math.PI/180,x=1.1-.72*Math.sin(a)-.5,y=.16+.72*Math.cos(a)-.5;return Math.hypot(x,y)};
   let lo=10,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(d(m)>r)lo=m;else hi=m}return (lo+hi)/2}
 function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
