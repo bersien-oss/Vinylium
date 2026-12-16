@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 207 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 208 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1717,6 +1717,13 @@ function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle(
   const it=spSt&&spSt.item,im=it&&it.album&&(it.album.images||[])[0],u=im?safeUrl(im.url):'';if(!u)return;
   $('nBigI').src=u;$('nBigBg').style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';b.hidden=false}
 $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
+// Handy quer drehen, während ein Album läuft: gleich die große Cover-Ansicht am Plattenspieler; Cover antippen zeigt „Jetzt läuft“. Zurück ins Hochformat stellt den vorigen Zustand wieder her.
+let landAuto=null;
+try{const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),f=e=>{
+  if(e.matches){const it=spSt&&spSt.item;if(!it||!spOn()||!$('nBig').hidden||!$('addOk').hidden)return;
+    landAuto={now:$('nowS').classList.contains('open')};spNowOpen();bigCov(true);if($('nBig').hidden){landAuto=null}}
+  else if(landAuto){const a=landAuto;landAuto=null;if(!$('nBig').hidden)bigCov(false);if(!a.now&&$('nowS').classList.contains('open')&&topSheet()&&topSheet().id==='nowS')close('nowS')}};
+  LQ.addEventListener?LQ.addEventListener('change',f):LQ.addListener(f)}catch(e){}
 $('nFlip').addEventListener('click',e=>{if(e.target.closest('button,textarea,.lyed'))return;
   // Vorderseite: nur das Cover reagiert (groß anzeigen); die dunkle Fläche drumherum bleibt ruhig
   if(!backOn()){if(e.target.closest('#nCov')){tick();bigCov(true)}return}lyFlip(undefined,backOn()?undefined:'tk')});
