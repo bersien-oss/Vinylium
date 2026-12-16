@@ -638,6 +638,12 @@ html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear in
 .prefc{display:flex;flex-direction:column;flex-wrap:nowrap}.prefc .chk{min-height:44px}
 .pfrow{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}.pfx{border:0;background:none;color:var(--mut);font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}.pfx:hover{color:#e5484d}.pfadd{justify-content:space-between}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.lefty.bigon .nbig::before{transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94)}html.bigon .nbig img,html.bigon .nbig::before{left:var(--covcxb,var(--covcx,49%))}}
+/* Vollbild: Kennzeichen (DIGITAL/Vinyl) nicht aufs Cover, sondern neben die Seitenpunkte */
+.grid.m-full .rec.dig .cov::after,.grid.m-full .rec.vin .cov::after{display:none}
+html.curdig #pgDots::before,html.curvin #pgDots::before{content:'Vinyl';align-self:center;margin-right:8px;padding:3px 8px;border-radius:5px;background:var(--acc);color:#fff;font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.06em}
+html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45)}
+#pgDots{align-items:center}
+#pgDots.nodots i{display:none}
 </style>
 </head>
 <body>
@@ -856,7 +862,7 @@ html.sp-play .dustc,html.spinup .dustc{animation:dspin var(--spd,1.8s) linear in
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 270 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 271 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1106,12 +1112,12 @@ function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--
 // iOS misst beim Drehen oft Zwischenstände: mehrmals nachmessen, bis alles an seinem Platz ist (Ursache für Cover über dem Plattenspieler)
 {let tm=[];const again=()=>{tm.forEach(clearTimeout);tm=[60,300,800,1300].map(d=>setTimeout(covFit,d))};addEventListener('resize',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});
   if(window.ResizeObserver){let rf=0;const ro=new ResizeObserver(()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;covFit()})});ro.observe($('wheel'));ro.observe($('screen'))}}
-function updPos(){covFit();const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
+function updPos(){covFit();{const el=isFull()&&listItems()[sel],h=document.documentElement;h.classList.toggle('curdig',!!(el&&el.classList.contains('dig')));h.classList.toggle('curvin',!!(el&&!el.classList.contains('dig')&&el.classList.contains('vin')))}const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
   // Vollbild hochkant: Punkte außerhalb des Fensters, zwischen Fenster und Rad
   {const d=$('pgDots'),out=isFull()&&!LANDQ.matches;if(out&&d.parentNode!==$('screen').parentNode)$('screen').after(d);else if(!out&&d.parentNode!==$('main'))$('grid').after(d);d.classList.toggle('out',out)}
-  const fl=isFull(),pages=vmode==='grid'?Math.ceil(n/GRID_PG):fl?Math.min(n,9):0,d=$('pgDots');d.hidden=pages<2;if(pages>1){const cur=fl?Math.round(Math.min(sel,n-1)/Math.max(1,n-1)*(pages-1)):Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
+  const fl=isFull(),pages=vmode==='grid'?Math.ceil(n/GRID_PG):fl?Math.min(n,9):0,d=$('pgDots');{const bd=document.documentElement.classList;d.hidden=pages<2&&!(fl&&(bd.contains('curdig')||bd.contains('curvin')));d.classList.toggle('nodots',pages<2)}if(pages>1){const cur=fl?Math.round(Math.min(sel,n-1)/Math.max(1,n-1)*(pages-1)):Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
