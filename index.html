@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 208 · 14.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 209 · 14.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2782,6 +2782,8 @@ function skip(d){
 function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
   const spPl=document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
+  // im Vollbild-Cover: erst zurück zu „Jetzt läuft“, dann gleich die Titelliste
+  if(spPl&&!$('nBig').hidden){tick();bigCov(false);lyFlip(true,'tk');return}
   if(spPl&&(topSheet()||{}).id==='nowS'){tick();lyFlip(backOn()&&nMode==='tk'?false:true,'tk');return}
   if(addSaving){plusQueued=true;tick();return}
   const sh=topSheet();
