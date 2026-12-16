@@ -774,7 +774,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 220 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 221 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1088,7 +1088,7 @@ let zTop=20;
 const open=id=>{const el=$(id);if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=topSheet();if(s)close(s.id)}});
+
 [['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
@@ -3112,7 +3112,10 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   // Trackpad/Mausrad am Computer: mit zwei Fingern über dem Rad schieben = Rad drehen
   let wAcc=0,wT=0;W.addEventListener('wheel',e=>{e.preventDefault();if(dr)return;
     const dx=e.deltaX,dy=e.deltaY,v=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
-    const now=Date.now();if(now-wT>250||v*wAcc<0)wAcc=0;wT=now;wAcc+=v;
+    const now=Date.now();if(now-wT>250||v*wAcc<0)wAcc=0;
+    // Mausrad: eine Raste = ein Schritt (Trackpads liefern viele kleine Werte)
+    if(e.deltaMode===1||e.deltaMode===2||Math.abs(v)>=50){if(now-wT<60){wT=now;return}wT=now;wAcc=0;nav(v>0?1:-1);return}
+    wT=now;wAcc+=v;
     if(document.documentElement.classList.contains('sp-play')){rot+=v*.4;L.style.setProperty('--rot',rot+'deg')}
     const S=isFull()&&!topSheet()&&!adj?60:30;
     while(wAcc>S){nav(1);wAcc-=S}while(wAcc<-S){nav(-1);wAcc+=S}},{passive:false});
@@ -3123,12 +3126,20 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     W.addEventListener('touchmove',e=>{if(dr){e.preventDefault();fire('pointermove',e)}},{passive:false});
     W.addEventListener('touchend',e=>{if(dr){e.preventDefault();fire('pointerup',e)}},{passive:false});
     W.addEventListener('touchcancel',e=>fire('pointercancel',e));}
-  W.addEventListener('keydown',e=>{
+  // Tastatur am Computer, überall in der App (nicht beim Tippen in Feldern):
+  // ↑ ↓ = Rad drehen · ← → = ⏮ ⏭ · Enter/Leertaste = Mitte · Esc/Rücktaste = MENU
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const tg=e.target,typing=tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
     const k=e.key;
-    if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();nav(1)}
-    else if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();nav(-1)}
-    else if(k==='Enter'||k===' '){e.preventDefault();choose()}
-    else if(k==='Backspace'||k==='m'){e.preventDefault();menuBtn()}
+    if(typing){if(k==='Escape'){tg.blur();e.preventDefault()}return}
+    const onBtn=tg&&tg!==W&&/^(BUTTON|A|SUMMARY|LABEL)$/.test(tg.tagName);
+    if(k==='ArrowDown'){e.preventDefault();nav(1)}
+    else if(k==='ArrowUp'){e.preventDefault();nav(-1)}
+    else if(k==='ArrowRight'){e.preventDefault();tick();skip(1)}
+    else if(k==='ArrowLeft'){e.preventDefault();tick();skip(-1)}
+    else if((k==='Enter'||k===' ')&&!onBtn){e.preventDefault();choose()}
+    else if(k==='Escape'||k==='Backspace'){e.preventDefault();menuBtn()}
   });
 }
 
