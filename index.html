@@ -342,7 +342,7 @@ details{margin-top:12px}
 .sdisc{width:96px;height:96px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--acc) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#1b1b20 0 1px,#0b0b0e 1px 2.4px);box-shadow:0 0 0 2px #2a2a30;position:relative;animation:dspin 1.8s linear infinite}
 .sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
 html.flipping .wheel{animation:recflip 1.3s cubic-bezier(.45,0,.25,1)}
-@keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,180deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,360deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,360deg)}}
+@keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,90deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,180deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,180deg)}}
 .spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
@@ -383,7 +383,11 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .ttd .arm{pointer-events:auto;cursor:grab;touch-action:none}html.armdrag .arm{transition:none!important;cursor:grabbing}html.armdrag .arm,html.armlift .arm{filter:drop-shadow(14px 22px 9px rgba(0,0,0,.32))}
   .armbase{position:absolute;left:calc(14px + var(--tw)*1.01);top:calc(14px + var(--tw)*.07);width:calc(var(--tw)*.18);height:calc(var(--tw)*.18);filter:drop-shadow(2px 4px 4px rgba(0,0,0,.45))}
     .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
-  html.sp-play .arm,html.armin .arm{transform:rotate(var(--arm,23deg))}
+  html.sp-play .arm,html.armin .arm,html.armpause .arm{transform:rotate(var(--arm,23deg))}
+  /* eigene Lupe beim Halten des Tonarms: zeigt Titel und Stelle, an der die Nadel aufsetzt */
+  .armlens{position:fixed;z-index:100000;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2a2e,#0b0b0d 70%);border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:12px;box-sizing:border-box;font:600 13px/1.2 system-ui,-apple-system,sans-serif}
+  .armlens[hidden]{display:none}.armlens b{font-size:30px;font-weight:800;line-height:1}.armlens span{opacity:.85;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ttd .arm,.ipod .wheel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   html.armlift .arm{filter:drop-shadow(11px 16px 7px rgba(0,0,0,.38));transition:transform 1.1s cubic-bezier(.45,.05,.3,1),filter .25s}
   .lamp{position:absolute;left:12px;bottom:12px;width:calc(var(--tw)*.11);height:calc(var(--tw)*.07);min-width:26px;min-height:17px;padding:0;border:0;border-radius:4px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 40% 35%,#77777f,#2a2a30);box-shadow:0 0 0 3px #0e0e11;transition:background .5s,box-shadow .5s}
   .lamp::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:40%;transform:translate(-50%,-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22rgba%28255%2C255%2C255%2C.7%29%22/%3E%3C/svg%3E") center/contain no-repeat}
@@ -578,7 +582,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
 .hub:active{filter:brightness(.9)}
 .lab{position:absolute;inset:0;border-radius:50%;display:block;rotate:var(--rot,0deg)}
-.labs{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 calc(var(--w)*.032)/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;font-style:normal;pointer-events:none}.labs:empty{display:none}
+.labs{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 calc(var(--w)*.042)/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;font-style:normal;pointer-events:none}.labs:empty{display:none}
 .lab b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(var(--w)*.085);font-weight:800;letter-spacing:.02em;line-height:1}
 @media(prefers-reduced-motion:no-preference){.dup{animation:pulse 1.2s ease-in-out infinite}.dup b{animation:blink 1.2s ease-in-out infinite}.spin::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:r 1s linear infinite}.wheel.play .lab{animation:r 1.8s linear infinite}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,110,.6)}50%{box-shadow:0 0 0 8px rgba(255,90,110,0)}}
@@ -592,7 +596,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <body>
 <div class="ipod">
 <div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
-<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Analoge Sammlung</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
+<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div><section class="nr" id="nr" hidden></section></main>
 
@@ -603,7 +607,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="nowB" hidden>Jetzt läuft</button>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
-    <button class="mi" id="vC" aria-pressed="true">Analoge Sammlung</button>
+    <button class="mi" id="vC" aria-pressed="true">Plattenregal</button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste</button>
     <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung</button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
@@ -782,7 +786,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 236 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 237 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -993,7 +997,7 @@ function render(){setTimeout(nrShow,0);$('grid').dataset.v=view;
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Analoge Sammlung',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
+const VNAME={c:'Plattenregal',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
 let vmode=['list','grid','full'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full';
 let covDropT=0;
@@ -1296,7 +1300,7 @@ function sideShow(from,to){
   $('sideT').textContent=from?t('Seite {0} ist zu Ende',from):t('Die Platte ist zu Ende');
   $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
-  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true);
+  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true);document.documentElement.classList.remove('armpause');
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
 function sideHide(){$('sideOv').hidden=true;crackle(false)}
 async function sideGo(){const i=sideNext,x=i>=0?tkList[i]:null;sideHide();tick();sideUser=Date.now();
@@ -1582,7 +1586,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
 // Jetzt läuft
 let spSt=null,spPoll=0,spExp=null;// spExp: nach Play/Pause kurz den erwarteten Zustand halten – Spotify meldet anfangs oft noch den alten
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
-function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&window.landChk)landChk();document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&window.landChk)landChk();{const h=document.documentElement;if(!pl&&h.classList.contains('sp-play')&&spSt&&spSt.item&&spOn())h.classList.add('armpause');if(pl||!spSt||!spSt.item||!spOn())h.classList.remove('armpause')}document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
@@ -1687,12 +1691,17 @@ function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null
     const g=armGeo();if(!g)return;e.preventDefault();e.stopPropagation();try{arm.setPointerCapture(e.pointerId)}catch(_){}
     dg={a0:Math.atan2(e.clientY-g.P.y,e.clientX-g.P.x)*180/Math.PI,r0:g.rot,P:g.P,id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),mv:0};armHold=Date.now()+1e9;
     h.style.setProperty('--arm',g.rot.toFixed(2)+'deg');h.classList.add('armin','armlift','armdrag');buzz(8);tick()},true);
+  const lens=document.createElement('div');lens.className='armlens';lens.hidden=true;document.body.appendChild(lens);
+  const lensDraw=(x,y,r)=>{lens.style.left=x+'px';lens.style.top=Math.max(70,y-110)+'px';lens.hidden=false;
+    if(r>VG.R+.5){lens.innerHTML='<b>⏏</b><span>'+esc(t('Stütze – Musik hält an'))+'</span>';return}
+    const p=armToPos(Math.max(VG.Ri,Math.min(VG.Ro,r)));if(!p){lens.innerHTML='<b>●</b>';return}const x0=tkList[p.i];
+    lens.innerHTML='<b>'+esc(fmtT(p.ms))+'</b><span>'+esc((x0.track_number||p.i+1)+'. '+x0.name)+'</span>'};
   document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();
     dg.mv=Math.max(dg.mv,Math.hypot(e.clientX-dg.x,e.clientY-dg.y));if(dg.mv<6)return;
     let d=Math.atan2(e.clientY-dg.P.y,e.clientX-dg.P.x)*180/Math.PI-dg.a0;while(d>180)d-=360;while(d<-180)d+=360;
     const mx=armDeg(1)+3,v=Math.max(0,Math.min(mx,dg.r0+d));h.style.setProperty('--arm',v.toFixed(2)+'deg');
-    const g=armGeo();if(g){const k=gapOf(armTipR(g));if(k!==lastGap){lastGap=k;if(k>=0)buzz(4)}}},true);
-  const up=async e=>{if(!dg||e.pointerId!==dg.id)return;const tap=dg.mv<6&&Date.now()-dg.t<500,r0=dg.r0;dg=null;h.classList.remove('armdrag');
+    const g=armGeo();if(g){const rr=armTipR(g),k=gapOf(rr);lensDraw(e.clientX,e.clientY,rr);if(k!==lastGap){lastGap=k;if(k>=0)buzz(4)}}},true);
+  const up=async e=>{if(!dg||e.pointerId!==dg.id)return;const tap=dg.mv<6&&Date.now()-dg.t<500,r0=dg.r0;dg=null;h.classList.remove('armdrag');lens.hidden=true;
     // Antippen: Arm hebt sich und setzt in der nächsten Leerrille auf = nächster Titel dieser Seite
     if(tap){h.classList.remove('armlift');armHold=0;h.style.setProperty('--arm',r0.toFixed(2)+'deg');
       const it=spSt&&spSt.item;if(!it||!spOn()||!tkList.length){if(!(spSt&&spSt.is_playing))h.classList.remove('armin');return}
@@ -1702,7 +1711,7 @@ function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null
     const g=armGeo(),r=g?armTipR(g):999;
     if(r>VG.R+.5){// zurück auf die Stütze
       h.classList.remove('armlift');armHold=Date.now()+1500;
-      if(spSt&&spSt.is_playing){await spCmd('toggle')}h.classList.remove('armin');return}
+      if(spSt&&spSt.is_playing){await spCmd('toggle')}h.classList.remove('armin','armpause');return}
     // absenken: Schatten zieht sich zusammen, kurzes Aufsetzgeräusch
     const rr=Math.max(VG.Ri,Math.min(VG.Ro,r));h.style.setProperty('--arm',armDeg((VG.Ro*VG.Ro-rr*rr)/(VG.Ro*VG.Ro-VG.Ri*VG.Ri)).toFixed(2)+'deg');
     setTimeout(()=>h.classList.remove('armlift'),220);buzz(12);

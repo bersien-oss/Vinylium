@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Stütze – Musik hält an": "Arm rest – music stops",
 "Seitenende testen": "Test end of side",
 "Plattenregal": "Record shelf",
 "Format": "Format",
@@ -617,6 +618,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Stütze – Musik hält an": "Podpórka – muzyka się zatrzyma",
 "Seitenende testen": "Testuj koniec strony",
 "Plattenregal": "Półka z płytami",
 "Format": "Format",
