@@ -538,7 +538,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=silver] .ipod>.wheelwrap,html[data-deck=glass] .ipod>.wheelwrap,html[data-deck=pizza] .ipod>.wheelwrap,html[data-deck=mod] .ipod>.wheelwrap,html[data-deck=opart] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#8d9096,#d9dbdf 45%,#a3a6ac)}
   .mixf{display:block;position:absolute;left:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
   html.lefty .mixf{left:auto;right:12px}
-  .cusf{display:block;position:absolute;right:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}html.lefty .cusf{right:auto;left:12px}
+  .cusf{display:grid;place-items:center;position:absolute;right:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}html.lefty .cusf{right:auto;left:12px}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
   html.mixon .mixp{display:flex}
   .mixp{position:absolute;inset:0;z-index:6;border-radius:inherit;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:inherit;--sk:radial-gradient(circle,#1d1d21 0 60%,#0c0c0e 61%,#18181b 70%,#060607);--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#1b1b1e;--dot:#ececef;--lbl:rgba(255,255,255,.8)}
@@ -846,7 +846,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 265 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 266 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -910,7 +910,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
     <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1">VOLUME</button>
-  <button class="cusf" id="cusF" type="button" tabindex="-1">CUSTOMIZE</button>
+  <button class="cusf" id="cusF" type="button" tabindex="-1" aria-label="Plattenspieler anpassen" title="Plattenspieler anpassen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
 </div>
@@ -2856,7 +2856,7 @@ $('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
 function islSet(){const h=document.documentElement,o=(screen.orientation&&screen.orientation.type)||'',a=typeof window.orientation==='number'?window.orientation:null;
   const L=o?o==='landscape-primary':a===90,R=o?o==='landscape-secondary':a===-90;h.classList.toggle('isl-l',!!L);h.classList.toggle('isl-r',!!R)}
 islSet();addEventListener('orientationchange',()=>setTimeout(()=>{islSet();cusPos()},150));if(screen.orientation)screen.orientation.addEventListener('change',()=>{islSet();setTimeout(cusPos,150)});
-function cusPos(){const f=$('cusF');if(!f)return;f.style.right='';if(document.documentElement.classList.contains('lefty'))return;
+function cusPos(){return;const f=$('cusF');if(!f)return;f.style.right='';if(document.documentElement.classList.contains('lefty'))return;
   const pv=document.querySelector('.ipod .arm .armpv'),par=f.offsetParent;if(!pv||!par)return;const P=pv.getBoundingClientRect(),D=par.getBoundingClientRect();if(!P.width&&!P.height)return;
   const fw=f.offsetWidth||80,minR=12,want=D.right-P.left+34;// rechte Kante 34px links vom Drehpunkt
   f.style.right=Math.max(minR,want)+'px'}
