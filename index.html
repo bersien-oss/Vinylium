@@ -138,6 +138,7 @@ main.m-grid .hint{display:none}
 .slpn{position:absolute;inset:0;z-index:99995;container-type:size;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .slpn[hidden]{display:none}.slpn .sboard{background:#000;box-shadow:none;opacity:.6}.slpn .srow.sbig .fp{font-size:min(17cqw,40cqh)}.slpn .fsep{font-size:min(14cqw,33cqh)}.slpn .srow.slab .fp{font-size:min(4.6cqw,10cqh)}
 .slpn p{color:#444;font-size:13px;margin:0}
+.updn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99996;cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updn.on{opacity:1;pointer-events:auto}.updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
 .ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
 #pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
 .grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
@@ -496,7 +497,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   /* Vollbild quer: kein Bildschirmrahmen – das Cover liegt wie hingelegt neben dem Plattenspieler */
   html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) .grid.m-full{margin:calc(-1*var(--gT,0px)) calc(-1*var(--gR,0px)) calc(-1*var(--gB,0px)) calc(-1*var(--gL,0px))}
   html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) main.m-full{overflow:visible}
-  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:calc(var(--covs,0px)*-.07);top:2.5cqh;width:min(var(--covs,9999px),83cqh,80cqw);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:0;top:0;width:min(var(--covs,9999px),80cqh,84cqw);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   /* Stöbern (Plattenkiste) */
   /* Querformat: Alben liegen als Stapel neben dem Plattenspieler, das obere wird zur Seite geschoben */
@@ -527,9 +528,9 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.bigon #nowS .panel>*:not(.nbig){visibility:hidden}
   html.bigon .nbig{background:transparent;overflow:visible;animation:none;container-type:size}
   html.bigon .nbig i{display:none}
-  html.bigon .nbig img{inset:auto;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covs,min(70cqw,76cqh));height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
+  html.bigon .nbig img{inset:auto;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covsb,var(--covs,min(70cqw,76cqh)));height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;transform:translate(-50%,-50%) rotate(-7deg);box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   /* dieselbe Innenhülle hinter dem großen Cover (liegt im Fenster vor dem Bild, also darunter) */
-  html.bigon .nbig::before{content:"";position:absolute;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covs,min(70cqw,76cqh));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(-12.5%,-8%) rotate(-3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
+  html.bigon .nbig::before{content:"";position:absolute;left:var(--covcx,49%);top:var(--covcy,52%);width:var(--covsb,var(--covs,min(70cqw,76cqh)));aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg) translate(-12.5%,-8%) rotate(-3deg) scale(.97,.94);background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
   /* Rückseite: großer Lautstärke-Regler (Plattenspieler umklappen) */
   /* Umklappen in 3D: das Gerät hat Seitenwände, die beim Drehen sichtbar werden */
   .ipod>.wheelwrap.flp{transform-style:preserve-3d;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -588,14 +589,14 @@ html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,h
 html[data-deck=dj] .wdeco>b{display:none!important}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 /* das Licht ist immer gleich hell; beim Anhalten bleibt der Reflex einfach stehen, statt zu verschwinden oder zurückzuspringen */
-@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.spinup .wheel::before,html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
+@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)*1.5) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.spinup .wheel::before,html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
 html.sp-scrub .wheel::before{animation-play-state:paused!important}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
 /* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
 .labc{position:absolute;inset:0;border-radius:50%;will-change:transform;backface-visibility:hidden;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
+html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}@media (orientation:landscape) and (min-aspect-ratio:5/4){html:not(.norec) .lab.hasc .labc{display:block}html:not(.norec) .lab.hasc b{visibility:hidden}}
 @media(prefers-reduced-motion:no-preference){html.spinup .labc,html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
@@ -644,6 +645,7 @@ html.curdig #pgDots::before,html.curvin #pgDots::before{content:'Vinyl';align-se
 html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45)}
 #pgDots{align-items:center}
 #pgDots.nodots i{display:none}
+html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:none!important;transform:none!important}.grvp::before,.grvp::after{content:none!important}
 </style>
 </head>
 <body>
@@ -781,6 +783,7 @@ html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;f
 <div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
+  <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
   <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte – mit dem Finger sauber wischen</label><p class="note" style="margin:0">Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
@@ -862,7 +865,7 @@ html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;f
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 271 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 272 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -899,7 +902,7 @@ html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;f
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
 <div class="wheelwrap">
-  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
+  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
     <button class="wb l" id="wPrev" tabindex="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14l-10-7z"/></svg></button>
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
@@ -1098,17 +1101,24 @@ function applyMode(){
 }
 const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');try{LANDQ.addEventListener('change',()=>updPos())}catch(e){LANDQ.addListener(()=>updPos())}
 // Querformat-Vollbild: Cover so groß wie die Platte auf dem Plattenspieler (Hülle etwas größer als die Platte)
-function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR','--covs','--covcx','--covcxb','--covcy'].forEach(k=>h.removeProperty(k));return}
-  const w=$('wheel').getBoundingClientRect(),sc=$('screen').getBoundingClientRect(),cs=getComputedStyle(document.documentElement),sl=parseFloat(cs.getPropertyValue('--sl'))||0;
-  if(!w.width||!sc.width)return;const B=7,lefty=w.left<sc.left;
-  const fl=lefty?w.right+8:sl+8,fr=lefty?innerWidth-(parseFloat(cs.getPropertyValue('--sr'))||0)-8:w.left-10,aw=fr-fl,ah=innerHeight-10;
-  const cv=Math.max(120,Math.min(w.width*1.02,(aw-16)/1.36,ah/1.18));/* Platz für gedrehtes Cover plus herausragendes Papier */h.setProperty('--covs',cv+'px');
-  // Mitte des Covers (Papier ragt rechts heraus, darum etwas nach links)
-  h.setProperty('--covcx',(fl+aw/2-cv*.07-sc.left-B)+'px');{// großes Cover (läuft gerade): gedrehtes Cover braucht ca. 0,56×Breite zu jeder Seite, das Papier ragt zur freien Seite heraus – nie über den Plattenspieler
-    const hw=cv*.6,pap=cv*.14;let c=fl+aw/2;if(!lefty)c=Math.min(Math.max(c,fl+hw+pap),fr-hw-8);else c=Math.max(Math.min(c,fr-hw-pap),fl+hw+8);h.setProperty('--covcxb',(c-sc.left-B)+'px')}h.setProperty('--covcy',(innerHeight/2+cv*.03-sc.top-B)+'px');
+function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR','--covs','--covsb','--covcx','--covcxb','--covcy'].forEach(k=>h.removeProperty(k));return}
+  // Alles aus der echten Lage messen: nutzbarer Bereich = Innenrand des Geräts (Padding enthält schon die Safe-Area), Plattenspieler = sein Rahmen, nicht nur der Teller
+  const scr=$('screen'),ip=scr.parentNode,wr=ip.querySelector('.wheelwrap')||$('wheel'),w=$('wheel').getBoundingClientRect(),d=wr.getBoundingClientRect(),sc=scr.getBoundingClientRect(),I=ip.getBoundingClientRect(),ic=getComputedStyle(ip);
+  if(!w.width||!sc.width||!d.width)return;const B=7,lefty=d.left<sc.left,cL=I.left+(parseFloat(ic.paddingLeft)||0),cR=I.right-(parseFloat(ic.paddingRight)||0);
+  const fl=lefty?d.right+14:cL,fr=lefty?cR:d.left-14,aw=fr-fl,ah=innerHeight-10;
+  // Cover neben dem Plattenspieler: so groß wie möglich, leicht gedreht passt es mit 16 % Reserve in die Lücke
+  const cv=Math.max(120,Math.min(d.height*.92,aw/(lefty?1.24:1.16),(ah-70)/1.08));h.setProperty('--covs',cv+'px');
+  // großes Cover beim Abspielen: zusätzlich Platz für das herausragende Papier
+  const cb=Math.max(120,Math.min(d.height*1.0,(aw-16)/1.27,ah/1.18));h.setProperty('--covsb',cb+'px');
+  h.setProperty('--covcx',(fl+aw/2-sc.left-B)+'px');
+  {const hw=cb*.6,pap=cb*.14;let c=fl+aw/2;if(!lefty)c=Math.min(Math.max(c,fl+hw+pap),fr-hw-8);else c=Math.max(Math.min(c,fr-hw-pap),fl+hw+8);h.setProperty('--covcxb',(c-sc.left-B)+'px')}
+  h.setProperty('--covcy',(innerHeight/2+cb*.03-sc.top-B)+'px');
   h.setProperty('--recd',w.width+'px');h.setProperty('--gT',Math.max(0,sc.top+B)+'px');h.setProperty('--gB',Math.max(0,innerHeight-sc.bottom+B)+'px');
-  if(lefty){h.setProperty('--gL',Math.max(0,sc.left+B-w.right-8)+'px');h.setProperty('--gR',Math.max(0,innerWidth-sc.right+B-(parseFloat(cs.getPropertyValue('--sr'))||0))+'px')}
-  else{h.setProperty('--gL',Math.max(0,sc.left+B-sl)+'px');h.setProperty('--gR',Math.max(0,w.left-sc.right+B-8)+'px')}}
+  // Raster genau von „fl“ bis „fr“ aufspannen: das Cover liegt mittig darin und kann den Plattenspieler nicht erreichen
+  h.setProperty('--gL',(sc.left+B-fl)+'px');h.setProperty('--gR',(fr-(lefty?cv*.21:0)-sc.right+B)+'px');covFit.sig=covSig()}
+function covSig(){const a=$('wheel').getBoundingClientRect(),b=$('screen').getBoundingClientRect();const ip=$('screen').parentNode,cs=getComputedStyle(ip),wr=ip.querySelector('.wheelwrap'),c=wr?wr.getBoundingClientRect():a;return [innerWidth,innerHeight,a.left,a.width,b.left,b.width,c.left,c.width,parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0].map(Math.round).join()}
+// Selbstheilung: hat sich die Lage still verändert (Rückkehr aus anderer App, Bild-in-Bild, Safe-Area), einmal pro Sekunde prüfen und neu messen
+setInterval(()=>{if(document.hidden||!LANDQ.matches)return;if(covSig()!==covFit.sig)covFit()},1000);
 // iOS misst beim Drehen oft Zwischenstände: mehrmals nachmessen, bis alles an seinem Platz ist (Ursache für Cover über dem Plattenspieler)
 {let tm=[];const again=()=>{tm.forEach(clearTimeout);tm=[60,300,800,1300].map(d=>setTimeout(covFit,d))};addEventListener('resize',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});
   if(window.ResizeObserver){let rf=0;const ro=new ResizeObserver(()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;covFit()})});ro.observe($('wheel'));ro.observe($('screen'))}}
@@ -1388,28 +1398,51 @@ function sideShow(from,to){
   $('sideT').textContent=from?t('Seite {0} ist zu Ende',from):t('Die Platte ist zu Ende');
   $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
-  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true);document.documentElement.classList.remove('armpause');
+  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true,undefined,true);runOut();
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
-function sideHide(){$('sideOv').hidden=true;crackle(false)}
+function sideHide(){$('sideOv').hidden=true;crackle(false);const h=document.documentElement;if(h.classList.contains('runout'))h.classList.remove('runout','spinup','armin');if(armHold-Date.now()>36e5)armHold=0}
+/* Auslaufrille: Platte dreht weiter, die Nadel bleibt in der Endlosrille und klickt bei jeder Umdrehung – bis man umdreht oder wechselt */
+let sideShownAt=0;
+function runOut(){const h=document.documentElement;sideShownAt=Date.now();clearTimeout(window._liT);armHold=Date.now()+864e5;h.style.setProperty('--arm',(armDeg(1)+1.6).toFixed(2)+'deg');h.classList.remove('armpause');h.classList.add('runout','spinup','armin')}
 function recThick(){const g=$('grv');if(!g)return;const w=g.offsetWidth||300,seven=String(VG.key||'').startsWith('7|');document.documentElement.style.setProperty('--rt',(w*(seven?1.5/175:1.8/302)/2).toFixed(2)+'px')}
-async function sideGo(){const i=sideNext,x=i>=0?tkList[i]:null;sideHide();tick();sideUser=Date.now();
-  recThick();document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),1350);
-  await new Promise(r=>setTimeout(r,1100));if(!x)return;
+async function sideGo(){if(sideGo.busy)return;sideGo.busy=true;try{await sideRun()}finally{sideGo.busy=false}}
+async function sideRun(){const i=sideNext,x=i>=0?tkList[i]:null,h=document.documentElement,W=ms=>new Promise(r=>setTimeout(r,ms));$('sideOv').hidden=true;tick();setTimeout(sideHide,350);sideUser=Date.now();
+  // wie in echt: Arm zurück auf die Stütze, Platte umdrehen, dann setzt der Arm in der Einlaufrille der neuen Seite auf
+  armHold=Date.now()+12000;h.classList.add('armlift','armrest');await W(1250);
+  recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping','armrest','armlift');
+  if(!x){armHold=0;return}
+  if(LS.get('vin_leadin')!=='0')await leadIn();else{h.style.setProperty('--arm',armDeg(0).toFixed(2)+'deg');h.classList.add('spinup');await W(700);h.classList.add('armin','armlift');await W(1300);h.classList.remove('armlift');await W(180);if(clickOn())needleDrop();await W(150);clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout')&&!h.classList.contains('sp-play'))h.classList.remove('armin','spinup')},6000)}
   try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
 $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
-$('flipTest').onclick=e=>{e.stopPropagation();tick();sideNext=-1;sideCtx='';sideShow('A','B')};// Einstellungen bleiben offen, Meldung liegt darüber$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
+$('flipTest').onclick=e=>{e.stopPropagation();tick();sideNext=-1;sideCtx='';sideShow('A','B')};// Einstellungen bleiben offen, Meldung liegt darüber
+$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
-function crackle(on,vol){clearTimeout(crT);
+// Nadel setzt auf: leiser, dumpfer Schlag (tiefer Sinus, der schnell abklingt, plus etwas gefiltertes Rumpeln), selbst erzeugt
+function needleDrop(){try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+  const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),mc=document.documentElement.dataset.cart==='mc',f0=mc?185:160;let ph=0,nz=0;
+  for(let i=0;i<len;i++){const t=i/sr,f=f0+90*Math.exp(-t/.02);ph+=2*Math.PI*f/sr;nz=.8*nz+.2*(Math.random()*2-1);
+    d[i]=Math.sin(ph)*Math.exp(-t/.045)*(1-Math.exp(-t/.0015))*.8+nz*1.6*Math.exp(-t/.008)}
+  const src=ac.createBufferSource();src.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mc?1300:1000;const g=ac.createGain();g.gain.value=.12;
+  src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();
+  // dazu das kurze Ticken der Nadelspitze (1–3 kHz): das ist der Teil, den auch ein Handy-Lautsprecher wiedergibt
+  const tl=Math.round(sr*.006),tb=ac.createBuffer(1,tl,sr),td=tb.getChannelData(0);for(let i=0;i<tl;i++)td[i]=(Math.random()*2-1)*Math.exp(-i/(sr*.0012));
+  const ts=ac.createBufferSource();ts.buffer=tb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=mc?2400:1900;bp.Q.value=1.2;const tg=ac.createGain();tg.gain.value=.22;
+  ts.connect(bp);bp.connect(tg);tg.connect(ac.destination);ts.start()}catch(e){}}
+function crackle(on,vol,endless){clearTimeout(crT);
   if(crSrc){try{crSrc.stop()}catch(e){}crSrc=null}
   if(!on)return;
   try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
-    const sr=ac.sampleRate,len=Math.round(sr*1.8),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
-    const cp=crParm();for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*cp.noise;
-    const pop=(at,amp,dec)=>{const s0=Math.round(at*sr);for(let k=0;k<sr*.03&&s0+k<len;k++)d[s0+k]+=(Math.random()*2-1)*amp*Math.exp(-k/(sr*dec))};
-    pop(.02,.55,.004);pop(.05,.25,.006);for(let k=0;k<cp.pops;k++)pop(Math.random()*1.75,.05+Math.random()*.14,.0008+Math.random()*.0015);
+    const sr=ac.sampleRate,lp=Math.min(4,Math.max(1.2,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--spd'))||1.8)),len=Math.round(sr*lp),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
+    // echtes Vinyl-Knistern: dunkles, leises Grundrauschen und einzelne kurze Knackser (Impuls + kurzes Nachschwingen), kein raschelndes Rauschen
+    const cp=crParm();let pk=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;pk=.985*pk+.015*w;d[i]=pk*cp.noise*8+w*cp.noise*.55}
+    const pop=(at,amp)=>{const s0=Math.round(at*sr),fr=1500+Math.random()*2500,sg=Math.random()<.5?-1:1,dk=sr*(.00012+Math.random()*.00025);for(let k=0;k<sr*.004&&s0+k<len;k++)d[s0+k]+=sg*amp*Math.exp(-k/dk)*Math.cos(2*Math.PI*fr*k/sr)};
+    const np=Math.max(2,Math.round(cp.pops*.45*lp/1.8));for(let k=0;k<np;k++){const r=Math.random();pop(.03+Math.random()*(lp-.08),.03+.55*Math.pow(r,4))}
+    // ab und zu ein größerer Staub-Knacks mit etwas mehr Körper
+    {const s0=Math.round((.1+Math.random()*(lp-.2))*sr),fr=400+Math.random()*500;for(let k=0;k<sr*.006&&s0+k<len;k++)d[s0+k]+=.22*Math.exp(-k/(sr*.0012))*Math.sin(2*Math.PI*fr*k/sr)}
+    if(endless){const s0=Math.round(.02*sr);for(let k=0;k<sr*.08&&s0+k<len;k++)d[s0+k]+=.3*Math.sin(2*Math.PI*68*k/sr)*Math.exp(-k/(sr*.018))*(1-Math.exp(-k/(sr*.002)))+.12*Math.sin(2*Math.PI*420*k/sr)*Math.exp(-k/(sr*.004))}
     const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain();g.gain.value=vol||.9;
-    src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>crackle(false),90000)}catch(e){crSrc=null}}
+    src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>{crackle(false);if(endless)sideHide()},endless?9e5:90000)}catch(e){crSrc=null}}
 
 
 /* Plattenspieler-Modell fürs Querformat */
@@ -1427,8 +1460,9 @@ function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c
   $('tarmSel').value=ta;$('cartSel').value=c;$('nadelSel').value=n;
   const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML='<b>'+esc(t($('nadelSel').selectedOptions[0].textContent))+'</b>: '+esc(t(N[0]))+' '+esc(t('Lebensdauer laut Audio-Technica: {0}',t(N[1])))+'<br>'+esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
   if(window.armReflow)armReflow()}
-[['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()){crackle(true);setTimeout(()=>crackle(false),900)}});
+[['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()&&!document.documentElement.classList.contains('runout')){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
+$('spdSel').value=LS.get('vin_spdf')==='real'?'real':'calm';$('spdSel').onchange=()=>{LS.set('vin_spdf',$('spdSel').value);spdSet()};spdSet();
 $('leadSet').checked=LS.get('vin_leadin')!=='0';$('leadSet').onchange=()=>LS.set('vin_leadin',$('leadSet').checked?'1':'0');
 // Geräusche je Nadel: feinere Schliffe rauschen leiser und knacken seltener, MC klingt etwas heller
 function crParm(){const n=LS.get('vin_nadel')||'konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
@@ -1664,8 +1698,8 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
   if(window.dustNew)dustNew();
   armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
-  h.classList.remove('armlift');await W(200);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
-  setTimeout(()=>h.classList.remove('armin','spinup'),4000)}
+  h.classList.remove('armlift');await W(180);needleDrop();await W(260);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
+  clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout'))h.classList.remove('armin','spinup')},4000)}
 /* Staubige Platte: Staub liegt am Rand (Einlaufrille), mit dem Finger wegwischen; solange Staub drauf ist, knistert es leise mit */
 {const W=$('wheel'),cv=document.createElement('canvas');cv.className='dustc';cv.setAttribute('aria-hidden','true');W.insertBefore(cv,W.children[1]||null);
   let specks=[],n0=0,humOn=false;const h=document.documentElement;
@@ -1677,7 +1711,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
       else{c.beginPath();c.arc((.5+p.x)*px,(.5+p.y)*px,p.r*px,0,7);c.fill()}}c.globalAlpha=1};
   const lvl=()=>n0?specks.length/n0:0;
   const hum=()=>{const want=on()&&specks.length>0&&h.classList.contains('sp-play')&&!h.classList.contains('norec');
-    if(want&&!humOn){humOn=true;crackle(true,.12+.3*lvl())}else if(!want&&humOn){humOn=false;crackle(false)}};
+    if(want&&!humOn){humOn=true;crackle(true,.12+.3*lvl())}else if(!want&&humOn){humOn=false;if(!h.classList.contains('runout'))crackle(false)}};
   window.dustLvl=lvl;window.dustHum=hum;
   window.dustNew=()=>{if(!on()){specks=[];h.classList.remove('dusty');return}specks=[];
     const N=260+Math.round(Math.random()*120);
@@ -1691,12 +1725,22 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
     const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,ca=Math.cos(-ang),sa=Math.sin(-ang);
     const x=dx*ca-dy*sa,y=dx*sa+dy*ca,R=.09;const before=specks.length;
     specks=specks.filter(p=>Math.hypot(p.x-x,p.y-y)>R*(.6+Math.random()*.6));
-    if(specks.length!==before){if(lvl()<.18){specks=[];h.classList.remove('dusty');tick();toast(t('Die Platte ist sauber.'))}draw();if(humOn){humOn=false;crackle(false);hum()}}
+    if(specks.length!==before){if(lvl()<.18){specks=[];h.classList.remove('dusty');tick();toast(t('Die Platte ist sauber.'))}draw();if(humOn&&!h.classList.contains('runout')){humOn=false;crackle(false);hum()}}
     return true};
   $('dustSet').checked=on();$('dustSet').onchange=()=>{LS.set('vin_dust',$('dustSet').checked?'1':'0');if(on())dustNew();else{specks=[];h.classList.remove('dusty');draw();hum()}};
   new MutationObserver(()=>hum()).observe(h,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',()=>setTimeout(draw,200))}
 
+/* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
+{const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
+  const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
+    const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
+    const d=document.createElement('div');d.className='updn';d.setAttribute('role','status');d.innerHTML='<div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div>';
+    document.body.appendChild(d);const hide=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.onclick=hide;
+    requestAnimationFrame(()=>d.classList.add('on'));
+    setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
+    setTimeout(hide,4200)};
+  setTimeout(show,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(show,800)})}
 async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
@@ -1734,7 +1778,7 @@ async function spPlay(r){if(amOn())return amPlay(r);
 // Jetzt läuft
 let spSt=null,spPoll=0,spExp=null;// spExp: nach Play/Pause kurz den erwarteten Zustand halten – Spotify meldet anfangs oft noch den alten
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
-function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&window.landChk)landChk();{const h=document.documentElement;if(!pl&&h.classList.contains('sp-play')&&spSt&&spSt.item&&spOn())h.classList.add('armpause');if(pl||!spSt||!spSt.item||!spOn())h.classList.remove('armpause')}document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
+function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&!$('sideOv').hidden&&Date.now()-sideShownAt>6000&&Date.now()-sideUser>6000)sideHide();if(pl&&window.landChk)landChk();{const h=document.documentElement;if(!pl&&h.classList.contains('sp-play')&&spSt&&spSt.item&&spOn())h.classList.add('armpause');if(pl||!spSt||!spSt.item||!spOn())h.classList.remove('armpause')}document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
@@ -1773,11 +1817,12 @@ function armF(it,ci,pos){const S=ci>=0?sideMap(it):null,on=i=>!S||S[i]===S[ci];l
    10" und 7" sind maßstäblich kleiner; 7" dreht mit 45 statt 33⅓ U/min. Der Tonarm rechnet mit denselben Radien. */
 const VG={R:92,Ro:89.4,Ri:45,key:''};
 const vinylSize=r=>{const f=r&&r.format||'';return /7"/.test(f)?7:/10"/.test(f)?10:12};
-function vinylGeo(inch){const k=inch/12,R=92*k;return {R,Ro:R-2.6*Math.max(k,.7),Ri:37+Math.max(3,8*k)}}
-function vinylSVG(g,gaps){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle r="${((a+b)/2).toFixed(2)}" fill="none" stroke="${st}" stroke-opacity="${op}" stroke-width="${Math.abs(b-a).toFixed(2)}"/>`;
+function vinylGeo(inch){const k=inch/12,R=92*k;return {R,Ro:R-1.5*Math.max(k,.7),Ri:37+Math.max(3,8*k)}}
+function vinylSVG(g,gaps,plat){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle r="${((a+b)/2).toFixed(2)}" fill="none" stroke="${st}" stroke-opacity="${op}" stroke-width="${Math.abs(b-a).toFixed(2)}"/>`;
   let h='';
   // Plattenteller: was außerhalb der Platte zu sehen ist
-  h+=ring(R,100,'#26262b',1)+`<circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/>`;
+  // Teller-Rand liegt in eigener Ebene (#grvp), damit beim Umdrehen nur die Platte kippt
+  if(plat)return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${ring(R,100,'#26262b',1)}<circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/></svg>`)+'")';
   // Plattenrand mit leichter Kante
   h+=`<circle r="${(R-.3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".6"/><circle r="${(R-.9).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".35"/>`;
   // Einlaufrille: glatter, weiter Rand ohne Musik
@@ -1823,8 +1868,10 @@ function matDraw(){const k=matKind();if(matDraw.k===k)return;matDraw.k=k;documen
 function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
   const key=inch+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
   const g=vinylGeo(inch);Object.assign(VG,g,{key});
-  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);
-  document.documentElement.style.setProperty('--spd',inch===7?'1.333s':'1.8s')}
+  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);const ep=$('grvp');if(ep)ep.style.backgroundImage=vinylSVG(g,gaps,true);
+  spdSet(inch)}
+// Drehtempo der Platte auf dem Bildschirm: echt (33⅓ bzw. 45 U/min) oder ruhiger; das Spulen beim Drehen von Hand bleibt im echten Maßstab
+function spdSet(inch){if(inch==null)inch=spdSet.i||12;spdSet.i=inch;const f=LS.get('vin_spdf')==='real'?1:2;document.documentElement.style.setProperty('--spd',((inch===7?1.333:1.8)*f).toFixed(3)+'s')}
 function armSet(it,pos){addDraw(it);if(!it||!it.album)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
@@ -1839,7 +1886,7 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
       h.classList.add('armlift','armrest');try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
       await W(1250);tick();recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
       h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');h.classList.add('armin');h.classList.remove('armrest');
-      await W(1200);h.classList.remove('armlift');if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}await W(300);
+      await W(1200);h.classList.remove('armlift');if(clickOn())needleDrop();await W(300);
       setTimeout(()=>h.classList.remove('armin'),5000);armHold=Date.now()+2500;sideUser=Date.now();return}}
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
@@ -1890,7 +1937,7 @@ function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null
     // absenken: Schatten zieht sich zusammen, kurzes Aufsetzgeräusch
     const rr=Math.max(VG.Ri,Math.min(VG.Ro,r));h.style.setProperty('--arm',armDeg((VG.Ro*VG.Ro-rr*rr)/(VG.Ro*VG.Ro-VG.Ri*VG.Ri)).toFixed(2)+'deg');
     setTimeout(()=>h.classList.remove('armlift'),220);buzz(12);
-    if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}
+    if(clickOn())needleDrop();
     armHold=Date.now()+3500;
     const t=armToPos(rr);if(!t||!spOn())return;sideUser=Date.now();
     try{if(t.cur||amOn()){await spSeek(t.ms);if(!(spSt&&spSt.is_playing))await spCmd('toggle')}

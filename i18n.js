@@ -1,6 +1,10 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Drehtempo": "Spin speed",
+"Platte dreht": "Record spins",
+"Ruhiger (halbes Tempo)": "Calmer (half speed)",
+"Echt (33⅓ / 45 U/min)": "Real (33⅓ / 45 rpm)",
 "Land hinzufügen": "Add country",
 "Auswählen …": "Choose …",
 "Noch kein Land gewählt.": "No country chosen yet.",
@@ -671,6 +675,10 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Drehtempo": "Prędkość obrotu",
+"Platte dreht": "Płyta obraca się",
+"Ruhiger (halbes Tempo)": "Spokojniej (połowa prędkości)",
+"Echt (33⅓ / 45 U/min)": "Prawdziwie (33⅓ / 45 obr./min)",
 "Land hinzufügen": "Dodaj kraj",
 "Auswählen …": "Wybierz …",
 "Noch kein Land gewählt.": "Nie wybrano jeszcze kraju.",
