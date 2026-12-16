@@ -378,6 +378,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
     background:linear-gradient(145deg,#2c2c33,#16161a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.35)}
   .ipod>.wheelwrap .wheel{--w:var(--tw)}
   .ttd{display:block;position:absolute;inset:0;pointer-events:none}
+  .ttd .arm{pointer-events:auto;cursor:grab;touch-action:none}html.armdrag .arm{transition:none!important;cursor:grabbing}html.armdrag .arm,html.armlift .arm{filter:drop-shadow(14px 22px 9px rgba(0,0,0,.32))}
   .armbase{position:absolute;left:calc(14px + var(--tw)*1.01);top:calc(14px + var(--tw)*.07);width:calc(var(--tw)*.18);height:calc(var(--tw)*.18);filter:drop-shadow(2px 4px 4px rgba(0,0,0,.45))}
     .arm{position:absolute;left:calc(14px + var(--tw)*1.055);top:calc(14px + var(--tw)*.035);width:calc(var(--tw)*.09);height:calc(var(--tw)*.86);transform-origin:50% 14.535%;transform:rotate(0deg);transition:transform 1.4s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.5))}
   html.sp-play .arm,html.armin .arm{transform:rotate(var(--arm,23deg))}
@@ -777,7 +778,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 223 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 224 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1632,6 +1633,54 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
   await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
+/* ================= Tonarm von Hand =================
+   Anfassen hebt den Arm an, er folgt dem Finger um seinen Drehpunkt. Loslassen über der Platte senkt ihn ab:
+   die Stelle entspricht Titel und Zeitpunkt auf der aktuellen Seite. Loslassen außerhalb der Platte = zurück auf die Stütze, Musik hält an. */
+function armGeo(){const arm=document.querySelector('.ipod .arm'),W=$('wheel');if(!arm||!W)return null;
+  const tp=arm.querySelector('.armtip'),pv=arm.querySelector('.armpv'),wr=W.getBoundingClientRect(),a=tp.getBoundingClientRect(),b=pv.getBoundingClientRect();if(!wr.width||(!a.width&&!a.height))return null;
+  const P={x:b.left+b.width/2,y:b.top+b.height/2},T={x:a.left+a.width/2,y:a.top+a.height/2},C={x:wr.left+wr.width/2,y:wr.top+wr.height/2};
+  return {arm,P,T,C,u:wr.width/200,rot:Math.atan2(new DOMMatrix(getComputedStyle(arm).transform).b,new DOMMatrix(getComputedStyle(arm).transform).a)*180/Math.PI}}
+const armTipR=g=>Math.hypot(g.T.x-g.C.x,g.T.y-g.C.y)/g.u;
+// Radius → Titel und Zeitpunkt auf der laufenden Plattenseite
+function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null;
+  const f=Math.max(0,Math.min(1,(VG.Ro*VG.Ro-r*r)/(VG.Ro*VG.Ro-VG.Ri*VG.Ri)));
+  const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
+  const S=ci>=0?sideMap(it):null,idx=tkList.map((x,i)=>i).filter(i=>!S||ci<0||S[i]===S[ci]);
+  const tot=idx.reduce((a,i)=>a+(tkList[i].duration_ms||0),0);if(!tot)return null;let ms=f*tot;
+  for(const i of idx){const d=tkList[i].duration_ms||0;if(ms<d||i===idx[idx.length-1])return {i,ms:Math.max(0,Math.min(d-1500,ms)),cur:i===ci};ms-=d}return null}
+{let dg=null,lastGap=-1;const h=document.documentElement;
+  const buzz=ms=>{if(navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(ms)}catch(e){}}};
+  const gapOf=r=>{if(r>VG.R||r<VG.Ri)return -2;const f=(VG.Ro*VG.Ro-r*r)/(VG.Ro*VG.Ro-VG.Ri*VG.Ri);return Math.floor(f*12)};
+  document.addEventListener('pointerdown',e=>{const arm=e.target.closest&&e.target.closest('.ipod .arm');if(!arm)return;
+    const g=armGeo();if(!g)return;e.preventDefault();e.stopPropagation();try{arm.setPointerCapture(e.pointerId)}catch(_){}
+    dg={a0:Math.atan2(e.clientY-g.P.y,e.clientX-g.P.x)*180/Math.PI,r0:g.rot,P:g.P,id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),mv:0};armHold=Date.now()+1e9;
+    h.style.setProperty('--arm',g.rot.toFixed(2)+'deg');h.classList.add('armin','armlift','armdrag');buzz(8);tick()},true);
+  document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;e.preventDefault();
+    dg.mv=Math.max(dg.mv,Math.hypot(e.clientX-dg.x,e.clientY-dg.y));if(dg.mv<6)return;
+    let d=Math.atan2(e.clientY-dg.P.y,e.clientX-dg.P.x)*180/Math.PI-dg.a0;while(d>180)d-=360;while(d<-180)d+=360;
+    const mx=armDeg(1)+3,v=Math.max(0,Math.min(mx,dg.r0+d));h.style.setProperty('--arm',v.toFixed(2)+'deg');
+    const g=armGeo();if(g){const k=gapOf(armTipR(g));if(k!==lastGap){lastGap=k;if(k>=0)buzz(4)}}},true);
+  const up=async e=>{if(!dg||e.pointerId!==dg.id)return;const tap=dg.mv<6&&Date.now()-dg.t<500,r0=dg.r0;dg=null;h.classList.remove('armdrag');
+    // Antippen: Arm hebt sich und setzt in der nächsten Leerrille auf = nächster Titel dieser Seite
+    if(tap){h.classList.remove('armlift');armHold=0;h.style.setProperty('--arm',r0.toFixed(2)+'deg');
+      const it=spSt&&spSt.item;if(!it||!spOn()||!tkList.length){if(!(spSt&&spSt.is_playing))h.classList.remove('armin');return}
+      const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)),S=sideMap(it);
+      if(ci<0||ci>=tkList.length-1||(S&&S[ci+1]!==S[ci])){toast(t('Das ist der letzte Song dieser Seite.'));return}
+      tkPlay(ci+1);return}
+    const g=armGeo(),r=g?armTipR(g):999;
+    if(r>VG.R+.5){// zurück auf die Stütze
+      h.classList.remove('armlift');armHold=Date.now()+1500;
+      if(spSt&&spSt.is_playing){await spCmd('toggle')}h.classList.remove('armin');return}
+    // absenken: Schatten zieht sich zusammen, kurzes Aufsetzgeräusch
+    const rr=Math.max(VG.Ri,Math.min(VG.Ro,r));h.style.setProperty('--arm',armDeg((VG.Ro*VG.Ro-rr*rr)/(VG.Ro*VG.Ro-VG.Ri*VG.Ri)).toFixed(2)+'deg');
+    setTimeout(()=>h.classList.remove('armlift'),220);buzz(12);
+    if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}
+    armHold=Date.now()+3500;
+    const t=armToPos(rr);if(!t||!spOn())return;
+    try{if(t.cur||amOn()){await spSeek(t.ms);if(!(spSt&&spSt.is_playing))await spCmd('toggle')}
+      else{const ctx=spSt.item.album.uri;await spApi('PUT','/me/player/play',{context_uri:ctx,offset:{uri:tkList[t.i].uri},position_ms:Math.round(t.ms)});setTimeout(spRefresh,700)}}
+    catch(err){spErr(err)}};
+  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)}
 // Nadelspitze genau auf den Rillen-Radius: Drehpunkt, Armlänge und Kröpfung werden am gezeichneten Tonarm gemessen
 function armDeg(f){const rr=VG.Ro*VG.Ro-f*(VG.Ro*VG.Ro-VG.Ri*VG.Ri),R=Math.sqrt(Math.max(0,rr));
   try{const W=$('wheel'),arm=document.querySelector('.ipod .arm')||document.querySelector('.arm'),tp=arm&&arm.querySelector('.armtip'),pv=arm&&arm.querySelector('.armpv');

@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Das ist der letzte Song dieser Seite.": "This is the last song on this side.",
 "Frischgepresste Vinyls warten auf dich": "Freshly pressed vinyl is waiting for you",
 "Neu von {0}: {1}": "New from {0}: {1}",
 "{0} Neuerscheinungen": "{0} new releases",
@@ -587,6 +588,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Das ist der letzte Song dieser Seite.": "To ostatni utwór na tej stronie.",
 "Frischgepresste Vinyls warten auf dich": "Świeżo tłoczone winyle czekają na ciebie",
 "Neu von {0}: {1}": "Nowość od {0}: {1}",
 "{0} Neuerscheinungen": "{0} nowości",
