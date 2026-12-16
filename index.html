@@ -491,7 +491,8 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:calc(var(--covs,0px)*-.07);top:2.5cqh;width:min(var(--covs,9999px),83cqh,80cqw);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   /* Stöbern (Plattenkiste) */
-  html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 100%;transform:translateX(var(--fx,0px)) translateY(var(--cy,0px)) perspective(900px) rotateX(var(--cx,0deg)) scale(var(--cs,.8));animation:none}
+  /* Querformat: Alben liegen als Stapel neben dem Plattenspieler, das obere wird zur Seite geschoben */
+  html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg));animation:none}
   html.fullcov.crate .grid.m-full .rec .cov::before{display:none}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
@@ -803,7 +804,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 253 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 254 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2917,7 +2918,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
   let wl=0;g.addEventListener('wheel',e=>{if(!isFull()||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(Date.now()-wl<380||Math.abs(e.deltaX)<8)return;wl=Date.now();
     const l=listItems(),i=Math.max(0,Math.min(l.length-1,sel+(e.deltaX>0?1:-1)));if(i!==sel){sel=i;l.forEach((x,k)=>x.classList.toggle('wsel',k===i));updPos();fullTo(i)}},{passive:false});}
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
-{let fr=0;const CV=['--fx','--fr','--ff','--fz','--fo','--cx','--cy','--cs'];
+{let fr=0;const CV=['--fx','--fr','--ff','--fz','--fo','--cx','--cy','--cs','--sx','--sy','--cr'];
   // Stöbern: Cover stehen wie in einer Plattenkiste hintereinander; beim Blättern kippt das vordere nach vorn, die nächsten schauen oben heraus
   const crate=(g,w,L)=>{for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
       if(p<=-1.02||p>=5.02){st.setProperty('--fx',(-p*w).toFixed(1)+'px');st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
@@ -2925,15 +2926,27 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
       if(p<0){st.setProperty('--cx',(p*88).toFixed(1)+'deg');st.setProperty('--cy','0px');st.setProperty('--cs','.8');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*3)).toFixed(3)+')')}
       else{const q=Math.min(p,4.5);st.setProperty('--cx','0deg');st.setProperty('--cy',(-q*w*.045).toFixed(1)+'px');st.setProperty('--cs',(.8*(1-q*.035)).toFixed(4));st.setProperty('--fz',String(20-Math.round(p*3)));
         st.setProperty('--ff','brightness('+(1-Math.min(.6,q*.13)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
+  // Querformat: Stapel auf dem Tisch, oberes Album wird seitlich weggeschoben
+  const ROT=[-3,2.5,-1.5,3.5,-2.5,1.5,-3.5,2];
+  const pile=(g,w,L)=>{let k=0;for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style,r0=ROT[k++%ROT.length];
+      st.setProperty('--fx',(-p*w).toFixed(1)+'px');
+      if(p<=-1.02||p>=5.02){st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
+      if(p<0){st.setProperty('--sx',(p*w*1.15).toFixed(1)+'px');st.setProperty('--sy','0px');st.setProperty('--cr',(r0+p*10).toFixed(2)+'deg');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*2.5)).toFixed(3)+')')}
+      else{const q=Math.min(p,4.5);st.setProperty('--sx',(q*3).toFixed(1)+'px');st.setProperty('--sy',(q*3).toFixed(1)+'px');st.setProperty('--cr',(p<.02?0:r0*Math.min(1,p)).toFixed(2)+'deg');st.setProperty('--fz',String(20-Math.round(p*3)));
+        st.setProperty('--ff','brightness('+(1-Math.min(.5,q*.12)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
+  const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
   const flip=window.fsFlip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
-  if(isFull()&&vmode==='crate'){crate(g,w,L);return}
+  if(isFull()&&vmode==='crate'){(LANDQ.matches?pile:crate)(g,w,L);return}
   for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
     if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx')||st.getPropertyValue('--cx'))CV.forEach(k=>st.removeProperty(k));continue}
     st.setProperty('--fx',(-p*w).toFixed(1)+'px');
     if(p<0){st.setProperty('--fr',Math.max(-89,p*100).toFixed(1)+'deg');st.setProperty('--ff','brightness('+(1+p*.35).toFixed(3)+') opacity('+Math.min(1,Math.max(0,(1+p)*8)).toFixed(3)+')');st.setProperty('--fz','3');st.setProperty('--fo',(1+p*1.6).toFixed(3))}
     else{st.setProperty('--fr','0deg');st.setProperty('--ff','brightness('+(1-p*.45).toFixed(3)+')');st.setProperty('--fz',p<.5?'2':'0');st.setProperty('--fo',(1-p*1.6).toFixed(3))}}};
   $('grid').addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(flip)},{passive:true});}
-{let t;const snapFix=()=>{const g=$('grid');if(!isFull()||fsA||fsDrag)return;const w=Math.max(1,g.clientWidth),i=Math.round(g.scrollLeft/w);const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}
+{let t,lastW=0;const snapFix=()=>{const g=$('grid');if(!isFull()||fsA||fsDrag)return;const w=Math.max(1,g.clientWidth);
+    // Breite geändert (Handy gedreht): gewähltes Album behalten, nur neu ausrichten
+    if(w!==lastW){const first=!lastW;lastW=w;if(!first){g.scrollLeft=sel*w;window.fsFlip&&fsFlip();return}}
+    const i=Math.round(g.scrollLeft/w);const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}
     // Sicherheitsnetz: nie zwischen zwei Covern stehen bleiben (z. B. nach Drehen des Handys oder abgebrochener Geste)
     if(g.style.scrollSnapType==='none')g.style.scrollSnapType='';if(Math.abs(g.scrollLeft-i*w)>1)fullTo(Math.min(i,Math.max(0,l.length-1)));else if(window.fsFlip)fsFlip()};
   $('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(snapFix,140)},{passive:true});
