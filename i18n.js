@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Seitenende testen": "Test end of side",
 "Plattenregal": "Record shelf",
 "Format": "Format",
 "Jahrzehnt des Original-Albums": "Decade of the original album",
@@ -616,6 +617,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Seitenende testen": "Testuj koniec strony",
 "Plattenregal": "Półka z płytami",
 "Format": "Format",
 "Jahrzehnt des Original-Albums": "Dekada oryginalnego albumu",

@@ -734,6 +734,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
     <p class="note" id="spSt" style="margin-bottom:0"></p>
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet" switch> Seitenwechsel wie bei einer Schallplatte</label>
+    <button type="button" class="btn" id="flipTest" style="margin-top:8px">Seitenende testen</button>
     <p class="note" style="margin-bottom:0">Am Ende von Seite A hält die Musik an, die Nadel knistert in der Auslaufrille, und du drehst die Platte um.</p>
     <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
   </div>
@@ -781,7 +782,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 233 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 234 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1295,13 +1296,15 @@ function sideShow(from,to){
   $('sideT').textContent=from?t('Seite {0} ist zu Ende',from):t('Die Platte ist zu Ende');
   $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
-  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true)}
+  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true);
+  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
 function sideHide(){$('sideOv').hidden=true;crackle(false)}
-async function sideGo(){const i=sideNext,x=tkList[i];sideHide();if(!x)return;tick();sideUser=Date.now();
+async function sideGo(){const i=sideNext,x=i>=0?tkList[i]:null;sideHide();tick();sideUser=Date.now();
   document.documentElement.classList.add('flipping');setTimeout(()=>document.documentElement.classList.remove('flipping'),1350);
-  await new Promise(r=>setTimeout(r,1100));
+  await new Promise(r=>setTimeout(r,1100));if(!x)return;
   try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
-$('sideGo').onclick=e=>{e.stopPropagation();sideGo()};$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
+$('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
+$('flipTest').onclick=e=>{e.stopPropagation();tick();document.querySelectorAll('.sheet.open').forEach(x=>close(x.id));sideNext=-1;sideCtx='';setTimeout(()=>sideShow('A','B'),350)};$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
 function crackle(on){clearTimeout(crT);
@@ -1584,14 +1587,16 @@ function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&window.lan
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
 let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
-setInterval(()=>{if(document.hidden||!spOn()||$('nowS').classList.contains('open'))return;spRefresh()},20000);
+setInterval(()=>{if(!spOn()||(!document.hidden&&$('nowS').classList.contains('open')))return;if(document.hidden&&!(spSt&&spSt.is_playing&&flipOn()))return;spRefresh()},20000);
+// zurück im Fenster: sofort den echten Stand holen (Cover, Etikett, Seitenende)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spOn())spRefresh()});
 const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');
   if(spExp&&Date.now()<spExp.until&&s&&s.item&&spSt&&spSt.item&&s.item.id===spSt.item.id&&!!s.is_playing!==spExp.pl){clearTimeout(spExp.t);spExp.t=setTimeout(spRefresh,700);return}
   if(spExp&&s&&!!s.is_playing===spExp.pl)spExp=null;spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 let hdrAlb='';
-function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;setTimeout(navHdr,0)}}
+function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true)}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
@@ -1642,7 +1647,7 @@ function vinylGaps(it){if(!it||!tkList.length)return [.17,.38,.55,.79];
   let acc=0;return idx.slice(0,-1).map(i=>(acc+=tkList[i].duration_ms||0)/tot)}
 // aktuelle Seite auf dem Etikett, wie aufgedruckt: „SEITE A“
 function sideLabel(it){const el=$('labS');if(!el)return;let s='';
-  if(it&&tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)),S=ci>=0?sideMap(it):null;if(S&&S[ci])s=t('Seite {0}',String(S[ci]).toUpperCase())}
+  if(it&&tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)),S=ci>=0?sideMap(it):null;if(S&&S[ci])s=String(S[ci]).toUpperCase()}
   if(el.textContent!==s)el.textContent=s}
 function vinylDraw(it){const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
   const key=inch+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
