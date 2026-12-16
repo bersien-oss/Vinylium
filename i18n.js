@@ -1,6 +1,15 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Verbindung wird geprüft …": "Checking connection …",
+"Verbunden mit Discogs{0}.": "Connected to Discogs{0}.",
+"Discogs lehnt den Token ab – bitte prüfen.": "Discogs rejects the token – please check it.",
+"Discogs nicht erreichbar – Internet prüfen.": "Discogs not reachable – check your internet.",
+"Mit Discogs verbunden": "Connected to Discogs",
+"Claude lehnt den Schlüssel ab – bitte prüfen.": "Claude rejects the key – please check it.",
+"Verbunden mit Claude. Der Schlüssel funktioniert.": "Connected to Claude. The key works.",
+"Claude nicht erreichbar – Internet prüfen.": "Claude not reachable – check your internet.",
+"Mit Claude verbunden": "Connected to Claude",
 "Neuerscheinungen": "New releases",
 "(aus deiner Sammlung)": "(from your collection)",
 "Interessen": "Interests",
@@ -530,6 +539,15 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Verbindung wird geprüft …": "Sprawdzanie połączenia …",
+"Verbunden mit Discogs{0}.": "Połączono z Discogs{0}.",
+"Discogs lehnt den Token ab – bitte prüfen.": "Discogs odrzuca token – sprawdź go.",
+"Discogs nicht erreichbar – Internet prüfen.": "Discogs niedostępny – sprawdź internet.",
+"Mit Discogs verbunden": "Połączono z Discogs",
+"Claude lehnt den Schlüssel ab – bitte prüfen.": "Claude odrzuca klucz – sprawdź go.",
+"Verbunden mit Claude. Der Schlüssel funktioniert.": "Połączono z Claude. Klucz działa.",
+"Claude nicht erreichbar – Internet prüfen.": "Claude niedostępny – sprawdź internet.",
+"Mit Claude verbunden": "Połączono z Claude",
 "Neuerscheinungen": "Nowości",
 "(aus deiner Sammlung)": "(z twojej kolekcji)",
 "Interessen": "Zainteresowania",

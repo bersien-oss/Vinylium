@@ -100,6 +100,7 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .disc i{position:absolute;inset:34%;border-radius:50%;background:var(--lc);container-type:inline-size}
 .disc i::after{content:"iNyl";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:24cqw;letter-spacing:.02em}
 .stars{color:var(--acc);letter-spacing:1px}
+.cst{margin:8px 0 0;font-weight:600}.cst.ok{color:#1db954;font-size:inherit;margin-left:0}.cst.err{color:#ff453a}.cst.ok::before{content:"✓ "}.cst.err::before{content:"✗ "}
 .empty{text-align:center;padding:28px 16px;color:var(--mut);font-size:15px}
 .nr{padding:8px 12px 28px}.nr h4{margin:6px 0 2px;font-size:18px;font-weight:800}.nr .nrs{margin:0 0 10px;color:var(--mut);font-size:13px}
 .nr .acts{margin:0 0 10px}.nrf{border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;margin:0 0 12px}.nrf b{display:block;margin:6px 0 6px;font-size:14px}
@@ -709,7 +710,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="card2"><h4>Discogs (für Barcode und Suche)</h4>
     <p class="note" data-i18n>Discogs ist die größte Plattendatenbank der Welt. iNyl holt von dort Cover, Titel, Label und Pressung, wenn du einen Barcode scannst oder suchst. Dafür brauchst du einen persönlichen Schlüssel (Token). Das kostet nichts und dauert etwa zwei Minuten.</p>
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://www.discogs.com/users/create" target="_blank" rel="noopener">discogs.com</a> und lege ein kostenloses Konto an. Hast du schon eins, melde dich einfach an.</li><li data-i18n>Öffne danach <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Einstellungen → Entwickler</a>.</li><li data-i18n>Tippe auf <b>„Neuen Token generieren“</b>. Es erscheint eine lange Zeichenfolge aus Buchstaben und Zahlen: dein Token.</li><li data-i18n>Kopiere den Token, füge ihn unten in das Feld „Discogs-Token“ ein und tippe auf <b>Speichern</b>. Fertig.</li></ol><p class="note" data-i18n>Behandle den Token wie ein Passwort und gib ihn nicht weiter. Er bleibt nur auf diesem Gerät.</p></details>
-    <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div>
+    <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div><p class="note cst" id="dgSt"></p>
     <p class="note" style="margin:14px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
     <div class="prefc"><label class="chk"><input type="checkbox" data-pf="DE"> Deutschland</label><label class="chk"><input type="checkbox" data-pf="PL"> Polen</label><label class="chk"><input type="checkbox" data-pf="EU"> Europa</label><label class="chk"><input type="checkbox" data-pf="UK"> Großbritannien</label><label class="chk"><input type="checkbox" data-pf="US"> USA</label></div>
     <label class="chk"><input type="checkbox" id="newF" switch> Neue Pressungen zuerst</label>
@@ -739,7 +740,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <p class="note" data-i18n>Hat eine Platte keinen Barcode, fotografierst du einfach das Cover, und Claude erkennt das Album. Dafür brauchst du einen eigenen Schlüssel (API-Schlüssel) von Anthropic, der Firma hinter Claude. Er kostet pro Foto wenige Cent. Ein Claude-Abo reicht dafür nicht, das wird getrennt abgerechnet.</p>
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> und lege ein Konto an oder melde dich an.</li><li data-i18n>Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.</li><li data-i18n>Öffne <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.</li><li data-i18n>Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.</li><li data-i18n>Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.</li></ol></details>
     <p class="note" data-i18n>Eigener API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.</p>
-    <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div>
+    <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div><p class="note cst" id="keySt"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Sicherung</h4>
     <p class="note">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> iNyl erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
@@ -769,7 +770,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 217 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 218 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1199,7 +1200,7 @@ function spErr(e){
 function spUi(){
   $('spUri').value=spRedirect();$('spCid').value=spCid();
   const on=spOn();$('spOut').hidden=!on;$('nowB').hidden=!on;$('slpB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
-  $('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
+  connSt($('spSt'),on?'ok':'',null);$('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
   if($('view').classList.contains('open'))spViewBtn()}
 function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn();$('dSpFix').hidden=!spOn();if(spFixId!==current){spFixId=current;$('dSpFixR').hidden=true;$('dSpLink').value=''}}
 /* falsch zugeordnetes Spotify-Album selbst korrigieren: Link zum Album (oder zu einem Titel daraus) einfügen */
@@ -1330,7 +1331,7 @@ let amAlb='';
 function amUi(){const n=$('amN');if(!n)return;
   if(!AM){$('amActs').hidden=true;$('srcL').hidden=true;return}
   const on=LS.get('vin_am')==='1';
-  n.textContent=t(on?'Apple Music ist verbunden.':'Spielt deine Alben über die Musik-App ab. Du brauchst ein Apple-Music-Abo.');
+  connSt(n,on?'ok':'',null);n.textContent=t(on?'Apple Music ist verbunden.':'Spielt deine Alben über die Musik-App ab. Du brauchst ein Apple-Music-Abo.');
   $('amActs').hidden=on;$('srcL').hidden=!on;$('srcSel').value=LS.get('vin_src')==='am'?'am':'sp'}
 async function amConnect(){try{const r=await AM.authorize();
     if(r.status!=='authorized'){toast(t('Apple Music wurde nicht erlaubt. Ändern kannst du das in den iPhone-Einstellungen → iNyl.'));return}
@@ -2408,15 +2409,33 @@ async function aiRecognize(files){
   }
 }
 
+/* Verbindungsstatus: grün mit Häkchen = geprüft und verbunden, rot = Fehler */
+function connSt(el,st,txt){if(!el)return;el.classList.add('cst');el.classList.toggle('ok',st==='ok');el.classList.toggle('err',st==='err');if(txt!=null)el.textContent=txt}
+async function dgCheck(saved){const el=$('dgSt'),tk=token();
+  if(!tk){connSt(el,'',t('Noch nicht verbunden.'));return}
+  connSt(el,'',t('Verbindung wird geprüft …'));
+  try{const r=await fetch('https://api.discogs.com/oauth/identity?token='+encodeURIComponent(tk));
+    if(r.status===401){connSt(el,'err',t('Discogs lehnt den Token ab – bitte prüfen.'));return}
+    if(!r.ok)throw new Error(r.status);const j=await r.json();
+    connSt(el,'ok',t('Verbunden mit Discogs{0}.',j.username?' ('+j.username+')':''));if(saved)toast(t('Mit Discogs verbunden'))}
+  catch(e){connSt(el,'err',t('Discogs nicht erreichbar – Internet prüfen.'))}}
+async function keyCheck(saved){const el=$('keySt'),k=LS.get('vin_key');
+  if(!k){connSt(el,'',t('Noch nicht verbunden.'));return}
+  connSt(el,'',t('Verbindung wird geprüft …'));
+  try{const r=await fetch('https://api.anthropic.com/v1/models?limit=1',{headers:{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});
+    if(r.status===401||r.status===403){connSt(el,'err',t('Claude lehnt den Schlüssel ab – bitte prüfen.'));return}
+    if(!r.ok)throw new Error(r.status);
+    connSt(el,'ok',t('Verbunden mit Claude. Der Schlüssel funktioniert.'));if(saved)toast(t('Mit Claude verbunden'))}
+  catch(e){connSt(el,'err',t('Claude nicht erreichbar – Internet prüfen.'))}}
 /* ================= Einstellungen, Sicherung ================= */
 function openSettings(){
-  $('tok').value=token();$('key').value=LS.get('vin_key');bkStatus();prepareBackup().catch(()=>{});
+  $('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();bkStatus();prepareBackup().catch(()=>{});
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(s=>{$('stInfo').textContent=t('Belegter Speicher: {0} MB · {1} Einträge',(s.usage/1048576).toFixed(1),recs.length)}).catch(()=>{});
   open('setS');
 }
 $('setB').onclick=openSettings;
-$('tokS').onclick=()=>{LS.set('vin_dgs',$('tok').value.trim());toast('Discogs-Token gespeichert')};
-$('keyS').onclick=()=>{LS.set('vin_key',$('key').value.trim());toast($('key').value.trim()?t('Claude-Schlüssel gespeichert'):t('Claude-Schlüssel entfernt'))};
+$('tokS').onclick=()=>{LS.set('vin_dgs',$('tok').value.trim());dgCheck(true)};
+$('keyS').onclick=()=>{LS.set('vin_key',$('key').value.trim());if(!$('key').value.trim())toast(t('Claude-Schlüssel entfernt'));keyCheck(true)};
 function download(name,data,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
