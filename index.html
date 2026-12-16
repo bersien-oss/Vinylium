@@ -786,7 +786,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 237 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 238 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1215,7 +1215,8 @@ function spErr(e){
   else toast(t('Spotify: {0}',e.message))}
 function spUi(){
   $('spUri').value=spRedirect();$('spCid').value=spCid();
-  const on=spOn();$('spOut').hidden=!on;$('nowB').hidden=!on;$('slpB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
+  const on=spOn();$('spOut').hidden=!on;$('nowB').hidden=true;// „Jetzt läuft“ nur über das grüne Dreieck oben rechts
+  $('slpB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
   connSt($('spSt'),on?'ok':'',null);$('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
   if($('view').classList.contains('open'))spViewBtn()}
 function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn();$('dSpFix').hidden=!spOn();if(spFixId!==current){spFixId=current;$('dSpFixR').hidden=true;$('dSpLink').value=''}}
