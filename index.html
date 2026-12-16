@@ -786,7 +786,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 244 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 245 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1311,7 +1311,7 @@ async function sideGo(){const i=sideNext,x=i>=0?tkList[i]:null;sideHide();tick()
   await new Promise(r=>setTimeout(r,1100));if(!x)return;
   try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
 $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
-$('flipTest').onclick=e=>{e.stopPropagation();tick();document.querySelectorAll('.sheet.open').forEach(x=>close(x.id));sideNext=-1;sideCtx='';setTimeout(()=>sideShow('A','B'),350)};$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
+$('flipTest').onclick=e=>{e.stopPropagation();tick();sideNext=-1;sideCtx='';sideShow('A','B')};// Einstellungen bleiben offen, Meldung liegt darüber$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
 function crackle(on){clearTimeout(crT);
