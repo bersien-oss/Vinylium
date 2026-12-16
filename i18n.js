@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Stöbern": "Crate digging",
 "Tonarm": "Tonearm",
 "Gerade (Standard)": "Straight (default)",
 "S-förmig": "S-shaped",
@@ -642,6 +643,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Stöbern": "Przeglądanie skrzynki",
 "Tonarm": "Ramię",
 "Gerade (Standard)": "Proste (standard)",
 "S-förmig": "W kształcie S",
