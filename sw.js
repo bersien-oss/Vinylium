@@ -1,5 +1,5 @@
 // iNyl – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'inyl-v219';
+const CACHE = 'inyl-v220';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
   './i18n.js', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png',
   './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png'];
@@ -20,4 +20,12 @@ self.addEventListener('fetch', e => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return r;
   }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
+});
+// Mitteilung „Frischgepresste Vinyls“ antippen: iNyl öffnen bzw. nach vorn holen
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) if ('focus' in c) return c.focus();
+    return self.clients.openWindow('./');
+  }));
 });
