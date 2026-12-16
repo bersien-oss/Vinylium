@@ -781,7 +781,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 230 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 231 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3288,10 +3288,11 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   // Trackpad/Mausrad am Computer: mit zwei Fingern über dem Rad schieben = Rad drehen
   let wAcc=0,wT=0;const onWheel=e=>{e.preventDefault();if(dr)return;
     const dx=e.deltaX,dy=e.deltaY,v=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
-    const now=Date.now();if(now-wT>250||v*wAcc<0)wAcc=0;
+    const now=Date.now();if(now-wT>250||v*wAcc>0)wAcc=0;
     // Mausrad: eine Raste = ein Schritt (Trackpads liefern viele kleine Werte)
     if(e.deltaMode===1||e.deltaMode===2||Math.abs(v)>=50){if(now-wT<60){wT=now;return}wT=now;wAcc=0;nav(v>0?1:-1);return}
-    wT=now;wAcc+=v;
+    // Trackpad: Markierung folgt den Fingern (zwei Finger nach unten = weiter nach unten)
+    wT=now;wAcc-=v;
     if(document.documentElement.classList.contains('sp-play')){rot+=v*.4;L.style.setProperty('--rot',rot+'deg')}
     const S=isFull()&&!topSheet()&&!adj?60:30;
     while(wAcc>S){nav(1);wAcc-=S}while(wAcc<-S){nav(-1);wAcc+=S}};
