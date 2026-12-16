@@ -366,11 +366,11 @@ html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,v
   70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
   100%{transform:rotate(var(--rot))}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .ipod{flex-direction:row;align-items:stretch;gap:clamp(36px,7vw,84px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)*var(--srf,1)) calc(10px + var(--sb)) calc(14px + var(--sl)*var(--slf,1))}
+  .ipod{flex-direction:row;align-items:stretch;gap:clamp(36px,7vw,84px);max-width:none;padding:calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sr)*var(--srf,1)) calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sl)*var(--slf,1))}
   /* iPhone quer: nur auf der Seite mit der Kamera-Insel Abstand halten, die andere Seite nutzen – so sitzt alles mittig */
   html.isl-l{--srf:.25}html.isl-r{--slf:.25}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
-  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - var(--st) - var(--sb))));--twb:var(--scw);--tw:var(--twb)}
+  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - 2*max(var(--st),var(--sb)))));--twb:var(--scw);--tw:var(--twb)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
   .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scw)}
   .ipod{justify-content:center}
@@ -845,7 +845,7 @@ html.armrest .arm{transform:rotate(0deg)!important}
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 262 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 263 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
