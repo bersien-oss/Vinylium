@@ -101,6 +101,8 @@ main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .disc i::after{content:"iNyl";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:24cqw;letter-spacing:.02em}
 .stars{color:var(--acc);letter-spacing:1px}
 .cst{margin:8px 0 0;font-weight:600}.cst.ok{color:#1db954;font-size:inherit;margin-left:0}.cst.err{color:#ff453a}.cst.ok::before{content:"✓ "}.cst.err::before{content:"✗ "}
+.obsv{display:grid;gap:8px;margin:12px 0}.obsv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:0;color:#fff;font:700 17px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}.obsv button small{font-weight:400;font-size:13px;opacity:.9}
+.obstep{color:var(--mut);font-size:13px;margin:0 0 4px}
 .empty{text-align:center;padding:28px 16px;color:var(--mut);font-size:15px}
 .nr{padding:8px 12px 28px}.nr h4{margin:6px 0 2px;font-size:18px;font-weight:800}.nr .nrs{margin:0 0 10px;color:var(--mut);font-size:13px}
 .nr .acts{margin:0 0 10px}.nrf{border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:10px;margin:0 0 12px}.nrf b{display:block;margin:6px 0 6px;font-size:14px}
@@ -705,8 +707,10 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 </div></div>
 
 <!-- Einstellungen -->
+<div class="sheet" id="obS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="obT"><div class="panel"><div class="ph"><h2 id="obT">Einrichtung</h2><button class="btn" id="obX">Später</button></div><div id="obB"></div></div></div>
 <div class="sheet" id="setS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
   <div class="ph"><h2 id="sT">Einstellungen</h2><button class="btn" id="sX">‹ Zurück</button></div>
+  <div class="acts" style="margin:0 0 10px"><button class="btn" id="obAgain" data-i18n>Einrichtung starten</button></div>
   <div class="card2"><h4>Discogs (für Barcode und Suche)</h4>
     <p class="note" data-i18n>Discogs ist die größte Plattendatenbank der Welt. iNyl holt von dort Cover, Titel, Label und Pressung, wenn du einen Barcode scannst oder suchst. Dafür brauchst du einen persönlichen Schlüssel (Token). Das kostet nichts und dauert etwa zwei Minuten.</p>
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://www.discogs.com/users/create" target="_blank" rel="noopener">discogs.com</a> und lege ein kostenloses Konto an. Hast du schon eins, melde dich einfach an.</li><li data-i18n>Öffne danach <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Einstellungen → Entwickler</a>.</li><li data-i18n>Tippe auf <b>„Neuen Token generieren“</b>. Es erscheint eine lange Zeichenfolge aus Buchstaben und Zahlen: dein Token.</li><li data-i18n>Kopiere den Token, füge ihn unten in das Feld „Discogs-Token“ ein und tippe auf <b>Speichern</b>. Fertig.</li></ol><p class="note" data-i18n>Behandle den Token wie ein Passwort und gib ihn nicht weiter. Er bleibt nur auf diesem Gerät.</p></details>
@@ -770,7 +774,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 218 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 219 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2427,6 +2431,50 @@ async function keyCheck(saved){const el=$('keySt'),k=LS.get('vin_key');
     if(!r.ok)throw new Error(r.status);
     connSt(el,'ok',t('Verbunden mit Claude. Der Schlüssel funktioniert.'));if(saved)toast(t('Mit Claude verbunden'))}
   catch(e){connSt(el,'err',t('Claude nicht erreichbar – Internet prüfen.'))}}
+/* ================= Einrichtung beim ersten Start =================
+   Schritt 1: Musikdienst wählen und verbinden · Schritt 2: Discogs · Schritt 3: fertig.
+   Der Schritt steht in vin_ob, damit es nach der Spotify-Anmeldung (Seitenwechsel) an derselben Stelle weitergeht. */
+const obStep=()=>LS.get('vin_ob');
+function obMaybe(){const st=obStep();if(st==='done')return;
+  if(!st){if(recs.length||token()||spOn())return;LS.set('vin_ob','svc')}
+  obRender();if(!$('obS').classList.contains('open'))open('obS')}
+function obStart(){LS.set('vin_ob','svc');if($('setS').classList.contains('open'))close('setS');obRender();open('obS')}
+function obDone(){LS.set('vin_ob','done');close('obS')}
+const obHowto=id=>{const d=$(id)&&$(id).closest('.card2').querySelector('details.howto');if(!d)return '';const c=d.cloneNode(true);c.open=true;return c.outerHTML};
+function obRender(){const B=$('obB'),st=obStep(),svc=LS.get('vin_obsvc');let h='';
+  if(st==='svc'){
+    h=`<p class="obstep">${t('Schritt {0} von {1}',1,2)}</p><h3>${t('Willkommen bei iNyl')}</h3><p class="note">${t('iNyl spielt deine Platten über einen Musikdienst ab. Womit hörst du Musik?')}</p>
+    <div class="obsv"><button type="button" data-s="sp" style="background:#1db954">Spotify<small>${t('Braucht Spotify Premium')}</small></button>
+    <button type="button" data-s="am" style="background:#fa2d48">Apple Music<small>${AM?t('Braucht ein Apple-Music-Abo'):t('Nur in der iNyl-App fürs iPhone – kommt bald')}</small></button>
+    <button type="button" data-s="none" style="background:#555">${t('Keinen')}<small>${t('Nur die Sammlung verwalten, ohne Abspielen')}</small></button></div>`;
+    if(svc==='sp'){
+      h+=`<h4>Spotify</h4><p class="note">${t('Dafür legst du einmalig bei Spotify eine kleine „App“ an. Das ist nur ein Formular und dauert etwa fünf Minuten.')}</p>${obHowto('spCid')}
+      <p class="note">${t('Diese Redirect-URI trägst du bei Spotify ein:')}</p><div class="row"><input class="in" id="obUri" readonly value="${esc(spRedirect())}"><button class="btn" id="obUriC">${t('Kopieren')}</button></div>
+      <div class="row" style="margin-top:8px"><input class="in" id="obCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(spCid())}"><button class="btn pri" id="obSpGo">${t(spOn()?'Neu verbinden':'Verbinden')}</button></div>
+      <p class="note cst${spOn()?' ok':''}" id="obSpSt">${esc(spOn()?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.'))}</p>`}
+    else if(svc==='am'){
+      h+=AM?`<h4>Apple Music</h4><p class="note">${t('Tippe auf „Apple Music verbinden“ und erlaube den Zugriff.')}</p><div class="acts"><button class="btn pri" id="obAm">${t('Apple Music verbinden')}</button></div><p class="note cst${LS.get('vin_am')==='1'?' ok':''}" id="obAmSt">${esc(LS.get('vin_am')==='1'?t('Apple Music ist verbunden.'):t('Noch nicht verbunden.'))}</p>`
+        :`<p class="note">${t('Apple Music funktioniert nur in der iNyl-App fürs iPhone. Die kommt bald. Bis dahin kannst du Spotify nehmen oder erst einmal ohne Abspielen starten.')}</p>`}
+    if(svc)h+=`<div class="acts" style="margin-top:14px"><button class="btn pri" id="obNext">${t('Weiter zu Discogs')}</button></div>`}
+  else if(st==='dg'){
+    h=`<p class="obstep">${t('Schritt {0} von {1}',2,2)}</p><h3>Discogs</h3><p class="note">${t('Discogs ist die größte Plattendatenbank der Welt. iNyl holt von dort Cover, Titel, Label und Pressung, wenn du einen Barcode scannst oder suchst. Dafür brauchst du einen persönlichen Schlüssel (Token). Das kostet nichts und dauert etwa zwei Minuten.')}</p>${obHowto('tok')}
+    <div class="row"><input class="in" id="obTok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(token())}"><button class="btn pri" id="obTokS">${t('Speichern')}</button></div><p class="note cst" id="obDgSt"></p>
+    <div class="acts" style="margin-top:14px"><button class="btn" id="obBack">${t('Zurück')}</button><button class="btn pri" id="obFin">${t('Fertig')}</button></div>
+    <p class="note">${t('Alles lässt sich später unter MENU → Einstellungen ändern.')}</p>`}
+  B.innerHTML=h;B.scrollTop=0;
+  B.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{tick();LS.set('vin_obsvc',b.dataset.s);if(b.dataset.s==='am'&&AM)LS.set('vin_src','am');obRender()});
+  if($('obUriC'))$('obUriC').onclick=()=>{try{navigator.clipboard.writeText(spRedirect());toast(t('Kopiert.'))}catch(e){}};
+  if($('obSpGo'))$('obSpGo').onclick=()=>{$('spCid').value=$('obCid').value.trim();spLogin()};
+  if($('obAm'))$('obAm').onclick=async()=>{await amConnect();obRender()};
+  if($('obNext'))$('obNext').onclick=()=>{LS.set('vin_ob','dg');obRender()};
+  if($('obBack'))$('obBack').onclick=()=>{LS.set('vin_ob','svc');obRender()};
+  if($('obFin'))$('obFin').onclick=()=>{obDone();toast(t('Viel Spaß mit iNyl!'))};
+  if($('obTokS'))$('obTokS').onclick=async()=>{LS.set('vin_dgs',$('obTok').value.trim());$('tok').value=token();await dgCheck(true);obDgShow()};
+  if(st==='dg')obDgShow()}
+function obDgShow(){const a=$('dgSt'),b=$('obDgSt');if(!b)return;
+  if(!a.textContent&&token()){dgCheck().then(obDgShow);return}
+  b.className=a.className;b.textContent=a.textContent||t('Noch nicht verbunden.')}
+$('obX').onclick=()=>{close('obS')};$('obAgain').onclick=()=>obStart();
 /* ================= Einstellungen, Sicherung ================= */
 function openSettings(){
   $('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();bkStatus();prepareBackup().catch(()=>{});
@@ -3062,7 +3110,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='s'?'a':/^[wda]$/.test(v)?v:'c')}
     restoreSpot();
-    spUi();spCallback();if(spOn())spRefresh();if(spOn()&&!amOn()&&LS.get('vin_sppend'))spResume();
+    spUi();spCallback().finally(obMaybe);if(spOn())spRefresh();if(spOn()&&!amOn()&&LS.get('vin_sppend'))spResume();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   }catch(e){
