@@ -627,6 +627,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .chk>select{min-width:0!important;max-width:52%;flex:0 1 auto}
 .screen:has(.sheet.open) .grid.m-full .rec:not(.wsel){visibility:hidden}
 html.armrest .arm{transform:rotate(0deg)!important}
+html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:transform}
 </style>
 </head>
 <body>
@@ -845,7 +846,7 @@ html.armrest .arm{transform:rotate(0deg)!important}
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 263 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 264 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2992,7 +2993,10 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const done=()=>{L.gh.remove();L.el.classList.remove('lifted')};
     if(L.on){const r=$('wheel').getBoundingClientRect(),s=r.width*.5;Object.assign(L.gh.style,{transition:'all .45s cubic-bezier(.3,.7,.3,1)',left:(r.left+r.width/2-s/2)+'px',top:(r.top+r.height/2-s/2)+'px',width:s+'px',height:s+'px',opacity:'0',borderRadius:'50%'});
       setTimeout(done,470);const rec=recs.find(x=>x.id===L.id);if(!rec)return;const l=listItems(),i=l.indexOf(L.el);if(i>=0&&i!==sel){sel=i;hlMain(true)}
-      if(!spOn()&&!amOn()){toast(t('Zum Abspielen zuerst Spotify verbinden (Einstellungen).'));return}npForce=Date.now();spPlay(rec);return}
+      if(!spOn()&&!amOn()){toast(t('Zum Abspielen zuerst Spotify verbinden (Einstellungen).'));return}npForce=Date.now();
+      // wie in echt: erst liegt die Platte auf dem Teller, dann schwenkt der Tonarm ein, dann kommt die Musik
+      setTimeout(()=>{try{vinylDraw({album:{uri:rec.spUri||('rec:'+rec.id),name:rec.title||''}})}catch(_){}document.documentElement.classList.remove('norec');
+        setTimeout(()=>spPlay(rec),450)},480);return}
     if(L.hx&&L.hx.length>1){const a=L.hx[0],b=L.hx[L.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
       if(v>.5&&sel>0){done();const l=listItems();sel--;l.forEach((e,k)=>e.classList.toggle('wsel',k===sel));updPos();fullTo(sel);tick();return}}
     const r=L.el.querySelector('.cov').getBoundingClientRect();Object.assign(L.gh.style,{transition:'all .3s ease-out',left:r.left+'px',top:r.top+'px'});setTimeout(done,320)};
@@ -3034,8 +3038,9 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
   // Querformat: Stapel auf dem Tisch, oberes Album wird seitlich weggeschoben
   const ROT=[-3,2.5,-1.5,3.5,-2.5,1.5,-3.5,2];
   const pile=(g,w,L)=>{let k=0;for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style,r0=ROT[k++%ROT.length];
-      st.setProperty('--fx',(-p*w).toFixed(1)+'px');
-      if(p<=-1.02||p>=5.02){st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
+      // weit weg liegende Alben nur einmal ausblenden (spart viel Arbeit pro Bild – sonst ruckelt es auf dem iPhone)
+      if(p<=-1.02||p>=5.02){if(el._ph!==1){el._ph=1;st.setProperty('--fx',(-p*w).toFixed(1)+'px');st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0')}continue}
+      el._ph=0;st.setProperty('--fx',(-p*w).toFixed(1)+'px');
       if(p<0){st.setProperty('--sx',(p*w*1.15).toFixed(1)+'px');st.setProperty('--sy','0px');st.setProperty('--cr',(r0+p*10).toFixed(2)+'deg');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*2.5)).toFixed(3)+')')}
       else{const q=Math.min(p,4.5);st.setProperty('--sx',(-q*3).toFixed(1)+'px');st.setProperty('--sy',(q*3).toFixed(1)+'px');st.setProperty('--cr',(p<.02?0:r0*Math.min(1,p)).toFixed(2)+'deg');st.setProperty('--fz',String(20-Math.round(p*3)));
         st.setProperty('--ff','brightness('+(1-Math.min(.5,q*.12)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
@@ -3061,12 +3066,13 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
   let rotT=0;const realign=()=>{const g=$('grid');if(!isFull())return;const w=g.clientWidth;if(!w)return;if(fsA)fsA=null;fsDrag=false;
     const l=listItems();sel=Math.max(0,Math.min(sel,l.length-1));g.style.scrollSnapType='none';g.scrollLeft=sel*w;lastW=w;window.fsFlip&&fsFlip()};
   const onRot=()=>{rotT=performance.now();clearTimeout(t);realign();requestAnimationFrame(realign);[80,200,400,700,1000].forEach(d=>setTimeout(()=>{realign();if(d===1000)$('grid').style.scrollSnapType=''},d))};
-  if(window.ResizeObserver){let ow=0;new ResizeObserver(()=>{const w=$('grid').clientWidth;if(w&&ow&&w!==ow)onRot();ow=w}).observe($('grid'))}
+  // nur bei echtem Drehen/Fenstergröße neu ausrichten – nicht wenn sich das Raster beim Blättern minimal ändert (sonst stockt und zittert es)
+  {let iw=innerWidth,ih=innerHeight;addEventListener('resize',()=>{if(Math.abs(innerWidth-iw)>40||Math.abs(innerHeight-ih)>40){iw=innerWidth;ih=innerHeight;onRot()}})}
   addEventListener('orientationchange',onRot);
   $('grid').addEventListener('scroll',()=>{if(!isFull()||fsA||performance.now()-rotT<1100)return;clearTimeout(t);t=setTimeout(snapFix,140)},{passive:true});
-  addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const g=$('grid');if(isFull()&&!fsA){g.scrollLeft=sel*g.clientWidth}snapFix()},250)});
+  addEventListener('resize',()=>{if(fsA||fsDrag)return;clearTimeout(t);t=setTimeout(()=>{const g=$('grid');if(isFull()&&!fsA&&!fsDrag){g.scrollLeft=sel*g.clientWidth}snapFix()},250)});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(snapFix,300)})}
-addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
+{let iw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-iw)<40)return;iw=innerWidth;const g=$('grid');if(fsA)return;if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth})}
 // Raster: beim Wischen auf eine andere Seite springt die Auswahl auf deren erstes Album
 {let t2;$('grid').addEventListener('scroll',()=>{if(vmode!=='grid'||fsA)return;clearTimeout(t2);t2=setTimeout(()=>{const g=$('grid');const pg=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));preloadPage(pg);if(Math.floor(sel/GRID_PG)!==pg){const l=listItems();if(l[pg*GRID_PG]){sel=pg*GRID_PG;l.forEach((e,k)=>e.classList.toggle('wsel',k===sel));updPos()}}},90)},{passive:true})}
 
