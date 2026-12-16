@@ -366,9 +366,11 @@ html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,v
   70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
   100%{transform:rotate(var(--rot))}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .ipod{flex-direction:row;align-items:stretch;gap:clamp(14px,3vw,40px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)) calc(10px + var(--sb)) calc(14px + var(--sl))}
+  .ipod{flex-direction:row;align-items:stretch;gap:clamp(22px,4.5vw,56px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)*var(--srf,1)) calc(10px + var(--sb)) calc(14px + var(--sl)*var(--slf,1))}
+  /* iPhone quer: nur auf der Seite mit der Kamera-Insel Abstand halten, die andere Seite nutzen – so sitzt alles mittig */
+  html.isl-l{--srf:.25}html.isl-r{--slf:.25}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
-  .ipod{--scw:max(120px,min(calc((100vw - var(--sl) - var(--sr) - 28px - clamp(14px,3vw,40px) - 28px)/2.26),calc(100dvh - 48px - var(--st) - var(--sb))));--twb:var(--scw);--tw:var(--twb)}
+  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(22px,4.5vw,56px) - 28px)/2.26),calc(100dvh - 48px - var(--st) - var(--sb))));--twb:var(--scw);--tw:var(--twb)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
   .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scw)}
   .ipod{justify-content:center}
@@ -506,6 +508,10 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec .cov::before{content:"";position:absolute;z-index:0;top:-5%;bottom:11%;left:14%;right:-11%;transform:rotate(3deg);transform-origin:0 50%;background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov::before{transform:rotate(-2.5deg);top:-1%;bottom:7%;right:-9%}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov::before{transform:rotate(2deg);top:-3%;bottom:9%;right:-13%}
+  /* Innenhülle zeigt zur freien Seite, nie unter den Plattenspieler (Linkshänder: Deck links, Hülle rechts) */
+  html.fullcov:not(.lefty) .grid.m-full .rec .cov::before{left:-11%;right:14%;transform:rotate(-3deg);transform-origin:100% 50%;border-radius:3px 1px 1px 3px;background:linear-gradient(270deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%)}
+  html.fullcov:not(.lefty) .grid.m-full .rec:nth-child(even) .cov::before{transform:rotate(2.5deg);left:-9%;right:14%}
+  html.fullcov:not(.lefty) .grid.m-full .rec:nth-child(3n) .cov::before{transform:rotate(-2deg);left:-13%;right:14%}
   /* Innenhülle schaut nur bei dem Album heraus, dessen Platte gerade auf dem Teller liegt */
   html.fullcov .grid.m-full .rec:not(.onplat) .cov::before,html.norec.fullcov .grid.m-full .rec .cov::before{display:none}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
@@ -820,7 +826,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 257 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 259 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2808,6 +2814,15 @@ $('setB').onclick=openSettings;
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 $('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
+function islSet(){const h=document.documentElement,o=(screen.orientation&&screen.orientation.type)||'',a=typeof window.orientation==='number'?window.orientation:null;
+  const L=o?o==='landscape-primary':a===90,R=o?o==='landscape-secondary':a===-90;h.classList.toggle('isl-l',!!L);h.classList.toggle('isl-r',!!R)}
+islSet();addEventListener('orientationchange',()=>setTimeout(()=>{islSet();cusPos()},150));if(screen.orientation)screen.orientation.addEventListener('change',()=>{islSet();setTimeout(cusPos,150)});
+function cusPos(){const f=$('cusF');if(!f)return;f.style.right='';if(document.documentElement.classList.contains('lefty'))return;
+  const pv=document.querySelector('.ipod .arm .armpv'),par=f.offsetParent;if(!pv||!par)return;const P=pv.getBoundingClientRect(),D=par.getBoundingClientRect();if(!P.width&&!P.height)return;
+  const fw=f.offsetWidth||80,minR=12,want=D.right-P.left+34;// rechte Kante 34px links vom Drehpunkt
+  f.style.right=Math.max(minR,want)+'px'}
+addEventListener('resize',()=>setTimeout(cusPos,120));setTimeout(cusPos,400);
+{const sd=setDeck;setDeck=v=>{sd(v);setTimeout(cusPos,60)}}
 $('tokS').onclick=()=>{LS.set('vin_dgs',$('tok').value.trim());dgCheck(true)};
 $('keyS').onclick=()=>{LS.set('vin_key',$('key').value.trim());if(!$('key').value.trim())toast(t('Claude-Schlüssel entfernt'));keyCheck(true)};
 function download(name,data,type){
@@ -3398,7 +3413,7 @@ $('crR').addEventListener('input',()=>{LS.set('vin_cornerr',$('crR').value);appl
 applyCorner();
 $('clk').checked=LS.get('vin_click')!=='0';$('clk').onchange=()=>LS.set('vin_click',$('clk').checked?'1':'0');
 function applyHand(){document.documentElement.classList.toggle('lefty',LS.get('vin_lefty')==='1');$('lefty').checked=LS.get('vin_lefty')==='1'}
-applyHand();$('lefty').onchange=()=>{LS.set('vin_lefty',$('lefty').checked?'1':'0');applyHand()};
+applyHand();$('lefty').onchange=()=>{LS.set('vin_lefty',$('lefty').checked?'1':'0');applyHand();setTimeout(()=>window.cusPos&&cusPos(),60)};
 function applyPref(){const l=prefList();document.querySelectorAll('[data-pf]').forEach(i=>i.checked=l.includes(i.dataset.pf));$('newF').checked=newFirst()}
 applyPref();document.querySelectorAll('[data-pf]').forEach(i=>i.onchange=()=>LS.set('vin_pref',JSON.stringify([...document.querySelectorAll('[data-pf]')].filter(x=>x.checked).map(x=>x.dataset.pf))));
 $('newF').onchange=()=>LS.set('vin_newf',$('newF').checked?'1':'0');
