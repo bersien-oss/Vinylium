@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Plattenregal": "Record shelf",
 "Format": "Format",
 "Jahrzehnt des Original-Albums": "Decade of the original album",
 "Sonderausgaben": "Special editions",
@@ -615,6 +616,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Plattenregal": "Półka z płytami",
 "Format": "Format",
 "Jahrzehnt des Original-Albums": "Dekada oryginalnego albumu",
 "Sonderausgaben": "Wydania specjalne",

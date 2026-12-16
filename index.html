@@ -781,7 +781,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 231 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 233 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1220,9 +1220,16 @@ var spFixId=null;
 /* Titelleiste: links „‹ vorige Ebene“ (oben: Menü), Mitte der aktuelle Ort, rechts das grüne Play-Dreieck */
 function navHdr(){const sh=[...document.querySelectorAll('.sheet.open')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
   sh.forEach((x,i)=>{const ph=x.querySelector('.ph');if(!ph)return;let b=ph.querySelector('.navb');
-    if(!b){b=document.createElement('button');b.type='button';b.className='navb';b.onclick=e=>{e.stopPropagation();tick();menuBtn()};ph.insertBefore(b,ph.firstChild);
+    if(!b){b=document.createElement('button');b.type='button';b.className='navb';b.onclick=e=>{e.stopPropagation();tick();if(b.dataset.go){goOrigin(b.dataset.go,b.dataset.rid);return}menuBtn()};ph.insertBefore(b,ph.firstChild);
       const r=document.createElement('span');r.className='phr';const pb=document.createElement('button');pb.type='button';pb.className='navp';pb.setAttribute('aria-label',t('Jetzt läuft'));pb.onclick=e=>{e.stopPropagation();tick();spNowOpen()};r.appendChild(pb);ph.appendChild(r)}
-    const prev=i>0?(sh[i-1].querySelector('.ph h2')||{}).textContent:$('barT').textContent;b.textContent='‹ '+(prev||t('Zurück'))})}
+    let prev=i>0?(sh[i-1].querySelector('.ph h2')||{}).textContent:$('barT').textContent;
+    // „Jetzt läuft“: zeigt, woher das laufende Album stammt, und springt direkt dorthin
+    delete b.dataset.go;delete b.dataset.rid;
+    if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(v==='c'?'Plattenregal':VNAME[v])}}
+    b.textContent='‹ '+(prev||t('Zurück'))})}
+function goOrigin(v,rid){[...document.querySelectorAll('.sheet.open')].forEach(x=>close(x.id));
+  if(v==='c'&&land!==ALL)setLand(ALL);if(view!==v)setView(v);
+  const i=listItems().findIndex(e=>e.dataset.id===rid);if(i>=0){sel=i;hlMain(true)}}
 $('barB').onclick=e=>{e.stopPropagation();tick();menuBtn()};
 
 
@@ -1445,17 +1452,17 @@ function flapTo(el,ch){const b=el.firstChild;if(el._sp){el._want=ch;return}if(el
 function flapRow(row,str){const want=[...str].map(c=>c===':'?':':'f').join('');
   if(row.dataset.k!==want){row.dataset.k=want;row.innerHTML=[...str].map(c=>c===':'?'<span class="fsep">:</span>':'<span class="fp"><b> </b></span>').join('')}
   const ch=[...str].filter(c=>c!==':');[...row.querySelectorAll('.fp')].forEach((el,i)=>flapTo(el,ch[i]||' '))}
-// Rattern der Fallblätter: viele kurze Plastik-Klacker, die zum Schluss nach und nach verstummen
+// Rattern der Fallblätter: weiche, gedämpfte Klacker, die zum Schluss nach und nach verstummen
 function flapSnd(ms){if(!clickOn()||!ac)return;try{if(ac.state!=='running')ac.resume().catch(()=>{});
-  const sr=ac.sampleRate,T=ms/1000+.35,len=Math.round(sr*T),bf=ac.createBuffer(1,len,sr),d=bf.getChannelData(0),e0=ms/1000-.7,e1=ms/1000+.05;
-  let t=.02;while(t<T){const rate=t<e0?150:Math.max(0,150*(1-(t-e0)/(e1-e0)));if(rate<=2)break;
-    const st=Math.round(t*sr),a=.12+Math.random()*.3,tau=sr*(.0012+Math.random()*.0018),n=Math.round(tau*6),f=2*Math.PI*(900+Math.random()*900)/sr;
-    for(let k=0;k<n&&st+k<len;k++)d[st+k]+=a*Math.exp(-k/tau)*((Math.random()*2-1)*.7+Math.sin(f*k)*.5);
+  const sr=ac.sampleRate,T=ms/1000+.35,len=Math.round(sr*T),bf=ac.createBuffer(1,len,sr),d=bf.getChannelData(0),e0=ms/1000-.55,e1=ms/1000+.05;
+  let t=.02;while(t<T){const rate=t<e0?100:Math.max(0,100*(1-(t-e0)/(e1-e0)));if(rate<=2)break;
+    const st=Math.round(t*sr),a=.14+Math.random()*.14,tau=sr*(.0018+Math.random()*.0015),n=Math.round(tau*6),f=2*Math.PI*(520+Math.random()*380)/sr,at=sr*.0006;
+    for(let k=0;k<n&&st+k<len;k++)d[st+k]+=a*Math.min(1,k/at)*Math.exp(-k/tau)*((Math.random()*2-1)*.25+Math.sin(f*k)*.8);
     t+=(-Math.log(1-Math.random()))/rate}
-  for(let k=0;k<len;k++)d[k]=Math.max(-.9,Math.min(.9,d[k]));
-  const src=ac.createBufferSource();src.buffer=bf;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;const g=ac.createGain();g.gain.value=.55;
-  src.connect(hp).connect(g).connect(ac.destination);src.start()}catch(e){}}
-// Start wie am Flughafen: alle Klappen rattern ca. 3 s durcheinander und fallen dann nacheinander auf ihren Wert
+  for(let k=0;k<len;k++)d[k]=Math.tanh(d[k]);
+  const src=ac.createBufferSource();src.buffer=bf;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=220;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const g=ac.createGain();g.gain.value=.5;
+  src.connect(hp).connect(lp).connect(g).connect(ac.destination);src.start()}catch(e){}}
+// Start wie am Flughafen: alle Klappen rattern ca. 2 s durcheinander und fallen dann nacheinander auf ihren Wert
 function flapSpin(ms){slpSpin=Date.now()+ms;flapSnd(ms);const D='0123456789';
   document.querySelectorAll('[data-f] .fp').forEach((el,i,all)=>{clearTimeout(el._t);clearInterval(el._sv);el._sp=true;const b=el.firstChild,dig=el.closest('[data-f="big"]');
     const stop=ms-700+Math.round(i/Math.max(1,all.length-1)*500+Math.random()*200);const t0=Date.now();
@@ -1474,7 +1481,7 @@ function slpRest(kind){const s=spSt,it=s&&s.item;if(!it||!s.is_playing||!tkList.
 function slpSave(){LS.set('vin_sleep',slpEnd?JSON.stringify({end:slpEnd,kind:slpKind}):'')}
 function slpRun(){clearTimeout(slpIv);if(!slpEnd)return;const r=slpEnd-Date.now();slpIv=setTimeout(()=>{slpTick();slpRun()},Math.max(30,(r%1000)+15))}
 function slpShowN(){const n=$('slpN');if(n.parentNode!==$('screen'))$('screen').appendChild(n);n.hidden=false;slpDraw()}
-function slpSet(kind,ms){const SP=3000;slpKind=kind;slpDur=ms;slpEnd=Date.now()+ms+(kind==='min'?SP+1000:0);slpSave();slpLock(true);slpRs=Date.now();slpShowN();flapSpin(SP);slpDraw();slpRun()}
+function slpSet(kind,ms){const SP=2000;slpKind=kind;slpDur=ms;slpEnd=Date.now()+ms+(kind==='min'?SP+1000:0);slpSave();slpLock(true);slpRs=Date.now();slpShowN();flapSpin(SP);slpDraw();slpRun()}
 function slpOff(){slpSpin=0;document.querySelectorAll('[data-f] .fp').forEach(el=>{if(el._sp){clearInterval(el._sv);el._sp=false;el.dataset.c='#'}});slpEnd=0;slpKind='';slpSave();clearTimeout(slpIv);slpIv=0;slpLock(false);$('slpN').hidden=true;slpDraw()}
 async function slpFire(late){slpOff();let did=false;
   try{if(spOn()&&(!late||(spSt&&spSt.is_playing))){await spApi('PUT','/me/player/pause');did=true;if(spSt){spSt.progress_ms=spPos();spSt.at=Date.now();spSt.is_playing=false}spPlayUi()}}catch(e){}
@@ -1583,7 +1590,8 @@ const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+
 async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');
   if(spExp&&Date.now()<spExp.until&&s&&s.item&&spSt&&spSt.item&&s.item.id===spSt.item.id&&!!s.is_playing!==spExp.pl){clearTimeout(spExp.t);spExp.t=setTimeout(spRefresh,700);return}
   if(spExp&&s&&!!s.is_playing===spExp.pl)spExp=null;spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
-function spDraw(){const s=spSt,it=s&&s.item;
+let hdrAlb='';
+function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;setTimeout(navHdr,0)}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
