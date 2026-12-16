@@ -556,7 +556,8 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wheel:active{cursor:grabbing}
 /* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
-.grv{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:center/100% 100% no-repeat;z-index:0}.wheel::before{z-index:1}.wheel>.wb,.wheel>.hub{z-index:2}
+.grv{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:center/100% 100% no-repeat;z-index:0}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html.norec .grv{background-image:var(--mat)!important;transition:none}html.norec .hub{background:transparent!important;box-shadow:none!important}html.norec .hub .lab{opacity:0}html.norec .wheel::before{opacity:.35}}.wheel::before{z-index:1}.wheel>.wb,.wheel>.hub{z-index:2}
 html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,html[data-deck=mod] .grv{display:none}
 html[data-deck=dj] .wdeco>b{display:none!important}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -786,7 +787,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 245 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 246 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1603,7 +1604,7 @@ async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{c
   if(spExp&&Date.now()<spExp.until&&s&&s.item&&spSt&&spSt.item&&s.item.id===spSt.item.id&&!!s.is_playing!==spExp.pl){clearTimeout(spExp.t);spExp.t=setTimeout(spRefresh,700);return}
   if(spExp&&s&&!!s.is_playing===spExp.pl)spExp=null;spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 let hdrAlb='';
-function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true)}}
+function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
@@ -1656,7 +1657,23 @@ function vinylGaps(it){if(!it||!tkList.length)return [.17,.38,.55,.79];
 function sideLabel(it){const el=$('labS');if(!el)return;let s='';
   if(it&&tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)),S=ci>=0?sideMap(it):null;if(S&&S[ci])s=String(S[ci]).toUpperCase()}
   if(el.textContent!==s)el.textContent=s}
-function vinylDraw(it){const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
+/* Plattentellermatte: liegt keine Platte auf, sieht man nur die Matte (Gummi, Filz oder Kork) */
+function matKind(){return 'rubber'}// Wunsch: Gummimatte (Filz/Kork bleiben vorbereitet)
+function matSVG(kind){const R=92;let h=`<defs><radialGradient id="sp" cx="35%" cy="30%"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".6" stop-color="#9a9da4"/><stop offset="1" stop-color="#55585e"/></radialGradient>`;
+  const felt=kind.startsWith('felt'),fc={felt:'#5d5f63',feltb:'#1d1d20',feltr:'#7c1f24'}[kind];
+  if(felt||kind==='cork')h+=`<filter id="tx" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${kind==='cork'?'.9':'1.6'}" numOctaves="${kind==='cork'?3:2}" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${kind==='cork'?'.55':'.35'} 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+  h+='</defs>';
+  // Plattenteller mit Rand
+  h+=`<circle r="99.6" fill="#26262b"/><circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/>`;
+  if(kind==='rubber'){h+=`<circle r="${R}" fill="#1b1b1e"/>`;for(let r=R-3;r>8;r-=3.2)h+=`<circle r="${r.toFixed(1)}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1.1"/><circle r="${(r-1).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width=".35"/>`}
+  else if(felt){h+=`<circle r="${R}" fill="${fc}"/><circle r="${R}" fill="#fff" filter="url(#tx)"/><circle r="${R-.4}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".8"/>`;
+    h+=`<text y="-30" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#fff" fill-opacity="${kind==='feltb'?'.22':'.3'}">iNyl</text>`}
+  else{h+=`<circle r="${R}" fill="#b4875a"/><circle r="${R}" fill="#4a2c12" filter="url(#tx)"/><circle r="${R-.4}" fill="none" stroke="#3a220d" stroke-opacity=".5" stroke-width=".8"/>`}
+  // Achse in der Mitte
+  h+=`<circle r="3.2" fill="#000" fill-opacity=".35"/><circle r="2.4" fill="url(#sp)"/>`;
+  return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${h}</svg>`)+'")'}
+function matDraw(){const k=matKind();if(matDraw.k===k)return;matDraw.k=k;document.documentElement.style.setProperty('--mat',matSVG(k))}
+function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
   const key=inch+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
   const g=vinylGeo(inch);Object.assign(VG,g,{key});
   const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);
