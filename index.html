@@ -72,7 +72,7 @@ a{color:var(--link)}
 html.sp-play .batt{width:12px;height:13px;border:0;padding:0;border-radius:0;background:none;margin-right:5px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35))}html.sp-play .batt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#167a2b 0%,#25a73f 45%,#3fd35a 100%);clip-path:polygon(0 0,100% 50%,0 100%)}html.sp-play .batt i{display:none}html.sp-play .batt::after{right:-12px;left:-12px;top:-12px;bottom:-12px;width:auto;height:auto;background:none;border-radius:0}html.sp-play .batt{cursor:pointer}
 .tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line)}
 .search{width:100%;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
-main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;z-index:0}
 .bkhint{margin:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:8px 8px 8px 12px;font-size:14px}
 .bkhint .btn{min-height:38px;padding:0 14px;flex:none}
 .hint{margin:8px;background:var(--card);border-left:3px solid var(--acc);border-radius:6px;padding:8px 10px;font-size:13px}
@@ -625,6 +625,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .chk:not(.prefc .chk)>input[type=checkbox]:checked::before{transform:translateX(20px)}
 .chk.wsel{outline:0!important;background:color-mix(in srgb,var(--hl) 35%,transparent);border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
 .chk>select{min-width:0!important;max-width:52%;flex:0 1 auto}
+.screen:has(.sheet.open) .grid.m-full .rec:not(.wsel){visibility:hidden}
 </style>
 </head>
 <body>
@@ -842,7 +843,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 260 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 261 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1161,7 +1162,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 
 /* ================= Sheets ================= */
 let zTop=20;
-const open=id=>{const el=$(id);if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
+const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon'))bigCov(false);if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
@@ -2964,6 +2965,12 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const gh=img.cloneNode(true);gh.className='liftgh';Object.assign(gh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(gh);
     lift={el,gh,ox:x-r.left,oy:y-r.top,w:r.width,id:el.dataset.id};el.classList.add('lifted');document.documentElement.classList.add('lifting');tick();if(navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(10)}catch(_){}}};
   const liftMove=(x,y)=>{const L=lift;if(L.hx){L.hx.push([performance.now(),x]);if(L.hx.length>6)L.hx.shift()}L.gh.style.left=(x-L.ox)+'px';L.gh.style.top=(y-L.oy)+'px';const on=overDeck(x,y);L.on=on;$('wheel').classList.toggle('droptgt',on);L.gh.classList.toggle('ondeck',on)};
+  // Sicherheitsnetz: hängengebliebene Drag-Kopie entfernen (z. B. wenn iOS das Loslassen verschluckt)
+  window.liftReset=()=>{clearTimeout(lp);d=null;fsDrag=false;if(lift){const L=lift;lift=null;L.el.classList.remove('lifted')}
+    document.querySelectorAll('.liftgh').forEach(x=>x.remove());document.querySelectorAll('.rec.lifted').forEach(x=>x.classList.remove('lifted'));
+    document.documentElement.classList.remove('lifting');$('wheel').classList.remove('droptgt')};
+  addEventListener('touchstart',e=>{if(lift&&!(e.target.closest&&e.target.closest('#grid')))liftReset()},{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)liftReset()});
   const liftEnd=()=>{const L=lift;lift=null;$('wheel').classList.remove('droptgt');document.documentElement.classList.remove('lifting');
     const done=()=>{L.gh.remove();L.el.classList.remove('lifted')};
     if(L.on){const r=$('wheel').getBoundingClientRect(),s=r.width*.5;Object.assign(L.gh.style,{transition:'all .45s cubic-bezier(.3,.7,.3,1)',left:(r.left+r.width/2-s/2)+'px',top:(r.top+r.height/2-s/2)+'px',width:s+'px',height:s+'px',opacity:'0',borderRadius:'50%'});
