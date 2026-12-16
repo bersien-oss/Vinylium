@@ -354,7 +354,7 @@ html.flipping .wheel .grv,html.flipping .wheel .hub{animation:recflip 1.3s cubic
 /* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
 html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);padding-top:calc(6px + var(--st));padding-bottom:6px}
 /* Querformat: Bildschirm und Rad nebeneinander, Rad etwa so groß wie der Bildschirm; Rad rechts, für Linkshänder links */
-.mixp,.mixf{display:none}
+.mixp,.mixf,.cusf{display:none}
 /* Vollbild: kein Bildschirmrahmen, nur das Cover */
 html.fullcov .grid.m-full .rec{padding:0}
 html.fullcov .grid.m-full .rec .rt{display:none}
@@ -532,6 +532,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=silver] .ipod>.wheelwrap,html[data-deck=glass] .ipod>.wheelwrap,html[data-deck=pizza] .ipod>.wheelwrap,html[data-deck=mod] .ipod>.wheelwrap,html[data-deck=opart] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#8d9096,#d9dbdf 45%,#a3a6ac)}
   .mixf{display:block;position:absolute;left:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
   html.lefty .mixf{left:auto;right:12px}
+  .cusf{display:block;position:absolute;right:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}html.lefty .cusf{right:auto;left:12px}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
   html.mixon .mixp{display:flex}
   .mixp{position:absolute;inset:0;z-index:6;border-radius:inherit;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:inherit;--sk:radial-gradient(circle,#1d1d21 0 60%,#0c0c0e 61%,#18181b 70%,#060607);--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#1b1b1e;--dot:#ececef;--lbl:rgba(255,255,255,.8)}
@@ -569,7 +570,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
 .grv{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:center/100% 100% no-repeat;z-index:0}
 /* Tonarm-Formen: gerade (Standard), S-förmig, J-förmig */
-.arm .tbC{display:none}html[data-tarm=s] .arm .tbS,html[data-tarm=j] .arm .tbS{display:none}html[data-tarm=s] .arm .tbs,html[data-tarm=j] .arm .tbj{display:inline}
+.arm .tbC,.arm .colC{display:none}html[data-tarm=s] .arm .colS,html[data-tarm=j] .arm .colS{display:none}html[data-tarm=s] .arm .colC,html[data-tarm=j] .arm .colC{display:inline}html[data-tarm=s] .arm .tbS,html[data-tarm=j] .arm .tbS{display:none}html[data-tarm=s] .arm .tbs,html[data-tarm=j] .arm .tbj{display:inline}
 /* Tonabnehmer: MM schwarz mit Farbstreifen je Nadelschliff, MC messingfarben */
 .arm .cbody{fill:#1e1f23;stroke:#555861;stroke-width:1}.arm .cneedle{stroke:#c9ccd3}.arm .cstripe{fill:#8d9098}
 html[data-cart=mc] .arm .cbody{fill:#b58a3c;stroke:#6e5220}html[data-cart=mc] .arm .cstripe{fill:#2a2a2e}
@@ -635,6 +636,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <button class="mi" id="delB">Alben löschen</button>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
     <button class="mi" id="bkM">Jetzt sichern</button>
+    <button class="mi" id="conM">Verbindungen</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
   <p class="note" style="margin-top:14px"><span id="sA">0</span> Interpreten in der Sammlung. Am Rad drehen zum Blättern, Mitte zum Auswählen, MENU für zurück.</p>
@@ -737,6 +739,16 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 
 <!-- Einstellungen -->
 <div class="sheet" id="obS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="obT"><div class="panel"><div class="ph"><h2 id="obT">Einrichtung</h2><button class="btn" id="obX">Später</button></div><div id="obB"></div></div></div>
+<div class="sheet" id="conS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="panel">
+  <div class="ph"><h2 id="cT">Verbindungen</h2><button class="btn" id="cX">‹ Zurück</button></div>
+  <p class="note" style="margin:0 0 10px">Musikdienste und Datenquellen, mit denen iNyl zusammenarbeitet.</p>
+  <div id="conB"></div>
+</div></div>
+<div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
+  <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
+  <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
+  <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
+</div></div>
 <div class="sheet" id="setS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
   <div class="ph"><h2 id="sT">Einstellungen</h2><button class="btn" id="sX">‹ Zurück</button></div>
   <div class="acts" style="margin:0 0 10px"><button class="btn" id="obAgain" data-i18n>Einrichtung starten</button></div>
@@ -788,7 +800,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
-    <label class="chk" style="justify-content:space-between">Plattenspieler (Querformat)<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option></select></label>
+    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
     <label class="chk" style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
@@ -808,7 +820,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 256 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 257 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -864,14 +876,15 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
       <circle r="20" fill="#d9dbe0" stroke="#6a6d75" stroke-width="2"/><circle r="8" fill="#55585f"/>
       <g class="tbS"><rect x="-6.5" y="12" width="13" height="590" rx="6" fill="url(#atb)" stroke="#6f727a" stroke-width="1"/>
       <path d="M-6 40 h12 M-6 80 h12 M-6 120 h12 M-6 160 h12 M-6 200 h12 M-6 240 h12 M-6 280 h12 M-6 320 h12 M-6 360 h12 M-6 400 h12 M-6 440 h12 M-6 480 h12 M-6 520 h12 M-6 560 h12" stroke="rgba(60,60,70,.35)" stroke-width="5"/></g>
-      <g class="tbC tbs" fill="none" stroke-linecap="round"><path d="M0 12 C0 150 30 200 30 300 C30 410 0 450 0 600" stroke="#6f727a" stroke-width="14"/><path d="M0 12 C0 150 30 200 30 300 C30 410 0 450 0 600" stroke="#dfe1e6" stroke-width="11.5"/><path d="M-2 12 C-2 150 28 200 28 300 C28 410 -2 450 -2 600" stroke="#fff" stroke-opacity=".75" stroke-width="3"/></g>
-      <g class="tbC tbj" fill="none" stroke-linecap="round"><path d="M0 12 L0 420 C0 520 34 520 30 570 C28 590 8 596 0 600" stroke="#6f727a" stroke-width="14"/><path d="M0 12 L0 420 C0 520 34 520 30 570 C28 590 8 596 0 600" stroke="#dfe1e6" stroke-width="11.5"/><path d="M-2 12 L-2 420 C-2 520 32 520 28 570 C26 588 6 594 -2 598" stroke="#fff" stroke-opacity=".75" stroke-width="3"/></g>
-      <rect x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
-      <g transform="rotate(20 0 622)"><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/><g class="cart"><rect class="cbody" x="-11" y="676" width="23" height="24" rx="2.5"/><rect class="cstripe" x="-11" y="690" width="23" height="4"/><path class="cneedle" d="M0.5 700 l0 6" stroke-width="2.2" stroke-linecap="round"/></g><circle class="armtip" cx="0.5" cy="672" r="1" fill="none"/></g><circle class="armpv" cx="0" cy="0" r="1" fill="none"/></svg>
+      <g class="tbC tbs" fill="none" stroke-linecap="round"><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
+      <g class="tbC tbj" fill="none" stroke-linecap="round"><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
+      <rect class="colS" x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
+      <g transform="rotate(20 0 622)"><g class="colC"><rect x="-9" y="594" width="18" height="28" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/><rect x="-10.5" y="604" width="21" height="7" rx="2" fill="#2c2d33"/><path d="M-10 606.5 h20" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/><g class="cart"><rect class="cbody" x="-11" y="676" width="23" height="24" rx="2.5"/><rect class="cstripe" x="-11" y="690" width="23" height="4"/><path class="cneedle" d="M0.5 700 l0 6" stroke-width="2.2" stroke-linecap="round"/></g><circle class="armtip" cx="0.5" cy="672" r="1" fill="none"/></g><circle class="armpv" cx="0" cy="0" r="1" fill="none"/></svg>
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1">VOLUME</button>
+  <button class="cusf" id="cusF" type="button" tabindex="-1">CUSTOMIZE</button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
 </div>
@@ -1130,7 +1143,7 @@ const open=id=>{const el=$(id);if(!document.querySelector('.sheet.open'))zTop=20
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
-[['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
+[['cX','conS'],['cuX','cusS'],['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
 function toast(msg,undo,lab,sub){msg=t(msg);
@@ -1366,7 +1379,7 @@ const CART={mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Na
 function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=LS.get('vin_cart')||'mm',n=LS.get('vin_nadel')||'konisch';
   if(ta)h.dataset.tarm=ta;else delete h.dataset.tarm;h.dataset.cart=c;h.dataset.nadel=n;
   $('tarmSel').value=ta;$('cartSel').value=c;$('nadelSel').value=n;
-  const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML='<b>'+esc(t($('nadelSel').selectedOptions[0].textContent))+'</b>: '+esc(t(N[0]))+' '+esc(t('Lebensdauer laut Audio-Technica: {0}',t(N[1])))+'<br><b>'+esc(c.toUpperCase())+'</b> – '+esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
+  const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML='<b>'+esc(t($('nadelSel').selectedOptions[0].textContent))+'</b>: '+esc(t(N[0]))+' '+esc(t('Lebensdauer laut Audio-Technica: {0}',t(N[1])))+'<br>'+esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
   if(window.armReflow)armReflow()}
 [['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
@@ -2782,6 +2795,19 @@ function openSettings(){
   open('setS');
 }
 $('setB').onclick=openSettings;
+/* Ordnung: Verbindungen (Menü), Plattenspieler anpassen (CUSTOMIZE am Deck), Einstellungen mit Darstellung und Allgemein */
+(()=>{const cards=[...$('setS').querySelectorAll('.card2')],byH=t=>cards.find(c=>{const h=c.querySelector('h4');return h&&h.textContent.trim().startsWith(t)});
+  const cb=$('conB');['Discogs','Spotify','Apple Music','Claude'].forEach((n,k)=>{const c=byH(n);if(c){if(k)c.style.marginTop='12px';cb.appendChild(c)}});
+  const ob=$('obAgain').closest('.acts');if(ob)cb.appendChild(ob);
+  const fl=$('flipSet').closest('label'),ft=$('flipTest'),fn=ft.nextElementSibling;const b2=$('cusB2');[fl,ft,fn].forEach(x=>x&&b2.appendChild(x));
+  const cu=$('cusB');['deckSel','tarmSel','cartSel','nadelSel'].forEach(id=>cu.appendChild($(id).closest('label')));cu.appendChild($('nadelInfo'));
+  const vis=byH('Aussehen');if(vis){vis.querySelector('h4').textContent=t('Darstellung');
+    const gen=document.createElement('div');gen.className='card2';gen.style.marginTop='12px';gen.innerHTML='<h4>'+esc(t('Allgemein'))+'</h4>';
+    [$('langSel').closest('label'),$('clk').closest('label'),$('hap').closest('label'),$('lefty').closest('label')].forEach(x=>x&&gen.appendChild(x));
+    vis.after(gen)}})();
+function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
+$('conM').onclick=openConn;
+$('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
 $('tokS').onclick=()=>{LS.set('vin_dgs',$('tok').value.trim());dgCheck(true)};
 $('keyS').onclick=()=>{LS.set('vin_key',$('key').value.trim());if(!$('key').value.trim())toast(t('Claude-Schlüssel entfernt'));keyCheck(true)};
 function download(name,data,type){

@@ -1,6 +1,14 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Modell": "Model",
+"Verbindungen": "Connections",
+"Plattenspieler anpassen": "Customize turntable",
+"Plattenspieler": "Turntable",
+"Seitenwechsel": "Side change",
+"Darstellung": "Appearance",
+"Allgemein": "General",
+"Musikdienste und Datenquellen, mit denen iNyl zusammenarbeitet.": "Music services and data sources iNyl works with.",
 "Zum Abspielen zuerst Spotify verbinden (Einstellungen).": "Connect Spotify first to play (Settings).",
 "Stöbern": "Crate digging",
 "Tonarm": "Tonearm",
@@ -644,6 +652,14 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Modell": "Model",
+"Verbindungen": "Połączenia",
+"Plattenspieler anpassen": "Dostosuj gramofon",
+"Plattenspieler": "Gramofon",
+"Seitenwechsel": "Zmiana strony",
+"Darstellung": "Wygląd",
+"Allgemein": "Ogólne",
+"Musikdienste und Datenquellen, mit denen iNyl zusammenarbeitet.": "Serwisy muzyczne i źródła danych, z którymi współpracuje iNyl.",
 "Zum Abspielen zuerst Spotify verbinden (Einstellungen).": "Aby odtwarzać, najpierw połącz Spotify (Ustawienia).",
 "Stöbern": "Przeglądanie skrzynki",
 "Tonarm": "Ramię",
