@@ -761,7 +761,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 215 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 216 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2939,6 +2939,13 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const b=$(id);b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
   };
   onP('pointerup',end);onP('pointercancel',end);
+  // Trackpad/Mausrad am Computer: mit zwei Fingern über dem Rad schieben = Rad drehen
+  let wAcc=0,wT=0;W.addEventListener('wheel',e=>{e.preventDefault();if(dr)return;
+    const dx=e.deltaX,dy=e.deltaY,v=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+    const now=Date.now();if(now-wT>250||v*wAcc<0)wAcc=0;wT=now;wAcc+=v;
+    if(document.documentElement.classList.contains('sp-play')){rot+=v*.4;L.style.setProperty('--rot',rot+'deg')}
+    const S=isFull()&&!topSheet()&&!adj?60:30;
+    while(wAcc>S){nav(1);wAcc-=S}while(wAcc<-S){nav(-1);wAcc+=S}},{passive:false});
   // Ältere iPads (iOS 12) kennen keine Pointer Events: Touch auf dieselben Abläufe umleiten
   if(!window.PointerEvent){const pe=(e,type)=>{const p=e.changedTouches[0];return {type,target:e.target,clientX:p.clientX,clientY:p.clientY,pointerId:0,preventDefault:()=>e.preventDefault()}};
     const fire=(n,e)=>PH[n](pe(e,n));
