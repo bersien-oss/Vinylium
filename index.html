@@ -366,11 +366,11 @@ html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,v
   70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
   100%{transform:rotate(var(--rot))}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .ipod{flex-direction:row;align-items:stretch;gap:clamp(22px,4.5vw,56px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)*var(--srf,1)) calc(10px + var(--sb)) calc(14px + var(--sl)*var(--slf,1))}
+  .ipod{flex-direction:row;align-items:stretch;gap:clamp(36px,7vw,84px);max-width:none;padding:calc(10px + var(--st)) calc(14px + var(--sr)*var(--srf,1)) calc(10px + var(--sb)) calc(14px + var(--sl)*var(--slf,1))}
   /* iPhone quer: nur auf der Seite mit der Kamera-Insel Abstand halten, die andere Seite nutzen – so sitzt alles mittig */
   html.isl-l{--srf:.25}html.isl-r{--slf:.25}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
-  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(22px,4.5vw,56px) - 28px)/2.26),calc(100dvh - 48px - var(--st) - var(--sb))));--twb:var(--scw);--tw:var(--twb)}
+  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - var(--st) - var(--sb))));--twb:var(--scw);--tw:var(--twb)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
   .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scw)}
   .ipod{justify-content:center}
@@ -498,8 +498,8 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   /* Stöbern (Plattenkiste) */
   /* Querformat: Alben liegen als Stapel neben dem Plattenspieler, das obere wird zur Seite geschoben */
-  html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg)) scale(.9);animation:none}
-  html.fullcov.crate .grid.m-full .rec .cov::before{display:none}
+  html.pileL .grid.m-full .rec .cov,html.pileL .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.pileL .grid.m-full .rec .cov,html.fullcov.pileL .grid.m-full .rec[style*="--fx"] .cov,html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg)) scale(.9);animation:none}
+  html.fullcov.crate .grid.m-full .rec .cov::before{display:none}html.pileL .grid.m-full .rec .rt{opacity:0}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov{--rot:5.5deg}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov{--rot:-4deg}
   html.fullcov .grid.m-full .rec .cov img{border-radius:2px;position:relative;z-index:1}
@@ -616,6 +616,15 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 @media(max-height:620px){.ipod{--ww:min(70vw,300px,36dvh)}}
 /* iPad/Tablet hochkant: Proportionen wie auf dem Handy, nur größer */
 @media (orientation:portrait) and (min-width:600px){.ipod{max-width:calc(100dvh*.56);--ww:min(72vw,40dvh,calc(100dvh*.56*.76))}.ipod>.wheelwrap{display:grid;place-items:center}}
+
+/* Einheitliche Schalter für alle Ein/Aus-Optionen (Länderliste bleibt Häkchen) */
+.chk:has(>input[type=checkbox]):not(.prefc .chk){justify-content:space-between;gap:14px;line-height:1.3;padding:6px 0}
+.chk:not(.prefc .chk)>input[type=checkbox]{-webkit-appearance:none;appearance:none;order:2;flex:none;width:51px!important;height:31px!important;margin:0 0 0 auto;border-radius:16px;background:rgba(120,120,128,.36);position:relative;cursor:pointer;transition:background .2s;outline-offset:3px}
+.chk:not(.prefc .chk)>input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}
+.chk:not(.prefc .chk)>input[type=checkbox]:checked{background:#34c759}
+.chk:not(.prefc .chk)>input[type=checkbox]:checked::before{transform:translateX(20px)}
+.chk.wsel{outline:0!important;background:color-mix(in srgb,var(--hl) 35%,transparent);border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
+.chk>select{min-width:0!important;max-width:52%;flex:0 1 auto}
 </style>
 </head>
 <body>
@@ -641,7 +650,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option><option value="crate">Stöbern</option></select></label>
     <button class="mi" id="delB">Alben löschen</button>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
-    <button class="mi" id="bkM">Jetzt sichern</button>
+    <button class="mi" id="bkM">Backup</button>
     <button class="mi" id="conM">Verbindungen</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
@@ -755,6 +764,20 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
+<div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
+  <div class="ph"><h2 id="bkT">Backup</h2><button class="btn" id="bkX">‹ Zurück</button></div>
+  <div class="menu">
+    <button class="mi" id="bkE">Jetzt sichern</button>
+    <label class="mi" style="cursor:pointer">Sicherung laden<span style="font-size:22px;color:var(--mut)">›</span><input type="file" id="bkI" accept=".json,.txt,application/json,text/plain" hidden></label>
+    <button class="mi" id="csvE">Als CSV-Tabelle exportieren</button>
+  </div>
+  <p class="note" id="bkMsg" style="margin:10px 0 6px"></p>
+  <div class="card2" style="margin-top:8px">
+    <label class="chk"><input type="checkbox" id="bkKeys"> Discogs-Token und Claude-Schlüssel mitsichern</label>
+    <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur einschalten, wenn die Datei privat bleibt (z. B. dein iCloud Drive oder Google Drive).</p>
+  </div>
+  <p class="note" style="margin-top:12px">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only" data-i18n>„Jetzt sichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only" data-i18n>„Jetzt sichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> iNyl erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
+</div></div>
 <div class="sheet" id="setS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="panel">
   <div class="ph"><h2 id="sT">Einstellungen</h2><button class="btn" id="sX">‹ Zurück</button></div>
   <div class="acts" style="margin:0 0 10px"><button class="btn" id="obAgain" data-i18n>Einrichtung starten</button></div>
@@ -764,7 +787,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div><p class="note cst" id="dgSt"></p>
     <p class="note" style="margin:14px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
     <div class="prefc"><label class="chk"><input type="checkbox" data-pf="DE"> Deutschland</label><label class="chk"><input type="checkbox" data-pf="PL"> Polen</label><label class="chk"><input type="checkbox" data-pf="EU"> Europa</label><label class="chk"><input type="checkbox" data-pf="UK"> Großbritannien</label><label class="chk"><input type="checkbox" data-pf="US"> USA</label></div>
-    <label class="chk"><input type="checkbox" id="newF" switch> Neue Pressungen zuerst</label>
+    <label class="chk"><input type="checkbox" id="newF"> Neue Pressungen zuerst</label>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Spotify (Abspielen)</h4>
     <p class="note" data-i18n>Dafür musst du einmalig bei Spotify eine kleine „App“ anlegen. Das klingt technisch, ist aber nur ein Formular und dauert etwa fünf Minuten. Du brauchst Spotify Premium und die Spotify-App auf diesem Gerät.</p>
@@ -773,7 +796,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="row"><input class="in" id="spUri" readonly><button class="btn" id="spUriC">Kopieren</button></div>
     <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
     <p class="note" id="spSt" style="margin-bottom:0"></p>
-    <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet" switch> Seitenwechsel wie bei einer Schallplatte</label>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet"> Seitenwechsel wie bei einer Schallplatte</label>
     <button type="button" class="btn" id="flipTest" style="margin-top:8px">Seitenende testen</button>
     <p class="note" style="margin-bottom:0">Am Ende von Seite A hält die Musik an, die Nadel knistert in der Auslaufrille, und du drehst die Platte um.</p>
     <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
@@ -793,13 +816,6 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> und lege ein Konto an oder melde dich an.</li><li data-i18n>Lade unter <b>Billing</b> ein kleines Guthaben auf, zum Beispiel 5 US-Dollar. Das reicht für viele Fotos.</li><li data-i18n>Öffne <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">API Keys</a> und tippe auf <b>Create Key</b>. Als Namen kannst du „iNyl“ eingeben.</li><li data-i18n>Kopiere den Schlüssel sofort. Er beginnt mit „sk-ant-“ und wird nur ein einziges Mal angezeigt.</li><li data-i18n>Füge ihn unten ein und tippe auf <b>Speichern</b>. Fertig: Beim Hinzufügen einer Platte kannst du jetzt das Cover fotografieren.</li></ol></details>
     <p class="note" data-i18n>Eigener API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Wird nur auf diesem Gerät gespeichert und nur an Anthropic gesendet. Kosten pro Foto: wenige Cent.</p>
     <div class="row"><input class="in" id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri" id="keyS">Speichern</button></div><p class="note cst" id="keySt"></p>
-  </div>
-  <div class="card2" style="margin-top:12px"><h4>Sicherung</h4>
-    <p class="note">Deine Platten liegen nur auf diesem Gerät. <span class="ios-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort <b>„In Dateien sichern“</b> wählen, z. B. iCloud Drive. Die Datei heißt immer gleich – die alte einfach <b>ersetzen</b>.</span><span class="android-only" data-i18n>„Sicherung speichern“ öffnet das Teilen-Menü: dort z. B. <b>„In Drive speichern“</b> wählen. Klappt das Teilen nicht, landet die Datei im Ordner <b>Downloads</b>. Zum Wiederherstellen „Sicherung laden“ und die neueste Datei wählen.</span> iNyl erinnert dich, wenn es Zeit für eine neue Sicherung ist.</p>
-    <div class="acts" style="margin-top:0"><button class="btn pri" id="bkE">Sicherung speichern</button><label class="btn" style="flex-direction:row;color:var(--ink)">Sicherung laden<input type="file" id="bkI" accept=".json,.txt,application/json,text/plain" hidden></label><button class="btn" id="csvE">CSV-Tabelle</button></div>
-    <label class="chk" style="margin-top:6px"><input type="checkbox" id="bkKeys"> Discogs-Token und Claude-Schlüssel mitsichern</label>
-    <p class="note" style="margin-top:0">Praktisch beim Neuinstallieren. Aber: Wer die Datei hat, kann deinen Claude-Schlüssel benutzen – nur anhaken, wenn die Datei privat bleibt (z. B. dein iCloud Drive oder Google Drive).</p>
-    <p class="note" id="bkMsg" style="margin-top:8px"></p>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Aussehen</h4>
     <label class="chk" style="justify-content:space-between">Sprache · Language<select id="langSel" style="width:auto;min-width:150px"><option value="">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski</option><option value="es">Español</option><option value="it">Italiano</option><option value="fr">Français</option><option value="pt">Português</option><option value="uk">Українська</option></select></label>
@@ -822,11 +838,11 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
       <label class="chk"><input type="checkbox" id="cuT"> Gebürstete Metall-Struktur</label>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="cuSave">Farbe speichern</button><button class="btn del" id="cuDel" hidden>Diese Farbe löschen</button></div>
     </div>
-    <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch am Plattenrad</label>
-    <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
-    <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
+    <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch</label>
+    <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
+    <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 259 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 260 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1149,7 +1165,7 @@ const open=id=>{const el=$(id);if(!document.querySelector('.sheet.open'))zTop=20
 const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
-[['cX','conS'],['cuX','cusS'],['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
+[['bkX','bkS'],['cX','conS'],['cuX','cusS'],['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
 
 let tT;
 function toast(msg,undo,lab,sub){msg=t(msg);
@@ -2807,10 +2823,11 @@ $('setB').onclick=openSettings;
   const ob=$('obAgain').closest('.acts');if(ob)cb.appendChild(ob);
   const fl=$('flipSet').closest('label'),ft=$('flipTest'),fn=ft.nextElementSibling;const b2=$('cusB2');[fl,ft,fn].forEach(x=>x&&b2.appendChild(x));
   const cu=$('cusB');['deckSel','tarmSel','cartSel','nadelSel'].forEach(id=>cu.appendChild($(id).closest('label')));cu.appendChild($('nadelInfo'));
-  const vis=byH('Aussehen');if(vis){vis.querySelector('h4').textContent=t('Darstellung');
-    const gen=document.createElement('div');gen.className='card2';gen.style.marginTop='12px';gen.innerHTML='<h4>'+esc(t('Allgemein'))+'</h4>';
-    [$('langSel').closest('label'),$('clk').closest('label'),$('hap').closest('label'),$('lefty').closest('label')].forEach(x=>x&&gen.appendChild(x));
-    vis.after(gen)}})();
+  const vis=byH('Aussehen');if(vis){vis.querySelector('h4').textContent=t('Gerät');
+    [$('clk').closest('label'),$('hap').closest('label')].forEach(x=>x&&vis.appendChild(x));
+    const mk=(h,els)=>{const c=document.createElement('div');c.className='card2';c.style.marginTop='12px';c.innerHTML='<h4>'+esc(t(h))+'</h4>';els.forEach(x=>x&&c.appendChild(x));return c};
+    const bed=mk('Bedienung',[$('lefty').closest('label')]),spr=mk('Sprache',[$('langSel').closest('label')]);
+    const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr)}})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 $('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
@@ -2888,7 +2905,7 @@ $('instB').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.
 $('orB').onclick=async()=>{$('orMsg').textContent=t('Claude ermittelt die Herkunftsländer …');try{const n=await originsAI(null);$('orMsg').textContent=n?t('{0} Platten haben jetzt ein Herkunftsland.',n):t('Nichts zu ergänzen – alle Platten haben schon ein Land oder Claude war sich unsicher.')}catch(e){$('orMsg').textContent=t('Hat nicht geklappt: {0}',e.message)}};
 $('langSel').value=(()=>{try{return localStorage.getItem('vin_lang')||''}catch(e){return ''}})();
 $('langSel').onchange=()=>{LS.set('vin_lang',$('langSel').value);location.reload()};
-$('bkM').onclick=()=>runBackup().catch(e=>toast(t('Sicherung fehlgeschlagen: {0}',e.message)));
+$('bkM').onclick=()=>{bkStatus();prepareBackup().catch(()=>{});open('bkS')};
 $('bkHintB').onclick=()=>runBackup().catch(e=>toast(t('Sicherung fehlgeschlagen: {0}',e.message)));
 $('bkI').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -2946,18 +2963,22 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
   const liftStart=(el,x,y)=>{const img=el.querySelector('.cov img')||el.querySelector('.cov');if(!img)return;const r=img.getBoundingClientRect();
     const gh=img.cloneNode(true);gh.className='liftgh';Object.assign(gh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(gh);
     lift={el,gh,ox:x-r.left,oy:y-r.top,w:r.width,id:el.dataset.id};el.classList.add('lifted');document.documentElement.classList.add('lifting');tick();if(navigator.vibrate&&document.documentElement.dataset.os==='android'){try{navigator.vibrate(10)}catch(_){}}};
-  const liftMove=(x,y)=>{const L=lift;L.gh.style.left=(x-L.ox)+'px';L.gh.style.top=(y-L.oy)+'px';const on=overDeck(x,y);L.on=on;$('wheel').classList.toggle('droptgt',on);L.gh.classList.toggle('ondeck',on)};
+  const liftMove=(x,y)=>{const L=lift;if(L.hx){L.hx.push([performance.now(),x]);if(L.hx.length>6)L.hx.shift()}L.gh.style.left=(x-L.ox)+'px';L.gh.style.top=(y-L.oy)+'px';const on=overDeck(x,y);L.on=on;$('wheel').classList.toggle('droptgt',on);L.gh.classList.toggle('ondeck',on)};
   const liftEnd=()=>{const L=lift;lift=null;$('wheel').classList.remove('droptgt');document.documentElement.classList.remove('lifting');
     const done=()=>{L.gh.remove();L.el.classList.remove('lifted')};
     if(L.on){const r=$('wheel').getBoundingClientRect(),s=r.width*.5;Object.assign(L.gh.style,{transition:'all .45s cubic-bezier(.3,.7,.3,1)',left:(r.left+r.width/2-s/2)+'px',top:(r.top+r.height/2-s/2)+'px',width:s+'px',height:s+'px',opacity:'0',borderRadius:'50%'});
       setTimeout(done,470);const rec=recs.find(x=>x.id===L.id);if(!rec)return;const l=listItems(),i=l.indexOf(L.el);if(i>=0&&i!==sel){sel=i;hlMain(true)}
       if(!spOn()&&!amOn()){toast(t('Zum Abspielen zuerst Spotify verbinden (Einstellungen).'));return}npForce=Date.now();spPlay(rec);return}
+    if(L.hx&&L.hx.length>1){const a=L.hx[0],b=L.hx[L.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
+      if(v>.5&&sel>0){done();const l=listItems();sel--;l.forEach((e,k)=>e.classList.toggle('wsel',k===sel));updPos();fullTo(sel);tick();return}}
     const r=L.el.querySelector('.cov').getBoundingClientRect();Object.assign(L.gh.style,{transition:'all .3s ease-out',left:r.left+'px',top:r.top+'px'});setTimeout(done,320)};
-  const down=e=>{if(!isFull()||(e.button!==undefined&&e.button!==0&&!e.touches))return;const t=pt(e);fsStop();d={x:t.clientX,y:t.clientY,s:g.scrollLeft,i:Math.round(g.scrollLeft/Math.max(1,g.clientWidth)),mv:false,dir:0,hx:[[performance.now(),t.clientX]]};
+  const down=e=>{if(!isFull()||(e.button!==undefined&&e.button!==0&&!e.touches))return;const t=pt(e);fsStop();d={x:t.clientX,y:t.clientY,s:g.scrollLeft,i:Math.round(g.scrollLeft/Math.max(1,g.clientWidth)),mv:false,dir:0,hx:[[performance.now(),t.clientX]],el:e.target.closest&&e.target.closest('.rec')};
     clearTimeout(lp);if(LQ.matches){const el=e.target.closest&&e.target.closest('.rec'),x=t.clientX,y=t.clientY;if(el)lp=setTimeout(()=>{if(d&&!d.dir){d=null;liftStart(el,x,y)}},380)}};
   const move=e=>{if(lift){const t=pt(e);if(e.cancelable)e.preventDefault();liftMove(t.clientX,t.clientY);return}if(!d)return;const t=pt(e),dx=t.clientX-d.x,dy=t.clientY-d.y;
     if(!d.dir){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;clearTimeout(lp);d.dir=Math.abs(dx)>Math.abs(dy)?1:2}
     if(d.dir!==1){d=null;return}
+    // Querformat: nach rechts schieben = Album Richtung Plattenspieler nehmen (loslassen auf dem Teller = auflegen)
+    if(LQ.matches&&!d.mv&&dx>0&&d.el){const dd=d;d=null;liftStart(dd.el,dd.x,dd.y);if(lift){lift.sx=dd.x;lift.hx=[[performance.now(),t.clientX]];liftMove(t.clientX,t.clientY)}if(e.cancelable)e.preventDefault();return}
     d.mv=true;fsDrag=true;if(e.cancelable)e.preventDefault();
     const w=g.clientWidth,max=(listItems().length-1)*w;let x=d.s-dx;if(x<0)x*=.35;if(x>max)x=max+(x-max)*.35;
     g.scrollLeft=x;window.fsFlip&&window.fsFlip();
@@ -2996,7 +3017,10 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
         st.setProperty('--ff','brightness('+(1-Math.min(.5,q*.12)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
   const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
   const flip=window.fsFlip=()=>{fr=0;const g=$('grid'),w=g.clientWidth;if(!w)return;const L=g.scrollLeft;
-  if(isFull()&&vmode==='crate'){(LANDQ.matches?pile:crate)(g,w,L);return}
+  // Querformat: in jeder Ansicht liegen die Alben als Stapel, das obere wird zur Seite geschoben (kein Blättern)
+  const pl=isFull()&&LANDQ.matches;document.documentElement.classList.toggle('pileL',pl);
+  if(pl){pile(g,w,L);return}
+  if(isFull()&&vmode==='crate'){crate(g,w,L);return}
   for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
     if(!isFull()||p<=-1.02||p>=1.02||Math.abs(p)<.002){if(st.getPropertyValue('--fx')||st.getPropertyValue('--cx'))CV.forEach(k=>st.removeProperty(k));continue}
     st.setProperty('--fx',(-p*w).toFixed(1)+'px');
@@ -3009,7 +3033,13 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const i=Math.round(g.scrollLeft/w);const l=listItems();if(l[i]&&i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}
     // Sicherheitsnetz: nie zwischen zwei Covern stehen bleiben (z. B. nach Drehen des Handys oder abgebrochener Geste)
     if(g.style.scrollSnapType==='none')g.style.scrollSnapType='';if(Math.abs(g.scrollLeft-i*w)>1)fullTo(Math.min(i,Math.max(0,l.length-1)));else if(window.fsFlip)fsFlip()};
-  $('grid').addEventListener('scroll',()=>{if(!isFull()||fsA)return;clearTimeout(t);t=setTimeout(snapFix,140)},{passive:true});
+  // Handy gedreht: Karussell hart auf das gewählte Album setzen (ohne Animation), mehrfach während iOS die Drehung animiert
+  let rotT=0;const realign=()=>{const g=$('grid');if(!isFull())return;const w=g.clientWidth;if(!w)return;if(fsA)fsA=null;fsDrag=false;
+    const l=listItems();sel=Math.max(0,Math.min(sel,l.length-1));g.style.scrollSnapType='none';g.scrollLeft=sel*w;lastW=w;window.fsFlip&&fsFlip()};
+  const onRot=()=>{rotT=performance.now();clearTimeout(t);realign();requestAnimationFrame(realign);[80,200,400,700,1000].forEach(d=>setTimeout(()=>{realign();if(d===1000)$('grid').style.scrollSnapType=''},d))};
+  if(window.ResizeObserver){let ow=0;new ResizeObserver(()=>{const w=$('grid').clientWidth;if(w&&ow&&w!==ow)onRot();ow=w}).observe($('grid'))}
+  addEventListener('orientationchange',onRot);
+  $('grid').addEventListener('scroll',()=>{if(!isFull()||fsA||performance.now()-rotT<1100)return;clearTimeout(t);t=setTimeout(snapFix,140)},{passive:true});
   addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const g=$('grid');if(isFull()&&!fsA){g.scrollLeft=sel*g.clientWidth}snapFix()},250)});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(snapFix,300)})}
 addEventListener('resize',()=>{const g=$('grid');if(isFull())g.scrollLeft=sel*g.clientWidth;else if(vmode==='grid')g.scrollLeft=Math.floor(sel/GRID_PG)*g.clientWidth});
@@ -3450,7 +3480,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     if(dr.sk||(dr.sk==null&&dr.moved>.05&&skMode())){dr.sk=true;skTurn(d);return}
     if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
     // Vollbild: das Cover folgt dem Rad stufenlos; beim Loslassen rastet es auf dem nächsten Album ein
-    if(isFull()&&!topSheet()&&!adj){const l=listItems();if(!l.length)return;
+    if(isFull()&&!topSheet()&&!adj){if(LAND.matches)return;// Querformat: Alben wechselt man nur am Stapel, nicht am Plattenspieler
+      const l=listItems();if(!l.length)return;
       if(dr.f==null){dr.f=sel;fsDrag=true}
       dr.f=Math.max(0,Math.min(l.length-1,dr.f+d/STEP_FULL));
       const i=Math.round(dr.f);if(i!==sel){sel=i;hl(l,i,false);updPos();tick()}
@@ -3475,6 +3506,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     // über der Platte, Musik läuft, kein Menü: Scrollen dreht die Platte und spult im Song (Loslassen = Sprung)
     if(e.currentTarget===W&&skMode()){const notch=e.deltaMode!==0||Math.abs(v)>=50;
       skTurn(notch?(v>0?1:-1)*Math.PI/6:-v*Math.PI/300);scrubT=setTimeout(skCommit,450);return}
+    // Querformat: über dem Plattenspieler wechselt das Scrollen keine Alben (das geht nur am Stapel)
+    if(e.currentTarget===W&&isFull()&&!topSheet()&&!adj&&LAND.matches){wAcc=0;return}
     const now=Date.now();if(now-wT>250||v*wAcc>0)wAcc=0;
     // Mausrad: eine Raste = ein Schritt (Trackpads liefern viele kleine Werte)
     if(e.deltaMode===1||e.deltaMode===2||Math.abs(v)>=50){if(now-wT<60){wT=now;return}wT=now;wAcc=0;nav(v>0?1:-1);return}
