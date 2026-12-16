@@ -781,7 +781,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 229 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 230 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2326,7 +2326,7 @@ function nrShow(){const el=$('nr');if(!el)return;
   if(token()&&!nrBusy&&!nrErr&&nrDue())setTimeout(nrLoad,0);
   const intr=[...p.g.map(g=>t(g)),...p.c.map(x=>t((NR_LANDS.find(l=>l[0]===x)||[x,x])[1])),...p.fm.map(k=>t(NR_FMT.find(f=>f[0]===k)[1])),...p.dec.map(d=>String(d).slice(2)+'er'),...p.sp.map(k=>t(NR_SP.find(f=>f[0]===k)[1])),...p.lb];
   const when=(p.day<0?t('täglich'):t(['sonntags','montags','dienstags','mittwochs','donnerstags','freitags','samstags'][p.day]))+' '+t('um {0} Uhr',p.time);
-  let h=`<h4>${t('Neuerscheinungen')}</h4><p class="nrs">${intr.length?esc(intr.join(' · ')):t('Alle Genres')}${p.auto&&intr.length?' '+t('(aus deiner Sammlung)'):''}${arts.length?'<br>♥ '+esc(arts.join(', ')):''}<br>New Press: ${esc(when)}</p>`;
+  let h=`<h4>${t('Neuerscheinungen')}</h4><p class="nrs">${intr.length?esc(intr.join(' · ')):t('Alle Genres')}${p.auto&&intr.length?' '+t('(aus deiner Sammlung)'):''}${arts.length?'<br>♥ '+esc(arts.join(', ')):''}<br>New Pressings: ${esc(when)}</p>`;
   h+=`<div class="acts"><button class="btn" id="nrI">${t('Interessen')}</button><button class="btn" id="nrR"${nrBusy||!token()?' disabled':''}>${nrBusy?t('Lädt …'):t('Aktualisieren')}</button></div>`;
   if(nrOpen){const ca=nrCollArtists();
     if(!nrFa)nrFa=[...p.fa];if(!nrLb)nrLb=[...p.lb];
@@ -2340,7 +2340,7 @@ function nrShow(){const el=$('nr');if(!el)return;
     <b>${t('Sonderausgaben')}</b><div class="nrc">${NR_SP.map(([k,v])=>`<label><input type="checkbox" data-sp="${k}"${p.sp.includes(k)?' checked':''}>${esc(t(v))}</label>`).join('')}</div>
     <b>${t('Labels')}</b><div class="nrc nrfa">${nrLb.map((a,i)=>`<span class="fa lb">${esc(a)}<button type="button" data-rml="${i}" aria-label="${esc(t('Entfernen'))}">×</button></span>`).join('')}</div>
     <div class="row" style="margin-top:6px"><input class="in" id="nrLb" placeholder="${esc(t('z. B. Blue Note, Mute, Warp'))}" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="btn" id="nrLbA" type="button">${t('Hinzufügen')}</button></div>
-    <b>New Press</b><div class="row"><select class="in" id="nrDay"><option value="-1">${t('Täglich')}</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${p.day===d?' selected':''}>${t(['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][d])}</option>`).join('')}</select><input class="in" type="time" id="nrTime" value="${esc(p.time)}" style="max-width:130px"></div>
+    <b>New Pressings</b><div class="row"><select class="in" id="nrDay"><option value="-1">${t('Täglich')}</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${p.day===d?' selected':''}>${t(['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][d])}</option>`).join('')}</select><input class="in" type="time" id="nrTime" value="${esc(p.time)}" style="max-width:130px"></div>
     <div class="acts" style="margin-top:8px">${window.Notification&&Notification.permission!=='granted'?`<button class="btn" id="nrNo">${t('Mitteilungen erlauben')}</button>`:''}<button class="btn" id="nrTest" type="button">${t('Test-Mitteilung senden')}</button></div>
     <p class="nrs">${!window.Notification?t('Dieser Browser kann keine Mitteilungen anzeigen. Auf dem iPhone geht es nur, wenn iNyl vom Home-Bildschirm gestartet wird.'):Notification.permission==='granted'?t('Mitteilungen: erlaubt'):Notification.permission==='denied'?t('Mitteilungen: blockiert – in den Website-Einstellungen des Browsers erlauben'):t('Mitteilungen: noch nicht erlaubt')}</p>
     <div class="acts" style="margin-top:10px"><button class="btn pri" id="nrS">${t('Übernehmen')}</button></div></div>`}
