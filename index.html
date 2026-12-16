@@ -252,6 +252,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp>*{flex-shrink:0}.nowp{padding-bottom:6px!important;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
+.nheart.nadd{right:calc(max(8px,calc(var(--scr-pad,10px)*.75)) + 42px);font-size:30px;font-weight:300}.nheart.nadd.on{color:var(--acc);font-size:22px;font-weight:800}html.bigon #nAdd{visibility:hidden}#nowS:has(.nflip.on) .nadd{display:none}
 .nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:14px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:24px;height:24px;line-height:20px;bottom:max(16px,calc(var(--scr-pad,10px)*.6 + 10px));margin-left:10px}
 .nflip:not(.ly):not(.y) .nbar.bk{display:none}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
@@ -779,7 +780,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 226 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 227 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -796,7 +797,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
     <p class="lysrc" id="lySrc"></p></div></div>
   </div></div>
-</div><div class="nlinkp" id="nLinkP" hidden><h3>Spotify-Album ändern</h3><p class="nlt" id="nLinkT"></p><p class="note" id="nLinkCur"></p><div id="nLinkF"><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><input class="in" id="nLinkIn" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acts"><button class="btn pri" id="nLinkGo" type="button">Zuordnen und abspielen</button></div></div><div class="acts"><button class="btn" id="nLinkX" type="button">Abbrechen</button></div></div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
+</div><div class="nlinkp" id="nLinkP" hidden><h3>Spotify-Album ändern</h3><p class="nlt" id="nLinkT"></p><p class="note" id="nLinkCur"></p><div id="nLinkF"><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><input class="in" id="nLinkIn" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acts"><button class="btn pri" id="nLinkGo" type="button">Zuordnen und abspielen</button></div></div><div class="acts"><button class="btn" id="nLinkX" type="button">Abbrechen</button></div></div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nadd" id="nAdd" type="button" hidden>+</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
 <div class="sheet" id="slpS" data-nav="items" role="dialog" aria-modal="true" aria-labelledby="slT"><div class="panel">
   <div class="ph"><h2 id="slT">Sleep-Timer</h2><button class="btn" id="slX">‹ Zurück</button></div>
   <div id="slpB1"><div class="sboard"><div class="srow slab" data-f="lab"></div><div class="srow sbig" data-f="big"></div></div></div>
@@ -1639,7 +1640,7 @@ function vinylDraw(it){const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylG
   const g=vinylGeo(inch);Object.assign(VG,g,{key});
   const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);
   document.documentElement.style.setProperty('--spd',inch===7?'1.333s':'1.8s')}
-function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
+function armSet(it,pos){addDraw(it);if(!it||!it.album)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
     if(ci>=0)f=armF(it,ci,pos)}
@@ -1916,6 +1917,21 @@ function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyE
   if(Date.now()-lyUser>4000){const box=$('lyr').closest('.nback');box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
 /* Herz unten rechts: zeigt, ob der Song schon in den Lieblingssongs ist; Tippen fügt hinzu bzw. nimmt heraus */
 let likeId='',liked=false;
+// „+“ neben dem Herz: laufendes Album mit einem Tipp auf die Wunschliste
+function addDraw(it){const b=$('nAdd');if(!b)return;const r=it?spRecOf(it):null;
+  // nur für Alben, die weder in der Sammlung noch auf der Wunschliste stehen
+  if(!it||!it.album||(r&&!r.dig)){b.hidden=true;return}
+  b.hidden=false;b.textContent='+';b.setAttribute('aria-label',t('Auf die Wunschliste'))}
+$('nAdd').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item,a=it&&it.album;if(!a)return;tick();
+  const b=$('nAdd');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),220);
+  const r=spRecOf(it);
+  if(r&&!r.dig)return;
+  try{let al=a;try{al=await spApi('GET','/albums/'+encodeURIComponent(a.id))||a}catch(_){}
+    const rec={id:uid(),added:Date.now(),artist:(al.artists||[]).map(x=>x.name).join(', '),title:al.name||'',year:String(al.release_date||'').slice(0,4),format:'LP',label:al.label||'',cat:'',genre:((al.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:true,dig:false,origin:'',spUri:al.uri,srcNote:'Von Spotify'};
+    const img=((al.images||[])[0]||{}).url;
+    if(img){try{const bl=await (await fetch(img,{referrerPolicy:'no-referrer'})).blob();if(/^image\//.test(bl.type)){await covPut(rec.id,bl);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(bl))}}catch(_){rec.coverUrl=img}}
+    await save(rec);addDraw(it);showAdded(rec)}
+  catch(err){toast(t('Konnte nicht gespeichert werden: {0}',err.message||err))}};
 function likeDraw(){const b=$('nLike');b.textContent=liked?'♥':'♡';b.setAttribute('aria-pressed',liked);b.setAttribute('aria-label',t(liked?'Aus Lieblingssongs entfernen':'Zu Lieblingssongs'))}
 async function likeCheck(it){const id=it?it.uri:'';if(id===likeId)return;likeId=id;liked=false;likeDraw();if(!it)return;
   try{const d=await spApi('GET','/me/library/contains?'+new URLSearchParams({uris:it.uri}));if(likeId===id){liked=Array.isArray(d)?!!d[0]:false;likeDraw()}}catch(e){}}
