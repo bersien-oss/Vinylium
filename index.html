@@ -497,6 +497,8 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov .grid.m-full .rec .cov::before{content:"";position:absolute;z-index:0;top:-5%;bottom:11%;left:14%;right:-11%;transform:rotate(3deg);transform-origin:0 50%;background:linear-gradient(90deg,#e9e6df 0,#fbfaf6 18%,#f4f2ec 70%,#e2ded5 100%);border-radius:1px 3px 3px 1px;box-shadow:1px 2px 3px rgba(0,0,0,.22),4px 7px 12px rgba(0,0,0,.2)}
   html.fullcov .grid.m-full .rec:nth-child(even) .cov::before{transform:rotate(-2.5deg);top:-1%;bottom:7%;right:-9%}
   html.fullcov .grid.m-full .rec:nth-child(3n) .cov::before{transform:rotate(2deg);top:-3%;bottom:9%;right:-13%}
+  /* ohne Platte auf dem Teller steckt die Innenhülle noch im Cover */
+  html.norec.fullcov .grid.m-full .rec .cov::before{display:none}
   /* Hinlegen: das Cover schwebt von oben heran, dreht sich ein und landet mit leichtem Nachfedern auf dem Tisch */
   html.fullcov.covdrop .grid.m-full .rec .cov{animation:covdrop .95s cubic-bezier(.33,.6,.3,1) both}
   /* großes Cover in „Jetzt läuft“: ebenfalls ohne Glas, als Hülle auf dem Tisch */
@@ -787,7 +789,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 247 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 248 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
