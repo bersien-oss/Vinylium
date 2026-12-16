@@ -615,7 +615,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
     <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option></select></label>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
-    <button class="mi" id="delB">Mehrere löschen</button>
+    <button class="mi" id="delB">Alben löschen</button>
     <button class="mi" id="bkM">Jetzt sichern</button>
     <button class="mi" id="setB">Einstellungen</button>
   </div>
@@ -786,7 +786,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 239 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 240 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1065,21 +1065,23 @@ function openSortPick(){
     if(keep)pn.scrollTop=st;navIdx.set('pickS',i);hl(it,i,!keep)};
   open('pickS');build(null);
 }
-/* Mehrere löschen: Alben der aktuellen Liste abhaken, dann gemeinsam löschen (mit Rückgängig) */
+/* Alben löschen: Alben aller Bereiche (nach Plattenregal, Digitale Sammlung, Wunschliste gruppiert) abhaken, dann gemeinsam löschen (mit Rückgängig) */
 function openDelPick(){
   close('menuS');
   $('pickS').dataset.kind='del';const L=$('pL'),pk=new Set();
-  const ids=listItems().map(e=>e.dataset.id),list=ids.map(id=>recs.find(x=>x.id===id)).filter(Boolean);
-  const head=()=>{$('pT').textContent=pk.size?t('{0} ausgewählt',pk.size):t('Mehrere löschen');
+  const cmp=(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.title||'').localeCompare(b.title||'','de');
+  const GR=[['Plattenregal',x=>!x.dig&&!x.wish],['Digitale Sammlung',x=>!!x.dig],['Wunschliste',x=>!x.dig&&!!x.wish]].map(([n,f])=>[n,recs.filter(f).sort(cmp)]).filter(g=>g[1].length);
+  const list=GR.flatMap(g=>g[1]);
+  const head=()=>{$('pT').textContent=pk.size?t('{0} ausgewählt',pk.size):t('Alben löschen');
     actB.querySelector('span').textContent=pk.size===1?t('1 Album löschen'):t('{0} Alben löschen',pk.size);actB.classList.toggle('dim',!pk.size);
     allB.querySelector('span').textContent=pk.size===list.length&&list.length?t('Auswahl aufheben'):t('Alle auswählen')};
   const mark=(b,on)=>{b.classList.toggle('on',on);let k=b.querySelector('.ok');if(on&&!k){k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k)}if(!on&&k)k.remove()};
   L.innerHTML='';
   const mk=(txt,cls)=>{const b=document.createElement('button');b.type='button';b.className='mi'+(cls?' '+cls:'');const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);L.appendChild(b);return b};
   const actB=mk('','delact'),allB=mk('');
-  const h=document.createElement('p');h.className='pgh';h.textContent=view==='w'?t('Wunschliste'):view==='d'?t('Digitale Sammlung'):view==='a'?t('Gesamte Sammlung'):t('Alben');L.appendChild(h);
-  const rows=list.map(x=>{const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
-    b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};return b});
+  const rows=[];for(const [n,g] of GR){const h=document.createElement('p');h.className='pgh';h.textContent=t(n)+' ('+g.length+')';L.appendChild(h);
+    for(const x of g){const b=mk([x.artist,x.title].filter(Boolean).join(' – ')+(x.year?' ('+x.year+')':''));
+      b.onclick=()=>{pk.has(x.id)?pk.delete(x.id):pk.add(x.id);mark(b,pk.has(x.id));head()};rows.push(b)}}
   allB.onclick=()=>{const on=pk.size!==list.length;pk.clear();if(on)list.forEach(x=>pk.add(x.id));rows.forEach((b,i)=>mark(b,pk.has(list[i].id)));head()};
   actB.onclick=async()=>{if(!pk.size)return;
     const n=pk.size;if(!confirm(n===1?t('1 Album wirklich löschen?'):t('{0} Alben wirklich löschen?',n)))return;

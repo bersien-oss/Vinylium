@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Alben löschen": "Delete albums",
 "Stütze – Musik hält an": "Arm rest – music stops",
 "Seitenende testen": "Test end of side",
 "Plattenregal": "Record shelf",
@@ -618,6 +619,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Alben löschen": "Usuń albumy",
 "Stütze – Musik hält an": "Podpórka – muzyka się zatrzyma",
 "Seitenende testen": "Testuj koniec strony",
 "Plattenregal": "Półka z płytami",
@@ -1235,6 +1237,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Alben löschen": "Eliminar álbumes",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
 "Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.": "Para instalarla como app: en Chrome toca <b>⋮</b> y luego <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.",
 "Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href=\"#\" id=\"aTokL\">Einstellungen</a>.": "Para que iNyl pueda traer la info, necesitas una sola vez un acceso gratuito a Discogs – mira en <a href=\"#\" id=\"aTokL\">Ajustes</a>.",
@@ -1657,6 +1660,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Alben löschen": "Elimina album",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
 "Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.": "Per installarla come app: in Chrome tocca <b>⋮</b>, poi <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.",
 "Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href=\"#\" id=\"aTokL\">Einstellungen</a>.": "Per recuperare le info, iNyl ha bisogno una tantum di un accesso Discogs gratuito – vedi <a href=\"#\" id=\"aTokL\">Impostazioni</a>.",
@@ -2079,6 +2083,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Alben löschen": "Supprimer des albums",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
 "Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.": "Installer comme app : dans Chrome, touche <b>⋮</b>, puis <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.",
 "Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href=\"#\" id=\"aTokL\">Einstellungen</a>.": "Pour que iNyl récupère les infos, il te faut une seule fois un accès Discogs gratuit – voir <a href=\"#\" id=\"aTokL\">Réglages</a>.",
@@ -2501,6 +2506,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Alben löschen": "Eliminar álbuns",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
 "Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.": "Instalar como app: no Chrome, toca em <b>⋮</b> e depois em <b>«Instalar app»</b> ou <b>«Adicionar ao ecrã principal»</b>.",
 "Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href=\"#\" id=\"aTokL\">Einstellungen</a>.": "Para o iNyl obter as informações, precisas uma única vez de um acesso gratuito ao Discogs – vê as <a href=\"#\" id=\"aTokL\">Definições</a>.",
@@ -2923,6 +2929,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Alben löschen": "Видалити альбоми",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
 "Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.": "Встановити як застосунок: у Chrome торкнися <b>⋮</b>, потім <b>«Встановити застосунок»</b> або <b>«Додати на головний екран»</b>.",
 "Damit iNyl die Infos holen kann, brauchst du einmalig einen kostenlosen Discogs-Zugang – siehe <a href=\"#\" id=\"aTokL\">Einstellungen</a>.": "Щоб iNyl міг отримувати інформацію, один раз потрібен безкоштовний доступ до Discogs – див. <a href=\"#\" id=\"aTokL\">Налаштування</a>.",
