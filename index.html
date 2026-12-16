@@ -138,6 +138,21 @@ main.m-grid .hint{display:none}
 .slpn{position:absolute;inset:0;z-index:99995;container-type:size;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .slpn[hidden]{display:none}.slpn .sboard{background:#000;box-shadow:none;opacity:.6}.slpn .srow.sbig .fp{font-size:min(17cqw,40cqh)}.slpn .fsep{font-size:min(14cqw,33cqh)}.slpn .srow.slab .fp{font-size:min(4.6cqw,10cqh)}
 .slpn p{color:#444;font-size:13px;margin:0}
+html.recout .wheel,html.recmove .wheel{background-image:var(--mat)!important}html.recout .hub,html.recmove .hub{background:transparent!important;box-shadow:none!important}html.flipping .wheel{background-image:var(--mat)!important}
+html.recmove #grv,html.recmove #lab,html.recmove .dustc{transition:translate .65s cubic-bezier(.4,0,.6,1),opacity .2s .45s}html.recout #grv,html.recout #lab,html.recout .dustc{translate:-75% 0;opacity:0}html.lefty.recout #grv,html.lefty.recout #lab,html.lefty.recout .dustc{translate:75% 0}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html.focus #pgDots,html.focus .wb .pt,html.focus .wb .tli,html.focus .bkhint,html.focus .hint{visibility:hidden!important}html.focus .mixf{opacity:.35}html.focus .cusf{opacity:.45}}
+/* Hochformat: runder Start/Pause-Knopf aus gebürstetem Aluminium mit weißer LED, unten links (Linkshänder rechts) */
+.ppb{position:fixed;z-index:5;left:max(18px,calc(50vw - 242px));bottom:calc(16px + var(--sb,0px));width:64px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:rgba(70,74,84,.75)}
+html.lefty .ppb{left:auto;right:max(18px,calc(50vw - 242px))}
+.ppw{width:15px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.0) 0 30%,rgba(255,255,255,.18) 31%,rgba(255,255,255,0) 60%),repeating-conic-gradient(from 8deg,#c9ccd2 0 3deg,#e9ebee 5deg 8deg,#b4b8bf 11deg 14deg,#dfe1e5 17deg 20deg),#cfd2d7;
+  box-shadow:0 0 0 1px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.18);transition:transform .08s}
+.ppk::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.12) 100%)}
+.ppl{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#dfe6ee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:background .3s,box-shadow .3s}
+html.sp-play .ppl,html.spinup .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
+.ppb:active .ppk{transform:translateY(1px) scale(.97);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(0,0,0,.2)}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
+@media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
 .updn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99996;cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updn.on{opacity:1;pointer-events:auto}.updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
 .ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
 #pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
@@ -539,9 +554,9 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   .ipod>.wheelwrap.flp::after{right:0;transform-origin:right center;transform:rotateY(-90deg)}
   html[data-deck=wood] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#3d2412,#7a4f2c 45%,#4a2c16)}
   html[data-deck=silver] .ipod>.wheelwrap,html[data-deck=glass] .ipod>.wheelwrap,html[data-deck=pizza] .ipod>.wheelwrap,html[data-deck=mod] .ipod>.wheelwrap,html[data-deck=opart] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#8d9096,#d9dbdf 45%,#a3a6ac)}
-  .mixf{display:block;position:absolute;left:12px;top:10px;z-index:7;border:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:700 9px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;padding:5px 8px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
-  html.lefty .mixf{left:auto;right:12px}
-  .cusf{display:grid;place-items:center;position:absolute;right:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}html.lefty .cusf{right:auto;left:12px}
+  .mixf{display:grid;place-items:center;position:absolute;left:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
+  html.lefty .mixf{left:auto;right:7px}
+  .cusf{display:grid;place-items:center;position:absolute;right:8px;bottom:7px;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.deckn{display:none!important}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
   html.mixon .mixp{display:flex}
   .mixp{position:absolute;inset:0;z-index:6;border-radius:inherit;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:inherit;--sk:radial-gradient(circle,#1d1d21 0 60%,#0c0c0e 61%,#18181b 70%,#060607);--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#1b1b1e;--dot:#ececef;--lbl:rgba(255,255,255,.8)}
@@ -589,7 +604,7 @@ html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,h
 html[data-deck=dj] .wdeco>b{display:none!important}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 /* das Licht ist immer gleich hell; beim Anhalten bleibt der Reflex einfach stehen, statt zu verschwinden oder zurückzuspringen */
-@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)*1.5) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.spinup .wheel::before,html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
+@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob var(--spd,1.8s) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.spinup .wheel::before,html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
 html.sp-scrub .wheel::before{animation-play-state:paused!important}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
@@ -784,7 +799,8 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
   <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
-  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte – mit dem Finger sauber wischen</label><p class="note" style="margin:0">Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.</p></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte – mit dem Finger sauber wischen</label><p class="note" style="margin:0">Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.</p></div>
+  <div class="card2" style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
 <div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
@@ -865,7 +881,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 272 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 273 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -901,6 +917,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
 <div class="addok" id="addOk" hidden role="status"><div class="aol" aria-hidden="true"><img src="icons/heal-2.png?v=6" alt=""><img class="h1" src="icons/heal-1.png?v=6" alt=""><img class="h0" src="icons/heal-0.png?v=6" alt=""></div><div class="aotx"><em id="aoM"></em><span id="aoT"></span></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
+<button class="ppb" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 6.9a7 7 0 1 0 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3.5v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
 <div class="wheelwrap">
   <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
@@ -925,10 +942,10 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
       <g class="tbC tbj" fill="none" stroke-linecap="round"><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
       <rect class="colS" x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
       <g transform="rotate(20 0 622)"><g class="colC"><rect x="-9" y="594" width="18" height="28" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/><rect x="-10.5" y="604" width="21" height="7" rx="2" fill="#2c2d33"/><path d="M-10 606.5 h20" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/><g class="cart"><rect class="cbody" x="-11" y="676" width="23" height="24" rx="2.5"/><rect class="cstripe" x="-11" y="690" width="23" height="4"/><path class="cneedle" d="M0.5 700 l0 6" stroke-width="2.2" stroke-linecap="round"/></g><circle class="armtip" cx="0.5" cy="672" r="1" fill="none"/></g><circle class="armpv" cx="0" cy="0" r="1" fill="none"/></svg>
-    <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Stop"></button>
+    <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Pause"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
-  <button class="mixf" id="mixF" type="button" tabindex="-1">VOLUME</button>
+  <button class="mixf" id="mixF" type="button" tabindex="-1" aria-label="Lautstärke" title="Lautstärke"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M17.9 6.1a8.2 8.2 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <button class="cusf" id="cusF" type="button" tabindex="-1" aria-label="Plattenspieler anpassen" title="Plattenspieler anpassen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
@@ -1376,6 +1393,12 @@ function tkIdx(it){if(!it||!tkList.length)return -1;const lf=it.linked_from||{};
   if(i<0)i=tkList.findIndex(x=>x.name===it.name&&(!x.track_number||!it.track_number||x.track_number===it.track_number));return i}
 let sideLast=null,sideUser=0;
 function sideWatch(it,pos,playing){
+  // Nur Alben aus der Sammlung: lief eben das letzte Lied des aufgelegten Albums und Spotify spielt nun von selbst etwas anderes (Autoplay), sofort anhalten
+  {const alb=it&&it.album?it.album.uri:'',pv=sideWatch.pv;
+    if(playing&&alb&&pv&&pv.alb!==alb&&(pv.last||!recs.some(x=>x.spUri===alb))&&pv.alb===window.inylAlb&&Date.now()-sideUser>8000&&Date.now()-(window.inylStart||0)>8000&&$('sideOv').hidden){
+      sideWatch.pv=null;(async()=>{try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
+        const rc=recs.find(x=>x.spUri===pv.alb);if(rc){const u=covURL.get(rc.id)||safeUrl(rc.coverUrl)||'';platSet(rc,u,true)}toast(t('Das Album ist zu Ende. Mit Start läuft es noch einmal von vorn.'))})();return}
+    if(alb){const ci=tkIdx(it);sideWatch.pv={alb,last:ci>=0&&ci===tkList.length-1&&tkList.length>0&&(it.duration_ms-pos)<15000}}}
   // Sicherheitsnetz: ist Spotify trotzdem über die Seitengrenze gelaufen, sofort anhalten und fragen
   {const ci=tkIdx(it),S=ci>=0?sideMap(it):null,alb=it&&it.album?it.album.uri:'';
     if(flipOn()&&playing&&S&&sideLast&&sideLast.alb===alb&&ci===sideLast.ci+1&&S[ci]!==S[sideLast.ci]&&Date.now()-sideUser>8000&&$('sideOv').hidden){
@@ -1384,20 +1407,22 @@ function sideWatch(it,pos,playing){
         sideCtx=alb;sideNext=ci;sideShow(from,to)})();return}
     if(ci>=0)sideLast={alb,ci}}
   const off=()=>{clearTimeout(sideT);sideT=0;sideKey=''};
-  if(!flipOn()||!it||!playing||!tkList.length||!$('sideOv').hidden)return off();
+  if(!it||!playing||!tkList.length||!$('sideOv').hidden)return off();
   const ci=tkIdx(it);if(ci<0)return off();
-  const S=sideMap(it);if(!S)return off();
-  const last=ci===tkList.length-1,edge=!last&&S[ci]!==S[ci+1];if(!last&&!edge)return off();
+  // Album zu Ende: der Plattenspieler stoppt immer (auch ohne Seitenwechsel); Seitenenden nur mit Seitenwechsel
+  const S=flipOn()?sideMap(it):null;
+  const last=ci===tkList.length-1,edge=!last&&!!S&&S[ci]!==S[ci+1];if(!last&&!edge)return off();
   const rem=it.duration_ms-pos,key=it.id+'|'+Math.round((Date.now()+rem)/1000);if(key===sideKey)return;
   clearTimeout(sideT);sideKey=key;
   sideT=setTimeout(async()=>{sideT=0;const s=spSt;if(!s||!s.item||tkIdx(s.item)!==ci||!s.is_playing)return;
     try{await spApi('PUT','/me/player/pause')}catch(e){}
     if(spSt){spSt.progress_ms=it.duration_ms;spSt.at=Date.now();spSt.is_playing=false}spPlayUi();
-    sideCtx=it.album?it.album.uri:'';sideNext=last?0:ci+1;sideShow(last?'':S[ci],last?'':S[ci+1])},Math.max(0,rem-700))}
+    sideCtx=it.album?it.album.uri:'';sideNext=last?0:ci+1;sideShow(last||!S?'':S[ci],last||!S?'':S[ci+1])},Math.max(0,rem-700))}
 function sideShow(from,to){
   $('sideT').textContent=from?t('Seite {0} ist zu Ende',from):t('Die Platte ist zu Ende');
   $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
+  if(!$('nBig').hidden)bigCov(false);
   const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true,undefined,true);runOut();
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
 function sideHide(){$('sideOv').hidden=true;crackle(false);const h=document.documentElement;if(h.classList.contains('runout'))h.classList.remove('runout','spinup','armin');if(armHold-Date.now()>36e5)armHold=0}
@@ -1437,9 +1462,12 @@ function crackle(on,vol,endless){clearTimeout(crT);
     // echtes Vinyl-Knistern: dunkles, leises Grundrauschen und einzelne kurze Knackser (Impuls + kurzes Nachschwingen), kein raschelndes Rauschen
     const cp=crParm();let pk=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;pk=.985*pk+.015*w;d[i]=pk*cp.noise*8+w*cp.noise*.55}
     const pop=(at,amp)=>{const s0=Math.round(at*sr),fr=1500+Math.random()*2500,sg=Math.random()<.5?-1:1,dk=sr*(.00012+Math.random()*.00025);for(let k=0;k<sr*.004&&s0+k<len;k++)d[s0+k]+=sg*amp*Math.exp(-k/dk)*Math.cos(2*Math.PI*fr*k/sr)};
+    if(LS.get('vin_crk')==='soft'){// weich: dichtes, papierenes Rascheln aus vielen kleinen Rausch-Knistern
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*cp.noise*.9;const rs=(at,amp,dec)=>{const s0=Math.round(at*sr);for(let k=0;k<sr*.03&&s0+k<len;k++)d[s0+k]+=(Math.random()*2-1)*amp*Math.exp(-k/(sr*dec))};
+      for(let k=0;k<Math.round(cp.pops*1.4*lp/1.8);k++)rs(Math.random()*(lp-.04),.03+Math.random()*.1,.0008+Math.random()*.002)}else{
     const np=Math.max(2,Math.round(cp.pops*.45*lp/1.8));for(let k=0;k<np;k++){const r=Math.random();pop(.03+Math.random()*(lp-.08),.03+.55*Math.pow(r,4))}
     // ab und zu ein größerer Staub-Knacks mit etwas mehr Körper
-    {const s0=Math.round((.1+Math.random()*(lp-.2))*sr),fr=400+Math.random()*500;for(let k=0;k<sr*.006&&s0+k<len;k++)d[s0+k]+=.22*Math.exp(-k/(sr*.0012))*Math.sin(2*Math.PI*fr*k/sr)}
+    {const s0=Math.round((.1+Math.random()*(lp-.2))*sr),fr=400+Math.random()*500;for(let k=0;k<sr*.006&&s0+k<len;k++)d[s0+k]+=.22*Math.exp(-k/(sr*.0012))*Math.sin(2*Math.PI*fr*k/sr)}}
     if(endless){const s0=Math.round(.02*sr);for(let k=0;k<sr*.08&&s0+k<len;k++)d[s0+k]+=.3*Math.sin(2*Math.PI*68*k/sr)*Math.exp(-k/(sr*.018))*(1-Math.exp(-k/(sr*.002)))+.12*Math.sin(2*Math.PI*420*k/sr)*Math.exp(-k/(sr*.004))}
     const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain();g.gain.value=vol||.9;
     src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>{crackle(false);if(endless)sideHide()},endless?9e5:90000)}catch(e){crSrc=null}}
@@ -1463,6 +1491,7 @@ function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c
 [['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()&&!document.documentElement.classList.contains('runout')){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
 $('spdSel').value=LS.get('vin_spdf')==='real'?'real':'calm';$('spdSel').onchange=()=>{LS.set('vin_spdf',$('spdSel').value);spdSet()};spdSet();
+$('crkSel').value=LS.get('vin_crk')==='soft'?'soft':'vinyl';$('crkSel').onchange=()=>{LS.set('vin_crk',$('crkSel').value);if(clickOn()&&!leadBusy()&&!document.documentElement.classList.contains('runout')&&!document.documentElement.classList.contains('sp-play')){crackle(true,.5);setTimeout(()=>{if(!leadBusy()&&!document.documentElement.classList.contains('runout'))crackle(false)},1800)}};
 $('leadSet').checked=LS.get('vin_leadin')!=='0';$('leadSet').onchange=()=>LS.set('vin_leadin',$('leadSet').checked?'1':'0');
 // Geräusche je Nadel: feinere Schliffe rauschen leiser und knacken seltener, MC klingt etwas heller
 function crParm(){const n=LS.get('vin_nadel')||'konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
@@ -1530,6 +1559,7 @@ async function amPlay(r){try{toast(t('Suche das Album auf Apple Music …'));
     const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w)}
   catch(e){npForce=0;spPlayUi();toast(t('Apple Music: {0}',e.message||e))}}
 async function amCmd(c){try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);await (pl?AM.pause():AM.play());
+      if(pl){const h=document.documentElement;clearTimeout(window._liT);if(!h.classList.contains('runout'))h.classList.remove('spinup')}
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spDraw()}
     else await (c>0?AM.next():AM.previous());
     setTimeout(spRefresh,500)}
@@ -1551,12 +1581,17 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   const go=()=>{volLast=Date.now();VOL.setVolume({value:v/100}).catch(()=>{})};
   if(now-volLast>80)go();else volT=setTimeout(go,80)}
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
+{let wl=null;const h=document.documentElement,lock=async()=>{try{if(h.classList.contains('focus')&&!document.hidden&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!h.classList.contains('focus')&&wl){const w=wl;wl=null;await w.release()}}catch(e){}};
+  const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=LS.get('vin_focus')==='1';set($('focSet').checked);$('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
+$('ppB').onclick=e=>{e.stopPropagation();$('ssB').click()};
 $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   const h=document.documentElement,pl=!!(spSt&&spSt.is_playing);
   // wie beim echten Plattenspieler: erst schwenkt der Tonarm ein und setzt auf, dann beginnt die Musik
   const armIn=async a=>{if(a!=null){armHold=Date.now()+1800;h.style.setProperty('--arm',armDeg(a).toFixed(2)+'deg')}
     h.classList.add('armin');await new Promise(z=>setTimeout(z,1300));setTimeout(()=>h.classList.remove('armin'),6000)};
-  if(spSt&&spSt.item){if(!pl)await armIn(null);spCmd('toggle');return}
+  if(leadBusy()){tick();return}
+  if(window.platPend){const r=window.platPend;window.platGo=Date.now();if(LS.get('vin_leadin')==='0'){h.classList.remove('armrest');await armIn(0);if(clickOn())needleDrop()}spPlay(r);return}
+  if(spSt&&spSt.item){spCmd('toggle');return}
   const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(!r){toast(t('Wähle zuerst ein Album aus.'));return}
   if(LS.get('vin_leadin')==='0')await armIn(0);spPlay(r)};
 setDeck(LS.get('vin_deck'));
@@ -1695,7 +1730,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()
 /* Einlaufrille: Tonarm setzt außen auf, ein paar Sekunden leises Knistern (passend zur Nadel), dann beginnt das erste Lied */
 async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   // 1. Platte läuft an  2. Tonarm schwenkt ein und senkt sich  3. etwa 3 Sekunden leises Knistern  4. das Lied beginnt
-  if(window.dustNew)dustNew();
+  if(window.dustNew&&!window._dustDone)dustNew();window._dustDone=false;
   armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
   h.classList.remove('armlift');await W(180);needleDrop();await W(260);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
@@ -1741,11 +1776,33 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
     setTimeout(hide,4200)};
   setTimeout(show,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(show,800)})}
-async function spPlay(r){if(amOn())return amPlay(r);
+// Album auf den Teller legen: es liegt nur da, bis Start gedrückt wird (läuft gerade etwas, wird es angehalten und der Arm geht zur Stütze)
+// Läuft gerade die Einlaufrille (Platte dreht an, Arm senkt sich, Knistern), ist der Plattenspieler beschäftigt
+window.inylAlb=LS.get('vin_inylalb')||'';
+function leadBusy(){const h=document.documentElement;return (h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout'))||(!!window.platPend&&!(spSt&&spSt.is_playing)&&Date.now()-(window.platGo||0)<15000)}
+async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
+  if(leadBusy()){toast(t('Einen Moment, die Platte läuft gerade an.'));return}
+  const n=platSet.n=(platSet.n||0)+1;window.platPend=r;window.platGo=0;const had=!quiet&&!h.classList.contains('norec'),pl=!!(spSt&&spSt.is_playing);
+  // Wechsel wie in echt: Musik stoppt, Arm hebt ab und fährt zur Stütze, die alte Platte gleitet zurück in ihre Hülle, dann kommt die neue auf den Teller
+  if(pl)spCmd('toggle').catch(()=>{});
+  if(had){const down=h.classList.contains('armin')||h.classList.contains('armpause')||pl;
+    if(down){h.classList.add('armlift');await W(350);h.classList.add('armrest');await W(950);h.classList.remove('armlift')}else h.classList.add('armrest');
+    h.classList.remove('armin','armpause','spinup');if(n!==platSet.n)return;
+    h.classList.add('recmove','recout');await W(700);if(n!==platSet.n)return;
+    if(!$('nBig').hidden)bigCov(false);platId='';plMark();h.classList.remove('recmove')}
+  else{h.classList.remove('armin','armpause','spinup','armlift');h.classList.add('armrest');if(!quiet)h.classList.add('recout')}
+  armHold=0;
+  try{vinylDraw({album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}catch(_){}
+  const c=$('labC');c.dataset.u=src;c.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!src);
+  if(window.labReset)labReset();h.classList.remove('norec');void h.offsetWidth;h.classList.add('recmove');h.classList.remove('recout');
+  setTimeout(()=>{if(n===platSet.n)h.classList.remove('recmove')},750);
+  platId=r.id;plMark();if(window.dustNew){dustNew();window._dustDone=true}
+  if(!quiet)toast(t('Die Platte liegt auf. Zum Abspielen Start drücken.'))}
+async function spPlay(r){if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
-    const uri=await spFindAlbum(r);
-    if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
+    const uri=await spFindAlbum(r);if(uri){window.inylAlb=uri;window.inylStart=Date.now();LS.set('vin_inylalb',uri)}
+    if(!uri){window.platGo=0;npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
     const li=leadIn();
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
     // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
@@ -1792,7 +1849,10 @@ async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{c
   if(spExp&&Date.now()<spExp.until&&s&&s.item&&spSt&&spSt.item&&s.item.id===spSt.item.id&&!!s.is_playing!==spExp.pl){clearTimeout(spExp.t);spExp.t=setTimeout(spRefresh,700);return}
   if(spExp&&s&&!!s.is_playing===spExp.pl)spExp=null;spSt=s&&s.item?{...s,at:Date.now()}:null}catch(e){spSt=null}spDraw()}
 let hdrAlb='';
-function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;{const pr=a&&spRecOf(it);platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
+function spDraw(){const s=spSt,it=s&&s.item;
+  if(window.platPend&&s&&s.is_playing&&!leadBusy()){const pu=it&&it.album&&it.album.uri,pr=window.platPend;
+    if((pu&&pu===pr.spUri)||(pu&&pu===window.inylAlb&&Date.now()-(window.platGo||0)<60000)||Date.now()-(window.platGo||0)>20000){window.platPend=null;document.documentElement.classList.remove('armrest')}}
+  {const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;{const pr=a&&spRecOf(it);platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
@@ -1803,7 +1863,7 @@ function spDraw(){const s=spSt,it=s&&s.item;{const a=it&&it.album&&(it.album.uri
   $('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
   $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
   const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
-  if($('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
+  if(!window.platPend&&$('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
   armSet(it,sp);sideWatch(it,pos,!!(s&&s.is_playing));
   lySync(it,pos);tkSync(it,pos);spPlayUi();likeCheck(it)}
 /* Tonarm folgt dem Fortschritt des ganzen Albums: außen beim ersten Titel, innen am Etikett beim letzten */
@@ -1823,6 +1883,8 @@ function vinylSVG(g,gaps,plat){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle
   // Plattenteller: was außerhalb der Platte zu sehen ist
   // Teller-Rand liegt in eigener Ebene (#grvp), damit beim Umdrehen nur die Platte kippt
   if(plat)return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${ring(R,100,'#26262b',1)}<circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/></svg>`)+'")';
+  // massive Vinylscheibe als Grund: nichts an der Platte ist durchsichtig (auch nicht beim Umdrehen)
+  h+=`<circle r="${R.toFixed(2)}" fill="#0b0b0d"/>`;
   // Plattenrand mit leichter Kante
   h+=`<circle r="${(R-.3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".6"/><circle r="${(R-.9).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".35"/>`;
   // Einlaufrille: glatter, weiter Rand ohne Musik
@@ -1872,7 +1934,7 @@ function vinylDraw(it){matDraw();document.documentElement.classList.toggle('nore
   spdSet(inch)}
 // Drehtempo der Platte auf dem Bildschirm: echt (33⅓ bzw. 45 U/min) oder ruhiger; das Spulen beim Drehen von Hand bleibt im echten Maßstab
 function spdSet(inch){if(inch==null)inch=spdSet.i||12;spdSet.i=inch;const f=LS.get('vin_spdf')==='real'?1:2;document.documentElement.style.setProperty('--spd',((inch===7?1.333:1.8)*f).toFixed(3)+'s')}
-function armSet(it,pos){addDraw(it);if(!it||!it.album)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
+function armSet(it,pos){addDraw(it);if(!it||!it.album||window.platPend)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
     if(ci>=0)f=armF(it,ci,pos)}
@@ -1885,6 +1947,8 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
     if(S&&i>=0&&i<tkList.length&&S[i]!==S[ci]&&flipOn()){const W=ms=>new Promise(z=>setTimeout(z,ms));sideUser=Date.now();armHold=Date.now()+9000;
       h.classList.add('armlift','armrest');try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
       await W(1250);tick();recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
+      // erstes Lied der Seite: wie beim Auflegen mit Einlaufrille und Knistern; sonst setzt der Arm direkt auf dem gewählten Lied auf
+      if((i===0||S[i-1]!==S[i])&&LS.get('vin_leadin')!=='0'){h.classList.remove('armrest','armlift');await leadIn();armHold=Date.now()+2500;sideUser=Date.now();return}
       h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');h.classList.add('armin');h.classList.remove('armrest');
       await W(1200);h.classList.remove('armlift');if(clickOn())needleDrop();await W(300);
       setTimeout(()=>h.classList.remove('armin'),5000);armHold=Date.now()+2500;sideUser=Date.now();return}}
@@ -1985,6 +2049,7 @@ $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);
       // sofort umschalten und den neuen Zustand ein paar Sekunden gegen veraltete Meldungen halten
+      if(pl){const h=document.documentElement;clearTimeout(window._liT);if(!h.classList.contains('runout'))h.classList.remove('spinup')}
       if(spSt){spSt.progress_ms=(spSt.progress_ms||0)+(pl?Date.now()-spSt.at:0);spSt.at=Date.now();spSt.is_playing=!pl}spExp={pl:!pl,until:Date.now()+4000};spDraw();
       try{await spApi('PUT','/me/player/'+(pl?'pause':'play'))}catch(e){spExp=null;if(spSt){spSt.is_playing=pl;spSt.at=Date.now()}spDraw();throw e}}
     else{const it=spSt&&spSt.item,ci=it?tkList.findIndex(x=>x.id===it.id||x.uri===it.uri):-1;
@@ -3106,7 +3171,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
       if(!spOn()&&!amOn()){toast(t('Zum Abspielen zuerst Spotify verbinden (Einstellungen).'));return}npForce=Date.now();
       // wie in echt: erst liegt die Platte auf dem Teller, dann schwenkt der Tonarm ein, dann kommt die Musik
       setTimeout(()=>{try{vinylDraw({album:{uri:rec.spUri||('rec:'+rec.id),name:rec.title||''}})}catch(_){}document.documentElement.classList.remove('norec');
-        setTimeout(()=>spPlay(rec),450)},480);return}
+        const im=L.el.querySelector('.cov img');platSet(rec,im&&im.src||'')},480);return}
     if(L.hx&&L.hx.length>1){const a=L.hx[0],b=L.hx[L.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
       if(v>.5&&sel>0){done();const l=listItems();sel--;l.forEach((e,k)=>e.classList.toggle('wsel',k===sel));updPos();fullTo(sel);tick();return}}
     const r=L.el.querySelector('.cov').getBoundingClientRect();Object.assign(L.gh.style,{transition:'all .3s ease-out',left:r.left+'px',top:r.top+'px'});setTimeout(done,320)};
@@ -3386,6 +3451,7 @@ function choose(){
   if((topSheet()||{}).id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
+  if(!sh&&window.platPend){$('ssB').click();return}
   if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];

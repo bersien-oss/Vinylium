@@ -1,6 +1,17 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+  "Das Album ist zu Ende. Mit Start läuft es noch einmal von vorn.": "The album has ended. Press Start to play it again from the beginning.",
+  "Einen Moment, die Platte läuft gerade an.": "One moment, the record is just starting.",
+  "Weich (Rascheln)": "Soft (rustling)",
+  "Vinyl (einzelne Knackser)": "Vinyl (single clicks)",
+  "Knistern": "Crackle",
+  "Start / Pause": "Start / Pause",
+  "Lautstärke": "Volume",
+  "Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.": "As a web app, iNyl can't silence your phone's notifications itself. On iPhone open Control Centre › Focus › Do Not Disturb; on Android use Do Not Disturb.",
+  "Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an": "Focus – only turntable and cover, screen stays on",
+  "Fokus": "Focus",
+  "Die Platte liegt auf. Zum Abspielen Start drücken.": "The record is on the platter. Press Start to play.",
 "Drehtempo": "Spin speed",
 "Platte dreht": "Record spins",
 "Ruhiger (halbes Tempo)": "Calmer (half speed)",
@@ -675,6 +686,17 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+  "Das Album ist zu Ende. Mit Start läuft es noch einmal von vorn.": "Album się skończył. Start odtworzy go jeszcze raz od początku.",
+  "Einen Moment, die Platte läuft gerade an.": "Chwileczkę, płyta właśnie rusza.",
+  "Weich (Rascheln)": "Miękkie (szelest)",
+  "Vinyl (einzelne Knackser)": "Winyl (pojedyncze trzaski)",
+  "Knistern": "Trzaski",
+  "Start / Pause": "Start / Pauza",
+  "Lautstärke": "Głośność",
+  "Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.": "Jako aplikacja webowa iNyl nie może sam wyciszyć powiadomień telefonu. Na iPhonie: Centrum sterowania › Skupienie › Nie przeszkadzać; na Androidzie: Nie przeszkadzać.",
+  "Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an": "Skupienie – tylko gramofon i okładka, ekran nie gaśnie",
+  "Fokus": "Skupienie",
+  "Die Platte liegt auf. Zum Abspielen Start drücken.": "Płyta leży na talerzu. Naciśnij Start, aby odtworzyć.",
 "Drehtempo": "Prędkość obrotu",
 "Platte dreht": "Płyta obraca się",
 "Ruhiger (halbes Tempo)": "Spokojniej (połowa prędkości)",
