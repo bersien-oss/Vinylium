@@ -549,6 +549,9 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wheel:active{cursor:grabbing}
 /* Licht fällt von einer Seite: der Reflex bleibt stehen, beim Abspielen wogt er nur leicht, wie bei einer minimal welligen Platte */
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
+.grv{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:center/100% 100% no-repeat;z-index:0}.wheel::before{z-index:1}.wheel>.wb,.wheel>.hub{z-index:2}
+html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,html[data-deck=mod] .grv{display:none}
+html[data-deck=dj] .wdeco>b{display:none!important}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 /* das Licht ist immer gleich hell; beim Anhalten bleibt der Reflex einfach stehen, statt zu verschwinden oder zurückzuspringen */
 @media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
@@ -774,7 +777,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap" switch> Haptisches Feedback am Plattenrad</label>
     <label class="chk"><input type="checkbox" id="lefty"> Im Querformat Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 221 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 222 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -811,7 +814,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
 <div class="wheelwrap">
-  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
+  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
     <button class="wb l" id="wPrev" tabindex="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14l-10-7z"/></svg></button>
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
@@ -1583,7 +1586,42 @@ let armHold=0;
 // Anteil der Plattenseite bis Titel i an Stelle pos (0 = ganz außen, 1 = ganz innen)
 function armF(it,ci,pos){const S=ci>=0?sideMap(it):null,on=i=>!S||S[i]===S[ci];let tot=0,b=0;
   tkList.forEach((x,i)=>{if(!on(i))return;tot+=x.duration_ms||0;if(i<ci)b+=x.duration_ms||0});return tot?Math.max(0,Math.min(1,(b+pos)/tot)):0}
-function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);if(Date.now()<armHold)return;let f=0;
+/* ================= Schallplatte wie im Original =================
+   Maße in Hundertsteln des Rad-Radius: Rand der Platte, Einlaufrille, Tonrille mit Leerrillen zwischen den Titeln,
+   Auslaufrille und Spiegel bis zum Etikett (die Radmitte). 12" füllt das Rad bis auf den Plattenteller-Rand,
+   10" und 7" sind maßstäblich kleiner; 7" dreht mit 45 statt 33⅓ U/min. Der Tonarm rechnet mit denselben Radien. */
+const VG={R:92,Ro:89.4,Ri:45,key:''};
+const vinylSize=r=>{const f=r&&r.format||'';return /7"/.test(f)?7:/10"/.test(f)?10:12};
+function vinylGeo(inch){const k=inch/12,R=92*k;return {R,Ro:R-2.6*Math.max(k,.7),Ri:37+Math.max(3,8*k)}}
+function vinylSVG(g,gaps){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle r="${((a+b)/2).toFixed(2)}" fill="none" stroke="${st}" stroke-opacity="${op}" stroke-width="${Math.abs(b-a).toFixed(2)}"/>`;
+  let h='';
+  // Plattenteller: was außerhalb der Platte zu sehen ist
+  h+=ring(R,100,'#26262b',1)+`<circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/>`;
+  // Plattenrand mit leichter Kante
+  h+=`<circle r="${(R-.3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".6"/><circle r="${(R-.9).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".35"/>`;
+  // Einlaufrille: glatter, weiter Rand ohne Musik
+  h+=ring(Ro,R-1.1,'#0b0b0d',.92)+`<circle r="${((Ro+R)/2).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".25"/>`;
+  // Tonrille: feine, gleichmäßige Rillen statt grober Ringe
+  h+=ring(Ri,Ro,'#0b0b0e',.96);for(let r=Ro-.45;r>Ri;r-=.9)h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".04" stroke-width=".3"/>`;
+  // Leerrillen zwischen den Titeln: glatte, glänzende Ringe
+  gaps.forEach(f=>{const r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#020203" stroke-width="1.9"/><circle r="${(r+.75).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".3"/><circle r="${(r-.8).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".3"/>`});
+  // Ende der Tonrille, Auslaufrille und Spiegel bis zum Etikett
+  h+=`<circle r="${Ri.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".35"/>`+ring(L,Ri-.2,'#0e0e11',.95);
+  for(let r=Ri-1.4;r>L+1.6;r-=1.6)h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width=".25"/>`;
+  h+=ring(L,L+1.4,'#2a2a30',.9);
+  return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${h}</svg>`)+'")'}
+// Leerrillen der laufenden Plattenseite aus den echten Titellängen; ohne Titelliste ein typisches Bild mit fünf Titeln
+function vinylGaps(it){if(!it||!tkList.length)return [.17,.38,.55,.79];
+  const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
+  const S=ci>=0?sideMap(it):null,idx=tkList.map((x,i)=>i).filter(i=>!S||ci<0||S[i]===S[ci]);
+  const tot=idx.reduce((a,i)=>a+(tkList[i].duration_ms||0),0);if(!tot||idx.length<2)return [];
+  let acc=0;return idx.slice(0,-1).map(i=>(acc+=tkList[i].duration_ms||0)/tot)}
+function vinylDraw(it){const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
+  const key=inch+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
+  const g=vinylGeo(inch);Object.assign(VG,g,{key});
+  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);
+  document.documentElement.style.setProperty('--spd',inch===7?'1.333s':'1.8s')}
+function armSet(it,pos){if(!it||!it.album)return;tkLoad(it);vinylDraw(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
     if(ci>=0)f=armF(it,ci,pos)}
@@ -1594,7 +1632,7 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
   await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
-function armDeg(f){const Ro=document.documentElement.dataset.deck==='dj'?.405:.462,Ri=.236,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
+function armDeg(f){const Ro=VG.Ro/200,Ri=VG.Ri/200,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
   const d=t=>{const a=t*Math.PI/180,x=1.1-.72*Math.sin(a)-.5,y=.16+.72*Math.cos(a)-.5;return Math.hypot(x,y)};
   let lo=10,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(d(m)>r)lo=m;else hi=m}return (lo+hi)/2}
 function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
@@ -3156,7 +3194,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     applyMode();render();
     {const g=LS.get('vin_genre');if(g&&[...$('genre').options].some(o=>o.value===g)){$('genre').value=g;render()}}
     {const v=LS.get('vin_view');if(v==='l'&&land===ALL){$('sort').value='land';LS.set('vin_sort','land')}setView(v==='s'?'a':/^[wda]$/.test(v)?v:'c')}
-    restoreSpot();
+    restoreSpot();vinylDraw(null);
     spUi();spCallback().finally(obMaybe);if(spOn())spRefresh();if(spOn()&&!amOn()&&LS.get('vin_sppend'))spResume();
     bkCheck();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
