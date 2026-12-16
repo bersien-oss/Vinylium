@@ -291,7 +291,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .np.npplay::before,.np.npplay::after{left:50%}
 @keyframes vspin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 @keyframes dspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){html.sp-play .lab b{animation:vspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.spinup .lab b,html.sp-play .lab b{animation:vspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
@@ -586,7 +586,7 @@ html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,h
 html[data-deck=dj] .wdeco>b{display:none!important}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 /* das Licht ist immer gleich hell; beim Anhalten bleibt der Reflex einfach stehen, statt zu verschwinden oder zurückzuspringen */
-@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
+@media(prefers-reduced-motion:no-preference){.wheel::before{animation:wob calc(var(--spd,1.8s)/2) cubic-bezier(.37,0,.63,1) -.45s infinite alternate paused}html.spinup .wheel::before,html.sp-play .wheel::before{animation-play-state:running;will-change:transform}}
 /* beim Spulen folgt das Etikett dem Rad: vor = mit dem Uhrzeigersinn, zurück = dagegen; das Licht bleibt stehen */
 html.sp-scrub .wheel::before{animation-play-state:paused!important}
 html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(var(--gl,0deg));transition:transform .18s ease-out}
@@ -594,7 +594,7 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
 .labc{position:absolute;inset:0;border-radius:50%;will-change:transform;backface-visibility:hidden;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
+@media(prefers-reduced-motion:no-preference){html.spinup .labc,html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
 .wb svg{width:calc(var(--w)*.085);height:calc(var(--w)*.085);fill:currentColor}
@@ -846,7 +846,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 264 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 265 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1380,7 +1380,7 @@ $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
 $('flipTest').onclick=e=>{e.stopPropagation();tick();sideNext=-1;sideCtx='';sideShow('A','B')};// Einstellungen bleiben offen, Meldung liegt darüber$('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
-function crackle(on){clearTimeout(crT);
+function crackle(on,vol){clearTimeout(crT);
   if(crSrc){try{crSrc.stop()}catch(e){}crSrc=null}
   if(!on)return;
   try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
@@ -1388,7 +1388,7 @@ function crackle(on){clearTimeout(crT);
     const cp=crParm();for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*cp.noise;
     const pop=(at,amp,dec)=>{const s0=Math.round(at*sr);for(let k=0;k<sr*.03&&s0+k<len;k++)d[s0+k]+=(Math.random()*2-1)*amp*Math.exp(-k/(sr*dec))};
     pop(.02,.55,.004);pop(.05,.25,.006);for(let k=0;k<cp.pops;k++)pop(Math.random()*1.75,.05+Math.random()*.14,.0008+Math.random()*.0015);
-    const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain();g.gain.value=.9;
+    const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain();g.gain.value=vol||.9;
     src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>crackle(false),90000)}catch(e){crSrc=null}}
 
 
@@ -1504,7 +1504,7 @@ $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbi
     h.classList.add('armin');await new Promise(z=>setTimeout(z,1300));setTimeout(()=>h.classList.remove('armin'),6000)};
   if(spSt&&spSt.item){if(!pl)await armIn(null);spCmd('toggle');return}
   const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(!r){toast(t('Wähle zuerst ein Album aus.'));return}
-  await armIn(0);spPlay(r)};
+  if(LS.get('vin_leadin')==='0')await armIn(0);spPlay(r)};
 setDeck(LS.get('vin_deck'));
 
 async function spCurShow(){const r=recs.find(x=>x.id===current),el=$('dSpCur');if(!r)return;
@@ -1639,9 +1639,12 @@ async function spResume(){
   spPlay(r)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()});
 /* Einlaufrille: Tonarm setzt außen auf, ein paar Sekunden leises Knistern (passend zur Nadel), dann beginnt das erste Lied */
-async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement;
-  armHold=Date.now()+5000;h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin');
-  crackle(true);await new Promise(z=>setTimeout(z,3200));crackle(false);setTimeout(()=>h.classList.remove('armin'),6000)}
+async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
+  // 1. Platte läuft an  2. Tonarm schwenkt ein und senkt sich  3. etwa 3 Sekunden leises Knistern  4. das Lied beginnt
+  armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
+  h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
+  h.classList.remove('armlift');await W(200);crackle(true,.45);await W(3000);crackle(false);
+  setTimeout(()=>h.classList.remove('armin','spinup'),4000)}
 async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
