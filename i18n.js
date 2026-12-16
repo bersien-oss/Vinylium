@@ -1,6 +1,8 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Klang": "Sound",
+"Einlaufrille mit Knistern vor dem ersten Lied": "Lead-in groove with crackle before the first song",
 "Backup": "Backup",
 "Als CSV-Tabelle exportieren": "Export as CSV table",
 "Gerät": "Device",
@@ -660,6 +662,8 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Klang": "Dźwięk",
+"Einlaufrille mit Knistern vor dem ersten Lied": "Rowek wejściowy z trzaskami przed pierwszym utworem",
 "Backup": "Kopia zapasowa",
 "Als CSV-Tabelle exportieren": "Eksportuj jako tabelę CSV",
 "Gerät": "Urządzenie",

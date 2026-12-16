@@ -626,6 +626,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .chk.wsel{outline:0!important;background:color-mix(in srgb,var(--hl) 35%,transparent);border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
 .chk>select{min-width:0!important;max-width:52%;flex:0 1 auto}
 .screen:has(.sheet.open) .grid.m-full .rec:not(.wsel){visibility:hidden}
+html.armrest .arm{transform:rotate(0deg)!important}
 </style>
 </head>
 <body>
@@ -763,6 +764,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 <div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
 <div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
@@ -843,7 +845,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 261 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 262 · 16.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1406,6 +1408,7 @@ function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c
   if(window.armReflow)armReflow()}
 [['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
+$('leadSet').checked=LS.get('vin_leadin')!=='0';$('leadSet').onchange=()=>LS.set('vin_leadin',$('leadSet').checked?'1':'0');
 // Geräusche je Nadel: feinere Schliffe rauschen leiser und knacken seltener, MC klingt etwas heller
 function crParm(){const n=LS.get('vin_nadel')||'konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
   const P={konisch:[.0075,3200,18],elliptisch:[.006,3800,14],shibata:[.0045,4500,10],microline:[.0035,5200,7]}[n]||[.006,3800,14];
@@ -1634,11 +1637,16 @@ async function spResume(){
     try{const dv=await spApi('GET','/me/player/devices');if(((dv&&dv.devices)||[]).some(x=>/smartphone/i.test(x.type))){spPlay(r);return}}catch(e){}}
   spPlay(r)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()});
+/* Einlaufrille: Tonarm setzt außen auf, ein paar Sekunden leises Knistern (passend zur Nadel), dann beginnt das erste Lied */
+async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement;
+  armHold=Date.now()+5000;h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin');
+  crackle(true);await new Promise(z=>setTimeout(z,3200));crackle(false);setTimeout(()=>h.classList.remove('armin'),6000)}
 async function spPlay(r){if(amOn())return amPlay(r);
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);
     if(!uri){npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
+    const li=leadIn();
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
     // immer auf dem Handy abspielen; fremde Geräte (Computer, Lautsprecher) nie von selbst wählen
     const d=ds.find(x=>/smartphone/i.test(x.type)&&x.is_active)||ds.find(x=>/smartphone/i.test(x.type));
@@ -1647,10 +1655,11 @@ async function spPlay(r){if(amOn())return amPlay(r);
     spDiag=ds.length?ds.map(x=>(x.name.length>18?x.name.slice(0,8)+'…':x.name)+' ('+x.type+(x.is_active?', aktiv':'')+')').join(', '):'keine Geräte';
     // Handy fehlt in der Liste: Spotify ohne Gerätewahl bitten – es nimmt dann das zuletzt aktive (meist das Handy).
     // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
-    if(!d&&!ds.some(x=>x.is_active)){try{await spApi('PUT','/me/player/play',{context_uri:uri});
+    if(!d&&!ds.some(x=>x.is_active)){try{await li;await spApi('PUT','/me/player/play',{context_uri:uri});
       if(!await spRunning(uri)){spWake(r,uri);return}
       const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w);return}catch(e){spDiag+=' · Fehler '+(e.status||'?')}}
     if(!d){spWake(r,uri);return}
+    await li;
     if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
     else{// Handy nicht in der Liste: mehrmals still versuchen (Übertragen weckt Spotify oft), erst dann Bescheid geben
       let ok=false;
@@ -1768,6 +1777,14 @@ function armSet(it,pos){addDraw(it);if(!it||!it.album)return;tkLoad(it);vinylDra
   f=Math.max(0,Math.min(1,f));document.documentElement.style.setProperty('--arm',armDeg(f).toFixed(2)+'deg')}
 /* Titelwechsel von Hand: erst hebt sich der Arm und setzt am Anfang des neuen Titels auf, dann spielt das Lied */
 async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
+  // Titel auf der anderen Seite: Arm hebt ab und fährt auf die Stütze, Musik hält an, die Platte wird umgedreht, dann setzt der Arm am gewählten Titel auf
+  {const ci=it&&tkList.length?tkIdx(it):-1,S=ci>=0?sideMap(it):null;
+    if(S&&i>=0&&i<tkList.length&&S[i]!==S[ci]&&flipOn()){const W=ms=>new Promise(z=>setTimeout(z,ms));sideUser=Date.now();armHold=Date.now()+9000;
+      h.classList.add('armlift','armrest');try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
+      await W(1250);tick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
+      h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');h.classList.add('armin');h.classList.remove('armrest');
+      await W(1200);h.classList.remove('armlift');if(clickOn()){crackle(true);setTimeout(()=>crackle(false),700)}await W(300);
+      setTimeout(()=>h.classList.remove('armin'),5000);armHold=Date.now()+2500;sideUser=Date.now();return}}
   if(!it||!tkList.length||i<0||i>=tkList.length||!h.classList.contains('sp-play')||!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   armHold=Date.now()+2600;h.classList.add('armlift');h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');
   await new Promise(z=>setTimeout(z,1150));h.classList.remove('armlift');await new Promise(z=>setTimeout(z,250))}
