@@ -913,7 +913,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 293 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 294 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1485,7 +1485,7 @@ $('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
 // Nadel setzt auf: leiser, dumpfer Schlag (tiefer Sinus, der schnell abklingt, plus etwas gefiltertes Rumpeln), selbst erzeugt
-function needleDrop(){try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+function needleDrop(){document.documentElement.dataset.nd=Date.now();try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
   const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),mc=document.documentElement.dataset.cart==='mc',f0=mc?185:160;let ph=0,nz=0;
   for(let i=0;i<len;i++){const t=i/sr,f=f0+90*Math.exp(-t/.02);ph+=2*Math.PI*f/sr;nz=.8*nz+.2*(Math.random()*2-1);
     d[i]=Math.sin(ph)*Math.exp(-t/.045)*(1-Math.exp(-t/.0015))*.8+nz*1.6*Math.exp(-t/.008)}
@@ -2227,6 +2227,7 @@ function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.
   for(let i=0;i<rows.length;i++){const on=i===ci;rows[i].classList.toggle('cur',on);if(on){const b=rows[i].querySelector('.tp b');if(b)b.style.width=(it.duration_ms?pos/it.duration_ms*100:0)+'%'}}
   if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}
 let tkScrolled=false;
+try{window.__t={tkPlay:(...a)=>tkPlay(...a),sideMap:(...a)=>sideMap(...a),tkLoad:(...a)=>tkLoad(...a),platSet:(...a)=>platSet(...a),spSt:()=>spSt}}catch(e){}// nur für die automatischen Tests
 async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;sideUser=Date.now();const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
   try{await armFirst(i);await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
 $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
