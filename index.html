@@ -448,7 +448,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .nlamp{--cs:max(22px,var(--tw)*.075);--d:calc(var(--tw)/2 + max(12px,var(--tw)*.035) + var(--cs)*.5);--hs:max(40px,var(--tw)*.13);position:absolute;--o:0px;left:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--hs)/2);top:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--hs)/2);width:var(--hs);height:var(--hs);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
   .nlamp b{--nlr:rgba(235,236,242,.9);position:absolute;left:50%;top:50%;width:var(--cs);height:var(--cs);transform:translate(-50%,-50%);display:block}
   .nlamp b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45))}
-  .nlamp b .rim{fill:var(--nlr)}.nlamp b .cap{fill:url(#nlCapG)}.nlamp b .bulb{fill:#ffe9b8;opacity:0;transition:opacity .4s}
+  .nlamp b .rim{fill:var(--nlr)}.nlamp b .cap{fill:url(#nlCapG)}.nlamp b .well{fill:#121215}.nlamp b .bulb{fill:url(#nlBG);opacity:0;transition:opacity .4s}
   html.nlon .nlamp b .bulb{opacity:.95}
   .nlamp b::after{content:"";position:absolute;left:62%;top:62%;width:calc(var(--tw)*.3);height:calc(var(--tw)*.3);transform:translate(-30%,-30%);opacity:0;transition:opacity .5s;pointer-events:none;border-radius:50%;
     background:radial-gradient(circle closest-side at 30% 30%,rgba(255,214,140,.55),rgba(255,204,128,.22) 45%,rgba(255,196,110,0) 100%)}
@@ -998,7 +998,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 327 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 328 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1043,7 +1043,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="wb b" id="wPlus" tabindex="-1" aria-label="Start / Pause"><span class="pt">PLATTE +</span><svg class="ppi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6v12l8.5-6z"/><rect x="13.5" y="6" width="2.8" height="12" rx=".6"/><rect x="18.7" y="6" width="2.8" height="12" rx=".6"/></svg><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"><em class="labs" id="labS"></em></i><b>iNyl</b></span></button>
   </div>
-  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nlCapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset=".35" stop-color="#4a4c53"/><stop offset="1" stop-color="#16171a"/></linearGradient><mask id="nlM"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="9.5" fill="#000"/></mask><mask id="nlM2"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="8.3" fill="#000"/></mask></defs><circle class="bulb" cx="15" cy="15" r="5"/><circle class="rim" cx="11" cy="11" r="11" mask="url(#nlM2)"/><circle class="cap" cx="11" cy="11" r="9.6" mask="url(#nlM)"/></svg></b></button>
+  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nlCapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset=".35" stop-color="#4a4c53"/><stop offset="1" stop-color="#16171a"/></linearGradient><mask id="nlM"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="9.5" fill="#000"/></mask><mask id="nlB"><rect width="24" height="24" fill="#000"/><circle cx="19.5" cy="19.5" r="9.5" fill="#fff"/></mask><mask id="nlB2"><rect width="24" height="24" fill="#000"/><circle cx="19.5" cy="19.5" r="9.05" fill="#fff"/></mask><radialGradient id="nlBG" cx=".72" cy=".72" r=".6"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffcf7a"/></radialGradient></defs><circle class="rim" cx="11" cy="11" r="11"/><circle class="well" cx="11" cy="11" r="9.6" mask="url(#nlB)"/><circle class="bulb" cx="11" cy="11" r="9.2" mask="url(#nlB2)"/><circle class="cap" cx="11" cy="11" r="9.6" mask="url(#nlM)"/></svg></b></button>
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
@@ -1963,7 +1963,8 @@ const CHANGES={
   324:['ON AIR auch im Vollbild, genau an derselben Stelle wie auf der Albumseite'],
   325:['Plattenmitte: kurz = Start/Pause, lang = Albumseite','Digitale Alben: grüner Rahmen + DIGITAL, „Hab ich auf Vinyl“','Zahnrad auf jedem Gehäuse sichtbar, Lampe mit weichem Schein'],
   326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert in Mein Plattenregal'],
-  327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air']};
+  327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air'],
+  328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
