@@ -146,39 +146,19 @@ html.recmove #grv,html.recmove #lab,html.recmove .dustc{transition:translate .65
 /* Hochformat: runder Start/Pause-Knopf aus gebürstetem Aluminium mit weißer LED, unten links (Linkshänder rechts) */
 .ppb{position:fixed;z-index:5;left:max(18px,calc(50vw - 242px));bottom:calc(16px + var(--sb,0px));width:64px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:rgba(70,74,84,.75)}
 html.lefty .ppb{left:auto;right:max(18px,calc(50vw - 242px))}
-.ppr{left:auto;right:max(18px,calc(50vw - 242px))}html.lefty .ppr{right:auto;left:max(18px,calc(50vw - 242px))}
 .ppw{width:15px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 .ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 53% 58%,#fbfcfd 0,#eef0f2 18%,#d6d9dd 44%,#b4b9c0 70%,#9da3ab 86%,#c9cdd2 100%);
   --ph:5px;box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #b9bec5,0 2px 0 #9ea4ac,0 3px 0 #8b9199,0 4px 0 #7a8088,0 var(--ph) 0 #6c727a,0 calc(var(--ph) + 3px) 7px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 4px rgba(0,0,0,.13);transition:transform .11s cubic-bezier(.3,.6,.4,1),box-shadow .11s}
 .ppk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(155deg,rgba(0,0,0,.07) 0,rgba(0,0,0,0) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.32) 100%),radial-gradient(ellipse 60% 22% at 40% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
-html:not(.poff) #pwB .ppk,html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 5px rgba(0,0,0,.16)}
+html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 5px rgba(0,0,0,.16)}
 .ppl{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#dfe6ee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:background .3s,box-shadow .3s}
-html:not(.poff) .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
+html.sp-play .ppl,html.spinup .ppl{background:#7dff8a;box-shadow:0 0 3px 1px rgba(90,255,110,.95),0 0 10px 4px rgba(60,230,90,.55)}
 .ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 3px 6px rgba(0,0,0,.22)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
-/* Ein/Aus (nur Hochformat): aus = Bildschirm und Plattenrad nur als Umriss, kippen um eine waagerechte Achse und drehen sich langsam wie eine Münze */
-@keyframes pfold{from{transform:perspective(1800px) rotateX(0)}to{transform:perspective(1800px) rotateX(180deg)}}
-@keyframes crton{0%{transform:scale(.02,.004);filter:brightness(4)}35%{transform:scale(1,.006);filter:brightness(3.2)}70%{transform:scale(1,1);filter:brightness(1.7)}100%{transform:none;filter:none}}
-@keyframes crtoff{0%{transform:none;filter:none}45%{transform:scale(1,.006);filter:brightness(3)}85%{transform:scale(.02,.004);filter:brightness(4)}100%{transform:scale(0,0);filter:brightness(4)}}
-@media (orientation:portrait),(max-aspect-ratio:124/100){
-  html.poff:not(.kb) .ipod>.screen,html.poff:not(.kb) .wheelwrap .wheel{background:transparent!important;border-color:rgba(28,32,40,.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 8px rgba(255,255,255,.25)!important;pointer-events:none;backface-visibility:visible;
-    animation:pfold 2.6s cubic-bezier(.45,0,.3,1) both;transform-style:preserve-3d;overflow:visible!important}
-  html.poff.pstill:not(.kb) .ipod>.screen,html.poff.pstill:not(.kb) .wheelwrap .wheel{animation:none;transform:perspective(1800px) rotateX(180deg)}
-  /* Dicke: gestapelte Umriss-Ebenen, sichtbar beim Kippen */
-  .pedge{display:none}
-  html.poff:not(.kb) .pedge{display:block;visibility:visible!important;position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(28,32,40,.4);pointer-events:none;transform:translateZ(var(--z));animation:none!important}
-  html.poff:not(.kb) .wheelwrap .wheel{border:2px solid rgba(28,32,40,.55)}html.poff:not(.kb) .ipod>.screen{border-width:2px}
-  html.poff:not(.kb) .ipod>.screen>:not(.pedge),html.poff:not(.kb) .wheelwrap .wheel>:not(.pedge),html.poff:not(.kb) .wheelwrap .wheel::before{visibility:hidden!important;animation:none!important}
-  html.poff:not(.kb) #ppB,html.poff:not(.kb) #pgDots{opacity:.35;pointer-events:none}
-  html.pon .ipod>.screen>*{animation:crton .62s cubic-bezier(.3,.7,.3,1) both}
-  html.pgo .ipod>.screen>*{animation:crtoff .42s ease-in both}
-}
-@media (prefers-reduced-motion:reduce){html.poff:not(.kb) .ipod>.screen,html.poff:not(.kb) .wheelwrap .wheel{animation:none!important;transform:perspective(1800px) rotateX(72deg)}}
-
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
-.ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px;transform:translateY(calc(clamp(12px,3.2dvh,30px)/2))}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
+.ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px;position:fixed;left:0;right:0;top:var(--dotY,auto);height:7px}#pgDots.out i{transition:opacity .45s}#pgDots.out:not(.brw) i{opacity:0!important}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
 #pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
 .grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
 .grid.m-grid .rec{justify-content:center}
@@ -638,7 +618,8 @@ html.sp-scrub .lab b{animation:none!important;transform:translateY(-50%) rotate(
 /* läuft ein Album, liegt sein Cover als Etikett in der Mitte und dreht sich mit */
 .labc{position:absolute;inset:0;border-radius:50%;will-change:transform;backface-visibility:hidden;background:center/cover no-repeat;display:none}
 .labc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-html.sp-play .lab.hasc .labc{display:block}html.sp-play .lab.hasc b{visibility:hidden}@media (orientation:landscape) and (min-aspect-ratio:5/4){html:not(.norec) .lab.hasc .labc{display:block}html:not(.norec) .lab.hasc b{visibility:hidden}}
+/* Pause ist nie Stopp: solange eine Platte aufliegt, zeigt sie ihr eigenes Etikett (iNyl-Logo nur ohne Platte), in beiden Formaten */
+html.sp-play .lab.hasc .labc,html:not(.norec) .lab.hasc .labc{display:block}html.sp-play .lab.hasc b,html:not(.norec) .lab.hasc b{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){html.spinup .labc,html.sp-play .labc{animation:dspin var(--spd,1.8s) linear infinite;animation-delay:var(--gld,0s)}}
 html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));transition:transform .18s ease-out}
 .wb{position:absolute;display:grid;place-items:center;border:0;background:none;padding:8px;color:var(--lbl);font-weight:800;font-size:calc(var(--w)*.052);letter-spacing:.1em;line-height:1;pointer-events:none;transition:color .12s,transform .12s}
@@ -909,7 +890,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 280 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 281 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -945,8 +926,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
 <div class="addok" id="addOk" hidden role="status"><div class="aol" aria-hidden="true"><img src="icons/heal-2.png?v=6" alt=""><img class="h1" src="icons/heal-1.png?v=6" alt=""><img class="h0" src="icons/heal-0.png?v=6" alt=""></div><div class="aotx"><em id="aoM"></em><span id="aoT"></span></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
-<button class="ppb pwb" id="pwB" type="button" tabindex="-1" aria-label="Ein / Aus" aria-pressed="true"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 6.9a7 7 0 1 0 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3.5v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
-<button class="ppb ppr" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><i class="ppk"></i></button>
+<button class="ppb" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
 <div class="wheelwrap">
   <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
@@ -1174,11 +1154,14 @@ setInterval(()=>{if(document.hidden||!LANDQ.matches)return;if(covSig()!==covFit.
 // iOS misst beim Drehen oft Zwischenstände: mehrmals nachmessen, bis alles an seinem Platz ist (Ursache für Cover über dem Plattenspieler)
 {let tm=[];const again=()=>{tm.forEach(clearTimeout);tm=[60,300,800,1300].map(d=>setTimeout(covFit,d))};addEventListener('resize',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});
   if(window.ResizeObserver){let rf=0;const ro=new ResizeObserver(()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;covFit()})});ro.observe($('wheel'));ro.observe($('screen'))}}
+// Hochkant: Punkte knapp unter dem Bildschirm (9 px Abstand), egal wie viel Platz bis zum Rad ist
+function dotsY(){const r=$('screen').getBoundingClientRect();document.documentElement.style.setProperty('--dotY',Math.round(r.bottom+9)+'px')}
+addEventListener('resize',()=>setTimeout(dotsY,80));
 function updPos(){covFit();{const el=isFull()&&listItems()[sel],h=document.documentElement;h.classList.toggle('curdig',!!(el&&el.classList.contains('dig')));h.classList.toggle('curvin',!!(el&&!el.classList.contains('dig')&&el.classList.contains('vin')))}const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
   // Vollbild hochkant: Punkte außerhalb des Fensters, zwischen Fenster und Rad
-  {const d=$('pgDots'),out=isFull()&&!LANDQ.matches;if(out&&d.parentNode!==$('screen').parentNode)$('screen').after(d);else if(!out&&d.parentNode!==$('main'))$('grid').after(d);d.classList.toggle('out',out)}
+  {const d=$('pgDots'),out=isFull()&&!LANDQ.matches;if(out&&d.parentNode!==$('screen').parentNode)$('screen').after(d);else if(!out&&d.parentNode!==$('main'))$('grid').after(d);d.classList.toggle('out',out);if(out&&updPos.ls!==undefined&&updPos.ls!==sel){d.classList.add('brw');clearTimeout(updPos.tm);updPos.tm=setTimeout(()=>d.classList.remove('brw'),1600)}updPos.ls=sel;if(out)dotsY()}
   const fl=isFull(),pages=vmode==='grid'?Math.ceil(n/GRID_PG):fl?Math.min(n,9):0,d=$('pgDots');{const bd=document.documentElement.classList;d.hidden=pages<2&&!(fl&&(bd.contains('curdig')||bd.contains('curvin')));d.classList.toggle('nodots',pages<2)}if(pages>1){const cur=fl?Math.round(Math.min(sel,n-1)/Math.max(1,n-1)*(pages-1)):Math.floor(Math.min(sel,n-1)/GRID_PG);if(d.childElementCount!==pages)d.innerHTML='<i></i>'.repeat(pages);[...d.children].forEach((e,k)=>e.classList.toggle('on',k===cur))}}
 const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
@@ -1620,35 +1603,7 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=LS.get('vin_focus')==='1';set($('focSet').checked);$('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
 {const b=$('ppB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
   $('mixF').style.setProperty('--va',((+(LS.get('vin_vol')||50))/100*270-135)+'deg')}
-{const h=document.documentElement,b=$('pwB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
-  // Ein/Aus: Zustand bleibt über einen Neustart erhalten (vin_pwr)
-  const port=()=>!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches&&!h.classList.contains('kb');
-  const parts=()=>[document.querySelector('.ipod>.screen'),document.querySelector('.wheelwrap .wheel')].filter(Boolean);
-  const mark=on=>{b.setAttribute('aria-pressed',on?'true':'false');LS.set('vin_pwr',on?'1':'0')};
-  let busy=0;
-  const off=()=>{if(h.classList.contains('poff')||busy)return;busy=1;mark(false);
-    if(h.classList.contains('sp-play')||h.classList.contains('spinup'))$('ssB').click();// aus = Pause, nie Stopp
-    if(!port()){h.classList.add('poff','pstill');busy=0;return}
-    h.classList.add('pgo');setTimeout(()=>{h.classList.remove('pgo','pstill');h.classList.add('poff');busy=0},420)};
-  const on=quiet=>{if(!h.classList.contains('poff')||busy)return;mark(true);
-    if(quiet||!port()){h.classList.remove('poff','pstill');return}busy=1;
-    // aus der laufenden Drehung nach vorn klappen, bis die Fläche wieder gerade steht
-    const els=parts();els.forEach(el=>{const a=el.getAnimations().find(x=>x.animationName==='pfold');let deg=180;
-      if(a)deg=Math.min(1,(a.currentTime||0)/2600)*180;
-      deg=((deg%360)+360)%360;el.style.animation='none';el.style.transform='perspective(1800px) rotateX('+deg+'deg)';el.dataset.d=deg});
-    h.classList.remove('poff','pstill');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const d=+el.dataset.d,to=d>180?360:0,ms=Math.round(600+Math.abs(to-d)/180*1600);
-      el.style.transition='transform '+ms+'ms cubic-bezier(.3,.6,.2,1)';el.style.transform='perspective(1800px) rotateX('+to+'deg)';el.dataset.ms=ms})));
-    const ms=Math.max(...els.map(el=>+el.dataset.ms||900),900);
-    setTimeout(()=>{els.forEach(el=>{el.style.transition='';el.style.transform='';el.style.animation='';delete el.dataset.d;delete el.dataset.ms});h.classList.add('pon');setTimeout(()=>{h.classList.remove('pon');busy=0},640)},ms+40)};
-  // Dicke von Bildschirm (ca. 10 px) und Rad (ca. 14 px) als Stapel aus Umriss-Ebenen
-  parts().forEach((el,k)=>{const th=k?14:10,n=8;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='pedge';e.setAttribute('aria-hidden','true');e.style.setProperty('--z',(-th/2+th*i/(n-1)).toFixed(1)+'px');el.appendChild(e)}});
-  window.pwrOn=on;
-  b.onclick=e=>{e.stopPropagation();tick();h.classList.contains('poff')?on():off()};
-  if(LS.get('vin_pwr')==='0'){h.classList.add('poff','pstill');mark(false)}
-  // Musik startet (z. B. im Querformat): Gerät ist dann natürlich an
-  {const pl=()=>h.classList.contains('sp-play')||h.classList.contains('spinup');let was=pl();
-  new MutationObserver(()=>{const now=pl();if(now&&!was&&h.classList.contains('poff')&&!busy)on(true);was=now}).observe(h,{attributes:true,attributeFilter:['class']})}}
+LS.set('vin_pwr','');// Ein/Aus-Schalter gibt es nicht mehr
 $('ppB').onclick=e=>{e.stopPropagation();$('ssB').click()};
 $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   const h=document.documentElement,pl=!!(spSt&&spSt.is_playing);
