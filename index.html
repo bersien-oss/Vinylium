@@ -209,7 +209,7 @@ html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .c
 .ph h2{margin:0;font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
-.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
+.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 24px;margin:0 -12px!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
 .mi{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);font-size:18px;font-weight:600;text-align:start;cursor:pointer}
 button.mi::after{content:"›";font-size:22px;color:var(--mut)}#pL button.mi::after,#slpOff::after{content:none}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
@@ -956,7 +956,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 309 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 310 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1884,7 +1884,8 @@ const CHANGES={
   306:['Bevorzugte Pressungen jetzt direkt in der Discogs-Suche'],
   307:['☰ ohne aufgelegte Platte zeigt die Titel des Albums im Display'],
   308:['Albenstapel bleibt beim Umklappen auf Lautstärke ruhig liegen','Zahnrad nochmal drücken schließt die Einstellungen'],
-  309:['Neue Version zeigt jetzt, was sich geändert hat']};
+  309:['Neue Version zeigt jetzt, was sich geändert hat'],
+  310:['Titelliste: „Seite A“ steht oben, Seitenköpfe genau eine Zeile hoch, kein Rest-Streifen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3478,7 +3479,7 @@ function hl(list,i,scroll){
 const FIT_SHEETS=['menuS','pickS','slpS','bkS'];
 function fitRows(p){if(!p)return null;const S=p.closest('.sheet');if(!S||FIT_SHEETS.indexOf(S.id)<0||!S.classList.contains('open'))return null;
   const ph=p.querySelector(':scope > .ph'),menu=p.querySelector('.menu');if(!ph||!menu)return null;
-  const rows=[...menu.children].filter(x=>x.classList.contains('mi')&&x.offsetParent);if(!rows.length)return null;
+  const rows=[...menu.children].filter(x=>(x.classList.contains('mi')||x.classList.contains('pgh'))&&x.offsetParent);if(!rows.length)return null;// Abschnittsköpfe zählen als volle Zeile
   const head=ph.offsetHeight,H=p.clientHeight-head;if(H<120)return null;
   const N=Math.max(3,Math.round(H/50));if(rows.length<=N){p.classList.remove('fit');p.style.removeProperty('--mih');return null}
   const h=H/N;p.classList.add('fit');p.style.setProperty('--mih',h+'px');p.style.scrollPaddingTop=head+'px';
