@@ -158,15 +158,17 @@ html:not(.poff) .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
 /* Ein/Aus (nur Hochformat): aus = Bildschirm und Plattenrad nur als Umriss, kippen um eine waagerechte Achse und drehen sich langsam wie eine Münze */
 @keyframes pfold{from{transform:perspective(1800px) rotateX(0)}to{transform:perspective(1800px) rotateX(180deg)}}
-@keyframes pspin{from{transform:perspective(1800px) rotateX(180deg)}to{transform:perspective(1800px) rotateX(540deg)}}
 @keyframes crton{0%{transform:scale(.02,.004);filter:brightness(4)}35%{transform:scale(1,.006);filter:brightness(3.2)}70%{transform:scale(1,1);filter:brightness(1.7)}100%{transform:none;filter:none}}
 @keyframes crtoff{0%{transform:none;filter:none}45%{transform:scale(1,.006);filter:brightness(3)}85%{transform:scale(.02,.004);filter:brightness(4)}100%{transform:scale(0,0);filter:brightness(4)}}
 @media (orientation:portrait),(max-aspect-ratio:124/100){
   html.poff:not(.kb) .ipod>.screen,html.poff:not(.kb) .wheelwrap .wheel{background:transparent!important;border-color:rgba(28,32,40,.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 8px rgba(255,255,255,.25)!important;pointer-events:none;backface-visibility:visible;
-    animation:pfold 1.3s cubic-bezier(.45,0,.3,1) both,pspin 11s linear 1.3s infinite}
-  html.poff.pstill:not(.kb) .ipod>.screen,html.poff.pstill:not(.kb) .wheelwrap .wheel{animation:pspin 11s linear infinite}
+    animation:pfold 2.6s cubic-bezier(.45,0,.3,1) both;transform-style:preserve-3d;overflow:visible!important}
+  html.poff.pstill:not(.kb) .ipod>.screen,html.poff.pstill:not(.kb) .wheelwrap .wheel{animation:none;transform:perspective(1800px) rotateX(180deg)}
+  /* Dicke: gestapelte Umriss-Ebenen, sichtbar beim Kippen */
+  .pedge{display:none}
+  html.poff:not(.kb) .pedge{display:block;visibility:visible!important;position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(28,32,40,.4);pointer-events:none;transform:translateZ(var(--z));animation:none!important}
   html.poff:not(.kb) .wheelwrap .wheel{border:2px solid rgba(28,32,40,.55)}html.poff:not(.kb) .ipod>.screen{border-width:2px}
-  html.poff:not(.kb) .ipod>.screen>*,html.poff:not(.kb) .wheelwrap .wheel>*,html.poff:not(.kb) .wheelwrap .wheel::before{visibility:hidden!important;animation:none!important}
+  html.poff:not(.kb) .ipod>.screen>:not(.pedge),html.poff:not(.kb) .wheelwrap .wheel>:not(.pedge),html.poff:not(.kb) .wheelwrap .wheel::before{visibility:hidden!important;animation:none!important}
   html.poff:not(.kb) #ppB,html.poff:not(.kb) #pgDots{opacity:.35;pointer-events:none}
   html.pon .ipod>.screen>*{animation:crton .62s cubic-bezier(.3,.7,.3,1) both}
   html.pgo .ipod>.screen>*{animation:crtoff .42s ease-in both}
@@ -907,7 +909,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 279 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 280 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1631,14 +1633,16 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   const on=quiet=>{if(!h.classList.contains('poff')||busy)return;mark(true);
     if(quiet||!port()){h.classList.remove('poff','pstill');return}busy=1;
     // aus der laufenden Drehung nach vorn klappen, bis die Fläche wieder gerade steht
-    const els=parts();els.forEach(el=>{const a=el.getAnimations().find(x=>x.animationName==='pspin'||x.animationName==='pfold');let deg=180;
-      if(a&&a.animationName==='pspin')deg=180+((a.currentTime||0)%11000)/11000*360;else if(a)deg=Math.min(1,(a.currentTime||0)/1300)*180;
+    const els=parts();els.forEach(el=>{const a=el.getAnimations().find(x=>x.animationName==='pfold');let deg=180;
+      if(a)deg=Math.min(1,(a.currentTime||0)/2600)*180;
       deg=((deg%360)+360)%360;el.style.animation='none';el.style.transform='perspective(1800px) rotateX('+deg+'deg)';el.dataset.d=deg});
     h.classList.remove('poff','pstill');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const d=+el.dataset.d,to=d>180?360:0,ms=Math.round(500+Math.abs(to-d)/180*700);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const d=+el.dataset.d,to=d>180?360:0,ms=Math.round(600+Math.abs(to-d)/180*1600);
       el.style.transition='transform '+ms+'ms cubic-bezier(.3,.6,.2,1)';el.style.transform='perspective(1800px) rotateX('+to+'deg)';el.dataset.ms=ms})));
     const ms=Math.max(...els.map(el=>+el.dataset.ms||900),900);
     setTimeout(()=>{els.forEach(el=>{el.style.transition='';el.style.transform='';el.style.animation='';delete el.dataset.d;delete el.dataset.ms});h.classList.add('pon');setTimeout(()=>{h.classList.remove('pon');busy=0},640)},ms+40)};
+  // Dicke von Bildschirm (ca. 10 px) und Rad (ca. 14 px) als Stapel aus Umriss-Ebenen
+  parts().forEach((el,k)=>{const th=k?14:10,n=8;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='pedge';e.setAttribute('aria-hidden','true');e.style.setProperty('--z',(-th/2+th*i/(n-1)).toFixed(1)+'px');el.appendChild(e)}});
   window.pwrOn=on;
   b.onclick=e=>{e.stopPropagation();tick();h.classList.contains('poff')?on():off()};
   if(LS.get('vin_pwr')==='0'){h.classList.add('poff','pstill');mark(false)}
