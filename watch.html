@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iNyl auf der Uhr – Simulation</title>
+<link rel="icon" href="icons/favicon-64.png">
+<style>
+/* iNyl auf der Uhr: Simulation für Apple Watch (eckig) und Android-Uhren mit Wear OS (rund).
+   Platte dreht sich, Tippen = Pause/Weiter, Krone drehen (Mausrad / Ziehen) = vor- und zurückspulen. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,#2a2c33,#101114 70%);color:#e8e9ec;font:15px/1.4 system-ui,-apple-system,sans-serif}
+header{text-align:center;padding:22px 16px 6px}
+header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.01em}
+header p{margin:6px auto 0;max-width:560px;color:#9a9ca4;font-size:13.5px}
+#stat{margin:10px auto 0;display:inline-block;padding:5px 12px;border-radius:20px;background:#1c1d22;color:#b9bcc4;font-size:12.5px;box-shadow:inset 0 0 0 1px #2c2e35}
+#stat.on{color:#7dff8a}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:70px 56px;padding:110px 16px 30px}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+figcaption{color:#9a9ca4;font-size:13px;margin-top:92px;position:relative;z-index:2}
+
+/* Gemeinsam: Uhr, Bildschirm, Krone */
+.watch{position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
+.case{position:relative;background:linear-gradient(145deg,#4b4e55,#1d1e22 55%,#34363c);box-shadow:0 20px 40px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.25),inset 0 -2px 3px rgba(0,0,0,.6)}
+.scr{position:absolute;overflow:hidden;background:#000;display:grid;place-items:center;cursor:pointer}
+.crown{position:absolute;z-index:3;cursor:ns-resize;border-radius:4px;
+  background:repeating-linear-gradient(0deg,#b9bcc3 0 1.5px,#6d7078 1.5px 3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),2px 0 3px rgba(0,0,0,.45);background-position:0 var(--cr,0px)}
+.crown::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(0,0,0,.35))}
+.btn2{position:absolute;z-index:2;border-radius:3px;background:linear-gradient(90deg,#55585f,#2a2c31)}
+.band{position:absolute;left:50%;transform:translateX(-50%);background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),linear-gradient(90deg,#2a2c32,#3d4048 50%,#2a2c32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.watch{z-index:0}.case{z-index:1}
+
+/* Apple Watch: eckig mit runden Ecken, Krone rechts oben, Seitentaste darunter */
+/* Maße nach Apple (Series 12, 46 mm): Gehäuse 46 × 40 mm, Display 416 × 496 Pixel auf 1196 mm² (ca. 31,7 × 37,8 mm); Maßstab 5,4 px pro mm */
+.aw .case{width:216px;height:248px;border-radius:54px}
+.aw .scr{left:22.5px;top:22px;width:171px;height:204px;border-radius:38px}
+.aw .crown{right:-9px;top:58px;width:12px;height:38px}
+.aw .btn2{right:-5px;top:122px;width:6px;height:50px}
+.aw .band{width:150px;height:120px;top:-96px;border-radius:12px 12px 0 0}
+.aw .band.b{top:auto;bottom:-96px;border-radius:0 0 12px 12px}
+
+/* Android-Uhr (Wear OS): rund, Krone rechts mittig */
+/* Maße nach Google (Pixel Watch 4, 45 mm): Gehäuse 45 mm rund, Display 456 × 456 Pixel bei 320 ppi (ca. 36,2 mm); Maßstab 5,4 px pro mm */
+.ao .case{width:243px;height:243px;border-radius:50%}
+.ao .scr{left:24px;top:24px;width:195px;height:195px;border-radius:50%}
+.ao .crown{right:-10px;top:99px;width:13px;height:44px;border-radius:5px}
+.ao .btn2{right:8px;top:36px;width:7px;height:22px;transform:rotate(-38deg)}
+.ao .band{width:120px;height:110px;top:-90px;border-radius:12px 12px 0 0}
+.ao .band.b{top:auto;bottom:-90px;border-radius:0 0 12px 12px}
+
+/* Inhalt: drehende Platte mit Etikett, Fortschrittsring, Titel */
+.rec{position:relative;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,transparent 0 31%,#0e0e11 31.5% 34%,transparent 34.5%),repeating-radial-gradient(circle,#141418 0 1.1px,#0a0a0c 1.1px 2.4px);
+  box-shadow:0 0 0 1px #2a2a30,0 4px 10px rgba(0,0,0,.8)}
+.ao .rec{width:62%}
+.rec::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,0),rgba(255,255,255,.13) 30deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 190deg,rgba(255,255,255,.09) 215deg,rgba(255,255,255,0) 245deg);pointer-events:none}
+.spin{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg))}
+.lab{position:absolute;inset:32%;border-radius:50%;background:#ff3d8b center/cover;display:grid;place-items:center;color:#fff;font:800 13px/1 system-ui,sans-serif;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.lab.img b{display:none}
+.lab::after{content:"";width:7%;aspect-ratio:1;border-radius:50%;background:#000;position:absolute;left:46.5%;top:46.5%}
+.ring{position:absolute;inset:-7px;pointer-events:none}
+.ring circle{fill:none;stroke-width:3;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke:#ff3d8b;transition:stroke-dashoffset .25s linear}
+.tt{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:#c9ccd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 22px}
+.tt.top{top:10px;font-weight:700;color:#fff;font-size:12px}
+.tt.bot{bottom:10px}
+.ao .tt.top{top:16px}.ao .tt.bot{bottom:16px}
+.pz{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.pz i{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.pz svg{width:16px;height:16px;fill:#fff}
+.paused .pz{opacity:1}
+.sk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 9px;border-radius:12px;background:rgba(0,0,0,.7);color:#fff;font:700 12px/1 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.sk.on{opacity:1}
+.help{max-width:560px;margin:0 auto 34px;padding:0 18px;color:#8d9098;font-size:13px;text-align:center}
+.help a{color:#ff6aa8}
+</style>
+</head>
+<body>
+<header>
+  <h1>iNyl auf der Uhr</h1>
+  <p>Simulation zum Ausprobieren: Die Platte dreht sich, solange Musik läuft. Tippen auf die Platte hält an oder spielt weiter. Die Krone drehen (Mausrad über der Krone oder Krone mit dem Finger hoch/runter ziehen) spult vor und zurück.</p>
+  <div id="stat">Verbinde …</div>
+</header>
+<div class="row">
+  <figure><div class="watch aw" id="w1"><i class="band"></i><i class="band b"></i><div class="case"><div class="scr"></div><i class="crown"></i><i class="btn2"></i></div></div><figcaption>Apple Watch Series 12 · 46 mm · 416 × 496 px</figcaption></figure>
+  <figure><div class="watch ao" id="w2"><i class="band"></i><i class="band b"></i><div class="case"><div class="scr"></div><i class="crown"></i><i class="btn2"></i></div></div><figcaption>Android-Uhr (Pixel Watch 4) · 45 mm · 456 × 456 px</figcaption></figure>
+</div>
+<p class="help">Die Simulation nutzt die Spotify-Verbindung aus <a href="./">iNyl</a>. Ohne Verbindung läuft eine Vorführung mit einem Beispiel-Lied.</p>
+<script>
+(()=>{
+const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const $=s=>document.querySelector(s);
+// Spotify: gleicher Zugang wie in iNyl (gleiche Seite, gleicher Speicher)
+const cid=()=>LS.get('vin_sp_cid').trim();
+const tokGet=()=>{try{return JSON.parse(LS.get('vin_sp_tok')||'null')}catch(e){return null}};
+let refP=null;
+async function tokReq(p){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:cid(),...p})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Spotify '+r.status));
+  const old=tokGet()||{},tk={a:j.access_token,r:j.refresh_token||old.r,e:Date.now()+(j.expires_in||3600)*1000};LS.set('vin_sp_tok',JSON.stringify(tk));return tk}
+async function tok(){let tk=tokGet();if(!tk||!tk.a)return null;if(Date.now()>tk.e-60000){if(!refP)refP=tokReq({grant_type:'refresh_token',refresh_token:tk.r}).finally(()=>{refP=null});tk=await refP}return tk.a}
+async function api(m,path,body){const a=await tok();if(!a)throw new Error('nologin');
+  const r=await fetch('https://api.spotify.com/v1'+path,{method:m,headers:{Authorization:'Bearer '+a,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===204||r.status===202)return null;const j=await r.json().catch(()=>null);if(!r.ok)throw new Error('Spotify '+r.status);return j}
+
+// Zustand (gemeinsam für beide Uhren)
+const S={live:false,playing:true,pos:42000,dur:213000,at:performance.now(),title:'Beispiel-Lied',artist:'iNyl Vorführung',img:'',rot:0};
+const now=()=>S.playing?Math.min(S.dur,S.pos+(performance.now()-S.at)):S.pos;
+const setPos=p=>{S.pos=Math.max(0,Math.min(S.dur,p));S.at=performance.now()};
+
+// Uhren aufbauen
+const W=[...document.querySelectorAll('.watch')].map(w=>{const sc=w.querySelector('.scr');
+  sc.innerHTML='<div class="tt top"></div><div class="rec"><div class="spin"><div class="lab"><b>iNyl</b></div></div><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="48"/><circle class="fg" cx="50" cy="50" r="48" transform="rotate(-90 50 50)"/></svg><div class="pz"><i><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></i></div><div class="sk"></div></div><div class="tt bot"></div>';
+  const fg=sc.querySelector('.fg'),C=2*Math.PI*48;fg.style.strokeDasharray=C;
+  return {w,sc,spin:sc.querySelector('.spin'),lab:sc.querySelector('.lab'),fg,C,top:sc.querySelector('.top'),bot:sc.querySelector('.bot'),sk:sc.querySelector('.sk'),crown:w.querySelector('.crown')}});
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function draw(){W.forEach(x=>{x.w.classList.toggle('paused',!S.playing);x.top.textContent=S.title;x.bot.textContent=S.artist;
+  x.lab.classList.toggle('img',!!S.img);x.lab.style.backgroundImage=S.img?'url("'+S.img.replace(/"/g,'%22')+'")':''})}
+// Drehung: 33⅓ U/min wie eine echte LP; beim Spulen dreht die Platte schnell mit
+let last=performance.now(),spinBoost=0;
+function frame(t){const dt=t-last;last=t;if(S.playing)S.rot+=dt*(360*33.333/60000);S.rot+=spinBoost*dt;spinBoost*=Math.pow(.004,dt/1000);
+  const p=now()/S.dur;W.forEach(x=>{x.spin.style.setProperty('--rot',(S.rot%360).toFixed(2)+'deg');x.fg.style.strokeDashoffset=(x.C*(1-p)).toFixed(1)});
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+// Tippen auf die Platte: Pause / weiter
+async function toggle(){const was=S.playing;setPos(now());S.playing=!was;draw();
+  if(S.live)try{await api('PUT','/me/player/'+(was?'pause':'play'))}catch(e){S.playing=was;draw()}}
+W.forEach(x=>x.sc.addEventListener('click',toggle));
+
+// Krone: jede Raste 5 Sekunden; nach kurzer Ruhe wird an Spotify gemeldet
+let acc=0,skT=0;
+function crown(steps,x){acc+=steps*5000;setPos(now()+steps*5000);spinBoost+=steps*.9;
+  W.forEach(y=>{y.crown.style.setProperty('--cr',(parseFloat(y.crown.style.getPropertyValue('--cr'))||0)+steps*3+'px')});
+  W.forEach(y=>{y.sk.textContent=(acc>0?'+':'−')+Math.abs(Math.round(acc/1000))+' s  ·  '+fmt(now());y.sk.classList.add('on')});
+  clearTimeout(skT);skT=setTimeout(async()=>{W.forEach(y=>y.sk.classList.remove('on'));acc=0;if(S.live)try{await api('PUT','/me/player/seek?position_ms='+Math.round(now()))}catch(e){}},450)}
+W.forEach(x=>{let wsum=0;
+  x.w.addEventListener('wheel',e=>{e.preventDefault();wsum+=e.deltaY;while(Math.abs(wsum)>=40){const s=Math.sign(wsum);wsum-=s*40;crown(s,x)}},{passive:false});
+  let y0=null;x.crown.addEventListener('pointerdown',e=>{y0=e.clientY;x.crown.setPointerCapture(e.pointerId);e.stopPropagation()});
+  x.crown.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>=10){const s=Math.sign(d);y0-=s*10;crown(s,x)}});
+  ['pointerup','pointercancel'].forEach(ev=>x.crown.addEventListener(ev,()=>{y0=null}))});
+
+// Spotify abfragen
+async function poll(){try{const s=await api('GET','/me/player');
+    if(s&&s.item){S.live=true;S.title=s.item.name||'';S.artist=(s.item.artists||[]).map(a=>a.name).join(', ');S.dur=s.item.duration_ms||S.dur;
+      const im=s.item.album&&(s.item.album.images||[]).slice(-2)[0];S.img=im?im.url:'';
+      if(!acc){S.playing=!!s.is_playing;setPos(s.progress_ms||0)}
+      $('#stat').textContent=S.playing?'Spotify · spielt':'Spotify · Pause';$('#stat').className='on'}
+    else{S.live=true;$('#stat').textContent='Spotify verbunden · gerade läuft nichts';$('#stat').className=''}
+  }catch(e){S.live=false;$('#stat').textContent=e.message==='nologin'?'Vorführung · Spotify in iNyl verbinden für echte Musik':'Vorführung · Spotify gerade nicht erreichbar';$('#stat').className=''}
+  draw()}
+poll();setInterval(()=>{if(!document.hidden)poll()},3000);
+// Vorführung: am Liedende von vorn
+setInterval(()=>{if(!S.live&&S.playing&&now()>=S.dur)setPos(0)},500);
+draw();
+})();
+</script>
+</body>
+</html>
