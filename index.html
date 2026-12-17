@@ -715,7 +715,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.dusty:not(.norec) .dustc{opacity:1}}
 .dustc{animation:dspin var(--spd,1.8s) linear infinite paused}html.sp-play .dustc,html.spinup .dustc{animation-play-state:running}
 .prefc{display:flex;flex-direction:column;flex-wrap:nowrap}.prefc .chk{min-height:44px}
-.pfrow{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}.pfx{border:0;background:none;color:var(--mut);font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}.pfx:hover{color:#e5484d}.pfadd{justify-content:space-between}
+.pfrow{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}.pfx{border:0;background:none;color:var(--mut);font-size:16px;width:36px;height:36px;border-radius:50%;cursor:pointer}.pfx:hover{color:#e5484d}.pfx.wsel{outline:0!important}.pfrow:has(.pfx.wsel){background:var(--hl);color:#fff;border-radius:10px;margin:0 -8px;padding:0 8px}.pfrow:has(.pfx.wsel) .pfx{color:#fff}.pfadd{justify-content:space-between}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.lefty.bigon .nbig::before{transform:translate(-50%,-50%) rotate(-7deg) translate(12.5%,-8%) rotate(3deg) scale(.97,.94)}html.bigon .nbig img,html.bigon .nbig::before{left:var(--covcxb,var(--covcx,49%))}}
 /* Vollbild: Kennzeichen (DIGITAL/Vinyl) nicht aufs Cover, sondern neben die Seitenpunkte */
 .grid.m-full .rec.dig .cov::after,.grid.m-full .rec.vin .cov::after{display:none}
@@ -777,6 +777,11 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
         <div class="seg" role="radiogroup" aria-label="Suchart"><button type="button" data-m="all">Alles</button><button type="button" data-m="artist">Künstler*in</button><button type="button" data-m="album">Album</button></div>
         <div class="row"><input class="in" id="oQ" type="search" list="qHist" placeholder="Interpret und Titel oder Barcode" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="oQB">Suchen</button></div>
         <div class="qh" id="qHB"></div><datalist id="qHist"></datalist>
+        <details class="howto pfdet"><summary>Bevorzugte Pressungen</summary>
+          <p class="note" style="margin:6px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
+          <div class="prefc"><div id="pfList"></div><label class="chk pfadd">Land hinzufügen<select id="pfAdd" aria-label="Land hinzufügen"></select></label></div>
+          <label class="chk"><input type="checkbox" id="newF"> Neue Pressungen zuerst</label>
+        </details>
       </div>
       <label class="btn" id="oPhL">Foto von der Platte<small>Cover oder Rückseite fotografieren – iNyl holt die Infos</small><input type="file" id="oPhoto" accept="image/*" multiple hidden></label>
       <button class="btn" id="oMan">Von Hand eintragen</button>
@@ -894,9 +899,6 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <p class="note" data-i18n>Discogs ist die größte Plattendatenbank der Welt. iNyl holt von dort Cover, Titel, Label und Pressung, wenn du einen Barcode scannst oder suchst. Dafür brauchst du einen persönlichen Schlüssel (Token). Das kostet nichts und dauert etwa zwei Minuten.</p>
     <details class="howto"><summary>So geht’s – Schritt für Schritt</summary><ol><li data-i18n>Öffne <a href="https://www.discogs.com/users/create" target="_blank" rel="noopener">discogs.com</a> und lege ein kostenloses Konto an. Hast du schon eins, melde dich einfach an.</li><li data-i18n>Öffne danach <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">Einstellungen → Entwickler</a>.</li><li data-i18n>Tippe auf <b>„Neuen Token generieren“</b>. Es erscheint eine lange Zeichenfolge aus Buchstaben und Zahlen: dein Token.</li><li data-i18n>Kopiere den Token, füge ihn unten in das Feld „Discogs-Token“ ein und tippe auf <b>Speichern</b>. Fertig.</li></ol><p class="note" data-i18n>Behandle den Token wie ein Passwort und gib ihn nicht weiter. Er bleibt nur auf diesem Gerät.</p></details>
     <div class="row"><input class="in" id="tok" placeholder="Discogs-Token" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="tokS">Speichern</button></div><p class="note cst" id="dgSt"></p>
-    <p class="note" style="margin:14px 0 2px">Bevorzugte Pressungen – stehen in der Suche ganz oben:</p>
-    <div class="prefc"><div id="pfList"></div><label class="chk pfadd">Land hinzufügen<select id="pfAdd" aria-label="Land hinzufügen"></select></label></div>
-    <label class="chk"><input type="checkbox" id="newF"> Neue Pressungen zuerst</label>
   </div>
   <div class="card2" style="margin-top:12px"><h4>Spotify (Abspielen)</h4>
     <p class="note" data-i18n>Dafür musst du einmalig bei Spotify eine kleine „App“ anlegen. Das klingt technisch, ist aber nur ein Formular und dauert etwa fünf Minuten. Du brauchst Spotify Premium und die Spotify-App auf diesem Gerät.</p>
@@ -951,7 +953,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 305 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 306 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3167,9 +3169,8 @@ $('setB').onclick=openSettings;
     [$('clk').closest('label'),$('hap').closest('label')].forEach(x=>x&&vis.appendChild(x));
     const mk=(h,els)=>{const c=document.createElement('div');c.className='card2';c.style.marginTop='12px';c.innerHTML='<h4>'+esc(t(h))+'</h4>';els.forEach(x=>x&&c.appendChild(x));return c};
     const bed=mk('Bedienung',[$('lefty').closest('label')]),spr=mk('Sprache',[$('langSel').closest('label')]);
-    // Bevorzugte Pressungen gehören zur Suche, nicht zu den Verbindungen
-    const pc=document.querySelector('.prefc'),pn=pc&&pc.previousElementSibling,sch=mk('Suche',[pn,pc,$('newF').closest('label')]);
-    const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr);spr.after(sch)}})();
+    // Bevorzugte Pressungen liegen direkt in der Discogs-Suche (Platte +)
+    const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr)}})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 $('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
