@@ -808,8 +808,8 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Plattenspieler</h4></div>
   <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
-  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte – mit dem Finger sauber wischen</label><p class="note" style="margin:0">Neu aufgelegte Platten haben Staub am Rand und knistern. Wisch mit dem Finger über die Platte, bis sie sauber ist.</p></div>
-  <div class="card2" style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label></div>
+  <div class="card2" hidden style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
 <div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
@@ -874,7 +874,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
-    <div class="note" id="nadelInfo" style="margin:4px 0 10px"></div>
+    <div class="note" id="nadelInfo" hidden style="margin:4px 0 10px"></div>
     <div id="cuBox" hidden>
       <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
       <label class="rng">Farbton<input type="range" id="cuH" min="0" max="359" step="3"></label>
@@ -890,7 +890,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 281 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 282 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1600,7 +1600,8 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   if(now-volLast>80)go();else volT=setTimeout(go,80)}
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
 {let wl=null;const h=document.documentElement,lock=async()=>{try{if(h.classList.contains('focus')&&!document.hidden&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!h.classList.contains('focus')&&wl){const w=wl;wl=null;await w.release()}}catch(e){}};
-  const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=LS.get('vin_focus')==='1';set($('focSet').checked);$('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
+  const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=false;set(false);// Fokus entfernt (v282)
+  $('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
 {const b=$('ppB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
   $('mixF').style.setProperty('--va',((+(LS.get('vin_vol')||50))/100*270-135)+'deg')}
 LS.set('vin_pwr','');// Ein/Aus-Schalter gibt es nicht mehr
