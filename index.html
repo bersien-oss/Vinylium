@@ -970,7 +970,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 318 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 319 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1313,7 +1313,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 /* ================= Sheets ================= */
 let zTop=20;
 const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon')){bigCov(false);if(id==='cusS')el.dataset.big='1'}else if(id==='cusS')delete el.dataset.big;if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
+const close=id=>{$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='nowS'||id==='pickS')window.listSnap=null;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
   ;if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
@@ -1919,7 +1919,8 @@ const CHANGES={
   315:['Sammlung durchsuchen: Tastatur-Schalter ist zuerst ausgewählt','Zahnrad öffnet immer die Einstellungen (Tipp neben der Platte zählt nicht mehr als ☰)'],
   316:['Läuft das Album schon, steht „Läuft gerade …“ statt „Abspielen“','Albumansicht: Cover, Titel und Interpret passen ganz ins Display'],
   317:['Tastatur-Schalter geht mit dem Finger wieder aus, das Rad kommt zurück'],
-  318:['Nadellampe oben links am Teller: antippen zum Ein- und Ausklappen, weicher Lichtkegel auf der Platte','Zahnrad und Lautstärke weiter innen, spiegelbildlich zur ▶❚❚-Taste, nicht mehr auf den Schrauben']};
+  318:['Nadellampe oben links am Teller: antippen zum Ein- und Ausklappen, weicher Lichtkegel auf der Platte','Zahnrad und Lautstärke weiter innen, spiegelbildlich zur ▶❚❚-Taste, nicht mehr auf den Schrauben'],
+  319:['Zahnrad und ☰ merken sich den ganzen Zustand davor','Nochmal drücken: zurück zu Vollbild, Menü, Liste oder Jetzt läuft, an der gleichen Stelle']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3237,7 +3238,22 @@ $('setB').onclick=openSettings;
   P.appendChild(M);P.appendChild(keep)})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
-$('cusF').onclick=e=>{e.stopPropagation();tick();if($('cusS').classList.contains('open')){close('cusS');return}open('cusS')};// Zahnrad schaltet: nochmal drücken = zurück zum Zustand davor
+/* Zustand des Players merken und genau so wiederherstellen (Zahnrad und ☰ schalten um):
+   offene Fenster in ihrer Reihenfolge, Scrollposition und markierte Zeile je Fenster, Rückseite von „Jetzt läuft“, großes Cover, Auswahl und Scroll der Sammlung */
+function uiSnap(){const h=document.documentElement,g=$('grid');
+  return {sheets:[...document.querySelectorAll('.sheet.open')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0)).map(x=>{const p=x.querySelector('.panel');return {id:x.id,st:p?p.scrollTop:0,nav:navIdx.has(x.id)?navIdx.get(x.id):null}}),
+    big:h.classList.contains('bigon'),back:backOn(),nMode,sel,gT:g?g.scrollTop:0,gL:g?g.scrollLeft:0}}
+function uiRestore(S){if(!S)return;const want=S.sheets.map(x=>x.id);
+  [...document.querySelectorAll('.sheet.open')].forEach(x=>{if(!want.includes(x.id))close(x.id)});
+  S.sheets.forEach(x=>{if(!$(x.id).classList.contains('open'))open(x.id);else{$(x.id).style.zIndex=++zTop}});
+  if(S.back&&!(backOn()&&nMode===S.nMode))lyFlip(true,S.nMode);else if(!S.back&&backOn())lyFlip(false);
+  if(S.big&&spSt&&spSt.item)bigCov(true);
+  const put=()=>{S.sheets.forEach(x=>{const sh=$(x.id),p=sh.querySelector('.panel');if(p)p.scrollTop=x.st;if(x.nav!=null){navIdx.set(x.id,x.nav);const it=itemsIn(sh);if(it[x.nav])hl(it,x.nav,false)}});
+    if(!S.sheets.length){sel=S.sel;const l=listItems();if(l[sel])hl(l,sel,false);const g=$('grid');if(g){g.scrollTop=S.gT;g.scrollLeft=S.gL}if(window.updPos)updPos()}};
+  put();requestAnimationFrame(put);setTimeout(put,120)}
+let cusSnap=null;
+$('cusF').onclick=e=>{e.stopPropagation();tick();if($('cusS').classList.contains('open')&&cusSnap){const S=cusSnap;cusSnap=null;delete $('cusS').dataset.big;uiRestore(S);return}
+  if($('cusS').classList.contains('open')){close('cusS');return}cusSnap=uiSnap();open('cusS')};// Zahnrad schaltet: nochmal drücken = genau der Zustand davor
 function islSet(){const h=document.documentElement,o=(screen.orientation&&screen.orientation.type)||'',a=typeof window.orientation==='number'?window.orientation:null;
   const L=o?o==='landscape-primary':a===90,R=o?o==='landscape-secondary':a===-90;h.classList.toggle('isl-l',!!L);h.classList.toggle('isl-r',!!R)}
 islSet();addEventListener('orientationchange',()=>setTimeout(()=>{islSet();cusPos()},150));if(screen.orientation)screen.orientation.addEventListener('change',()=>{islSet();setTimeout(cusPos,150)});
@@ -3843,8 +3859,8 @@ function plus(mode){aoHide();// laufende „hinzugefügt“-Animation abbrechen 
   // Rad unten (☰): immer die Titelliste der aufgelegten Platte; Platte hinzufügen über den Plus-Knopf
   // ☰ schaltet um: ist die über ☰ geöffnete Titelliste offen, führt ☰ zurück zum Zustand davor
   if(mode==='list'){const ts=topSheet();
-    if(ts&&ts.id==='pickS'&&ts.dataset.kind==='tracks'){tick();close('pickS');return}
-    if(ts&&ts.id==='nowS'&&ts.dataset.fromPlus&&backOn()&&nMode==='tk'&&!plusBig){tick();delete ts.dataset.fromPlus;lyFlip(false,'tk');close('nowS');return}}
+    if(window.listSnap&&((ts&&ts.id==='pickS'&&ts.dataset.kind==='tracks')||((!ts||ts.id==='nowS')&&backOn()&&nMode==='tk'))){tick();const S=window.listSnap;window.listSnap=null;uiRestore(S);return}
+    window.listSnap=uiSnap()}
   if(mode==='list'&&!(spSt&&spSt.item)){tick();browseTracks();return}
   const spPl=mode==='add'?false:mode==='list'?true:document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
