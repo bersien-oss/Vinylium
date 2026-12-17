@@ -450,8 +450,10 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .nlamp b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45))}
   .nlamp b .rim{fill:var(--nlr)}.nlamp b .cap{fill:url(#nlCapG)}.nlamp b .well{fill:#121215}.nlamp b .bulb{fill:url(#nlBG);opacity:0;transition:opacity .4s}
   html.nlon .nlamp b .bulb{opacity:.95}
-  .nlamp b::after{content:"";position:absolute;left:62%;top:62%;width:calc(var(--tw)*.3);height:calc(var(--tw)*.3);transform:translate(-30%,-30%);opacity:0;transition:opacity .5s;pointer-events:none;border-radius:50%;
-    background:radial-gradient(circle closest-side at 30% 30%,rgba(255,214,140,.55),rgba(255,204,128,.22) 45%,rgba(255,196,110,0) 100%)}
+  /* Schein nur nach vorn auf die Platte (unten rechts); die Kappe schirmt nach hinten ab */
+  .nlamp b::after{content:"";position:absolute;left:58%;top:58%;width:calc(var(--tw)*.34);height:calc(var(--tw)*.34);opacity:0;transition:opacity .5s;pointer-events:none;
+    background:radial-gradient(circle farthest-side at 0 0,rgba(255,214,140,.55),rgba(255,204,128,.22) 45%,rgba(255,196,110,0) 100%);
+    -webkit-mask:conic-gradient(from 90deg at 0 0,transparent 0deg,rgba(0,0,0,.55) 22deg,#000 45deg,rgba(0,0,0,.55) 68deg,transparent 90deg);mask:conic-gradient(from 90deg at 0 0,transparent 0deg,rgba(0,0,0,.55) 22deg,#000 45deg,rgba(0,0,0,.55) 68deg,transparent 90deg)}
   html.nlon .nlamp b::after{opacity:1}
   /* Schein am Tellerrand: Lichtstreifen auf der Kante, nur nahe der Öffnung */
   .nlrim{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
@@ -998,7 +1000,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 328 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 329 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1964,7 +1966,8 @@ const CHANGES={
   325:['Plattenmitte: kurz = Start/Pause, lang = Albumseite','Digitale Alben: grüner Rahmen + DIGITAL, „Hab ich auf Vinyl“','Zahnrad auf jedem Gehäuse sichtbar, Lampe mit weichem Schein'],
   326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert in Mein Plattenregal'],
   327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air'],
-  328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus']};
+  328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus'],
+  329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
