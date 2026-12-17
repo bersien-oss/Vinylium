@@ -893,7 +893,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 275 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 276 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1063,7 +1063,11 @@ function coverHTML(r){
   const u=covURL.get(r.id)||safeUrl(r.coverUrl);
   return u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<div class="disc" style="--lc:hsl(${hue((r.artist||'')+(r.title||''))} 75% 55%)"><i></i></div>`;
 }
+// Wunschliste: dasselbe Album nur einmal (gleicher Spotify-Link, gleiche Discogs-Nummer oder gleicher Künstler + Titel)
+const wishKey=x=>{const n=v=>String(v||'').toLowerCase().replace(/^the\s+/,'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/[^a-z0-9ąćęłńóśźżäöüß]+/g,'');const a=n(x.artist),b=n(x.title);return a&&b?a+'|'+b:''};
+const wishTwin=r=>r.wish&&!r.dig&&recs.find(x=>x.id!==r.id&&x.wish&&!x.dig&&((r.spUri&&x.spUri===r.spUri)||(r.discogsId&&x.discogsId===r.discogsId)||(wishKey(r)&&wishKey(x)===wishKey(r))));
 async function save(r){
+  if(!recs.some(x=>x.id===r.id)){const tw=wishTwin(r);if(tw){toast(t('Dieses Album steht schon auf der Wunschliste.'));return tw}}
   r.updated=Date.now();
   await dbPut(r);
   const i=recs.findIndex(x=>x.id===r.id);
@@ -2269,7 +2273,7 @@ function addDraw(it){const b=$('nAdd');if(!b)return;const r=it?spRecOf(it):null;
   // steht schon auf der Wunschliste: Häkchen statt Plus, damit man sieht, dass es schon dort ist
   if(r&&r.wish){b.hidden=false;b.textContent='✓';b.classList.add('on');b.setAttribute('aria-label',t('Steht auf der Wunschliste'));return}
   b.hidden=false;b.classList.remove('on');b.textContent='+';b.setAttribute('aria-label',t('Auf die Wunschliste'))}
-$('nAdd').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item,a=it&&it.album;if(!a)return;tick();
+$('nAdd').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item,a=it&&it.album;if(!a||$('nAdd').dataset.busy)return;tick();$('nAdd').dataset.busy='1';setTimeout(()=>delete $('nAdd').dataset.busy,3000);
   const b=$('nAdd');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),220);
   const r=spRecOf(it);
   if(r&&!r.dig)return;
@@ -3828,6 +3832,10 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     recs=await dbAll();
     // ältere Einträge „Beatles, The“ → „The Beatles“
     for(const x of recs){const f=flipArt(x.artist);if(f!==x.artist){x.artist=f;try{await dbPut(x)}catch(e){}}}
+    // doppelte Alben auf der Wunschliste zusammenführen: das älteste bleibt, Bewertung und Notizen der anderen werden übernommen
+    {const keep=new Map(),gone=[];for(const x of recs.slice().sort((a,b)=>(a.added||0)-(b.added||0))){if(!x.wish||x.dig)continue;const k=x.spUri||wishKey(x)||x.id;const o=keep.get(k)||(wishKey(x)&&keep.get(wishKey(x)));
+      if(o){if(!o.rating&&x.rating)o.rating=x.rating;if(!o.notes&&x.notes)o.notes=x.notes;if(!o.hasCover&&x.hasCover){/* Cover bleibt beim ältesten */}gone.push(x)}else{keep.set(k,x);if(wishKey(x))keep.set(wishKey(x),x)}}
+      for(const x of gone){try{await dbDel(x.id);await covDel(x.id).catch(()=>{})}catch(e){}}if(gone.length){recs=recs.filter(x=>!gone.includes(x));for(const o of new Set(keep.values()))try{await dbPut(o)}catch(e){}}}
     await Promise.all(recs.map(loadCover));
     // gemerkte Sortierung, Genre und Ansicht (Sammlung / Nach Land / Wunschliste) wiederherstellen
     {const so=LS.get('vin_sort');if(so&&[...$('sort').options].some(o=>o.value===so))$('sort').value=so}
