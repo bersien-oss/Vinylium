@@ -253,7 +253,7 @@ label input,label select,label textarea{height:44px;border-radius:10px;border:1p
 label textarea{height:90px;padding:10px 12px;resize:vertical}
 label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .chk{flex-direction:row;align-items:center;gap:10px;font-size:16px;color:var(--ink);font-weight:400;min-height:44px}
-.chk input{width:24px;height:24px}.prefc{display:flex;flex-wrap:wrap;column-gap:18px}.prefc .chk{min-height:40px}.ri .pc{display:inline!important}.ri.pref .pc{color:var(--acc);font-weight:700}.chk input[switch]{width:auto;height:auto}
+.chk input{width:24px;height:24px}.prefc{display:flex;flex-wrap:wrap;column-gap:18px}.prefc .chk{min-height:40px}.ri .pc{display:inline!important}.ri.pref .pc{color:var(--wht,#fff);font-weight:700}.chk input[switch]{width:auto;height:auto}
 .photo{grid-column:1/-1;display:flex;gap:12px;align-items:center}
 .photo .cov{width:96px;flex:none}
 .rate{display:flex;gap:2px}
@@ -269,7 +269,8 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri.add::after{content:"+";flex:none;width:34px;height:34px;margin:0 4px 0 auto;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:600;line-height:33px;text-align:center}
 .ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
-/* ---------- Jetzt im Regal (Detail) ---------- */
+/* ---------- Albumseite (Detail) ---------- */
+#view .ph h2.phh{visibility:hidden}/* kein Titel: man sieht, wo man ist */
 .nflip{perspective:1400px;flex:1;min-height:0;position:relative}
 .ncard{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .nflip.on .ncard{transform:rotateX(180deg)}
@@ -297,11 +298,11 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .tkl .tk[data-sh]{margin-top:30px}.tkl .tk[data-sh]::before{content:attr(data-sh);position:absolute;left:6px;top:-24px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wht)}.tkl .tk[data-sh]:first-child{margin-top:24px}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
 .tk.cur{color:var(--wht);font-weight:800}.tk.cur .tn{color:inherit}
-.tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+.tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:#fff;border-radius:2px}
 .tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.ninfo{position:absolute;top:2px;right:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;background:none;color:var(--mut);font:italic 800 14px/20px Georgia,serif;padding:0;cursor:pointer}
 #nowS .nflip.on:not(.y) .ninfo{display:none}
 .nlinkb{position:absolute;top:2px;left:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:28px;height:28px;border:0;background:none;color:var(--mut);padding:2px;cursor:pointer}.nlinkb svg{width:100%;height:100%}#nowS .nflip.on .nlinkb{display:none}
-.nlinkp{position:absolute;inset:0;z-index:9;background:var(--bg);padding:14px 16px;overflow:auto;text-align:left}.nlinkp h3{margin:0 0 4px;font-size:17px}.nlinkp .nlt{margin:0 0 8px;font-weight:700;color:var(--acc)}.nlinkp .in{width:100%}.nlinkp .acts{margin-top:10px}.nlinkp .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.nflip.y .nbar.bk{width:calc(100% - 34px)}
+.nlinkp{position:absolute;inset:0;z-index:9;background:var(--bg);padding:14px 16px;overflow:auto;text-align:left}.nlinkp h3{margin:0 0 4px;font-size:17px}.nlinkp .nlt{margin:0 0 8px;font-weight:700;color:var(--wht,#fff)}.nlinkp .in{width:100%}.nlinkp .acts{margin-top:10px}.nlinkp .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.nflip.y .nbar.bk{width:calc(100% - 34px)}
 .ninfo[aria-pressed=true]{color:var(--acc);opacity:1}
 .inf h3{margin:4px 0 2px;font-size:20px;text-align:center}.inf .ia{margin:0 0 12px;text-align:center;font-weight:600}
 .inf h4{margin:16px 0 8px;color:var(--wht);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
@@ -313,7 +314,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}#nowS:has(.nflip.on.ly) #nLy{display:block;color:var(--acc);background:var(--bg)}
 .nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:18px;margin:8px 0 0;line-height:1.2}#nAr{margin:2px 0 0;font-weight:600;font-size:15px}#nAl{font-size:13px!important;margin-top:0!important}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
-.nbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);margin-top:6px;overflow:hidden;cursor:pointer;transition:height .2s}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:var(--acc);font-weight:700}.nbar i{display:block;height:100%;width:0;background:var(--acc)}
+.nbar{width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin-top:8px;overflow:visible;cursor:pointer;transition:height .2s;position:relative}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:#fff;font-weight:700}.nbar i{display:block;height:100%;width:0;background:#fff;border-radius:inherit;position:relative}.nbar i::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}.nbar.bk i::after{display:none}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}.dplay{display:flex;margin:-4px auto 14px;min-width:min(150px,44%);min-height:38px;padding:6px 18px;font-size:16px;justify-content:center;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.dplay[hidden],.shops a[hidden]{display:none!important}
 .np::after{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;opacity:0;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 13%,transparent 20% 50%,rgba(255,255,255,.16) 63%,transparent 70%);transition:left .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
@@ -726,8 +727,8 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .wb .ppi{display:none}
 .wb.pz{color:var(--acc);transform:scale(.88)}
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
-.hub:active{filter:brightness(.9)}
-.hub::before{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;opacity:0;-webkit-mask:radial-gradient(circle,transparent calc(50% - 3px),#000 calc(50% - 2.5px));mask:radial-gradient(circle,transparent calc(50% - 3px),#000 calc(50% - 2.5px));background:conic-gradient(rgba(255,255,255,.9) calc(var(--okp,0)*1turn),transparent 0)}
+/* kein Filter beim Drücken: Safari startet sonst die Drehung des Etiketts neu (Platte scheint schneller) */
+.hub::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:0;-webkit-mask:radial-gradient(circle,transparent calc(50% - 1.6px),#000 calc(50% - 1.1px));mask:radial-gradient(circle,transparent calc(50% - 1.6px),#000 calc(50% - 1.1px));background:conic-gradient(rgba(255,255,255,.9) calc(var(--okp,0)*1turn),transparent 0)}
 @property --okp{syntax:'<number>';inherits:false;initial-value:0}.hub.okhold::before{opacity:1;animation:okfill .5s linear forwards}@keyframes okfill{from{--okp:0}to{--okp:1}}
 .lab{position:absolute;inset:0;border-radius:50%;display:block;rotate:var(--rot,0deg)}
 .labs{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 calc(var(--w)*.042)/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;font-style:normal;pointer-events:none}.labs:empty{display:none}
@@ -779,7 +780,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 <body>
 <div class="ipod">
 <div class="screen" id="screen"><div class="fsair" id="fsAir" aria-hidden="true"><span>ON AIR</span></div><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
-<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
+<div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Mein Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Interpret, Titel, Label" aria-label="Suchen" readonly><label class="chk kbsw" title="Tastatur ein/aus"><span aria-hidden="true">⌨︎</span><input type="checkbox" id="qKb" aria-label="Tastatur zum Tippen einschalten"></label></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div><section class="nr" id="nr" hidden></section></main>
 
@@ -788,10 +789,10 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="ph"><h2 id="mT">iNyl</h2><button class="btn" id="mX">‹ Zurück</button></div>
   <div class="menu" id="menu">
     <button class="mi" id="addB">Platte +</button>
-    <button class="mi" id="nowB" hidden>Jetzt läuft</button>
-    <button class="mi" id="vC" aria-pressed="true">Plattenregal<span class="mv" id="nC"></span></button>
-    <button class="mi" id="vW" aria-pressed="false">Wunschliste<span class="mv" id="nW"></span></button>
+    <button class="mi" id="nowB" hidden>On Air</button>
+    <button class="mi" id="vC" aria-pressed="true">Mein Plattenregal<span class="mv" id="nC"></span></button>
     <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung<span class="mv" id="nD"></span></button>
+    <button class="mi" id="vW" aria-pressed="false">Wunschliste<span class="mv" id="nW"></span></button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
     <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung<span class="mv" id="nA"></span></button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
@@ -872,7 +873,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 
 <!-- Detail -->
 <div class="sheet" id="view" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="panel">
-  <div class="ph"><h2>Jetzt im Regal</h2><button class="btn" id="dX">‹ Zurück</button></div>
+  <div class="ph"><h2 class="phh">Album</h2><button class="btn" id="dX">‹ Zurück</button></div>
   <div class="det">
     <div class="np"><div class="cov" id="dCov"></div></div>
     <button class="btn pri dplay" id="dPlay" type="button" hidden>▶ Abspielen</button>
@@ -891,7 +892,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <div class="shops" id="dOwn" style="margin-top:16px"><a class="spot" id="dSpot" target="_blank" rel="noopener">Spotify<small>anhören</small></a><a class="dgs" id="dDg" target="_blank" rel="noopener">Discogs<small>Pressung</small></a></div>
       <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
       <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:8px"><span id="dBuyT">Kaufen</span><small class="adl">Anzeige</small></h4><div class="shops" id="dShops"></div></div>
-      <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn" id="dHv" hidden>✓ Hab ich auf Vinyl</button><button class="btn del" id="dD">Löschen</button></div>
+      <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn" id="dHv" hidden>Als gekauft markieren</button><button class="btn del" id="dD">Löschen</button></div>
       <div class="spfix" id="dSpFix" hidden><button class="btn spfb" id="dSpFixB" type="button">Falsches Album? Spotify-Link einfügen</button><div id="dSpFixR" hidden><p class="note" id="dSpCur"></p><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><div class="row"><input class="in" id="dSpLink" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dSpLinkS" type="button">Zuordnen</button></div></div></div>
     </div>
   </div>
@@ -997,11 +998,11 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 326 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 327 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
-  <div class="ph"><h2 id="nT">Jetzt läuft</h2><button class="btn" id="nX">‹ Zurück</button></div>
+  <div class="ph"><h2 id="nT">On Air</h2><button class="btn" id="nX">‹ Zurück</button></div>
   <div class="nflip" id="nFlip"><button class="ninfo" id="nInf" type="button" aria-label="Albuminfos anzeigen">i</button><button class="nlinkb" id="nLinkB" type="button" aria-label="Spotify-Album ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2M14 10.5a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="ncard">
   <div class="nface nowp"><div class="ncov" id="nCov"></div><h3 id="nTr"></h3>
     <div class="nbar" id="nBar"><i id="nPr"></i></div><div class="ntm"><span id="nA"></span><span id="nSt"></span><span id="nB"></span></div><p id="nAr"></p><p id="nAl"></p></div>
@@ -1224,7 +1225,7 @@ function render(){$('tools').hidden=isFull()||!window.srchMode;setTimeout(()=>{t
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Plattenregal',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
+const VNAME={c:'Mein Plattenregal',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
 let vmode=['list','grid','full','crate'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full'||vmode==='crate';
 let covDropT=0;
@@ -1314,7 +1315,7 @@ function openDelPick(){
   close('menuS');
   $('pickS').dataset.kind='del';const L=$('pL'),pk=new Set();
   const cmp=(a,b)=>(a.artist||'').localeCompare(b.artist||'','de')||(a.title||'').localeCompare(b.title||'','de');
-  const GR=[['Plattenregal',x=>!x.dig&&!x.wish],['Digitale Sammlung',x=>!!x.dig],['Wunschliste',x=>!x.dig&&!!x.wish]].map(([n,f])=>[n,recs.filter(f).sort(cmp)]).filter(g=>g[1].length);
+  const GR=[['Mein Plattenregal',x=>!x.dig&&!x.wish],['Digitale Sammlung',x=>!!x.dig],['Wunschliste',x=>!x.dig&&!!x.wish]].map(([n,f])=>[n,recs.filter(f).sort(cmp)]).filter(g=>g[1].length);
   const list=GR.flatMap(g=>g[1]);
   const head=()=>{$('pT').textContent=pk.size?t('{0} ausgewählt',pk.size):t('Alben löschen');
     actB.querySelector('span').textContent=pk.size===1?t('1 Album löschen'):t('{0} Alben löschen',pk.size);actB.classList.toggle('dim',!pk.size);
@@ -1394,7 +1395,7 @@ function openView(id){setTimeout(saveSpot,0);
 $('dVav').onclick=()=>{tick();const b=$('dBuy');if(!b.hidden)b.scrollIntoView({block:'start',behavior:'smooth'})};
 $('dA').onclick=()=>{const r=recs.find(x=>x.id===current);if(r)openArtist(r.artist)};
 $('dE').onclick=()=>{close('view');openEdit(current)};
-$('dHv').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;tick();await save({...r,dig:false,wish:false});close('view');toast(t('Ins Plattenregal übernommen – Pressung und Farbe unter „Bearbeiten“'))};
+$('dHv').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;tick();await save({...r,dig:false,wish:false});close('view');toast(t('In dein Plattenregal übernommen – Pressung und Farbe unter „Bearbeiten“'))};
 $('dM').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;await save({...r,wish:false});close('view');toast('In die Sammlung übernommen')};
 $('dD').onclick=async()=>{
   const r=recs.find(x=>x.id===current);if(!r)return;
@@ -1488,11 +1489,11 @@ var spFixId=null;
 function navHdr(){const sh=[...document.querySelectorAll('.sheet.open')].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
   sh.forEach((x,i)=>{const ph=x.querySelector('.ph');if(!ph)return;let b=ph.querySelector('.navb');
     if(!b){b=document.createElement('button');b.type='button';b.className='navb';b.onclick=e=>{e.stopPropagation();tick();if(b.dataset.go){goOrigin(b.dataset.go,b.dataset.rid);return}menuBtn()};ph.insertBefore(b,ph.firstChild);
-      const r=document.createElement('span');r.className='phr';const pb=document.createElement('button');pb.type='button';pb.className='navp';pb.setAttribute('aria-label',t('Jetzt läuft'));pb.onclick=e=>{e.stopPropagation();tick();spNowOpen()};r.appendChild(pb);ph.appendChild(r)}
+      const r=document.createElement('span');r.className='phr';const pb=document.createElement('button');pb.type='button';pb.className='navp';pb.setAttribute('aria-label','On Air');pb.onclick=e=>{e.stopPropagation();tick();spNowOpen()};r.appendChild(pb);ph.appendChild(r)}
     let prev=i>0?(sh[i-1].id==='menuS'?t('Menü'):(sh[i-1].querySelector('.ph h2')||{}).textContent):$('barT').textContent;
     // „Jetzt läuft“: zeigt, woher das laufende Album stammt, und springt direkt dorthin
     delete b.dataset.go;delete b.dataset.rid;
-    if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(v==='c'?'Plattenregal':VNAME[v])}}
+    if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(VNAME[v])}}
     b.textContent='‹ '+(prev||t('Zurück'))})}
 function goOrigin(v,rid){[...document.querySelectorAll('.sheet.open')].forEach(x=>close(x.id));
   if(v==='c'&&land!==ALL)setLand(ALL);if(view!==v)setView(v);
@@ -1961,7 +1962,8 @@ const CHANGES={
   323:['Lampe als Mondsichel-Kappe, Licht fächert auf die Platte','Digitale Alben: dezenter Hinweis, wenn es sie auf Vinyl gibt','Tippflächen auf der Platte kleiner, Schalterzeilen eingerückt'],
   324:['ON AIR auch im Vollbild, genau an derselben Stelle wie auf der Albumseite'],
   325:['Plattenmitte: kurz = Start/Pause, lang = Albumseite','Digitale Alben: grüner Rahmen + DIGITAL, „Hab ich auf Vinyl“','Zahnrad auf jedem Gehäuse sichtbar, Lampe mit weichem Schein'],
-  326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert ins Plattenregal']};
+  326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert in Mein Plattenregal'],
+  327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2258,7 +2260,7 @@ function armDeg(f){const rr=VG.Ro*VG.Ro-f*(VG.Ro*VG.Ro-VG.Ri*VG.Ri),R=Math.sqrt(
 function armDegOld(f){const Ro=VG.Ro/200,Ri=VG.Ri/200,r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));
   const d=t=>{const a=t*Math.PI/180,x=1.1-.72*Math.sin(a)-.5,y=.16+.72*Math.cos(a)-.5;return Math.hypot(x,y)};
   let lo=10,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(d(m)>r)lo=m;else hi=m}return (lo+hi)/2}
-function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
+function spNowOpen(fromPlay){if(!$('nowS').classList.contains('open'))bigCov(false);else{/* „Jetzt läuft“ liegt schon offen darunter (z. B. ON AIR auf der Albumseite): alles darüber schließen, sonst passiert scheinbar nichts */const z=+getComputedStyle($('nowS')).zIndex||0;[...document.querySelectorAll('.sheet.open')].forEach(x=>{if(x.id!=='nowS'&&(+getComputedStyle(x).zIndex||0)>=z)close(x.id)})}if($('menuS').classList.contains('open'))close('menuS');if(!$('nowS').classList.contains('open'))open('nowS');spRefresh();if(fromPlay)setTimeout(spRefresh,1200)}
 setInterval(()=>{if(document.hidden||!$('nowS').classList.contains('open'))return;spDraw();if(++spPoll%20===0)spRefresh()},250);
 /* Spulen: auf der Vorderseite am Rad drehen oder auf den Balken tippen */
 let scrubDirty=false,scrubOn=false,scrubPos=0,scrubT=0,scrubEnd=0;
@@ -2307,7 +2309,7 @@ const backOn=()=>$('nFlip').classList.contains('on');
 const lyOn=()=>backOn()&&nMode==='ly';
 function lyFlip(on,mode){if(scrubOn)scrubSet(false);if(mode)nMode=mode;on=on===undefined?!backOn():on;
   $('tkV').hidden=nMode!=='tk';$('lyV').hidden=nMode!=='ly';$('inV').hidden=nMode!=='in';$('nInf').setAttribute('aria-pressed',on&&nMode==='in');
-  if(on){$('nFlip').classList.toggle('y',nMode==='in');$('nFlip').classList.toggle('ly',nMode==='ly')}$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'Jetzt läuft');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
+  if(on){$('nFlip').classList.toggle('y',nMode==='in');$('nFlip').classList.toggle('ly',nMode==='ly')}$('nFlip').classList.toggle('on',on);$('nT').textContent=t(on?(nMode==='ly'?'Liedtext':nMode==='in'?'Albuminfos':'Titelliste'):'On Air');if(on&&nMode==='in')infLoad(spSt&&spSt.item,true);
   if(on){lyCur=-1;lyUser=0;tkSel=-1;tkScrolled=false;tkDraw();spDraw();$('nFlip').querySelector('.nback').scrollTop=0}}
 $('nLy').onclick=e=>{e.stopPropagation();tick();if(lyOn())lyFlip(false);else lyFlip(true,'ly')};
 /* Albuminfos (i oben rechts): Spotify-Daten und, falls die Platte im Regal steht, deine Angaben */
@@ -2809,7 +2811,7 @@ async function markBought(d,rec,img){const u={...d,dig:false,wish:false};['year'
 async function pickRelease(x){
   $('aRes').innerHTML='';msg(t('Lade die Daten von Discogs …'),true);
   try{const {rec,img}=await relToRec(x);
-    const d=digMatch(rec);if(d){await markBought(d,rec,img);close('addS');toast(t('„{0}“ ist jetzt im Plattenregal – auf Vinyl gekauft.',d.title));return}
+    const d=digMatch(rec);if(d){await markBought(d,rec,img);close('addS');toast(t('„{0}“ ist jetzt in deinem Plattenregal – auf Vinyl gekauft.',d.title));return}
     await finishAdd(rec,img);
   }catch(e){msg(e.message)}
 }
@@ -2824,7 +2826,7 @@ async function bcFlush(){if(bcBusy||!navigator.onLine||!token())return;const q=b
       catch(e){if(/Zu viele|429/.test(e.message))break}
       await new Promise(z=>setTimeout(z,1200))}}
   finally{bcBusy=false}
-  if(done){render();toast(t('Gescannte Barcodes abgeglichen: {0} gekauft markiert, {1} neu im Plattenregal.',bought,added))}}
+  if(done){render();toast(t('Gescannte Barcodes abgeglichen: {0} gekauft markiert, {1} neu in deinem Plattenregal.',bought,added))}}
 addEventListener('online',()=>setTimeout(bcFlush,1500));setTimeout(bcFlush,6000);
 function bcLater(code){bcQueue(code);$('aStart').hidden=true;$('aBack').hidden=false;msg(t('Barcode {0} gemerkt. iNyl gleicht ihn ab, sobald du online bist.',code))}
 /* ================= Digitale Alben: gibt es sie auch als Vinyl? =================
@@ -3639,6 +3641,7 @@ function fitAll(){FIT_SHEETS.forEach(id=>{const S=$(id);if(S&&S.classList.contai
 addEventListener('resize',()=>setTimeout(fitAll,120));
 function reveal(el,first){
   {const p=el.closest('.panel'),f=fitRows(p);if(f){const i=f.rows.indexOf(el);if(i>=0){let t=Math.round(p.scrollTop/f.h);if(i<t)t=i;if(i>t+f.N-1)t=i-f.N+1;t=Math.max(0,Math.min(f.rows.length-f.N,t));p.scrollTop=t*f.h;return}}}
+  {const g=el.closest('.acts');if(g)el=g}// Knopfreihe immer ganz zeigen, nie halb abgeschnitten
   const box=el.closest('.panel,main');if(!box)return;
   if(first){box.scrollTop=0;return}
   const ph=box.querySelector(':scope > .ph');const head=ph?ph.offsetHeight:0;
@@ -3814,7 +3817,9 @@ function choose(){
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
   if(!sh&&window.platPend){$('ssB').click();return}
   // Mitte der Platte = Start/Pause (Hoch- und Querformat); in Menüs = auswählen
-  if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
+  /* Hochformat: Mitte ist nur in „Jetzt läuft“ Start/Pause, sonst immer Auswählen/Öffnen (auch beim laufenden Album) */
+  /* Querformat: Mitte der Platte = immer Start/Pause der aufgelegten Platte, egal welches Album im Stapel gezeigt wird */
+  if(!sh&&LANDQ.matches&&spOn()&&$('lab').classList.contains('hasc')&&spSt&&spSt.item){spCmd('toggle');return}
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
   if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
@@ -3968,15 +3973,15 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
 function spinSec(){return 3}
-document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>wBottom();$('wOk').onclick=()=>{if(window._okHeld){window._okHeld=0;return}tick();choose()};
+document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>wBottom();$('wOk').onclick=()=>{if(window._okHeld){window._okHeld=0;return}if(window._okLong&&Date.now()-window._okLong<700){window._okLong=0;return}tick();choose()};
 // Hochformat: Mitte gedrückt halten = Titelliste der aufgelegten Platte (wie das Kontextmenü beim Klickrad)
 /* Plattenmitte: kurz drücken = Start/Pause (in Menüs: auswählen) · lange drücken (0,5 s) = Albumseite des gezeigten bzw. laufenden Albums öffnen.
    Beim Halten füllt sich ein Ring um die Mitte; nach dem langen Druck löst das Loslassen nichts mehr aus. */
 {let t=0;const ok=$('wOk'),cl=()=>{clearTimeout(t);ok.classList.remove('okhold')};
-  const target=()=>{const sh=topSheet();if(sh&&sh.id!=='nowS')return null;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}const pr=spSt&&spRecOf(spSt.item);return pr&&recs.some(r=>r.id===pr.id)?pr.id:null};
-  ok.addEventListener('pointerdown',e=>{cl();window._okHeld=0;if(e.button>0)return;const id=target();if(!id)return;ok.classList.add('okhold');
-    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();openView(id)},500)});
-  ['pointerup','pointercancel','pointerleave'].forEach(n=>ok.addEventListener(n,cl));ok.addEventListener('contextmenu',e=>e.preventDefault())}
+  const target=()=>{const sh=topSheet();if(sh)return null;/* nur in den Sammlungen; in On Air und Menüs passiert beim langen Druck nichts *//* immer zuerst das Album, das läuft bzw. auf dem Teller liegt */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&recs.some(r=>r.id===pr.id))return pr.id;if(platId&&recs.some(r=>r.id===platId))return platId;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}return null};
+  ok.addEventListener('pointerdown',e=>{cl();window._okHeld=0;window._okDn=Date.now();window._okLong=0;if(e.button>0)return;const id=target();if(!id)return;ok.classList.add('okhold');
+    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();/* außerhalb von On Air: zu On Air des laufenden Albums; in On Air: Albumseite */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr||platId){spNowOpen();return}openView(id)},500)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>ok.addEventListener(n,e=>{cl();/* langer Druck ohne Ziel (On Air, Menüs): Loslassen löst nichts aus */if(n==='pointerup'&&window._okDn&&Date.now()-window._okDn>=500)window._okLong=Date.now();window._okDn=0;if(window._okHeld)setTimeout(()=>{if(window._okHeld&&Date.now()-window._okHeld>350)window._okHeld=0},450)}));ok.addEventListener('contextmenu',e=>e.preventDefault())}
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});
