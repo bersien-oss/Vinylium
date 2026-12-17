@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0c14;--ink:#eef0ff;--mut:#a0a3bb;--line:#272b42;--card:#171a2c;--main:#2b30d9;--link:#a8acff;--acc:#ff3d7f;--red:#ff5a6e;--redbg:#3a1014;--disc:#121215;
+:root{color-scheme:dark;--bg:#0b0c14;--ink:#eef0ff;--mut:#a0a3bb;--line:#272b42;--card:#171a2c;--main:#2b30d9;--link:var(--ink);--acc:#ff3d7f;--red:#ff5a6e;--redbg:#3a1014;--disc:#121215;
 --hl:linear-gradient(180deg,#6f8bff,#2b30d9);
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
 --shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#9fa3aa 0%,#cfd2d7 20%,#a7abb2 38%,#c3c6cb 55%,#9a9ea5 78%,#bcbfc4 100%);--shellc:#bcbfc4;--edge:#7d8189;--lbl:#eceef4}
@@ -53,8 +53,8 @@ a{color:var(--link)}
 /* ---------- Gehäuse ---------- */
 .ipod{--ww:min(78vw,330px,40dvh);height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10px + var(--st)) 14px calc(22px + var(--sb))}
 /* Bildschirm quadratisch wie ein Plattencover: so breit wie möglich, aber nie höher als der Platz über dem Rad */
-.screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:7px solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.22)}
-.screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;border-radius:max(0px,calc(var(--scr-r,14px) - 7px));
+.screen{position:relative;flex:0 0 auto;aspect-ratio:1;width:min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px)));align-self:center;min-height:0;display:flex;flex-direction:column;background:var(--bg);border:var(--scrB,0px) solid #060608;border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.22)}
+.screen::after{content:"";position:absolute;inset:0;z-index:100002;pointer-events:none;border-radius:max(0px,calc(var(--scr-r,14px) - var(--scrB,0px)));
   /* gewölbtes Glas: heller Bogen oben, Lichtbrechung an den Kanten, leichte Abdunklung zum Rand */
   background:radial-gradient(120% 75% at 22% -18%,rgba(255,255,255,.2),rgba(255,255,255,.06) 48%,transparent 62%),radial-gradient(140% 120% at 50% 50%,transparent 62%,rgba(0,0,0,.22) 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1.5px rgba(255,255,255,.5),inset 2px 0 3px rgba(255,255,255,.14),inset -2px 0 3px rgba(255,255,255,.1),inset 0 -2px 4px rgba(0,0,0,.4),inset 0 0 12px 5px rgba(255,255,255,.05)}
@@ -155,7 +155,7 @@ html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shado
 html.sp-play .ppl,html.spinup .ppl{background:radial-gradient(circle at 40% 35%,#eaffec,#5cf06e 45%,#1fae3a);box-shadow:0 0 0 1.5px rgba(70,76,84,.55),0 1px 0 1.5px rgba(255,255,255,.7),inset 0 1px 1px rgba(0,0,0,.35),0 0 4px 1px rgba(80,240,100,.55)}
 .ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 3px 6px rgba(0,0,0,.22)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
-@media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
+/* Hochformat ohne Start/Pause-Knopf: Start/Pause liegt auf der Mitte der Platte */.ppb{display:none!important}@media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(22px + var(--sb))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 /* im Display des Players */.updw.insc{position:absolute;z-index:60;border-radius:inherit;background:#000}.updw.insc .updn{transform:scale(var(--uk,1));padding:9px}
 .updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
@@ -319,7 +319,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
-.art{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;color:var(--link);margin:0 0 8px;padding:0;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.art{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;color:var(--link);margin:0 0 8px;padding:0;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.04em}
 .art::after{content:"›";text-decoration:none}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
 dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
@@ -383,20 +383,22 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 html.fullcov .grid.m-full .rec{padding:0}
 html.fullcov .grid.m-full .rec .rt{display:none}
 html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
-html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,var(--scr-r,14px) - 7px));border-radius:0;box-shadow:none}
+html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,var(--scr-r,14px) - var(--scrB,0px)));border-radius:0;box-shadow:none}
 @keyframes covdrop{
   0%{opacity:.35;transform:translate(-10%,-16%) scale(1.22) rotate(calc(var(--rot) - 12deg));box-shadow:20px 40px 50px rgba(0,0,0,.12)}
   25%{opacity:1}
   70%{transform:translate(0,0) scale(.985) rotate(calc(var(--rot) + .8deg));box-shadow:1px 2px 3px rgba(0,0,0,.32),4px 7px 10px rgba(0,0,0,.4)}
   100%{transform:rotate(var(--rot))}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .ipod{flex-direction:row;align-items:stretch;gap:clamp(36px,7vw,84px);max-width:none;padding:calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sr)*var(--srf,1)) calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sl)*var(--slf,1))}
+  .ipod{flex-direction:row;align-items:stretch;gap:var(--lgap);max-width:none;padding:calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sr)*var(--srf,1)) calc(10px + max(var(--st),var(--sb))) calc(14px + var(--sl)*var(--slf,1))}
   /* iPhone quer: nur auf der Seite mit der Kamera-Insel Abstand halten, die andere Seite nutzen – so sitzt alles mittig */
   html.isl-l{--srf:.25}html.isl-r{--slf:.25}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
-  .ipod{--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - 2*max(var(--st),var(--sb)))));--twb:var(--scw);--tw:var(--twb)}
+  .ipod{--lgap:clamp(22px,3vw,48px);--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - 2*max(var(--st),var(--sb)))));--twb:var(--scw);--tw:var(--twb);
+    /* Display links so groß, wie Platz ist: den gesparten Abstand zum Plattenspieler bekommt das Display, nie höher als der Bildschirm */
+    --scwD:max(120px,min(calc(var(--scw) + clamp(36px,7vw,84px) - var(--lgap)),calc(100dvh - 24px - 2*max(var(--st),var(--sb)))))}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
-  .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scw)}
+  .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scwD)}
   .ipod{justify-content:center}
   .ipod>.wheelwrap{padding-top:0;flex:none}
   .wheelwrap .wheel{--w:min(calc(100dvh - 24px - var(--st) - var(--sb)),46vw)}
@@ -686,7 +688,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 /* Vollbild: Kennzeichen (DIGITAL/Vinyl) nicht aufs Cover, sondern neben die Seitenpunkte */
 .grid.m-full .rec.dig .cov::after,.grid.m-full .rec.vin .cov::after{display:none}
 /* digitale Alben: grüner Fensterrahmen statt Schild (v285) */
-html.curdig .ipod>.screen{border-color:#17803f;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 10px rgba(40,200,100,.35),0 3px 8px rgba(0,0,0,.22)}
+
 html.curdig #pgDots::before,html.curvin #pgDots::before{display:none}
 html.xx #pgDots::before{content:'Vinyl';align-self:center;margin-right:8px;padding:3px 8px;border-radius:5px;background:var(--acc);color:#fff;font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.06em}
 html.curdig #pgDots::before{content:'DIGITAL';background:#0a0f0a;color:#4dff88;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45)}
@@ -894,7 +896,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
-    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option><option value="ref">Referenz</option></select></label>
+    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="ref">Referenz</option><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="dj">DJ-Deck</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="opart">Op-Art</option><option value="psy">Psychedelic</option><option value="mod">Strawberry Mod</option><option value="pizza">Pizza</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
@@ -914,7 +916,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 296 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 297 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1516,7 +1518,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 
 
 /* Plattenspieler-Modell fürs Querformat */
-const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass','Glas'],['scifi','Sci-Fi'],['neon','Neon City'],['psy','Psychedelic'],['opart','Op-Art'],['pizza','Pizza'],['mod','Strawberry Mod'],['dj','DJ-Deck'],['ref','Referenz']];
+const DECKS=[['ref','Referenz'],['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass','Glas'],['dj','DJ-Deck'],['scifi','Sci-Fi'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['pizza','Pizza']];
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
 /* Tonarm, Tonabnehmer und Nadel: Optik, Steckbrief und die Geräusche von iNyl (der Spotify-Ton bleibt unverändert) */
@@ -2119,8 +2121,6 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
   glA+=d*Math.min(120,12+step/1000*3);document.documentElement.style.setProperty('--gl',glA+'deg');spDraw();
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
-  // Hochformat: Start/Pause nur über den runden Knopf unten links; die Mitte der Platte bestätigt nur
-  if(!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
@@ -3556,9 +3556,9 @@ function choose(){
   if((topSheet()||{}).id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
-  if(!sh&&window.platPend&&LANDQ.matches){$('ssB').click();return}
-  // Querformat: Mitte der Platte = Start/Pause; Hochformat: Mitte nur Auswählen im Menü (Start/Pause über den Knopf)
-  if(!sh&&LANDQ.matches&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
+  if(!sh&&window.platPend){$('ssB').click();return}
+  // Mitte der Platte = Start/Pause (Hoch- und Querformat); in Menüs bestätigt sie nur
+  if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
   if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
