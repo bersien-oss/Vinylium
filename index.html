@@ -288,7 +288,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp>*{flex-shrink:0}.nowp{padding-bottom:6px!important;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
-.nheart.nadd{right:calc(max(8px,calc(var(--scr-pad,10px)*.75)) + 42px);font-size:30px;font-weight:300}.nheart.nadd.on{color:var(--acc);font-size:22px;font-weight:800}html.bigon #nAdd{visibility:hidden}#nowS:has(.nflip.on) .nadd{display:none}
+.nheart#nLike{display:none!important}.nheart.nadd{right:max(8px,calc(var(--scr-pad,10px)*.75));font-size:30px;font-weight:300}.nheart.nadd.on{color:var(--acc);font-size:22px;font-weight:800}html.bigon #nAdd{visibility:hidden}#nowS:has(.nflip.on) .nadd{display:none}
 .nheart.nly{right:auto;left:max(8px,calc(var(--scr-pad,10px)*.75));font-size:14px;font-weight:800;color:var(--mut);border:2px solid currentColor;width:24px;height:24px;line-height:20px;bottom:max(16px,calc(var(--scr-pad,10px)*.6 + 10px));margin-left:10px}
 .nflip:not(.ly):not(.y) .nbar.bk{display:none}
 .nbar.bk{position:sticky;top:0;z-index:2;margin:0 0 8px;height:4px;border-radius:2px}
@@ -957,7 +957,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 312 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 313 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1300,7 +1300,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 /* ================= Sheets ================= */
 let zTop=20;
 const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon')){bigCov(false);if(id==='cusS')el.dataset.big='1'}else if(id==='cusS')delete el.dataset.big;if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{$(id).classList.remove('open');if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
+const close=id=>{$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
   ;if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
@@ -1889,7 +1889,8 @@ const CHANGES={
   309:['Neue Version zeigt jetzt, was sich geändert hat'],
   310:['Titelliste: „Seite A“ steht oben, Seitenköpfe genau eine Zeile hoch, kein Rest-Streifen'],
   311:['„Plattenspieler anpassen“ als Zeilenliste wie das Menü, alle Werte vollständig lesbar'],
-  312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen']};
+  312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen'],
+  313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3796,6 +3797,10 @@ async function browseTracks(){const sh=topSheet();if(sh&&sh.id!=='view'){toast(t
   catch(e){fill('<p class="lyh">'+esc(t('Titelliste nicht verfügbar: {0}',e.message))+'</p>')}}
 function plus(mode){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
   // Rad unten (☰): immer die Titelliste der aufgelegten Platte; Platte hinzufügen über den Plus-Knopf
+  // ☰ schaltet um: ist die über ☰ geöffnete Titelliste offen, führt ☰ zurück zum Zustand davor
+  if(mode==='list'){const ts=topSheet();
+    if(ts&&ts.id==='pickS'&&ts.dataset.kind==='tracks'){tick();close('pickS');return}
+    if(ts&&ts.id==='nowS'&&ts.dataset.fromPlus&&backOn()&&nMode==='tk'&&!plusBig){tick();delete ts.dataset.fromPlus;lyFlip(false,'tk');close('nowS');return}}
   if(mode==='list'&&!(spSt&&spSt.item)){tick();browseTracks();return}
   const spPl=mode==='add'?false:mode==='list'?true:document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
@@ -3808,7 +3813,7 @@ function plus(mode){aoHide();// laufende „hinzugefügt“-Animation abbrechen 
   if(addSaving){plusQueued=true;tick();return}
   const sh=topSheet();
   // während Musik läuft: Titelliste statt „Platte +“ (Platte + bleibt im Menü)
-  if(spPl&&(sh||{}).id!=='addS'){tick();spNowOpen();lyFlip(true,'tk');return}
+  if(spPl&&(sh||{}).id!=='addS'){tick();const fresh=!sh;spNowOpen();lyFlip(true,'tk');if(fresh)$('nowS').dataset.fromPlus='1';return}
   // Schon beim Hinzufügen: schnell zurück nach oben (z. B. aus langen Suchergebnissen)
   if(sh&&sh.id==='addS'){sh.querySelectorAll('.wsel').forEach(e=>e.classList.remove('wsel'));navIdx.delete('addS');
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});tick();return}document.querySelectorAll('.sheet.open').forEach(x=>{if(x.id!=='view')close(x.id)});openAdd()}
