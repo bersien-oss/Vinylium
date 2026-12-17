@@ -287,7 +287,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .lyoff{display:flex;align-items:center;gap:6px;justify-content:center;position:sticky;top:10px;z-index:2;margin:-2px auto 8px;padding:4px;width:max-content;max-width:100%;border-radius:12px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25)}.lyoff .btn{font-size:12px;padding:5px 9px;min-height:0}#lyOv{min-width:4.2em;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
 .tkl .tk[data-sh]{margin-top:30px}.tkl .tk[data-sh]::before{content:attr(data-sh);position:absolute;left:6px;top:-24px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}.tkl .tk[data-sh]:first-child{margin-top:24px}
 .tk .tn{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.tk .td{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
-.tk.cur{color:var(--acc);font-weight:700}.tk.cur .tn{color:var(--acc)}
+.tk.cur{color:#fff;font-weight:800}html.vlight .tk.cur{color:var(--ink)}.tk.cur .tn{color:inherit}
 .tk .tp{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:rgba(127,127,127,.2);display:none}.tk.cur .tp{display:block}.tk .tp b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
 .tk.sel{background:var(--hl);color:#fff}.tk.sel .tn,.tk.sel .td{color:#fff}.ninfo{position:absolute;top:2px;right:max(2px,calc(var(--scr-pad,10px)*.75 - 8px));z-index:4;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;background:none;color:var(--mut);font:italic 800 14px/20px Georgia,serif;padding:0;cursor:pointer}
 #nowS .nflip.on:not(.y) .ninfo{display:none}
@@ -383,7 +383,8 @@ html.kb .ipod{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,
 html.fullcov .grid.m-full .rec{padding:0}
 html.fullcov .grid.m-full .rec .rt{display:none}
 html.fullcov .screen:not(:has(.sheet.open))>.bar,html.fullcov main.m-full>#bkHint{display:none!important}
-html.fullcov .grid.m-full .rec .cov{width:calc(min(100cqw,100cqh) - .6*max(0px,var(--scr-r,14px) - var(--scrB,0px)));border-radius:0;box-shadow:none}
+/* Cover füllt das Display ganz aus, Ecken genau so rund wie das Display (kein schwarzer Rand, keine eckige Ecke über dem Rand) */
+html.fullcov .grid.m-full .rec .cov{width:min(100cqw,100cqh);border-radius:var(--scr-r,14px);overflow:hidden;box-shadow:none}html.fullcov .grid.m-full .rec .cov img{border-radius:inherit}
 @keyframes covdrop{
   0%{opacity:.35;transform:translate(-10%,-16%) scale(1.22) rotate(calc(var(--rot) - 12deg));box-shadow:20px 40px 50px rgba(0,0,0,.12)}
   25%{opacity:1}
@@ -916,7 +917,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 297 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 298 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
