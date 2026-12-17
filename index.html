@@ -162,7 +162,7 @@ html.sp-play .ppl,html.spinup .ppl{background:radial-gradient(circle at 40% 35%,
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod>.screen{width:calc(.955*min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px))))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 /* im Display des Players */.updw.insc{position:absolute;z-index:60;border-radius:inherit;background:#000}
-.updw{flex-direction:column;gap:10px;overflow:hidden;padding:12px 16px 46px}.updx{position:absolute;right:10px;bottom:8px;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer}.updw:has(.updl) .updn{transform:none;padding:0}
+.updw{flex-direction:column;gap:10px;overflow:hidden;padding:12px 16px}.updx-x{position:absolute;right:10px;bottom:8px;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer}.updw:has(.updl) .updn{transform:none;padding:0}
 .updl{margin:0;padding:0;list-style:none;width:min(92%,440px);color:#fff;font-size:14px;line-height:1.3;font-weight:600;text-align:left}.updl li{padding:7px 2px;border-top:1px solid rgba(255,255,255,.16)}.updl li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
 .updw:has(.updl){gap:22px}.updw:has(.updl) .updn,.updw:has(.updl) .updn .sboard{background:none;border:0;box-shadow:none}
 .updt{margin:0;font-size:11px;color:rgba(255,255,255,.55)}.updw.insc .updn{transform:scale(var(--uk,1));padding:9px}
@@ -210,7 +210,7 @@ html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .c
 .ph h2{margin:0;font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
-.sheet .panel{overflow-x:hidden;overscroll-behavior-x:none}.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 12px!important;margin:0!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
+.sheet .panel{overflow-x:hidden;overscroll-behavior-x:none}.mi.chk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box}.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 12px!important;margin:0!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
 .mi{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);font-size:18px;font-weight:600;text-align:start;cursor:pointer}
 button.mi::after{content:"›";font-size:22px;color:var(--mut)}#pL button.mi::after,#slpOff::after{content:none}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
@@ -328,6 +328,9 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .yrbig{font-size:22px;font-weight:800;line-height:1.1;color:var(--wht);margin:0 0 4px;letter-spacing:.02em}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+#grid .rec .cov{position:relative}#grid .rec .vav{display:none}#grid.m-full .rec .vav{display:grid;position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;place-items:center;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none;z-index:2}.vav svg{width:72%;height:72%}
+.dvav{display:inline-flex;align-items:center;gap:6px;margin:4px auto 0;padding:0;min-height:26px;border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer}.dvav .vav{display:inline-grid;width:20px;height:20px}.dvav .vav svg{width:100%;height:100%}.dvav span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
+.adl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:1px 5px}
 #view .dpg1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:var(--pg1h,auto);overflow:hidden;text-align:center}
 #view .dpg1 .np{margin:2px auto 10px!important}#view .dhead{align-self:stretch;margin:0!important;padding:0 6px 10px!important;text-align:center}#view .dhead h3{margin:0 0 4px;line-height:1.2}#view .dhead .dyr{font-weight:600;color:var(--mut);white-space:nowrap}
 #view .dhead .art{margin:0 auto;min-height:30px;text-decoration:none;font-size:16px}#view .dhead .art .mz{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}#view .dhead .art u{text-underline-offset:3px}#view .dhead .art::after{content:none}#view .dhead .yrbig{margin:6px 0 0}#view .dhead .yrmiss{min-height:30px;font-size:13px;padding:0 12px;border-width:1px}
@@ -439,19 +442,22 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .ttd{display:block;position:absolute;inset:0;pointer-events:none}
   .ipod>.wheelwrap{--cIn:24px;--cInB:16px;--cuR:calc(var(--cIn) + max(26px,var(--tw)*.11)/2 - 14px);--cuB:calc(var(--cInB) + max(17px,var(--tw)*.07)/2 - 14px)}
   /* Lichtöffnung oben links direkt am Tellerrand: versenkter Schlitz in der Deckplatte, das Licht kommt von unten heraus und streift den Tellerrand seitlich */
-  .nlamp{--d:calc(var(--tw)/2 + max(9px,var(--tw)*.03));--hs:max(40px,var(--tw)*.13);position:absolute;--o:calc((var(--hs)/2 - 4px)*.7071);left:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--o) - var(--hs)/2);top:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--o) - var(--hs)/2);width:var(--hs);height:var(--hs);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
-  .nlamp b{position:absolute;left:calc(50% + var(--o));top:calc(50% + var(--o));width:max(15px,var(--tw)*.048);height:max(15px,var(--tw)*.048);border-radius:50%;transform:translate(-50%,-50%);
-    --nlr:rgba(235,236,242,.85);background:radial-gradient(circle at 60% 62%,#232328,#101013 55%,#040405);box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 0 3px var(--nlr),inset 0 2px 3px rgba(0,0,0,.95);transition:background .4s,box-shadow .4s}
-  .nlamp b::before{content:"";position:absolute;inset:2.5px;border-radius:50%;opacity:0;transition:opacity .4s;background:radial-gradient(circle at 58% 60%,#fff,#fff4d6 40%,#ffcf80 80%,#d99a40);box-shadow:0 0 4px 1px #ffe2a0}
-  .nlamp b::after{content:"";position:absolute;inset:-26px;transform:translate(9px,9px);border-radius:50%;opacity:0;transition:opacity .5s;pointer-events:none;
-    background:radial-gradient(circle closest-side,rgba(255,206,120,.7),rgba(255,196,110,.28) 45%,rgba(255,190,100,0) 100%)}
-  html.nlon .nlamp b{box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 0 3px var(--nlr),0 0 14px 4px rgba(255,200,110,.55),inset 0 2px 3px rgba(0,0,0,.8)}
-  html.nlon .nlamp b::before,html.nlon .nlamp b::after{opacity:1}
+  /* Lampe oben links neben dem Teller: kleine Kappe in Form eines abnehmenden Mondes; das Leuchtmittel sitzt verdeckt darunter, das Licht fächert unter der gewölbten Kante hervor schräg auf die Platte. Berührt den Teller nicht. */
+  .nlamp{--cs:max(22px,var(--tw)*.075);--d:calc(var(--tw)/2 + max(12px,var(--tw)*.035) + var(--cs)*.5);--hs:max(40px,var(--tw)*.13);position:absolute;--o:0px;left:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--hs)/2);top:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--hs)/2);width:var(--hs);height:var(--hs);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+  .nlamp b{--nlr:rgba(235,236,242,.9);position:absolute;left:50%;top:50%;width:var(--cs);height:var(--cs);transform:translate(-50%,-50%);display:block}
+  .nlamp b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45))}
+  .nlamp b .rim{fill:var(--nlr)}.nlamp b .cap{fill:url(#nlCapG)}.nlamp b .bulb{fill:#ffe9b8;opacity:0;transition:opacity .4s}
+  html.nlon .nlamp b .bulb{opacity:.95}
+  .nlamp b::after{content:"";position:absolute;left:62%;top:62%;width:calc(var(--tw)*.36);height:calc(var(--tw)*.36);opacity:0;transition:opacity .5s;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg at 0 0,rgba(255,222,160,0) 0deg 3deg,rgba(255,222,160,.5) 5deg,rgba(255,222,160,0) 7.5deg 9deg),radial-gradient(circle at 0 0,rgba(255,214,150,.38),rgba(255,214,150,0) 70%);
+    -webkit-mask-image:conic-gradient(from 0deg at 0 0,transparent 100deg,#000 116deg,#000 150deg,transparent 166deg),radial-gradient(circle at 0 0,#000 15%,transparent 98%);-webkit-mask-composite:source-in;
+    mask-image:conic-gradient(from 0deg at 0 0,transparent 100deg,#000 116deg,#000 150deg,transparent 166deg),radial-gradient(circle at 0 0,#000 15%,transparent 98%);mask-composite:intersect}
+  html.nlon .nlamp b::after{opacity:1}
   /* Schein am Tellerrand: Lichtstreifen auf der Kante, nur nahe der Öffnung */
   .nlrim{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
     background:radial-gradient(circle closest-side,rgba(255,214,150,0) calc(100% - 9px),rgba(255,200,120,.35) calc(100% - 6px),rgba(255,220,150,.85) calc(100% - 1.5px),rgba(255,214,150,0) 100%);
     -webkit-mask-image:radial-gradient(circle at 14.6% 14.6%,#000,rgba(0,0,0,.5) 18%,transparent 34%);mask-image:radial-gradient(circle at 14.6% 14.6%,#000,rgba(0,0,0,.5) 18%,transparent 34%)}
-  html.nlon .nlrim{opacity:1}html[data-deck=silver] .nlamp b,html[data-deck=glass] .nlamp b,html[data-deck=wood] .nlamp b,html[data-deck=opart] .nlamp b,html[data-deck=mod] .nlamp b,html[data-deck=pizza] .nlamp b{--nlr:rgba(20,20,24,.85)}html[data-deck=ref] .nlamp,html[data-deck=opart] .nlamp{--d:calc(var(--tw)/2 + max(20px,var(--tw)*.07))}html.mixon .nlrim{visibility:hidden}
+  html.nlon .nlrim{opacity:1}html[data-deck=silver] .nlamp b,html[data-deck=glass] .nlamp b,html[data-deck=wood] .nlamp b,html[data-deck=opart] .nlamp b,html[data-deck=mod] .nlamp b,html[data-deck=pizza] .nlamp b{--nlr:rgba(20,20,24,.85)}html[data-deck=ref] .nlamp,html[data-deck=opart] .nlamp,html[data-deck=mod] .nlamp{--d:calc(var(--tw)/2 + max(24px,var(--tw)*.075) + var(--cs)*.5)}html.mixon .nlrim{visibility:hidden}
   .nlglow{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
     background:radial-gradient(ellipse 58% 46% at 22% 20%,rgba(255,228,170,.30),rgba(255,222,160,.12) 45%,rgba(255,220,150,0) 75%)}
   html.nlon .nlglow{opacity:1}html.mixon .nlglow,html.mixon .nlamp,html.norec .nlglow{visibility:hidden}
@@ -870,7 +876,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <p class="auto" id="dAuto" hidden></p>
       <div class="yrbig" id="dY"></div>
       <h3 id="dT"></h3>
-      <button class="art" id="dA" title="Infos zum Interpreten"></button>
+      <button class="art" id="dA" title="Infos zum Interpreten"></button><button type="button" class="dvav" id="dVav" hidden></button>
       <dl id="dL"></dl>
       <div class="notes" id="dN" hidden></div>
       <div class="story"><h4>Entstehungsgeschichte</h4>
@@ -880,7 +886,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <details class="howto cred" id="dCred"><summary>Rückseite: Credits</summary><div id="dCredB" class="credb"></div></details>
       <div class="shops" id="dOwn" style="margin-top:16px"><a class="spot" id="dSpot" target="_blank" rel="noopener">Spotify<small>anhören</small></a><a class="dgs" id="dDg" target="_blank" rel="noopener">Discogs<small>Pressung</small></a></div>
       <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
-      <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800">Kaufen</h4><div class="shops" id="dShops"></div></div>
+      <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:8px"><span id="dBuyT">Kaufen</span><small class="adl">Anzeige</small></h4><div class="shops" id="dShops"></div></div>
       <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn del" id="dD">Löschen</button></div>
       <div class="spfix" id="dSpFix" hidden><button class="btn spfb" id="dSpFixB" type="button">Falsches Album? Spotify-Link einfügen</button><div id="dSpFixR" hidden><p class="note" id="dSpCur"></p><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><div class="row"><input class="in" id="dSpLink" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dSpLinkS" type="button">Zuordnen</button></div></div></div>
     </div>
@@ -908,7 +914,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Aussehen</h4></div>
   <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
-  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern vor dem ersten Lied</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label></div>
   <div class="card2" hidden style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
@@ -941,7 +947,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <div class="row"><input class="in" id="spUri" readonly><button class="btn" id="spUriC">Kopieren</button></div>
     <div class="row" style="margin-top:8px"><input class="in" id="spCid" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="spGo">Verbinden</button></div>
     <p class="note" id="spSt" style="margin-bottom:0"></p>
-    <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet"> Seitenwechsel wie bei einer Schallplatte</label>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="flipSet"> Echter Seitenwechsel</label>
     <button type="button" class="btn" id="flipTest" style="margin-top:8px">Seitenende testen</button>
     <p class="note" style="margin-bottom:0">Am Ende von Seite A hält die Musik an, die Nadel knistert in der Auslaufrille, und du drehst die Platte um.</p>
     <div class="acts" id="spOut" hidden style="margin-top:8px"><button class="btn" id="spOff">Spotify trennen</button></div>
@@ -987,7 +993,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 322 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 323 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1032,7 +1038,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="wb b" id="wPlus" tabindex="-1" aria-label="Start / Pause"><span class="pt">PLATTE +</span><svg class="ppi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6v12l8.5-6z"/><rect x="13.5" y="6" width="2.8" height="12" rx=".6"/><rect x="18.7" y="6" width="2.8" height="12" rx=".6"/></svg><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"><em class="labs" id="labS"></em></i><b>iNyl</b></span></button>
   </div>
-  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b></b></button>
+  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nlCapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset=".35" stop-color="#4a4c53"/><stop offset="1" stop-color="#16171a"/></linearGradient><mask id="nlM"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="9.5" fill="#000"/></mask><mask id="nlM2"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="8.3" fill="#000"/></mask></defs><circle class="bulb" cx="15" cy="15" r="5"/><circle class="rim" cx="11" cy="11" r="11" mask="url(#nlM2)"/><circle class="cap" cx="11" cy="11" r="9.6" mask="url(#nlM)"/></svg></b></button>
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
@@ -1172,10 +1178,10 @@ async function save(r){
 }
 
 /* ================= Liste ================= */
-const card=r=>`<button class="rec${r.dig?' dig':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
+const card=r=>`<button class="rec${r.dig?' dig':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}${vavHas(r)?VAV_ICON:''}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
 let platId='';
 function plMark(){document.querySelectorAll('#grid .rec').forEach(e=>e.classList.toggle('onplat',!!platId&&e.dataset.id===platId))}
-function render(){$('tools').hidden=isFull()||!window.srchMode;setTimeout(nrShow,0);setTimeout(plMark,0);setTimeout(()=>window.fsFlip&&fsFlip(),0);$('grid').dataset.v=view;
+function render(){$('tools').hidden=isFull()||!window.srchMode;setTimeout(()=>{try{vavCheck(recs)}catch(e){}},2500);setTimeout(nrShow,0);setTimeout(plMark,0);setTimeout(()=>window.fsFlip&&fsFlip(),0);$('grid').dataset.v=view;
   const q=$('q').value.trim().toLowerCase(),g=$('genre').value,s=$('sort').value;
   let list=recs.filter(r=>inView(r,view));
   if(g)list=list.filter(r=>(r.genre||'')===g);
@@ -1374,12 +1380,12 @@ function openView(id){setTimeout(saveSpot,0);
   $('sAm').href='https://music.apple.com/de/search?term='+e(q);$('sDz').href='https://www.deezer.com/search/'+e(q);$('sSc').href='https://soundcloud.com/search?q='+e(q);$('sBp').href='https://www.beatport.com/search?q='+e(q);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
-  $('dBuy').hidden=!r.wish;
-  if(r.wish){
-    $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>${s}</small></a>`).join('')}
+  $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<small>${s}</small></a>`).join('');
+  vavView(r);if(r.dig)vavCheck([r]);
   $('dM').hidden=!r.wish;
   open('view');pg1Fit();$('view').querySelector('.panel').scrollTop=0;setTimeout(()=>{pg1Fit();$('view').querySelector('.panel').scrollTop=0},80);
 }
+$('dVav').onclick=()=>{tick();const b=$('dBuy');if(!b.hidden)b.scrollIntoView({block:'start',behavior:'smooth'})};
 $('dA').onclick=()=>{const r=recs.find(x=>x.id===current);if(r)openArtist(r.artist)};
 $('dE').onclick=()=>{close('view');openEdit(current)};
 $('dM').onclick=async()=>{const r=recs.find(x=>x.id===current);if(!r)return;await save({...r,wish:false});close('view');toast('In die Sammlung übernommen')};
@@ -1456,7 +1462,7 @@ function spUi(){
   if($('view').classList.contains('open'))spViewBtn()}
 /* „Jetzt im Regal“: erste Seite = Cover, Abspielen, Jahr, Titel, Interpret – füllt das Display genau, nichts wird abgeschnitten */
 {const det=document.querySelector('#view .det'),pg=document.createElement('div'),hd=document.createElement('div');pg.className='dpg1';hd.className='dhead';
-  det.insertBefore(pg,det.firstChild);pg.appendChild(det.querySelector('.np'));['dAuto','dT','dA','dY'].forEach(id=>hd.appendChild($(id)));pg.appendChild(hd);pg.appendChild($('dPlay'))}
+  det.insertBefore(pg,det.firstChild);pg.appendChild(det.querySelector('.np'));['dAuto','dT','dA','dY','dVav'].forEach(id=>hd.appendChild($(id)));pg.appendChild(hd);pg.appendChild($('dPlay'))}
 function pg1Fit(){const sh=$('view');if(!sh.classList.contains('open'))return;const p=sh.querySelector('.panel'),ph=p.querySelector(':scope>.ph'),pg=p.querySelector('.dpg1');if(!pg)return;
   const cs=getComputedStyle(p),H=p.clientHeight-(ph?ph.offsetHeight:0)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);pg.style.setProperty('--pg1h',Math.max(200,H)+'px');
   const np=pg.querySelector('.np'),hd=pg.querySelector('.dhead'),pb=$('dPlay');
@@ -1922,7 +1928,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
 
 // Stichpunkte der übersprungenen Versionen, neueste zuerst, höchstens 4
 function updList(old,now){const P=[];for(let v=now;v>old&&P.length<3;v--)(CHANGES[v]||[]).forEach(x=>{if(P.length<3)P.push(x)});
-  return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="updt">'+esc(t('Tippen zum Schließen'))+'</p>':''}
+  return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="updt">'+esc(t('Schließen'))+'</p>':''}
 /* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
 /* Was ist neu – bei jedem Release ergänzen (kurz, einfach, höchstens 4 Punkte je Version) */
 const CHANGES={
@@ -1944,11 +1950,12 @@ const CHANGES={
   319:['Zahnrad und ☰ merken sich den ganzen Zustand davor','Nochmal drücken: zurück zu Vollbild, Menü, Liste oder Jetzt läuft, an der gleichen Stelle'],
   320:['Album-Seite: großes Cover, Titel (Jahr), „Mehr zu: Band“ und rote ON-AIR-Leuchte','Licht kommt aus einer Öffnung direkt am Tellerrand','Überschriften in Listen bündig, Antippen am iPhone öffnet das Album sicher'],
   321:['Lichtöffnung gut sichtbar: heller Kern, Umrandung passend zum Gehäuse','Fenster verrutschen nicht mehr seitlich, Überschriften bündig','„Fehlende Länder ergänzen“ jetzt direkt in „Nach Land“'],
-  322:['Runde Lichtöffnung, Bedienklicks nur ohne Musik','„Stöbern“ heißt jetzt „Plattenladen“, keine Suchleiste und kein Titel in den Sammlungen','Neue Modell-Reihenfolge, Versionstafel mit × zum Schließen']};
+  322:['Runde Lichtöffnung, Bedienklicks nur ohne Musik','„Stöbern“ heißt jetzt „Plattenladen“, keine Suchleiste und kein Titel in den Sammlungen','Neue Modell-Reihenfolge, Versionstafel mit × zum Schließen'],
+  323:['Lampe als Mondsichel-Kappe, Licht fächert auf die Platte','Digitale Alben: dezenter Hinweis, wenn es sie auf Vinyl gibt','Tippflächen auf der Platte kleiner, Schalterzeilen eingerückt']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
-    const d=document.createElement('div');d.className='updw';d.setAttribute('role','status');d.innerHTML='<div class="updn"><div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div></div>'+updList(old,NOW)+'<button type="button" class="updx" aria-label="'+esc(t('Schließen'))+'">×</button>';
+    const d=document.createElement('div');d.className='updw';d.setAttribute('role','status');d.innerHTML='<div class="updn"><div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div></div>'+updList(old,NOW);
     const sc=$('screen'),sr=sc&&sc.getBoundingClientRect();if(sr&&sr.width>120&&sr.height>120){d.classList.add('insc');d.style.setProperty('--uk',Math.min(1,sr.width/400).toFixed(3));sc.appendChild(d)}else document.body.appendChild(d);const hide=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.onclick=hide;
     // muss ganz ins Display passen: Tafel und Schrift verkleinern, bis nichts übersteht
     {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const un=d.querySelector('.updn'),uk=+(d.style.getPropertyValue('--uk')||1),mg=()=>{un.style.zoom=(uk*1.05*k).toFixed(3)};mg();/* zoom statt transform: das Layout schrumpft mit, nichts überlappt */const over=()=>{const kids=[...d.children].filter(e=>!e.classList.contains('updx')).map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4};
@@ -2789,6 +2796,24 @@ async function pickRelease(x){
     await finishAdd(rec,img);
   }catch(e){msg(e.message)}
 }
+/* ================= Digitale Alben: gibt es sie auch als Vinyl? =================
+   Discogs-Suche nach einer Vinyl-Veröffentlichung, Ergebnis 14 Tage gemerkt; dezentes Symbol im Vollbild und ein Hinweis auf der Albumseite */
+var VAV=(()=>{try{return JSON.parse(LS.get('vin_vav')||'{}')}catch(e){return {}}})();
+var vavKey=r=>((r.artist||'')+'|'+(r.title||'')).toLowerCase();
+var vavHas=r=>!!(r&&r.dig&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
+var VAV_ICON='<i class="vav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="11" r="8" fill="#111" stroke="rgba(255,255,255,.85)" stroke-width="1.1"/><circle cx="10" cy="11" r="5.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/><circle cx="10" cy="11" r="2.3" fill="#e8e8ea"/><path d="M15.2 15.2h6.6l-.9 6.3h-4.8z" fill="#fff"/><path d="M16.8 15.2v-1a1.7 1.7 0 0 1 3.4 0v1" fill="none" stroke="#fff" stroke-width="1.1"/></svg></i>';
+var vavQ=[],vavRun=false;
+function vavCheck(list){if(!token())return;const now=Date.now();(list||[]).forEach(r=>{if(!r||!r.dig||!r.title||!r.artist)return;const c=VAV[vavKey(r)];if((!c||now-c.t>14*864e5)&&!vavQ.includes(r))vavQ.push(r)});if(!vavRun&&vavQ.length)vavPump()}
+async function vavPump(){vavRun=true;const W=ms=>new Promise(z=>setTimeout(z,ms));
+  while(vavQ.length){const r=vavQ.shift();
+    try{const q=await dgs('/database/search',{artist:r.artist,release_title:r.title,type:'release',format:'Vinyl',per_page:1});const v=!!(q&&q.results&&q.results.length);
+      VAV[vavKey(r)]={v,t:Date.now()};LS.set('vin_vav',JSON.stringify(VAV));if(v)vavMark(r)}
+    catch(e){if(/Zu viele|429/.test(e.message)){vavQ.unshift(r);await W(60000);continue}break}
+    await W(1500)}
+  vavRun=false}
+function vavMark(r){document.querySelectorAll('#grid .rec').forEach(b=>{if(b.dataset.id!==r.id)return;const c=b.querySelector('.cov');if(c&&!c.querySelector('.vav'))c.insertAdjacentHTML('beforeend',VAV_ICON)});if(current===r.id&&$('view').classList.contains('open')){vavView(r);pg1Fit()}}
+function vavView(r){const on=vavHas(r),b=$('dVav');if(b){b.hidden=!on;b.innerHTML=on?VAV_ICON+'<span>'+esc(t('Auch als Vinyl erhältlich'))+'</span>':''}
+  $('dBuy').hidden=!(r.wish||on);$('dBuyT').textContent=t(r.wish?'Kaufen':'Als Vinyl kaufen');$('dBuy').querySelector('.adl').textContent=t('Anzeige')}
 /* ================= Kauflinks und Partnerprogramme =================
    Hier später die Partner-Kennungen eintragen; sie werden an alle Kauflinks der App angehängt.
    Beispiel Amazon: amazon:'tag=meintag-21'  ·  eBay Partner Network: ebay:'mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=1234567890&toolid=10001&mkevt=1' */
@@ -4079,7 +4104,9 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const dx=e.clientX-t.cx,dy=e.clientY-t.cy;if(Math.hypot(dx,dy)<t.R*.34||Math.hypot(dx,dy)>t.R*1.02)return;// nur Tipps auf der Platte selbst
     const deg=Math.atan2(dy,dx)*180/Math.PI;
     const [id,fn]=deg>=-135&&deg<-45?['wMenu',menuBtn]:deg>=-45&&deg<45?['wNext',()=>skip(1)]:deg>=45&&deg<135?['wPlus',wBottom]:['wPrev',()=>skip(-1)];
-    const b=$(id);b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
+    /* nur Tipps nahe am Symbol zählen (gut 44 pt Trefferfläche), die übrige Platte bleibt Drehfläche */
+    const b=$(id),br=b.getBoundingClientRect(),hr=Math.max(26,Math.hypot(br.width,br.height)/2+6);if(Math.hypot(e.clientX-br.left-br.width/2,e.clientY-br.top-br.height/2)>hr)return;
+    b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
   };
   onP('pointerup',end);onP('pointercancel',end);
   // iOS verliert manchmal den Finger (kein pointerup): dann trotzdem sauber beenden, sonst bleibt das Cover zwischen zwei Alben stehen
