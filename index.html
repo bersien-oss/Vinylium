@@ -961,7 +961,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 316 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 317 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1906,7 +1906,8 @@ const CHANGES={
   313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus'],
   314:['Sammlung durchsuchen: Tastatur erst über den Schalter ⌨︎','Suchfeld und Sicherungs-Hinweis ohne pinke Rahmen'],
   315:['Sammlung durchsuchen: Tastatur-Schalter ist zuerst ausgewählt','Zahnrad öffnet immer die Einstellungen (Tipp neben der Platte zählt nicht mehr als ☰)'],
-  316:['Läuft das Album schon, steht „Läuft gerade …“ statt „Abspielen“','Albumansicht: Cover, Titel und Interpret passen ganz ins Display']};
+  316:['Läuft das Album schon, steht „Läuft gerade …“ statt „Abspielen“','Albumansicht: Cover, Titel und Interpret passen ganz ins Display'],
+  317:['Tastatur-Schalter geht mit dem Finger wieder aus, das Rad kommt zurück']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3740,10 +3741,13 @@ let srchFromFull=false,srchFromMenu=false;
 $('srchB').onclick=()=>{close('menuS');srchFromMenu=true;window.srchMode=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}else render();sel=0;setTimeout(()=>kbSelSet(true),0)};
 /* Tippen erst über den Schalter ⌨︎ (oder bewusstes Antippen des Felds): so verdeckt die Tastatur nicht ungefragt das Rad */
 {const q=$('q'),k=$('qKb');const on=v=>{k.checked=v;q.readOnly=!v;if(v)q.focus();else q.blur()};
-  k.addEventListener('change',()=>{tick();on(k.checked)});
-  k.closest('label').addEventListener('pointerdown',e=>e.preventDefault());// Fokus bleibt im Feld, damit der Schalter sauber ausschaltet
+  // Zustand beim Antippen merken: auf dem iPhone verliert das Feld schon beim Tippen den Fokus, bevor der Klick ankommt
+  const lb=k.closest('label');let was=null;
+  lb.addEventListener('pointerdown',e=>{was=!q.readOnly;e.preventDefault()});lb.addEventListener('touchstart',()=>{if(was==null)was=!q.readOnly},{passive:true});
+  lb.addEventListener('click',e=>{e.preventDefault();const st=was==null?!q.readOnly:was;tick();setTimeout(()=>{was=null;on(!st)},0)});// erst nach dem Klick setzen, sonst nimmt preventDefault den Haken wieder zurück
+  k.addEventListener('change',()=>{on(k.checked)});// Tastatur/Rad (choose) schalten über change
   q.addEventListener('click',()=>{if(q.readOnly)on(true)});
-  q.addEventListener('blur',()=>{k.checked=false;q.readOnly=true})}
+  q.addEventListener('blur',()=>{if(was!=null)return;k.checked=false;q.readOnly=true})}
 // x im Suchfeld: alles löschen, Fokus bleibt im Feld
 ['q','oQ','aQ'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='clr';i.parentNode.insertBefore(w,i);w.appendChild(i);
   const x=document.createElement('button');x.type='button';x.className='clrB';x.textContent='×';x.hidden=!i.value;x.setAttribute('aria-label',t('Eingabe löschen'));w.appendChild(x);
