@@ -156,6 +156,8 @@ html.sp-play .ppl,html.spinup .ppl{background:radial-gradient(circle at 40% 35%,
 .ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 3px 6px rgba(0,0,0,.22)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
 /* Hochformat ohne Start/Pause-Knopf: Start/Pause liegt auf der Mitte der Platte */.ppb{display:none!important}@media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(22px + var(--sb))}}
+/* Hochformat: Display minimal kleiner (95,5 %), bleibt quadratisch */
+@media (orientation:portrait),(max-aspect-ratio:5/4){.ipod>.screen{width:calc(.955*min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px))))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 /* im Display des Players */.updw.insc{position:absolute;z-index:60;border-radius:inherit;background:#000}.updw.insc .updn{transform:scale(var(--uk,1));padding:9px}
 .updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
@@ -400,6 +402,8 @@ html.fullcov .grid.m-full .rec .cov{width:min(100cqw,100cqh);border-radius:var(-
     --scwD:calc(var(--scw) + 28px)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
   .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scwD)}
+  /* kein Ring außen ums Display: seine sichtbare Kante liegt sonst 1px über/unter dem Plattenspieler */
+  .ipod>.screen{box-shadow:0 3px 8px rgba(0,0,0,.22)}
   .ipod{justify-content:center}
   .ipod>.wheelwrap{padding-top:0;flex:none}
   .wheelwrap .wheel{--w:min(calc(100dvh - 24px - var(--st) - var(--sb)),46vw)}
@@ -917,7 +921,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 300 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 301 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
