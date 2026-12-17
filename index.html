@@ -138,6 +138,8 @@ main.m-grid .hint{display:none}
 .slpn{position:absolute;inset:0;z-index:99995;container-type:size;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .slpn[hidden]{display:none}.slpn .sboard{background:#000;box-shadow:none;opacity:.6}.slpn .srow.sbig .fp{font-size:min(17cqw,40cqh)}.slpn .fsep{font-size:min(14cqw,33cqh)}.slpn .srow.slab .fp{font-size:min(4.6cqw,10cqh)}
 .slpn p{color:#444;font-size:13px;margin:0}
+html.vlight .dustc{filter:invert(.85)}html.recout .dustc{opacity:0!important}
+html.vlight:not(.norec) .wb{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6)}html.vlight:not(.norec) .wb svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 html.recout .wheel,html.recmove .wheel{background-image:var(--mat)!important}html.recout .hub,html.recmove .hub{background:transparent!important;box-shadow:none!important}html.flipping .wheel{background-image:var(--mat)!important}
 html.recmove #grv,html.recmove #lab,html.recmove .dustc{transition:translate .65s cubic-bezier(.4,0,.6,1),opacity .2s .45s}html.recout #grv,html.recout #lab,html.recout .dustc{translate:-75% 0;opacity:0}html.lefty.recout #grv,html.lefty.recout #lab,html.lefty.recout .dustc{translate:75% 0}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.focus #pgDots,html.focus .wb .pt,html.focus .wb .tli,html.focus .bkhint,html.focus .hint{visibility:hidden!important}html.focus .mixf{opacity:.35}html.focus .cusf{opacity:.45}}
@@ -735,6 +737,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <div class="dup" id="fDup" hidden><b>Schon vorhanden</b><span id="fDupT"></span><button type="button" class="btn" id="fDupO">Vorhandene ansehen</button></div>
     <label class="f yr">Erscheinungsjahr<input id="f_year" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="z. B. 1983"></label>
     <label>Format<select id="f_format"><option value="LP">LP</option><option value="Doppel-LP">Doppel-LP</option><option value='12" Maxi'>12" Maxi</option><option value='10"'>10"</option><option value='7" Single'>7" Single</option><option value="Box-Set">Box-Set</option></select></label>
+    <label>Vinylfarbe<select id="f_vcol"></select></label>
     <label>Genre<input id="f_genre" list="genres"></label>
     <label>Label<input id="f_label"></label>
     <label>Katalognummer<input id="f_cat"></label>
@@ -881,7 +884,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 273 · 16.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 274 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -996,7 +999,7 @@ const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const COND=['','M (Mint)','NM (Near Mint)','VG+ (Very Good Plus)','VG (Very Good)','G+ (Good Plus)','G (Good)','F (Fair)','P (Poor)'];
-const FIELDS=['artist','title','year','format','label','cat','genre','country','media','sleeve','shop','notes'];
+const FIELDS=['artist','title','year','format','vcol','label','cat','genre','country','media','sleeve','shop','notes'];
 const FORMATS=['LP','Doppel-LP','12" Maxi','10"','7" Single','Box-Set'];
 for(const s of ['f_media','f_sleeve'])$(s).innerHTML=COND.map(c=>`<option value="${esc(c.split(' ')[0])}">${esc(c||'–')}</option>`).join('');
 const PL_LABEL=/polskie nagrania|\bmuza\b|pronit|tonpress|wifon|veriton|polton|savitor|poljazz|polskie radio|kamiling|arston|zic zac|polmark|pomaton|for tune|gad records|polskie stowarzyszenie/i;
@@ -1796,7 +1799,10 @@ async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new P
   const c=$('labC');c.dataset.u=src;c.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!src);
   if(window.labReset)labReset();h.classList.remove('norec');void h.offsetWidth;h.classList.add('recmove');h.classList.remove('recout');
   setTimeout(()=>{if(n===platSet.n)h.classList.remove('recmove')},750);
-  platId=r.id;plMark();if(window.dustNew){dustNew();window._dustDone=true}
+  platId=r.id;plMark();
+  // Farbe der Pressung bei älteren Discogs-Alben einmal nachladen
+  if(r.discogsId&&!r.vcol&&!r.vcolChk){(async()=>{try{const d=await dgs('/releases/'+r.discogsId);r.vcol=vcolFromDiscogs(d&&d.formats);r.vcolChk=1;await dbPut(r);if(window.platPend===r){VG.key='';vinylDraw({album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}}catch(e){}})()}
+  if(window.dustNew){dustNew();window._dustDone=true}
   if(!quiet)toast(t('Die Platte liegt auf. Zum Abspielen Start drücken.'))}
 async function spPlay(r){if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
   if(spHeld()){spErr({status:429});return}
@@ -1852,7 +1858,7 @@ let hdrAlb='';
 function spDraw(){const s=spSt,it=s&&s.item;
   if(window.platPend&&s&&s.is_playing&&!leadBusy()){const pu=it&&it.album&&it.album.uri,pr=window.platPend;
     if((pu&&pu===pr.spUri)||(pu&&pu===window.inylAlb&&Date.now()-(window.platGo||0)<60000)||Date.now()-(window.platGo||0)>20000){window.platPend=null;document.documentElement.classList.remove('armrest')}}
-  {const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;{const pr=a&&spRecOf(it);platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
+  {const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;{const pr=a&&((platId&&recs.find(x=>x.id===platId&&x.spUri===it.album.uri))||spRecOf(it));platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
@@ -1878,25 +1884,41 @@ function armF(it,ci,pos){const S=ci>=0?sideMap(it):null,on=i=>!S||S[i]===S[ci];l
 const VG={R:92,Ro:89.4,Ri:45,key:''};
 const vinylSize=r=>{const f=r&&r.format||'';return /7"/.test(f)?7:/10"/.test(f)?10:12};
 function vinylGeo(inch){const k=inch/12,R=92*k;return {R,Ro:R-1.5*Math.max(k,.7),Ri:37+Math.max(3,8*k)}}
-function vinylSVG(g,gaps,plat){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle r="${((a+b)/2).toFixed(2)}" fill="none" stroke="${st}" stroke-opacity="${op}" stroke-width="${Math.abs(b-a).toFixed(2)}"/>`;
+/* Vinylfarbe je Album: aus den Discogs-Angaben der Pressung (z. B. „Red Translucent“, „Marbled“, „Splatter“) oder von Hand im Album */
+const VCOL={red:['#a8131e','#5e0910',.96],blue:['#1b4aa8','#0d2560',.96],green:['#1d7f37','#0d421c',.96],yellow:['#e2bb17','#7d6406',.97],orange:['#e0661a','#7a3508',.97],pink:['#e0589a','#7d2a55',.96],purple:['#5f28a6','#33135e',.96],white:['#e6e3dc','#a39f98',1],grey:['#7d8088','#3e4046',1],gold:['#c39b2a','#6a520f',1],brown:['#6b3f1f','#341c0c',1],clear:['#c4ced4','#76838a',.6],marbled:['#a8131e','#140406',1],splatter:['#e6e3dc','#141416',1]};
+const VCOLN=[['','Automatisch (laut Pressung)'],['black','Schwarz (klassisch)'],['red','Rot'],['blue','Blau'],['green','Grün'],['yellow','Gelb'],['orange','Orange'],['pink','Pink'],['purple','Lila'],['white','Weiß'],['grey','Grau'],['gold','Gold'],['brown','Braun'],['clear','Transparent'],['marbled','Marmoriert'],['splatter','Splatter']];
+function vcolFromDiscogs(fs){const v=(fs||[]).filter(x=>/vinyl/i.test(x.name));const s=v.map(f=>(f.text||'')+' '+(f.descriptions||[]).join(' ')).join(' ').toLowerCase().replace(/white label|test pressing|label|sleeve|promo/g,' ');if(!s.trim())return '';
+  const W=[['red','red|burgundy|maroon|crimson|oxblood'],['blue','blue|navy|aqua|turquoise|cyan|teal'],['green','green|mint|olive'],['yellow','yellow'],['orange','orange'],['pink','pink|magenta'],['purple','purple|violet|lilac'],['white','white|cream|bone'],['grey','grey|gray|silver|smoke|smoky'],['gold','gold'],['brown','brown|tan|coffee']];
+  const cols=s2=>{const o=[];s2.replace(/[a-z]+/g,w=>{const m=W.find(([,re])=>new RegExp('^('+re+')$').test(w));if(m&&!o.includes(m[0]))o.push(m[0]);return w});return o};
+  const c=cols(s),tr=/clear|transparent|translucent/.test(s);
+  if(/splatter/.test(s)){const p=s.split(/w\/|with/);const b=cols(p[0]),d=p.length>1?cols(p.slice(1).join(' ')):[];const base=b[0]||(tr?'clear':'white'),dots=d[0]||c.find(x=>x!==base)||'black';return 'splatter:'+base+':'+dots}
+  if(/marble|swirl/.test(s))return 'marbled:'+(c[0]||'red')+':'+(c[1]||'black');
+  if(c[0])return tr&&c[0]!=='white'?'trans:'+c[0]:c[0];
+  return tr?'clear':''}
+function vinylSVG(g,gaps,plat,vc){const {R,Ro,Ri}=g,L=37,ring=(a,b,st,op)=>`<circle r="${((a+b)/2).toFixed(2)}" fill="none" stroke="${st}" stroke-opacity="${op}" stroke-width="${Math.abs(b-a).toFixed(2)}"/>`;
   let h='';
   // Plattenteller: was außerhalb der Platte zu sehen ist
   // Teller-Rand liegt in eigener Ebene (#grvp), damit beim Umdrehen nur die Platte kippt
   if(plat)return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${ring(R,100,'#26262b',1)}<circle r="99.2" fill="none" stroke="#8d9098" stroke-opacity=".5" stroke-width=".8"/></svg>`)+'")';
   // massive Vinylscheibe als Grund: nichts an der Platte ist durchsichtig (auch nicht beim Umdrehen)
-  h+=`<circle r="${R.toFixed(2)}" fill="#0b0b0d"/>`;
+  const P=String(vc||'').split(':'),kind=P[0],C=kind==='trans'?(VCOL[P[1]]?[VCOL[P[1]][0],VCOL[P[1]][1],.66]:null):kind==='marbled'?(VCOL[P[1]]||VCOL.red):kind==='splatter'?(VCOL[P[1]]||VCOL.white):(VCOL[kind]||null);
+  const b0=C?C[0]:'#0b0b0d',bd=C?C[1]:'#020203',op=C?(kind==='splatter'&&P[1]==='clear'?.6:C[2]):1;
+  const hx=c=>[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255).toFixed(3));
+  h+=`<circle r="${R.toFixed(2)}" fill="${b0}" fill-opacity="${op}"/>`;
+  if(kind==='marbled'){const m=hx(P[2]&&VCOL[P[2]]?VCOL[P[2]][0]:'#140406');h+=`<defs><filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 ${m[0]}  0 0 0 0 ${m[1]}  0 0 0 0 ${m[2]}  0 0 0 -2.2 1.25"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><circle r="${R.toFixed(2)}" fill="#000" filter="url(#mb)"/>`}
+  if(kind==='splatter'){let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280,dc=P[2]&&VCOL[P[2]]?VCOL[P[2]][0]:'#141416';for(let k=0;k<110;k++){const a=rnd()*6.283,d=40+rnd()*(R-42),rr=.3+rnd()*rnd()*2.6,e=.45+rnd()*.55;h+=`<ellipse transform="rotate(${(rnd()*180).toFixed(0)} ${(Math.cos(a)*d).toFixed(1)} ${(Math.sin(a)*d).toFixed(1)})" cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" rx="${rr.toFixed(2)}" ry="${(rr*e).toFixed(2)}" fill="${k%4?dc:'#141416'}" fill-opacity=".92"/>`}}
   // Plattenrand mit leichter Kante
   h+=`<circle r="${(R-.3).toFixed(2)}" fill="none" stroke="#000" stroke-width=".6"/><circle r="${(R-.9).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".35"/>`;
   // Einlaufrille: glatter, weiter Rand ohne Musik
-  h+=ring(Ro,R-1.1,'#0b0b0d',.92)+`<circle r="${((Ro+R)/2).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".25"/>`;
+  h+=ring(Ro,R-1.1,C?b0:'#0b0b0d',C?.18:.92)+`<circle r="${((Ro+R)/2).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".25"/>`;
   // Tonrille: feine, gleichmäßige Rillen statt grober Ringe
-  h+=ring(Ri,Ro,'#0b0b0e',.96);for(let r=Ro-.45;r>Ri;r-=.9)h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".04" stroke-width=".3"/>`;
+  h+=ring(Ri,Ro,C?bd:'#0b0b0e',C?.22:.96);for(let r=Ro-.45;r>Ri;r-=.9)h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".04" stroke-width=".3"/>`;
   // Leerrillen zwischen den Titeln: glatte, glänzende Ringe
-  gaps.forEach(f=>{const r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#020203" stroke-width="1.9"/><circle r="${(r+.75).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".3"/><circle r="${(r-.8).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".3"/>`});
+  gaps.forEach(f=>{const r=Math.sqrt(Ro*Ro-f*(Ro*Ro-Ri*Ri));h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="${bd}" stroke-opacity="${C?.55:1}" stroke-width="1.9"/><circle r="${(r+.75).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".3"/><circle r="${(r-.8).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".3"/>`});
   // Ende der Tonrille, Auslaufrille und Spiegel bis zum Etikett
-  h+=`<circle r="${Ri.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".35"/>`+ring(L,Ri-.2,'#0e0e11',.95);
+  h+=`<circle r="${Ri.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".35"/>`+ring(L,Ri-.2,C?bd:'#0e0e11',C?.15:.95);
   for(let r=Ri-1.4;r>L+1.6;r-=1.6)h+=`<circle r="${r.toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width=".25"/>`;
-  h+=ring(L,L+1.4,'#2a2a30',.9);
+  h+=ring(L,L+1.4,C?bd:'#2a2a30',C?.5:.9);
   return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${h}</svg>`)+'")'}
 // Leerrillen der laufenden Plattenseite aus den echten Titellängen; ohne Titelliste ein typisches Bild mit fünf Titeln
 function vinylGaps(it){if(!it||!tkList.length)return [.17,.38,.55,.79];
@@ -1927,10 +1949,10 @@ function matSVG(kind){const R=92;let h=`<defs><radialGradient id="sp" cx="35%" c
   h+=`<circle r="3.2" fill="#000" fill-opacity=".35"/><circle r="2.4" fill="url(#sp)"/>`;
   return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">${h}</svg>`)+'")'}
 function matDraw(){const k=matKind();if(matDraw.k===k)return;matDraw.k=k;document.documentElement.style.setProperty('--mat',matSVG(k))}
-function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const r=it?spRecOf(it):null,inch=vinylSize(r),gaps=vinylGaps(it);
-  const key=inch+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
+function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const au=it&&it.album&&it.album.uri,pr=platId&&recs.find(x=>x.id===platId&&(x.spUri===au||'rec:'+x.id===au)),r=it?(pr||spRecOf(it)||recs.find(x=>'rec:'+x.id===au)):null,inch=vinylSize(r),gaps=vinylGaps(it),vc=r&&r.vcol||'';
+  const key=inch+'|'+vc+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
   const g=vinylGeo(inch);Object.assign(VG,g,{key});
-  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps);const ep=$('grvp');if(ep)ep.style.backgroundImage=vinylSVG(g,gaps,true);
+  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps,false,vc);document.documentElement.classList.toggle('vlight',/^(white|clear|yellow|gold|splatter:(white|clear|yellow)|trans:(white|yellow))/.test(vc));const ep=$('grvp');if(ep)ep.style.backgroundImage=vinylSVG(g,gaps,true);
   spdSet(inch)}
 // Drehtempo der Platte auf dem Bildschirm: echt (33⅓ bzw. 45 U/min) oder ruhiger; das Spulen beim Drehen von Hand bleibt im echten Maßstab
 function spdSet(inch){if(inch==null)inch=spdSet.i||12;spdSet.i=inch;const f=LS.get('vin_spdf')==='real'?1:2;document.documentElement.style.setProperty('--spd',((inch===7?1.333:1.8)*f).toFixed(3)+'s')}
@@ -2360,6 +2382,8 @@ function openEdit(id,preset){
   dupOk=null;editing=id;pendingBlob=preset&&preset.blob||undefined;
   const r=id?recs.find(x=>x.id===id)||{}:{format:'LP',wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:'',...(preset&&preset.rec||{})};
   $('eT').textContent=id?t('Platte bearbeiten'):t('Neue Platte');
+  {const cur=r.vcol||'',nm=v=>{const P=v.split(':'),n=k=>t((VCOLN.find(x=>x[0]===k)||['',k])[1]);return P[0]==='trans'?n('clear')+' '+n(P[1]):P.length>1?n(P[0])+' ('+P.slice(1).map(n).join(' / ')+')':n(v)};
+   $('f_vcol').innerHTML=VCOLN.map(([v,n])=>'<option value="'+v+'">'+esc(t(n))+'</option>').join('')+(cur&&!VCOLN.some(x=>x[0]===cur)&&/^[a-z:]+$/.test(cur)?'<option value="'+cur+'">'+esc(nm(cur))+'</option>':'')}
   for(const f of FIELDS)$('f_'+f).value=nz(r[f],$('f_'+f).tagName==='SELECT'?$('f_'+f).options[0].value:'');
   $('f_wish').checked=!!r.wish;fillOrigin(landOf(r));originTouched=!!r.origin||!!id;rating=r.rating||0;drawRate();
   $('fCov').innerHTML=pendingBlob?`<img src="${URL.createObjectURL(pendingBlob)}" alt="">`:coverHTML(r);
@@ -2393,6 +2417,8 @@ $('form').addEventListener('submit',async e=>{
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
     await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
+    // neue Vinylfarbe gleich auf dem Teller zeigen
+    if(r.id===platId){VG.key='';const it=spSt&&spSt.item;vinylDraw(it&&it.album&&(it.album.uri===r.spUri)?it:{album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}
     if(!inView(r,view)){if(!r.wish&&view==='c'&&land!==ALL){land=landOf(r)||UNK;LS.set('vin_land',land)}setView(r.dig?'d':r.wish?'w':'c')}
   }catch(err){toast('Speichern fehlgeschlagen.')}
 });
@@ -2551,7 +2577,7 @@ async function pickRelease(x){
     const lab=(r.labels||[])[0]||{};
     const rec={id:uid(),added:Date.now(),
       artist:dgsArtists(r),title:r.title||'',year,
-      format:mapFormat(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
+      format:mapFormat(r.formats),vcol:vcolFromDiscogs(r.formats),label:clean(lab.name),cat:lab.catno&&lab.catno!=='none'?lab.catno:'',
       genre:(r.genres||[])[0]||'',country:[r.country,r.year&&String(r.year)!==year?'Pressung '+r.year:''].filter(Boolean).join(', '),
       media:'',sleeve:'',shop:'',notes:tracks?'Titel: '+tracks:'',rating:0,wish:view==='w',origin:view==='c'&&land!==UNK&&land!==ALL?land:(r.country==='Poland'||PL_LABEL.test(lab.name||'')?'Polen':''),
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
@@ -2731,11 +2757,13 @@ async function addDigital(){const v=$('oSp').value.trim();const m=v.match(/(albu
   msg(t('Hole das Album von Spotify …'),true);
   try{let a;if(m[1]==='track'){const tr=await spApi('GET','/tracks/'+m[2]);a=tr&&tr.album&&await spApi('GET','/albums/'+tr.album.id)}else a=await spApi('GET','/albums/'+m[2]);
     if(!a||!a.uri)throw new Error(t('Album auf Spotify nicht gefunden.'));
-    const old=recs.find(x=>x.dig&&x.spUri===a.uri);if(old){msg('');close('addS');toMain();openView(old.id);toast(t('Dieses Album ist schon in deiner digitalen Sammlung.'));return}
+    const old=recs.find(x=>x.dig&&x.spUri===a.uri);if(old){msg('');close('addS');toMain();platLink(old);return}
     const rec={id:uid(),added:Date.now(),artist:(a.artists||[]).map(x=>x.name).join(', '),title:a.name||'',year:String(a.release_date||'').slice(0,4),format:'Digital',label:a.label||'',cat:'',genre:((a.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:false,dig:true,origin:'',spUri:a.uri,srcNote:'Von Spotify'};
     const img=((a.images||[])[0]||{}).url||null;
-    await finishAdd(rec,img,null,true)}
+    await finishAdd(rec,img,null,true);platLink(rec,img)}
   catch(e){msg(e.message||t('Album auf Spotify nicht gefunden.'))}}
+// Song- oder Album-Link: das ganze Album kommt in die Sammlung und wird aufgelegt; es startet mit Start in der Einlaufrille (Seite A, erstes Lied)
+function platLink(r,img){setTimeout(()=>{const x=recs.find(y=>y.id===r.id)||r;document.querySelectorAll('.sheet.open').forEach(s=>close(s.id));platSet(x,covURL.get(x.id)||safeUrl(x.coverUrl)||img||'')},700)}
 $('oSpB').onclick=e=>{e.preventDefault();addDigital()};
 $('oSp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addDigital()}});
 /* ================= Hinzufügen: Ablauf ================= */
@@ -3062,8 +3090,8 @@ function prepareBackup(){
     const js=JSON.stringify(data);let f=new File([js],BK_NAME,{type:'application/json'});
     // Chrome auf Android teilt keine .json-Dateien – dann als .txt, so erscheint Google Drive & Co. im Teilen-Menü
     if(!(navigator.canShare&&navigator.canShare({files:[f]}))&&document.documentElement.dataset.os==='android'){const tx=new File([js],BK_NAME.replace(/json$/,'txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[tx]}))f=tx}
-    bkFile=f;bkBusy=null;return f;
-  })();
+    bkFile=f;return f;
+  })().finally(()=>{bkBusy=null});
   return bkBusy;
 }
 function bkDone(n){LS.set('vin_bkts',String(Date.now()));LS.set('vin_bkchg','0');bkCheck();bkStatus(t('{0} Platten gesichert.',n))}
