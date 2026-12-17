@@ -210,7 +210,7 @@ html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .c
 .ph h2{margin:0;font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
-.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 24px;margin:0 -12px!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
+.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 24px;margin:0 -12px!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
 .mi{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);font-size:18px;font-weight:600;text-align:start;cursor:pointer}
 button.mi::after{content:"›";font-size:22px;color:var(--mut)}#pL button.mi::after,#slpOff::after{content:none}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
@@ -328,10 +328,18 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .yrbig{font-size:22px;font-weight:800;line-height:1.1;color:var(--wht);margin:0 0 4px;letter-spacing:.02em}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
-#view .dpg1{display:flex;flex-direction:column;align-items:center;height:var(--pg1h,auto);overflow:hidden}#view .dpg1+div{padding-top:10px}
-#view .dpg1 .np{width:var(--npS,min(180px,50%));margin:4px auto 10px;flex:none}#view .dhead{align-self:stretch;margin-top:auto;padding:0 2px 8px}
+#view .dpg1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:var(--pg1h,auto);overflow:hidden;text-align:center}
+#view .dpg1 .np{margin:2px auto 10px!important}#view .dhead{align-self:stretch;margin:0!important;padding:0 6px 10px!important;text-align:center}#view .dhead h3{margin:0 0 4px;line-height:1.2}#view .dhead .dyr{font-weight:600;color:var(--mut);white-space:nowrap}
+#view .dhead .art{margin:0 auto;min-height:30px;text-decoration:none;font-size:16px}#view .dhead .art .mz{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}#view .dhead .art u{text-underline-offset:3px}#view .dhead .art::after{content:none}#view .dhead .yrbig{margin:6px 0 0}#view .dhead .yrmiss{min-height:30px;font-size:13px;padding:0 12px;border-width:1px}
+/* Abspielen: schlanker, ruhiger Knopf; läuft das Album: rote Studio-Leuchtbox „On Air“ */
+#view .dplay{min-height:34px;margin:0 auto 4px!important;padding:4px 20px;font-size:15px;border-radius:18px;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.4)!important;color:var(--wht)!important;flex:none}
+#view .dplay.wsel{outline:2px solid #6f8bff;outline-offset:2px}
+#view .dplay.isnow{border-radius:4px;padding:3px;border:0!important;background:linear-gradient(180deg,#3a3a3e,#1b1b1e)!important;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);color:#fff!important;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;font-stretch:condensed;font-weight:800;letter-spacing:.08em;font-size:17px;min-width:0}
+#view .dplay.isnow span{display:block;padding:3px 18px;border-radius:2px;background:radial-gradient(ellipse at 50% 50%,#ff5a6a,#e0253a 60%,#b3172a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 0 10px rgba(255,140,150,.5),0 0 14px rgba(255,60,80,.45);text-shadow:0 0 4px #fff,0 0 10px rgba(255,190,200,.9),0 0 18px rgba(255,80,100,.8)}
+#view .dpg1-x{}#view .dpg1+div{padding-top:10px}
+#view .dpg1 .np{width:var(--npS,min(180px,50%));flex:none}
 #view .dhead h3{font-size:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#view .dhead .art{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dplay.isnow{background:transparent!important;color:var(--wht)!important;border-color:rgba(255,255,255,.35)!important}
+
 .art{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;color:var(--link);margin:0 0 8px;padding:0;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.04em}
 .art::after{content:"›";text-decoration:none}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
@@ -430,11 +438,19 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .ipod>.wheelwrap .wheel{--w:var(--tw)}
   .ttd{display:block;position:absolute;inset:0;pointer-events:none}
   .ipod>.wheelwrap{--cIn:24px;--cInB:16px;--cuR:calc(var(--cIn) + max(26px,var(--tw)*.11)/2 - 14px);--cuB:calc(var(--cInB) + max(17px,var(--tw)*.07)/2 - 14px)}
-  /* Nadellampe oben links am Teller: kleiner Metallsockel, ausgeklappt leuchtet der Kopf und wirft einen weichen, warmen Lichtkegel schräg auf die Platte */
-  .nlamp{position:absolute;left:var(--cIn);top:var(--cInB);width:calc(var(--tw)*.085);height:calc(var(--tw)*.085);min-width:22px;min-height:22px;padding:0;border:0;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;
-    background:radial-gradient(circle at 38% 32%,#f4f5f7,#9a9da4 55%,#55585f);box-shadow:0 0 0 1.5px #1a1a1e,inset 0 -2px 3px rgba(0,0,0,.35),1px 2px 3px rgba(0,0,0,.5)}
-  .nlamp b{position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3b40,#16161a);box-shadow:inset 0 1px 2px rgba(0,0,0,.7);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,box-shadow .3s}
-  html.nlon .nlamp b{transform:translate(18%,18%) scale(1.25);background:radial-gradient(circle at 40% 38%,#fffef4,#ffe7a8 45%,#f2b54a);box-shadow:0 0 0 2px #2a2a2e,3px 5px 5px rgba(0,0,0,.55),0 0 10px 3px rgba(255,214,140,.55)}
+  /* Lichtöffnung oben links direkt am Tellerrand: versenkter Schlitz in der Deckplatte, das Licht kommt von unten heraus und streift den Tellerrand seitlich */
+  .nlamp{--d:calc(var(--tw)/2 + max(9px,var(--tw)*.03));--hs:max(40px,var(--tw)*.13);position:absolute;--o:calc((var(--hs)/2 - 4px)*.7071);left:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--o) - var(--hs)/2);top:calc(14px + var(--tw)/2 - var(--d)*.7071 - var(--o) - var(--hs)/2);width:var(--hs);height:var(--hs);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+  .nlamp b{position:absolute;left:calc(50% + var(--o));top:calc(50% + var(--o));width:max(26px,var(--tw)*.085);height:max(7px,var(--tw)*.022);border-radius:99px;transform:translate(-50%,-50%) rotate(-45deg);
+    background:linear-gradient(180deg,#050506,#141417 70%,#1e1e22);box-shadow:inset 0 2px 3px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.14),0 -1px 0 rgba(0,0,0,.6);transition:background .4s,box-shadow .4s}
+  .nlamp b::after{content:"";position:absolute;inset:-6px -10px -26px;border-radius:50%;opacity:0;transition:opacity .5s;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(ellipse 60% 70% at 50% 95%,rgba(255,222,160,.6),rgba(255,214,140,.2) 45%,rgba(255,210,140,0) 75%)}
+  html.nlon .nlamp b{background:linear-gradient(180deg,#060606,#2a2014 40%,#b98a45 78%,#ffe6b0);box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14),0 0 6px 1px rgba(255,214,140,.45)}
+  html.nlon .nlamp b::after{opacity:1}
+  /* Schein am Tellerrand: Lichtstreifen auf der Kante, nur nahe der Öffnung */
+  .nlrim{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
+    background:radial-gradient(circle closest-side,rgba(255,214,150,0) calc(100% - 9px),rgba(255,214,150,.22) calc(100% - 5px),rgba(255,236,190,.6) calc(100% - 1.5px),rgba(255,214,150,0) 100%);
+    -webkit-mask-image:radial-gradient(circle at 14.6% 14.6%,#000,rgba(0,0,0,.5) 18%,transparent 34%);mask-image:radial-gradient(circle at 14.6% 14.6%,#000,rgba(0,0,0,.5) 18%,transparent 34%)}
+  html.nlon .nlrim{opacity:1}html[data-deck=ref] .nlamp{--d:calc(var(--tw)/2 + max(20px,var(--tw)*.07))}html.mixon .nlrim{visibility:hidden}
   .nlglow{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
     background:radial-gradient(ellipse 58% 46% at 22% 20%,rgba(255,228,170,.30),rgba(255,222,160,.12) 45%,rgba(255,220,150,0) 75%)}
   html.nlon .nlglow{opacity:1}html.mixon .nlglow,html.mixon .nlamp,html.norec .nlglow{visibility:hidden}
@@ -970,7 +986,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 319 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 320 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1015,7 +1031,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="wb b" id="wPlus" tabindex="-1" aria-label="Start / Pause"><span class="pt">PLATTE +</span><svg class="ppi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6v12l8.5-6z"/><rect x="13.5" y="6" width="2.8" height="12" rx=".6"/><rect x="18.7" y="6" width="2.8" height="12" rx=".6"/></svg><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"><em class="labs" id="labS"></em></i><b>iNyl</b></span></button>
   </div>
-  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Nadellampe"><b></b></button>
+  <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b></b></button>
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
@@ -1341,9 +1357,9 @@ function openView(id){setTimeout(saveSpot,0);
   loadCover(r).then(()=>{if(current===id)$('dCov').innerHTML=coverHTML(r)});
   $('dCov').innerHTML=coverHTML(r);
   const sn=r.srcNote&&/^Von Claude/.test(r.srcNote)?r.srcNote:'';$('dAuto').hidden=!sn;$('dAuto').textContent=sn?t(sn):'';
-  $('dY').innerHTML=r.year?esc(r.year):'<button class="yrmiss" id="dYm">'+t('Erscheinungsjahr fehlt – eintragen')+'</button>';
+  $('dY').innerHTML=r.year?'':'<button class="yrmiss" id="dYm">'+t('Erscheinungsjahr fehlt – eintragen')+'</button>';
   if(!r.year)$('dYm').onclick=()=>{close('view');openEdit(r.id);setTimeout(()=>$('f_year').focus(),80)};
-  $('dT').textContent=r.title||'Ohne Titel';$('dA').textContent=r.artist||'';
+  $('dT').innerHTML=esc(r.title||'Ohne Titel')+(r.year?' <span class="dyr">('+esc(r.year)+')</span>':'');$('dA').innerHTML=r.artist?'<span class="mz">'+esc(t('Mehr zu:'))+'</span> <u>'+esc(r.artist)+'</u>':'';$('dA').hidden=!r.artist;$('dY').hidden=!!r.year;
   const rows=[[t('Herkunft'),landOf(r)?dispLand(landOf(r)):''],[t('Format'),r.format==='Doppel-LP'?t('Doppel-LP'):r.format],[t('Label'),r.label],[t('Kat.-Nr.'),r.cat],[t('Genre'),r.genre],[t('Pressung'),r.country],[t('Barcode'),r.barcode],[t('Platte'),r.media],[t('Hülle'),r.sleeve],[t('Gekauft bei'),r.shop],[t('Bewertung'),r.rating?'★'.repeat(r.rating):'']].filter(x=>x[1]);
   $('dL').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('dN').hidden=!r.notes;$('dN').textContent=r.notes||'';
@@ -1437,12 +1453,12 @@ function spUi(){
   if($('view').classList.contains('open'))spViewBtn()}
 /* „Jetzt im Regal“: erste Seite = Cover, Abspielen, Jahr, Titel, Interpret – füllt das Display genau, nichts wird abgeschnitten */
 {const det=document.querySelector('#view .det'),pg=document.createElement('div'),hd=document.createElement('div');pg.className='dpg1';hd.className='dhead';
-  det.insertBefore(pg,det.firstChild);pg.appendChild(det.querySelector('.np'));pg.appendChild($('dPlay'));['dAuto','dY','dT','dA'].forEach(id=>hd.appendChild($(id)));pg.appendChild(hd)}
+  det.insertBefore(pg,det.firstChild);pg.appendChild(det.querySelector('.np'));['dAuto','dT','dA','dY'].forEach(id=>hd.appendChild($(id)));pg.appendChild(hd);pg.appendChild($('dPlay'))}
 function pg1Fit(){const sh=$('view');if(!sh.classList.contains('open'))return;const p=sh.querySelector('.panel'),ph=p.querySelector(':scope>.ph'),pg=p.querySelector('.dpg1');if(!pg)return;
   const cs=getComputedStyle(p),H=p.clientHeight-(ph?ph.offsetHeight:0)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);pg.style.setProperty('--pg1h',Math.max(200,H)+'px');
   const np=pg.querySelector('.np'),hd=pg.querySelector('.dhead'),pb=$('dPlay');
   for(let k=0;k<3;k++){const used=np.offsetHeight+14+pb.offsetHeight+(parseFloat(getComputedStyle(pb).marginTop)||0)+(parseFloat(getComputedStyle(pb).marginBottom)||0)+hd.offsetHeight+4,cur=np.offsetWidth,ratio=np.offsetHeight/Math.max(1,cur);
-    const nw=Math.max(70,Math.min(220,p.clientWidth*.6,cur+(H-used)/Math.max(.5,ratio)));if(Math.abs(nw-cur)<1)break;np.style.setProperty('--npS',nw+'px')}}
+    const nw=Math.max(70,Math.min(300,p.clientWidth*.74,cur+(H-used)/Math.max(.5,ratio)));if(Math.abs(nw-cur)<1)break;np.style.setProperty('--npS',nw+'px')}}
 addEventListener('resize',()=>setTimeout(pg1Fit,120));
 {const h=document.documentElement,set=v=>{h.classList.toggle('nlon',v);LS.set('vin_nlamp',v?'1':'0')};set(LS.get('vin_nlamp')!=='0');
   $('nLamp').addEventListener('pointerdown',e=>e.stopPropagation());$('nLamp').onclick=e=>{e.stopPropagation();tick();set(!h.classList.contains('nlon'))}}
@@ -1920,7 +1936,8 @@ const CHANGES={
   316:['Läuft das Album schon, steht „Läuft gerade …“ statt „Abspielen“','Albumansicht: Cover, Titel und Interpret passen ganz ins Display'],
   317:['Tastatur-Schalter geht mit dem Finger wieder aus, das Rad kommt zurück'],
   318:['Nadellampe oben links am Teller: antippen zum Ein- und Ausklappen, weicher Lichtkegel auf der Platte','Zahnrad und Lautstärke weiter innen, spiegelbildlich zur ▶❚❚-Taste, nicht mehr auf den Schrauben'],
-  319:['Zahnrad und ☰ merken sich den ganzen Zustand davor','Nochmal drücken: zurück zu Vollbild, Menü, Liste oder Jetzt läuft, an der gleichen Stelle']};
+  319:['Zahnrad und ☰ merken sich den ganzen Zustand davor','Nochmal drücken: zurück zu Vollbild, Menü, Liste oder Jetzt läuft, an der gleichen Stelle'],
+  320:['Album-Seite: großes Cover, Titel (Jahr), „Mehr zu: Band“ und rote ON-AIR-Leuchte','Licht kommt aus einer Öffnung direkt am Tellerrand','Überschriften in Listen bündig, Antippen am iPhone öffnet das Album sicher']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -1999,7 +2016,7 @@ function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&!$('sideOv
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
   const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000);
   // läuft das angezeigte Album schon: statt „Abspielen“ steht „Läuft gerade …“, Tippen führt zu „Jetzt läuft“
-  {const b=$('dPlay'),now=!!(au&&r&&r.spUri===au);if(b.classList.contains('isnow')!==now||!b.dataset.l){b.classList.toggle('isnow',now);b.dataset.l=1;b.textContent=now?'♪ '+t('Läuft gerade …'):'▶ '+t('Abspielen')}}}
+  {const b=$('dPlay'),now=!!(au&&r&&r.spUri===au);if(b.classList.contains('isnow')!==now||!b.dataset.l){b.classList.toggle('isnow',now);b.dataset.l=1;if(now)b.innerHTML='<span>ON AIR</span>';else b.textContent='▶ '+t('Abspielen')}}}
 let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
 setInterval(()=>{if(!spOn()||(!document.hidden&&$('nowS').classList.contains('open')))return;if(document.hidden&&!(spSt&&spSt.is_playing&&flipOn()))return;spRefresh()},20000);
@@ -3416,7 +3433,9 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const w=g.clientWidth,max=(listItems().length-1)*w;let x=d.s-dx;if(x<0)x*=.35;if(x>max)x=max+(x-max)*.35;
     g.scrollLeft=x;window.fsFlip&&window.fsFlip();
     d.hx.push([performance.now(),t.clientX]);if(d.hx.length>6)d.hx.shift()};
-  const up=()=>{clearTimeout(lp);if(lift){g._noClick=Date.now();liftEnd();return}if(!d)return;const dd=d;d=null;fsDrag=false;if(!dd.mv)return;g._noClick=Date.now();
+  const up=e=>{clearTimeout(lp);if(lift){g._noClick=Date.now();liftEnd();return}if(!d)return;const dd=d;d=null;fsDrag=false;
+    /* Antippen am iPhone: öffnet das Album selbst, auch wenn iOS keinen Klick schickt (z. B. weil sich die Ansicht unter dem Finger minimal bewegt hat) */
+    if(!dd.mv){if(e&&e.type==='touchend'&&!dd.dir&&dd.el&&Date.now()-(g._tapT||0)>400){g._tapT=Date.now();g._noClick=Date.now();const l=listItems(),i=l.indexOf(dd.el);if(i>=0){sel=i;hlMain()}openView(dd.el.dataset.id)}return}g._noClick=Date.now();
     const a=dd.hx[0],b=dd.hx[dd.hx.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);// px/ms
     const w=g.clientWidth,n=listItems().length;let f=g.scrollLeft/w;
     let i=Math.abs(v)>.35?(v<0?Math.floor(f)+1:Math.ceil(f)-1):Math.round(f);
