@@ -269,6 +269,24 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri.add::after{content:"+";flex:none;width:34px;height:34px;margin:0 4px 0 auto;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;font-weight:600;line-height:33px;text-align:center}
 .ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
+
+/* ---------- Vinyl News ---------- */
+#newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
+.nwh{margin:4px 12px 8px;font-size:13px;color:var(--mut);text-align:left}
+#newsL .mi.nwi{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:8px 12px}
+.nwi img,.nwi .nwc{flex:none;width:48px;height:48px;border-radius:4px;object-fit:cover;background:#222;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.nwi .nwt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nwi .nwt b{font-size:13px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nwi .nwt span{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nwi .nwt small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nwi .nwt small i{font-style:normal;color:var(--wht,#fff);font-weight:700}
+.nwset{margin-top:14px}
+.nwsrc{margin:10px 12px 6px;font-size:12px}
+
+#newsS .panel{scroll-snap-type:y mandatory}
+#newsS.nfit .nwh,#newsS.nfit #newsL .mi,#newsS.nfit .nwset .mi,#newsS.nfit .nwsrc{height:var(--nwh);min-height:0;box-sizing:border-box;margin:0;scroll-snap-align:start;display:flex;align-items:center;overflow:hidden}
+#newsS.nfit .nwh,#newsS.nfit .nwsrc{padding:0 12px}
+#newsS.nfit .nwset,#newsS.nfit #newsL{margin:0!important;padding:0!important;gap:0}#newsS.nfit .panel{padding-bottom:0!important}
 /* ---------- Albumseite (Detail) ---------- */
 #view .ph h2.phh{visibility:hidden}/* kein Titel: man sieht, wo man ist */
 .nflip{perspective:1400px;flex:1;min-height:0;position:relative}
@@ -277,7 +295,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 /* Albuminfos klappen seitlich um (an einer senkrechten Achse, von rechts nach links) */
 .nflip.y.on .ncard{transform:rotateY(-180deg)}.nflip.y .nback{transform:rotateY(180deg)}
 .nface{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg)}
-.nback{transform:rotateX(180deg);padding:6px 6px 30px;scroll-behavior:smooth}
+.nback{transform:rotateX(180deg);padding:6px 6px 30px;scroll-behavior:auto}/* Titelliste folgt dem Rad 1:1 (verzahnt), keine weiche Nachlauf-Animation */
 #nowS .panel{display:flex;flex-direction:column;overflow:hidden}
 .lyh{margin:2px 0 10px;text-align:center;font-weight:700;color:var(--mut);font-size:13px}
 .lyr p{margin:0;padding:6px 4px;font-size:19px;line-height:1.3;font-weight:700;color:var(--mut);opacity:.55;transition:color .3s,opacity .3s,transform .3s;transform-origin:left center}
@@ -730,12 +748,12 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .wb.pz{color:var(--acc);transform:scale(.88)}
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
 /* kein Filter beim Drücken: Safari startet sonst die Drehung des Etiketts neu (Platte scheint schneller) */
-.hub::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:0;-webkit-mask:radial-gradient(circle,transparent calc(50% - 1.6px),#000 calc(50% - 1.1px));mask:radial-gradient(circle,transparent calc(50% - 1.6px),#000 calc(50% - 1.1px));background:conic-gradient(rgba(255,255,255,.9) calc(var(--okp,0)*1turn),transparent 0)}
+.hub::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:0;-webkit-mask:radial-gradient(circle,transparent calc(50% - 1.1px),#000 calc(50% - .7px));mask:radial-gradient(circle,transparent calc(50% - 1.1px),#000 calc(50% - .7px));background:conic-gradient(rgba(255,255,255,.9) calc(var(--okp,0)*1turn),transparent 0)}
 @property --okp{syntax:'<number>';inherits:false;initial-value:0}.hub.okhold::before{opacity:1;animation:okfill .5s linear forwards}@keyframes okfill{from{--okp:0}to{--okp:1}}
 .lab{position:absolute;inset:0;border-radius:50%;display:block;rotate:var(--rot,0deg)}
 .labs{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 calc(var(--w)*.042)/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;font-style:normal;pointer-events:none}.labs:empty{display:none}
 .lab b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(var(--w)*.085);font-weight:800;letter-spacing:.02em;line-height:1}
-@media(prefers-reduced-motion:no-preference){.dup{animation:pulse 1.2s ease-in-out infinite}.dup b{animation:blink 1.2s ease-in-out infinite}.spin::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:r 1s linear infinite}.wheel.play .lab{animation:r 1.8s linear infinite}}
+@media(prefers-reduced-motion:no-preference){.dup{animation:pulse 1.2s ease-in-out infinite}.dup b{animation:blink 1.2s ease-in-out infinite}.spin::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:r 1s linear infinite}/* (alte Regel entfernt: Albumseite ließ das Etikett zusätzlich drehen, die Platte lief doppelt so schnell) */}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,110,.6)}50%{box-shadow:0 0 0 8px rgba(255,90,110,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes r{to{transform:rotate(360deg)}}
@@ -795,6 +813,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="mi" id="vC" aria-pressed="true">Mein Plattenregal<span class="mv" id="nC"></span></button>
     <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung<span class="mv" id="nD"></span></button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste<span class="mv" id="nW"></span></button>
+    <button class="mi" id="newsB">Vinyl News<span class="mv" id="nNews"></span></button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
     <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung<span class="mv" id="nA"></span></button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
@@ -925,6 +944,13 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="card2" hidden style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
+<div class="sheet" id="newsS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="newsT"><div class="panel">
+  <div class="ph"><h2 id="newsT">Vinyl News</h2><button class="btn" id="newsX">‹ Zurück</button></div>
+  <p class="nwh" id="newsH"></p>
+  <div class="menu" id="newsL"></div>
+  <div class="menu nwset"><label class="mi">Neue Ausgabe<select id="newsInt"><option value="1">täglich</option><option value="7">wöchentlich</option><option value="14">alle 2 Wochen</option><option value="30">monatlich</option><option value="0">aus</option></select></label><button class="mi" id="newsNow">Jetzt neu zusammenstellen</button></div>
+  <p class="note nwsrc" id="newsSrc"></p>
+</div></div>
 <div class="sheet" id="bkS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="panel">
   <div class="ph"><h2 id="bkT">Backup</h2><button class="btn" id="bkX">‹ Zurück</button></div>
   <div class="menu">
@@ -1000,7 +1026,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 329 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 330 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1492,12 +1518,12 @@ function navHdr(){const sh=[...document.querySelectorAll('.sheet.open')].sort((a
   sh.forEach((x,i)=>{const ph=x.querySelector('.ph');if(!ph)return;let b=ph.querySelector('.navb');
     if(!b){b=document.createElement('button');b.type='button';b.className='navb';b.onclick=e=>{e.stopPropagation();tick();if(b.dataset.go){goOrigin(b.dataset.go,b.dataset.rid);return}menuBtn()};ph.insertBefore(b,ph.firstChild);
       const r=document.createElement('span');r.className='phr';const pb=document.createElement('button');pb.type='button';pb.className='navp';pb.setAttribute('aria-label','On Air');pb.onclick=e=>{e.stopPropagation();tick();spNowOpen()};r.appendChild(pb);ph.appendChild(r)}
-    let prev=i>0?(sh[i-1].id==='menuS'?t('Menü'):(sh[i-1].querySelector('.ph h2')||{}).textContent):$('barT').textContent;
+    let prev=i>0?(sh[i-1].id==='menuS'?t('Menü'):(sh[i-1].querySelector('.ph h2')||{}).textContent):(window.srchMode?$('barT').textContent:t(VNAME[view]||''));
     // „Jetzt läuft“: zeigt, woher das laufende Album stammt, und springt direkt dorthin
     delete b.dataset.go;delete b.dataset.rid;
-    if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(VNAME[v])}}
+    if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(VNAME[v])}else if(window._nwT&&Date.now()-window._nwT<864e5){b.dataset.go='news';prev='Vinyl News'}}
     b.textContent='‹ '+(prev||t('Zurück'))})}
-function goOrigin(v,rid){[...document.querySelectorAll('.sheet.open')].forEach(x=>close(x.id));
+function goOrigin(v,rid){[...document.querySelectorAll('.sheet.open')].forEach(x=>close(x.id));if(v==='news'){$('newsB').click();return}
   if(v==='c'&&land!==ALL)setLand(ALL);if(view!==v)setView(v);
   const i=listItems().findIndex(e=>e.dataset.id===rid);if(i>=0){sel=i;hlMain(true)}}
 $('barB').onclick=e=>{e.stopPropagation();tick();menuBtn()};
@@ -1967,7 +1993,8 @@ const CHANGES={
   326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert in Mein Plattenregal'],
   327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air'],
   328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus'],
-  329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten']};
+  329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten'],
+  330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2403,7 +2430,7 @@ async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;sideUser=Date.now
 $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
 function tkNav(d){if(!tkList.length)return;const ci=[...$('tkl').children].findIndex(b=>b.classList.contains('cur'));
   tkSel=Math.max(0,Math.min(tkList.length-1,(tkSel<0?(ci<0?-1:ci):tkSel)+d));tkDraw();tick();
-  const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){const top=el.offsetTop-box.scrollTop;if(top<30||top>box.clientHeight-60)box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
+  const el=$('tkl').children[tkSel],box=$('nFlip').querySelector('.nback');if(el){box.scrollTop=el.offsetTop-box.clientHeight*0.4}}// verzahnt: jeder Radschritt schiebt die Liste genau eine Zeile
 /* Cover antippen: Cover über den ganzen Bildschirm; nochmal tippen oder MENU schließt */
 function bigCov(on){const b=$('nBig');document.documentElement.classList.toggle('bigon',!!on);if(!on){b.hidden=true;return}covFit();
   const it=spSt&&spSt.item,im=it&&it.album&&(it.album.images||[])[0],u=im?safeUrl(im.url):'';if(!u)return;
@@ -2858,6 +2885,58 @@ const AFF={discogs:'',ebay:'',kleinanzeigen:'',amazon:''};
 const affUrl=(shop,u)=>AFF[shop]?u+(u.includes('?')?'&':'?')+AFF[shop]:u;
 function shopLinks(q){const e=encodeURIComponent,slug=q.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-|-$/g,'');
   return [['Discogs',t('Marktplatz'),affUrl('discogs','https://www.discogs.com/de/sell/list?format=Vinyl&q='+e(q))],['eBay',t('neu & gebraucht'),affUrl('ebay','https://www.ebay.de/sch/i.html?_nkw='+e(q+' vinyl'))],['Kleinanzeigen',t('privat'),affUrl('kleinanzeigen','https://www.kleinanzeigen.de/s-'+e(slug+'-vinyl')+'/k0')],['Amazon',t('neu'),affUrl('amazon','https://www.amazon.de/s?k='+e(q+' vinyl'))]]}
+
+/* ================= Vinyl News =================
+   Eigene Seite im Menü: iNyl stellt in einem einstellbaren Rhythmus (täglich bis monatlich, oder aus) eine Ausgabe
+   neuer Vinyl-Veröffentlichungen zusammen. Quelle: Discogs (neue Pressungen deiner Lieblingskünstler und Genres),
+   sortiert danach, wie viele Sammler sie sich wünschen. Kritikerwertungen gibt es ohne eigenen Server nicht zuverlässig.
+   Jedes Album lässt sich anhören (Ausnahme von „nur Sammlung“): es kommt auf den Teller, Start wie immer. */
+const NW_CNT=12;
+const nwInt=()=>{const v=LS.get('vin_newsint');return v==null?7:+v};
+const nwData=()=>{try{return JSON.parse(LS.get('vin_news')||'null')}catch(e){return null}};
+const nwDue=()=>{const i=nwInt();if(!i)return false;const d=nwData();return !d||Date.now()-d.at>i*864e5-36e5};
+let nwBusy=false;
+function nwDot(){const d=nwData(),seen=+(LS.get('vin_newsseen')||0),on=!!(nwInt()&&d&&d.items&&d.items.length&&d.at>seen);const m=$('nNews');if(m){m.classList.toggle('dot',on);m.textContent=''}$('newsB').hidden=false}
+async function nwBuild(){if(nwBusy||!token())return;nwBusy=true;nwShow();
+  try{const y=new Date().getFullYear(),seen=new Set(),out=[];
+    const add=(x,fav)=>{const it=nrParse(x,'',fav);it.want=(x.community&&x.community.want)||0;it.have=(x.community&&x.community.have)||0;const k=it.mid||('r'+it.id);
+      if(seen.has(k)||!it.title||!it.artist)return;if(findDup(it.artist,it.title,null,it.id))return;seen.add(k);out.push(it)};
+    for(const a of nrCollArtists().slice(0,5)){const j=await dgs('/database/search',{type:'release',format:'Vinyl',artist:a,year:String(y),per_page:'8'});
+      (j.results||[]).filter(x=>norm(String(x.title||'')).startsWith(norm(a))).forEach(x=>add(x,a))}
+    const gs=nrTopGenres();for(const g of (gs.length?gs:['']).slice(0,3)){const prm={type:'release',format:'Vinyl',year:String(y),per_page:'40',sort:'date_added',sort_order:'desc'};if(g)prm.genre=g;
+      const j=await dgs('/database/search',prm);(j.results||[]).forEach(x=>add(x,''))}
+    out.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||b.want-a.want);
+    const items=out.slice(0,NW_CNT),old=nwData();
+    LS.set('vin_news',JSON.stringify({at:Date.now(),no:((old&&old.no)||0)+1,items}))}
+  catch(e){toast(t('Vinyl News: {0}',e.message||String(e)))}
+  finally{nwBusy=false;nwShow();nwDot()}}
+function nwShow(){const d=nwData(),L=$('newsL');if(!L)return;$('newsInt').value=String(nwInt());
+  const fd=x=>new Date(x).toLocaleDateString(LANG==='de'?'de-DE':undefined,{day:'numeric',month:'long',year:'numeric'});
+  $('newsH').textContent=nwBusy?t('Die neue Ausgabe wird zusammengestellt …'):!token()?t('Für Vinyl News braucht iNyl den Discogs-Token (Verbindungen).'):d?t('Ausgabe {0} vom {1}',d.no||1,fd(d.at)):t('Noch keine Ausgabe.');
+  L.innerHTML='';if(!token()){const b=document.createElement('button');b.className='mi';b.textContent=t('Verbindungen öffnen');b.onclick=()=>{tick();openConn()};L.appendChild(b)}
+  ((d&&d.items)||[]).forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='mi nwi';b.dataset.i=i;
+    const meta=[x.year,x.label,x.country].filter(Boolean).join(' · ');
+    b.innerHTML=(x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<i class="nwc"></i>')+`<span class="nwt"><b>${esc(x.artist)}</b><span>${esc(x.title)}</span><small>${x.fav?'<i>♥ '+esc(t('dein Künstler'))+'</i> · ':''}${x.want?esc(t('{0} Sammler wünschen sie sich',x.want))+' · ':''}${esc(meta)}</small></span>`;
+    b.onclick=()=>{tick();nwPick(x)};L.appendChild(b)});
+  $('newsSrc').textContent=t('Quelle: Discogs – neue Pressungen deiner Lieblingskünstler und Genres, sortiert nach Sammlerwünschen.')}
+function nwRec(x){return {id:'nw'+(x.mid||x.id),artist:x.artist,title:x.title,year:x.year,label:x.label,discogsId:x.id,coverUrl:x.img,news:true}}
+function nwPick(x){const se=document.createElement('select');
+  [['play','▶ '+t('Auf den Plattenteller')],['wish','+ '+t('Auf die Wunschliste')],['buy',t('Als Vinyl kaufen')+' · '+t('Anzeige')],['dg',t('Bei Discogs ansehen')]].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;se.appendChild(o)});
+  se.value='';openPicker(se,x.artist+' – '+x.title,async v=>{
+    if(v==='play'){window._nwT=Date.now();const r=nwRec(x);document.querySelectorAll('.sheet.open').forEach(s=>close(s.id));setTimeout(()=>platSet(r,x.img||''),300)}
+    else if(v==='wish'){if(findDup(x.artist,x.title,null,x.id)){toast(t('Steht schon in deiner Sammlung'));return}const r={...nwRec(x),id:undefined,news:undefined,wish:true,genre:x.genre||''};delete r.id;delete r.news;await save(r);toast(t('Auf die Wunschliste gesetzt'))}
+    else if(v==='buy')window.open(shopLinks(x.artist+' '+x.title)[0][2],'_blank','noopener')
+    else if(v==='dg')window.open('https://www.discogs.com/release/'+encodeURIComponent(x.id),'_blank','noopener')})}
+$('newsB').onclick=()=>{tick();const d=nwData();if(d)LS.set('vin_newsseen',String(d.at));nwDot();nwShow();open('newsS');nwFit();setTimeout(nwFit,80);if(nwDue()||!d)nwBuild()};
+/* ganze Zeilen im Display: Zeilenhöhe = sichtbare Höhe / ganze Zeilen, Scrollen rastet auf Zeilen */
+function nwFit(){const S=$('newsS');if(!S.classList.contains('open'))return;const p=S.querySelector('.panel'),ph=p.querySelector(':scope>.ph');
+  const cs=getComputedStyle(p),H=p.clientHeight-(ph?ph.offsetHeight:0)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);if(H<100){S.classList.remove('nfit');return}const N=Math.max(2,Math.round(H/70));
+  p.style.setProperty('--nwh',(H/N)+'px');p.style.scrollPaddingTop=(ph?ph.offsetHeight:0)+'px';S.classList.add('nfit')}
+addEventListener('resize',()=>setTimeout(nwFit,150));
+$('newsX').onclick=()=>close('newsS');
+$('newsNow').onclick=()=>{tick();nwBuild()};
+$('newsInt').onchange=()=>{LS.set('vin_newsint',$('newsInt').value);nwDot();nwShow();if(nwDue())nwBuild()};
+setTimeout(()=>{nwDot();if(nwDue()&&navigator.onLine)nwBuild()},9000);
 /* ================= Neuerscheinungen (Wunschliste) =================
    Quelle: Discogs-Datenbank, Vinyl-Veröffentlichungen aus diesem Jahr passend zu den Interessen. */
 const NR_GENRES=['Rock','Pop','Electronic','Jazz','Hip Hop','Funk / Soul','Blues','Folk, World, & Country','Classical','Reggae','Latin','Stage & Screen'];
