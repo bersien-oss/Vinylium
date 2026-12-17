@@ -146,13 +146,17 @@ html.recmove #grv,html.recmove #lab,html.recmove .dustc{transition:translate .65
 /* Hochformat: runder Start/Pause-Knopf aus gebürstetem Aluminium mit weißer LED, unten links (Linkshänder rechts) */
 .ppb{position:fixed;z-index:5;left:max(18px,calc(50vw - 242px));bottom:calc(16px + var(--sb,0px));width:64px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:rgba(70,74,84,.75)}
 html.lefty .ppb{left:auto;right:max(18px,calc(50vw - 242px))}
+.apb{left:auto;right:max(18px,calc(50vw - 242px));padding-top:21px}html.lefty .apb{right:auto;left:max(18px,calc(50vw - 242px))}
+.apk{display:grid;place-items:center;color:rgba(60,64,72,.75)}.apk svg{position:relative;z-index:1;width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+html.sp-play .apk,html.spinup .apk{transform:none}
 .ppw{width:15px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.0) 0 30%,rgba(255,255,255,.18) 31%,rgba(255,255,255,0) 60%),repeating-conic-gradient(from 8deg,#c9ccd2 0 3deg,#e9ebee 5deg 8deg,#b4b8bf 11deg 14deg,#dfe1e5 17deg 20deg),#cfd2d7;
-  box-shadow:0 0 0 1px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.18);transition:transform .08s}
-.ppk::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.12) 100%)}
+.ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 58% 66%,#fff 0,#f1f3f5 14%,#d3d7dc 38%,#a7adb5 66%,#8e949c 82%,#c9cdd2 100%);
+  --ph:5px;box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #b9bec5,0 2px 0 #9ea4ac,0 3px 0 #8b9199,0 4px 0 #7a8088,0 var(--ph) 0 #6c727a,0 calc(var(--ph) + 3px) 7px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 4px 7px rgba(0,0,0,.28);transition:transform .11s cubic-bezier(.3,.6,.4,1),box-shadow .11s}
+.ppk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(155deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.6) 100%),radial-gradient(ellipse 60% 22% at 40% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 4px 7px rgba(0,0,0,.3)}
 .ppl{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#dfe6ee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:background .3s,box-shadow .3s}
 html.sp-play .ppl,html.spinup .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
-.ppb:active .ppk{transform:translateY(1px) scale(.97);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(0,0,0,.2)}
+.ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 5px 9px rgba(0,0,0,.36)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
 .updn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99996;cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updn.on{opacity:1;pointer-events:auto}.updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
@@ -556,7 +560,12 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   .ipod>.wheelwrap.flp::after{right:0;transform-origin:right center;transform:rotateY(-90deg)}
   html[data-deck=wood] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#3d2412,#7a4f2c 45%,#4a2c16)}
   html[data-deck=silver] .ipod>.wheelwrap,html[data-deck=glass] .ipod>.wheelwrap,html[data-deck=pizza] .ipod>.wheelwrap,html[data-deck=mod] .ipod>.wheelwrap,html[data-deck=opart] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#8d9096,#d9dbdf 45%,#a3a6ac)}
-  .mixf{display:grid;place-items:center;position:absolute;left:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
+  /* Lautstärke: kleiner Drehknauf aus Metall mit Riffelrand; die Markierung zeigt die eingestellte Lautstärke */
+.mxk{position:relative;display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#eef0f2 0 34%,#c3c8ce 35% 52%,transparent 53%),repeating-conic-gradient(#d8dce0 0 6deg,#7f858d 6deg 12deg);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(var(--va,0deg));transition:transform .2s}
+.mxk::after{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,0) 55%,rgba(0,0,0,.18))}
+.mxk b{position:absolute;left:50%;top:2.5px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:#222;z-index:1}
+html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,.7),0 2px 3px rgba(0,0,0,.5)}
+.mixf{display:grid;place-items:center;position:absolute;left:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
   html.lefty .mixf{left:auto;right:7px}
   .cusf{display:grid;place-items:center;position:absolute;right:8px;bottom:7px;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.deckn{display:none!important}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
@@ -622,7 +631,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .wb.b{bottom:5%;left:50%;translate:-50% 0;font-size:calc(var(--w)*.042)}
 .wb.l{left:5%;top:50%;translate:0 -50%}
 .wb.r{right:5%;top:50%;translate:0 -50%}
-.wb .tli{display:none}html.sp-play .wb .tli{display:block}html.sp-play .wb .pt{display:none}
+.wb .tli{display:block}.wb .pt{display:none}
 .wb.pz{color:var(--acc);transform:scale(.88)}
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
 .hub:active{filter:brightness(.9)}
@@ -884,7 +893,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 274 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 275 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -920,6 +929,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
 <div class="addok" id="addOk" hidden role="status"><div class="aol" aria-hidden="true"><img src="icons/heal-2.png?v=6" alt=""><img class="h1" src="icons/heal-1.png?v=6" alt=""><img class="h0" src="icons/heal-0.png?v=6" alt=""></div><div class="aotx"><em id="aoM"></em><span id="aoT"></span></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
+<button class="ppb apb" id="apB" type="button" tabindex="-1" aria-label="Platte hinzufügen" title="Platte hinzufügen"><i class="ppk apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></i></button>
 <button class="ppb" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 6.9a7 7 0 1 0 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3.5v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
 <div class="wheelwrap">
   <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
@@ -948,7 +958,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <button class="lamp" id="ssB" type="button" tabindex="-1" aria-label="Start / Pause"></button>
     <button class="deckn" id="deckN" type="button" tabindex="-1"><i class="dka" data-d="-1" aria-label="Voriges Deck">&lsaquo;</i><span id="deckT">Studio</span><i class="dka" data-d="1" aria-label="Nächstes Deck">&rsaquo;</i></button>
   </div>
-  <button class="mixf" id="mixF" type="button" tabindex="-1" aria-label="Lautstärke" title="Lautstärke"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M17.9 6.1a8.2 8.2 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button class="mixf" id="mixF" type="button" tabindex="-1" aria-label="Lautstärke" title="Lautstärke"><i class="mxk" aria-hidden="true"><b></b></i></button>
   <button class="cusf" id="cusF" type="button" tabindex="-1" aria-label="Plattenspieler anpassen" title="Plattenspieler anpassen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
@@ -1505,12 +1515,12 @@ $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0
 (function(){let d='';for(let i=0;i<11;i++){const a=(-135+i*27)*Math.PI/180,x=(Math.sin(a)*54).toFixed(1),y=(-Math.cos(a)*54).toFixed(1);d+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%5?2.2:3)+'"/>'}
   d+='<text x="-40" y="52">0</text><text x="40" y="52">10</text>';$('vKs').innerHTML=d})();
 let vkA=0,vkWarn=false,vkT=0,vkLast=-1;
-function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$('vK').style.setProperty('--va',vkA+'deg');$('mixP').style.setProperty('--va',vkA+'deg');$('vKv').textContent=v;$('vK').setAttribute('aria-valuenow',v);LS.set('vin_vol',String(v));
+function vkSet(v){v=Math.max(0,Math.min(100,Math.round(v)));vkA=v/100*270-135;$('vK').style.setProperty('--va',vkA+'deg');$('mixP').style.setProperty('--va',vkA+'deg');$('mixF').style.setProperty('--va',vkA+'deg');$('vKv').textContent=v;$('vK').setAttribute('aria-valuenow',v);LS.set('vin_vol',String(v));
   const st=Math.floor(v/10);if(st!==vkLast){if(vkLast>=0)tick();vkLast=st}return v}
 function vkSend(v){if(VOL){volSet(v);return}clearTimeout(vkT);if(!spOn()||amOn())return;vkT=setTimeout(async()=>{try{await spApi('PUT','/me/player/volume?volume_percent='+v)}catch(e){}},250)}
 let mixBusy=false;
 function mixFlip(){const w=document.querySelector('.ipod>.wheelwrap');tick();if(mixBusy)return;
-  const sw=()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').textContent=on?'DECK':'VOLUME';
+  const sw=()=>{const on=document.documentElement.classList.toggle('mixon');$('mixF').setAttribute('aria-label',t(on?'Zurück zum Plattenspieler':'Lautstärke'));$('mixF').title=t(on?'Zurück zum Plattenspieler':'Lautstärke');
     if(on){const dv=spSt&&spSt.device&&typeof spSt.device.volume_percent==='number'?spSt.device.volume_percent:+(LS.get('vin_vol')||50);vkLast=-1;vkSet(dv);if(VOL)VOL.getVolume().then(i=>{volDrag=0;volShow(i)}).catch(()=>{})}};
   if(!w.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){sw();return}
   // wie ein echtes Gerät um die senkrechte Achse drehen: erst bis auf die Seitenwand, dann die andere Seite hereindrehen
@@ -1586,6 +1596,9 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
 /* Start/Stop-Taste am Plattenspieler (quer): läuft etwas, Pause/Weiter – sonst das gewählte Album starten */
 {let wl=null;const h=document.documentElement,lock=async()=>{try{if(h.classList.contains('focus')&&!document.hidden&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!h.classList.contains('focus')&&wl){const w=wl;wl=null;await w.release()}}catch(e){}};
   const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=LS.get('vin_focus')==='1';set($('focSet').checked);$('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
+{const b=$('ppB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
+  $('mixF').style.setProperty('--va',((+(LS.get('vin_vol')||50))/100*270-135)+'deg')}
+{const b=$('apB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));b.onclick=e=>{e.stopPropagation();plus('add')}}
 $('ppB').onclick=e=>{e.stopPropagation();$('ssB').click()};
 $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   const h=document.documentElement,pl=!!(spSt&&spSt.is_playing);
@@ -3568,8 +3581,10 @@ function skip(d){
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 let plusBig=false;
-function plus(){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
-  const spPl=document.documentElement.classList.contains('sp-play');
+function plus(mode){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
+  // Rad unten (☰): immer die Titelliste der aufgelegten Platte; Platte hinzufügen über den Plus-Knopf
+  if(mode==='list'&&!(spSt&&spSt.item)){tick();toast(t('Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.'));return}
+  const spPl=mode==='add'?false:mode==='list'?true:document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
   // im Vollbild-Cover: erst zurück zu „Jetzt läuft“, dann gleich die Titelliste
   if(spPl&&!$('nBig').hidden){tick();bigCov(false);lyFlip(true,'tk');plusBig=true;return}
@@ -3589,7 +3604,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
 function spinSec(){return 3}
-document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=plus;$('wOk').onclick=()=>{tick();choose()};
+document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>plus('list');$('wOk').onclick=()=>{tick();choose()};
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});

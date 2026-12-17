@@ -1,6 +1,8 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+  "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Put a record on first, then you'll see its tracks here.",
+  "Zurück zum Plattenspieler": "Back to the turntable",
   "Braun": "Brown",
   "Automatisch (laut Pressung)": "Automatic (from pressing)",
   "Splatter": "Splatter",
@@ -703,6 +705,8 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+  "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Najpierw połóż płytę, wtedy zobaczysz tu jej utwory.",
+  "Zurück zum Plattenspieler": "Powrót do gramofonu",
   "Braun": "Brązowy",
   "Automatisch (laut Pressung)": "Automatycznie (wg tłoczenia)",
   "Splatter": "Splatter",
