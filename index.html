@@ -337,8 +337,9 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 /* Abspielen: schlanker, ruhiger Knopf; läuft das Album: rote Studio-Leuchtbox „On Air“ */
 #view .dplay{min-height:34px;margin:0 auto 4px!important;padding:4px 20px;font-size:15px;border-radius:18px;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.4)!important;color:var(--wht)!important;flex:none}
 #view .dplay.wsel{outline:2px solid #6f8bff;outline-offset:2px}
-#view .dplay.isnow{border-radius:4px;padding:3px;border:0!important;background:linear-gradient(180deg,#3a3a3e,#1b1b1e)!important;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);color:#fff!important;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;font-stretch:condensed;font-weight:800;letter-spacing:.08em;font-size:17px;min-width:0}
-#view .dplay.isnow span{display:block;padding:3px 18px;border-radius:2px;background:radial-gradient(ellipse at 50% 50%,#ff5a6a,#e0253a 60%,#b3172a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 0 10px rgba(255,140,150,.5),0 0 14px rgba(255,60,80,.45);text-shadow:0 0 4px #fff,0 0 10px rgba(255,190,200,.9),0 0 18px rgba(255,80,100,.8)}
+#view .dplay.isnow,.fsair{border-radius:4px;padding:3px;border:0!important;background:linear-gradient(180deg,#3a3a3e,#1b1b1e)!important;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);color:#fff!important;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;font-stretch:condensed;font-weight:800;letter-spacing:.08em;font-size:17px;min-width:0}
+#view .dplay.isnow span,.fsair span{display:block;padding:3px 18px;border-radius:2px;background:radial-gradient(ellipse at 50% 50%,#ff5a6a,#e0253a 60%,#b3172a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 0 10px rgba(255,140,150,.5),0 0 14px rgba(255,60,80,.45);text-shadow:0 0 4px #fff,0 0 10px rgba(255,190,200,.9),0 0 18px rgba(255,80,100,.8)}
+/* ON AIR auch im Vollbild, genau an der Stelle wie auf der Albumseite (19 px über dem unteren Rand, mittig) */.fsair{position:absolute;left:50%;bottom:19px;transform:translateX(-50%);z-index:30;pointer-events:none;opacity:0;transition:opacity .3s;display:block}html.fsairon .fsair{opacity:1}
 #view .dpg1-x{}#view .dpg1+div{padding-top:10px}
 #view .dpg1 .np{width:var(--npS,min(180px,50%));flex:none}
 #view .dhead h3{font-size:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#view .dhead .art{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -774,7 +775,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 </head>
 <body>
 <div class="ipod">
-<div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
+<div class="screen" id="screen"><div class="fsair" id="fsAir" aria-hidden="true"><span>ON AIR</span></div><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
 <div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
 <div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Interpret, Titel, Label" aria-label="Suchen" readonly><label class="chk kbsw" title="Tastatur ein/aus"><span aria-hidden="true">⌨︎</span><input type="checkbox" id="qKb" aria-label="Tastatur zum Tippen einschalten"></label></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div><section class="nr" id="nr" hidden></section></main>
@@ -993,7 +994,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 323 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 324 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1265,7 +1266,9 @@ setInterval(()=>{if(document.hidden||!LANDQ.matches||wrBusy())return;if(covSig()
 // Hochkant: Punkte knapp unter dem Bildschirm (9 px Abstand), egal wie viel Platz bis zum Rad ist
 function dotsY(){const r=$('screen').getBoundingClientRect();document.documentElement.style.setProperty('--dotY',Math.round(r.bottom+9)+'px')}
 addEventListener('resize',()=>setTimeout(dotsY,80));
-function updPos(){covFit();{const el=isFull()&&listItems()[sel],h=document.documentElement;h.classList.toggle('curdig',!!(el&&el.classList.contains('dig')));h.classList.toggle('curvin',!!(el&&!el.classList.contains('dig')&&el.classList.contains('vin')))}const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
+function fsAirUpd(){const h=document.documentElement;let on=false;try{if(isFull()&&!topSheet()&&$('nBig').hidden&&spSt&&spSt.is_playing){const el=listItems()[sel],pr=spRecOf(spSt.item);on=!!(el&&pr&&el.dataset.id===pr.id)}}catch(e){}h.classList.toggle('fsairon',on)}
+setInterval(fsAirUpd,700);
+function updPos(){covFit();setTimeout(fsAirUpd,0);{const el=isFull()&&listItems()[sel],h=document.documentElement;h.classList.toggle('curdig',!!(el&&el.classList.contains('dig')));h.classList.toggle('curvin',!!(el&&!el.classList.contains('dig')&&el.classList.contains('vin')))}const n=listItems().length;$('barPos').textContent=isFull()&&n?` ${Math.min(sel+1,n)}/${n}`:'';
   // Raster: Seitenpunkte unter den Alben
   // Vollbild: höchstens 9 Punkte, der helle zeigt, wo man ungefähr im Stapel ist
   // Vollbild hochkant: Punkte außerhalb des Fensters, zwischen Fenster und Rad
@@ -1951,7 +1954,8 @@ const CHANGES={
   320:['Album-Seite: großes Cover, Titel (Jahr), „Mehr zu: Band“ und rote ON-AIR-Leuchte','Licht kommt aus einer Öffnung direkt am Tellerrand','Überschriften in Listen bündig, Antippen am iPhone öffnet das Album sicher'],
   321:['Lichtöffnung gut sichtbar: heller Kern, Umrandung passend zum Gehäuse','Fenster verrutschen nicht mehr seitlich, Überschriften bündig','„Fehlende Länder ergänzen“ jetzt direkt in „Nach Land“'],
   322:['Runde Lichtöffnung, Bedienklicks nur ohne Musik','„Stöbern“ heißt jetzt „Plattenladen“, keine Suchleiste und kein Titel in den Sammlungen','Neue Modell-Reihenfolge, Versionstafel mit × zum Schließen'],
-  323:['Lampe als Mondsichel-Kappe, Licht fächert auf die Platte','Digitale Alben: dezenter Hinweis, wenn es sie auf Vinyl gibt','Tippflächen auf der Platte kleiner, Schalterzeilen eingerückt']};
+  323:['Lampe als Mondsichel-Kappe, Licht fächert auf die Platte','Digitale Alben: dezenter Hinweis, wenn es sie auf Vinyl gibt','Tippflächen auf der Platte kleiner, Schalterzeilen eingerückt'],
+  324:['ON AIR auch im Vollbild, genau an derselben Stelle wie auf der Albumseite']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
