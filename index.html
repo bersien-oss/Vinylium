@@ -70,10 +70,10 @@ a{color:var(--link)}
 .batt::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#14151b;border-radius:0 1px 1px 0}
 .batt i{display:block;height:100%;background:#2fbf4a;border-radius:1px}
 html.sp-play .batt{width:12px;height:13px;border:0;padding:0;border-radius:0;background:none;margin-right:5px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35))}html.sp-play .batt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#167a2b 0%,#25a73f 45%,#3fd35a 100%);clip-path:polygon(0 0,100% 50%,0 100%)}html.sp-play .batt i{display:none}html.sp-play .batt::after{right:-12px;left:-12px;top:-12px;bottom:-12px;width:auto;height:auto;background:none;border-radius:0}html.sp-play .batt{cursor:pointer}
-.tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line)}
+.tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.tools .clr{flex:1;min-width:0}.kbsw{flex:none;gap:6px!important;padding:0!important;font-size:20px;color:var(--mut)}.search:focus,.search:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:0}.tools .search.wsel{outline:2px solid rgba(255,255,255,.55)!important}
 .search{width:100%;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
 main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;z-index:0}
-.bkhint{margin:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:8px 8px 8px 12px;font-size:14px}
+.bkhint{margin:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 8px 8px 12px;font-size:14px}
 .bkhint .btn{min-height:38px;padding:0 14px;flex:none}
 .hint{margin:8px;background:var(--card);border-left:3px solid var(--acc);border-radius:6px;padding:8px 10px;font-size:13px}
 /* ---------- Liste ---------- */
@@ -740,7 +740,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 <div class="ipod">
 <div class="screen" id="screen"><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
 <div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
-<div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Suche: Interpret, Titel, Label …" aria-label="Suchen"></div>
+<div class="tools" id="tools"><input class="search" id="q" type="search" placeholder="Interpret, Titel, Label" aria-label="Suchen" readonly><label class="chk kbsw" title="Tastatur ein/aus"><span aria-hidden="true">⌨︎</span><input type="checkbox" id="qKb" aria-label="Tastatur zum Tippen einschalten"></label></div>
 <main id="main"><div class="bkhint" id="bkHint" hidden><span id="bkHintT"></span><button class="btn pink" id="bkHintB">Jetzt sichern</button></div><div class="hint" id="instHint" hidden><span class="ios-only" data-i18n>Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.</span><span class="android-only" data-i18n>Als App installieren: in Chrome auf <b>⋮</b> tippen, dann <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.</span> Die installierte App hat ihren eigenen Speicher – Platten am besten erst dort erfassen. <button class="btn pink" id="instB" hidden style="margin-top:8px">Jetzt installieren</button></div><div class="grid" id="grid"></div><div id="pgDots" hidden aria-hidden="true"></div><div class="empty" id="empty" hidden></div><section class="nr" id="nr" hidden></section></main>
 
 <!-- Menü -->
@@ -957,7 +957,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 313 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 314 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1237,7 +1237,7 @@ const GRID_PG=6;
 const landsList=()=>{const m=new Map();recs.forEach(r=>{if(r.wish||r.dig)return;const l=landOf(r)||UNK;m.set(l,(m.get(l)||0)+1)});return [...m].sort((a,b)=>a[0]===UNK?1:b[0]===UNK?-1:dispLand(a[0]).localeCompare(dispLand(b[0]),LOCALE))};
 // Titelleiste: Ansicht bzw. aktive Filter (Land · Genre)
 function updBar(){const g=$('genre').value;
-  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t('Gesamte Sammlung')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
+  const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t(window.srchMode?'Sammlung durchsuchen':'Gesamte Sammlung')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   $('barT').textContent=parts.join(' · ')||t(view==='c'&&isFull()?'Album':VNAME[view]);
   const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
 const setView=v=>{if(v==='l')v='c';
@@ -1890,7 +1890,8 @@ const CHANGES={
   310:['Titelliste: „Seite A“ steht oben, Seitenköpfe genau eine Zeile hoch, kein Rest-Streifen'],
   311:['„Plattenspieler anpassen“ als Zeilenliste wie das Menü, alle Werte vollständig lesbar'],
   312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen'],
-  313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus']};
+  313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus'],
+  314:['Sammlung durchsuchen: Tastatur erst über den Schalter ⌨︎','Suchfeld und Sicherungs-Hinweis ohne pinke Rahmen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3714,7 +3715,13 @@ document.addEventListener('click',e=>{
 },true);
 // Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
 let srchFromFull=false,srchFromMenu=false;
-$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}$('q').focus()};
+$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;window.srchMode=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}else render()};
+/* Tippen erst über den Schalter ⌨︎ (oder bewusstes Antippen des Felds): so verdeckt die Tastatur nicht ungefragt das Rad */
+{const q=$('q'),k=$('qKb');const on=v=>{k.checked=v;q.readOnly=!v;if(v)q.focus();else q.blur()};
+  k.addEventListener('change',()=>{tick();on(k.checked)});
+  k.closest('label').addEventListener('pointerdown',e=>e.preventDefault());// Fokus bleibt im Feld, damit der Schalter sauber ausschaltet
+  q.addEventListener('click',()=>{if(q.readOnly)on(true)});
+  q.addEventListener('blur',()=>{k.checked=false;q.readOnly=true})}
 // x im Suchfeld: alles löschen, Fokus bleibt im Feld
 ['q','oQ','aQ'].forEach(id=>{const i=$(id),w=document.createElement('span');w.className='clr';i.parentNode.insertBefore(w,i);w.appendChild(i);
   const x=document.createElement('button');x.type='button';x.className='clrB';x.textContent='×';x.hidden=!i.value;x.setAttribute('aria-label',t('Eingabe löschen'));w.appendChild(x);
@@ -3727,9 +3734,7 @@ function endSearch(){if(!srchFromFull)return false;srchFromFull=false;
   if(id){const i=listItems().findIndex(e=>e.dataset.id===id);if(i>=0&&i!==sel){sel=i;render()}}return true}
 $('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===$('q'))return;if(topSheet()){srchFromMenu=false;return}
   const empty=!$('q').value.trim();
-  if(empty&&srchFromFull)endSearch();
-  if(empty&&srchFromMenu){open('menuS');const it=itemsIn($('menuS')),i=it.indexOf($('srchB'));if(i>=0){navIdx.set('menuS',i);hl(it,i)}}
-  srchFromMenu=false},150));
+  },150));
 $('vmode').addEventListener('change',()=>{srchFromFull=false});
 /* Android-Zurück-Taste bzw. -Geste wirkt wie MENU, solange etwas offen ist */
 let popSkip=false;
@@ -3747,6 +3752,7 @@ function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}
   if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();
   // aus „Jetzt läuft“ führt MENU immer ins Hauptmenü – nicht schrittweise zurück durch alle offenen Fenster
   if(sh&&sh.id==='nowS'){[...document.querySelectorAll('.sheet.open')].forEach(x=>{if(x.id!=='menuS')close(x.id)});if(!$('menuS').classList.contains('open'))open('menuS');else{$('menuS').style.zIndex=++zTop}return}
+  if(!sh&&window.srchMode){window.srchMode=false;srchFromMenu=false;$('q').blur();if(!endSearch()&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input',{bubbles:true}))}render();open('menuS');const it=itemsIn($('menuS')),i=it.indexOf($('srchB'));if(i>=0){navIdx.set('menuS',i);hl(it,i)}return}
   if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 /* Klickrad im Hochformat (wie bei klassischen Musikplayern):
    MENU = eine Ebene zurück · ⏮/⏭ = Titel zurück/vor (⏮ nach den ersten Sekunden: Titelanfang) · gedrückt halten = spulen
