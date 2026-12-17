@@ -953,7 +953,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 307 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 308 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1200,7 +1200,7 @@ const LANDQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');try
 function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--recd','--gT','--gB','--gL','--gR','--covs','--covsb','--covcx','--covcxb','--covcy'].forEach(k=>h.removeProperty(k));return}
   // Alles aus der echten Lage messen: nutzbarer Bereich = Innenrand des Geräts (Padding enthält schon die Safe-Area), Plattenspieler = sein Rahmen, nicht nur der Teller
   const scr=$('screen'),ip=scr.parentNode,wr=ip.querySelector('.wheelwrap')||$('wheel'),w=$('wheel').getBoundingClientRect(),d=wr.getBoundingClientRect(),sc=scr.getBoundingClientRect(),I=ip.getBoundingClientRect(),ic=getComputedStyle(ip);
-  if(!w.width||!sc.width||!d.width)return;const B=7,lefty=d.left<sc.left,cL=I.left+(parseFloat(ic.paddingLeft)||0),cR=I.right-(parseFloat(ic.paddingRight)||0);
+  if(!w.width||!sc.width||!d.width)return;if(wrBusy(wr))return;const B=7,lefty=d.left<sc.left,cL=I.left+(parseFloat(ic.paddingLeft)||0),cR=I.right-(parseFloat(ic.paddingRight)||0);
   const fl=lefty?d.right+14:cL,fr=lefty?cR:d.left-14,aw=fr-fl,ah=innerHeight-10;
   // Cover neben dem Plattenspieler: so groß wie möglich, leicht gedreht passt es mit 16 % Reserve in die Lücke
   const cv=Math.max(120,Math.min(d.height*.92,aw/(lefty?1.24:1.16),(ah-70)/1.08));h.setProperty('--covs',cv+'px');
@@ -1212,9 +1212,11 @@ function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--
   h.setProperty('--recd',w.width+'px');h.setProperty('--gT',Math.max(0,sc.top+B)+'px');h.setProperty('--gB',Math.max(0,innerHeight-sc.bottom+B)+'px');
   // Raster genau von „fl“ bis „fr“ aufspannen: das Cover liegt mittig darin und kann den Plattenspieler nicht erreichen
   h.setProperty('--gL',(sc.left+B-fl)+'px');h.setProperty('--gR',(fr-(lefty?cv*.21:0)-sc.right+B)+'px');covFit.sig=covSig()}
+// Während das Gerät umklappt (Lautstärke/Plattenspieler) liefern die Maße die gedrehte Lage: nicht messen, sonst wandert der Stapel
+function wrBusy(wr){wr=wr||document.querySelector('.ipod>.wheelwrap');return !!(wr&&(wr.classList.contains('flp')||(wr.getAnimations&&wr.getAnimations().length)))}
 function covSig(){const a=$('wheel').getBoundingClientRect(),b=$('screen').getBoundingClientRect();const ip=$('screen').parentNode,cs=getComputedStyle(ip),wr=ip.querySelector('.wheelwrap'),c=wr?wr.getBoundingClientRect():a;return [innerWidth,innerHeight,a.left,a.width,b.left,b.width,c.left,c.width,parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0].map(Math.round).join()}
 // Selbstheilung: hat sich die Lage still verändert (Rückkehr aus anderer App, Bild-in-Bild, Safe-Area), einmal pro Sekunde prüfen und neu messen
-setInterval(()=>{if(document.hidden||!LANDQ.matches)return;if(covSig()!==covFit.sig)covFit()},1000);
+setInterval(()=>{if(document.hidden||!LANDQ.matches||wrBusy())return;if(covSig()!==covFit.sig)covFit()},1000);
 // iOS misst beim Drehen oft Zwischenstände: mehrmals nachmessen, bis alles an seinem Platz ist (Ursache für Cover über dem Plattenspieler)
 {let tm=[];const again=()=>{tm.forEach(clearTimeout);tm=[60,300,800,1300].map(d=>setTimeout(covFit,d))};addEventListener('resize',again);document.addEventListener('visibilitychange',()=>{if(!document.hidden)again()});
   if(window.ResizeObserver){let rf=0;const ro=new ResizeObserver(()=>{if(!rf)rf=requestAnimationFrame(()=>{rf=0;covFit()})});ro.observe($('wheel'));ro.observe($('screen'))}}
@@ -3173,7 +3175,7 @@ $('setB').onclick=openSettings;
     const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr)}})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
-$('cusF').onclick=e=>{e.stopPropagation();tick();open('cusS')};
+$('cusF').onclick=e=>{e.stopPropagation();tick();if($('cusS').classList.contains('open')){close('cusS');return}open('cusS')};// Zahnrad schaltet: nochmal drücken = zurück zum Zustand davor
 function islSet(){const h=document.documentElement,o=(screen.orientation&&screen.orientation.type)||'',a=typeof window.orientation==='number'?window.orientation:null;
   const L=o?o==='landscape-primary':a===90,R=o?o==='landscape-secondary':a===-90;h.classList.toggle('isl-l',!!L);h.classList.toggle('isl-r',!!R)}
 islSet();addEventListener('orientationchange',()=>setTimeout(()=>{islSet();cusPos()},150));if(screen.orientation)screen.orientation.addEventListener('change',()=>{islSet();setTimeout(cusPos,150)});
