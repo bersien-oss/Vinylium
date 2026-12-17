@@ -70,7 +70,7 @@ a{color:var(--link)}
 .batt::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#14151b;border-radius:0 1px 1px 0}
 .batt i{display:block;height:100%;background:#2fbf4a;border-radius:1px}
 html.sp-play .batt{width:12px;height:13px;border:0;padding:0;border-radius:0;background:none;margin-right:5px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -.5px 0 rgba(0,0,0,.35))}html.sp-play .batt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#167a2b 0%,#25a73f 45%,#3fd35a 100%);clip-path:polygon(0 0,100% 50%,0 100%)}html.sp-play .batt i{display:none}html.sp-play .batt::after{right:-12px;left:-12px;top:-12px;bottom:-12px;width:auto;height:auto;background:none;border-radius:0}html.sp-play .batt{cursor:pointer}
-.tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.tools .clr{flex:1;min-width:0}.kbsw{flex:none;gap:6px!important;padding:0!important;font-size:20px;color:var(--mut)}.search:focus,.search:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:0}.tools .search.wsel{outline:2px solid rgba(255,255,255,.55)!important}
+.tools{flex:none;padding:7px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.tools .clr{flex:1;min-width:0}.kbsw{flex:none;gap:6px!important;padding:0 6px!important;font-size:20px;color:var(--mut);border-radius:20px}.kbsw.wsel{outline:0!important;background:none!important;color:#fff;margin:0!important}.tools.kbsel{background:var(--hl)}.search:focus,.search:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:0}.tools .search.wsel{outline:2px solid rgba(255,255,255,.55)!important}
 .search{width:100%;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
 main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;z-index:0}
 .bkhint{margin:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 8px 8px 12px;font-size:14px}
@@ -957,7 +957,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 314 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 315 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1891,7 +1891,8 @@ const CHANGES={
   311:['„Plattenspieler anpassen“ als Zeilenliste wie das Menü, alle Werte vollständig lesbar'],
   312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen'],
   313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus'],
-  314:['Sammlung durchsuchen: Tastatur erst über den Schalter ⌨︎','Suchfeld und Sicherungs-Hinweis ohne pinke Rahmen']};
+  314:['Sammlung durchsuchen: Tastatur erst über den Schalter ⌨︎','Suchfeld und Sicherungs-Hinweis ohne pinke Rahmen'],
+  315:['Sammlung durchsuchen: Tastatur-Schalter ist zuerst ausgewählt','Zahnrad öffnet immer die Einstellungen (Tipp neben der Platte zählt nicht mehr als ☰)']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3661,14 +3662,19 @@ function nav(d){
     else if(cand||!list[cur]||!seen(list[cur])){list.forEach(el=>el.classList.remove('wsel'));navIdx.set(sh.id,cur)}
     if(pn.scrollTop!==before||cand)tick();return;
   }
+  // Sammlung durchsuchen: der Tastatur-Schalter ist die erste Zeile vor den Alben
+  if(!sh&&window.kbSel){if(d>0){kbSelSet(false);const l=listItems();if(l.length){sel=0;hl(l,0,true)}tick()}return}
+  if(!sh&&window.srchMode&&d<0&&sel===0){kbSelSet(true);tick();return}
   const list=sh?itemsIn(sh):listItems();if(!list.length)return;
   const cur=sh?(navIdx.has(sh.id)?navIdx.get(sh.id):-1):sel;
   const i=Math.max(0,Math.min(list.length-1,cur+d));
   if(sh)navIdx.set(sh.id,i);else sel=i;
   hl(list,i,true);if(i!==cur)tick();
 }
+function kbSelSet(v){window.kbSel=v;const k=document.querySelector('.kbsw');if(k)k.classList.toggle('wsel',v);$('tools').classList.toggle('kbsel',v);if(v)listItems().forEach(e=>e.classList.remove('wsel'))}
 function choose(){
   if(aoHide())return;
+  if(!topSheet()&&window.kbSel){const k=$('qKb');k.checked=!k.checked;k.dispatchEvent(new Event('change'));return}
   if(!topSheet()&&$('emptyAdd')&&!$('empty').hidden){tick();openAdd();return}
   if(!$('sideOv').hidden){sideGo();return}
   if((topSheet()||{}).id==='nowS'&&!$('nLinkP').hidden){if($('nLinkIn').value.trim())nLinkGo();else $('nLinkIn').focus();return}
@@ -3715,7 +3721,7 @@ document.addEventListener('click',e=>{
 },true);
 // Suche aus dem Vollbild: vorübergehend Liste (nicht gespeichert), danach zurück ins Vollbild
 let srchFromFull=false,srchFromMenu=false;
-$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;window.srchMode=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}else render()};
+$('srchB').onclick=()=>{close('menuS');srchFromMenu=true;window.srchMode=true;if(view!=='a')setView('a');if(isFull()){srchFromFull=true;vmode='list';applyMode();render()}else render();sel=0;setTimeout(()=>kbSelSet(true),0)};
 /* Tippen erst über den Schalter ⌨︎ (oder bewusstes Antippen des Felds): so verdeckt die Tastatur nicht ungefragt das Rad */
 {const q=$('q'),k=$('qKb');const on=v=>{k.checked=v;q.readOnly=!v;if(v)q.focus();else q.blur()};
   k.addEventListener('change',()=>{tick();on(k.checked)});
@@ -3752,7 +3758,7 @@ function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}
   if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();
   // aus „Jetzt läuft“ führt MENU immer ins Hauptmenü – nicht schrittweise zurück durch alle offenen Fenster
   if(sh&&sh.id==='nowS'){[...document.querySelectorAll('.sheet.open')].forEach(x=>{if(x.id!=='menuS')close(x.id)});if(!$('menuS').classList.contains('open'))open('menuS');else{$('menuS').style.zIndex=++zTop}return}
-  if(!sh&&window.srchMode){window.srchMode=false;srchFromMenu=false;$('q').blur();if(!endSearch()&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input',{bubbles:true}))}render();open('menuS');const it=itemsIn($('menuS')),i=it.indexOf($('srchB'));if(i>=0){navIdx.set('menuS',i);hl(it,i)}return}
+  if(!sh&&window.srchMode){window.srchMode=false;kbSelSet(false);srchFromMenu=false;$('q').blur();if(!endSearch()&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input',{bubbles:true}))}render();open('menuS');const it=itemsIn($('menuS')),i=it.indexOf($('srchB'));if(i>=0){navIdx.set('menuS',i);hl(it,i)}return}
   if(sh)close(sh.id);else if(endSearch()){$('q').blur()}else open('menuS')}
 /* Klickrad im Hochformat (wie bei klassischen Musikplayern):
    MENU = eine Ebene zurück · ⏮/⏭ = Titel zurück/vor (⏮ nach den ersten Sekunden: Titelanfang) · gedrückt halten = spulen
@@ -3954,7 +3960,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   const skCommit=()=>{clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false)};
   const PH={},onP=(n,f)=>{PH[n]=f;W.addEventListener(n,f)};
   onP('pointerdown',e=>{
-    if(e.target.closest('.hub'))return;
+    if(e.target.closest('.hub,.cusf,.mixf,.lamp,button:not(.wb)'))return;// Zahnrad, Lautstärke usw. gehören nicht zum Rad
     const r=W.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     dr={cx,cy,R:r.width/2,a:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,moved:0,x:e.clientX,y:e.clientY};
     try{W.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();
@@ -3992,7 +3998,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     if(t.sk){skCommit();return}
     if(t.f!=null){fsDrag=false;fullTo(sel);return}
     if(e.type!=='pointerup'||t.moved>.12||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
-    const dx=e.clientX-t.cx,dy=e.clientY-t.cy;if(Math.hypot(dx,dy)<t.R*.34)return;
+    const dx=e.clientX-t.cx,dy=e.clientY-t.cy;if(Math.hypot(dx,dy)<t.R*.34||Math.hypot(dx,dy)>t.R*1.02)return;// nur Tipps auf der Platte selbst
     const deg=Math.atan2(dy,dx)*180/Math.PI;
     const [id,fn]=deg>=-135&&deg<-45?['wMenu',menuBtn]:deg>=-45&&deg<45?['wNext',()=>skip(1)]:deg>=45&&deg<135?['wPlus',wBottom]:['wPrev',()=>skip(-1)];
     const b=$(id);b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
