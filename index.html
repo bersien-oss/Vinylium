@@ -912,7 +912,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 290 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 291 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1488,11 +1488,11 @@ function needleDrop(){try{if(!ac||ac.state==='closed')ac=new (window.AudioContex
   const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),mc=document.documentElement.dataset.cart==='mc',f0=mc?185:160;let ph=0,nz=0;
   for(let i=0;i<len;i++){const t=i/sr,f=f0+90*Math.exp(-t/.02);ph+=2*Math.PI*f/sr;nz=.8*nz+.2*(Math.random()*2-1);
     d[i]=Math.sin(ph)*Math.exp(-t/.045)*(1-Math.exp(-t/.0015))*.8+nz*1.6*Math.exp(-t/.008)}
-  const src=ac.createBufferSource();src.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mc?1300:1000;const g=ac.createGain();g.gain.value=.075;
+  const src=ac.createBufferSource();src.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mc?1300:1000;const g=ac.createGain();g.gain.value=.05;
   src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();
   // dazu das kurze Ticken der Nadelspitze (1–3 kHz): das ist der Teil, den auch ein Handy-Lautsprecher wiedergibt
   const tl=Math.round(sr*.006),tb=ac.createBuffer(1,tl,sr),td=tb.getChannelData(0);for(let i=0;i<tl;i++)td[i]=(Math.random()*2-1)*Math.exp(-i/(sr*.0012));
-  const ts=ac.createBufferSource();ts.buffer=tb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=mc?2400:1900;bp.Q.value=1.2;const tg=ac.createGain();tg.gain.value=.13;
+  const ts=ac.createBufferSource();ts.buffer=tb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=mc?2400:1900;bp.Q.value=1.2;const tg=ac.createGain();tg.gain.value=.09;
   ts.connect(bp);bp.connect(tg);tg.connect(ac.destination);ts.start()}catch(e){}}
 function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.dataset.crk=on?'1':'';
   if(crSrc){try{crSrc.stop()}catch(e){}crSrc=null}
@@ -1509,7 +1509,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
     // ab und zu ein größerer Staub-Knacks mit etwas mehr Körper
     {const s0=Math.round((.1+Math.random()*(lp-.2))*sr),fr=400+Math.random()*500;for(let k=0;k<sr*.006&&s0+k<len;k++)d[s0+k]+=.22*Math.exp(-k/(sr*.0012))*Math.sin(2*Math.PI*fr*k/sr)}}
     if(endless){const s0=Math.round(.02*sr);for(let k=0;k<sr*.08&&s0+k<len;k++)d[s0+k]+=.3*Math.sin(2*Math.PI*68*k/sr)*Math.exp(-k/(sr*.018))*(1-Math.exp(-k/(sr*.002)))+.12*Math.sin(2*Math.PI*420*k/sr)*Math.exp(-k/(sr*.004))}
-    const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain();g.gain.value=vol||.9;
+    const src=ac.createBufferSource();src.buffer=b;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cp.lp;const g=ac.createGain(),gv=vol||.9,t0=ac.currentTime;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(gv,t0+.4);
     src.connect(f);f.connect(g);g.connect(ac.destination);src.start();crSrc=src;crT=setTimeout(()=>{crackle(false);if(endless)sideHide()},endless?9e5:90000)}catch(e){crSrc=null}}
 
 
@@ -1784,7 +1784,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
   if(window.dustNew&&!window._dustDone)dustNew();window._dustDone=false;
   armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
-  h.classList.remove('armlift');await W(180);needleDrop();await W(260);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);
+  h.classList.remove('armlift');await W(180);needleDrop();await W(650);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);
   // Knistern läuft weiter, bis Spotify wirklich spielt (spielt + Position läuft weiter), höchstens 20 s; Apple Music: wie bisher nach 3 s
   if(!amOn())leadWait();else crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
   clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout'))h.classList.remove('armin','spinup')},4000)}
@@ -1798,8 +1798,9 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
       if(p.f){c.lineWidth=p.w*px;c.beginPath();c.moveTo((.5+p.x)*px,(.5+p.y)*px);c.quadraticCurveTo((.5+p.x+p.dx*.6+p.k)*px,(.5+p.y+p.dy*.4-p.k)*px,(.5+p.x+p.dx)*px,(.5+p.y+p.dy)*px);c.stroke()}
       else{c.beginPath();c.arc((.5+p.x)*px,(.5+p.y)*px,p.r*px,0,7);c.fill()}}c.globalAlpha=1};
   const lvl=()=>n0?specks.length/n0:0;
-  const hum=()=>{const want=on()&&specks.length>0&&h.classList.contains('sp-play')&&!h.classList.contains('norec');
-    if(want&&!humOn){humOn=true;crackle(true,.12+.3*lvl())}else if(!want&&humOn){humOn=false;if(!h.classList.contains('runout'))crackle(false)}};
+  // Staub knistert, solange er auf der laufenden Platte liegt: läuft kein anderes Knistern (Einlaufrille, Auslauf), startet es neu
+  const hum=()=>{const want=on()&&specks.length>0&&h.classList.contains('sp-play')&&!h.classList.contains('norec'),crk=h.dataset.crk==='1';
+    if(want&&!crk){humOn=true;crackle(true,.18+.35*lvl())}else if(!want&&humOn){humOn=false;if(crk&&!h.classList.contains('runout'))crackle(false)}else if(!want)humOn=false};
   window.dustLvl=lvl;window.dustHum=hum;
   window.dustNew=()=>{if(!on()){specks=[];h.classList.remove('dusty');return}specks=[];
     const N=260+Math.round(Math.random()*120);
@@ -1816,7 +1817,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
     if(specks.length!==before){if(lvl()<.18){specks=[];h.classList.remove('dusty');tick();toast(t('Die Platte ist sauber.'))}draw();if(humOn&&!h.classList.contains('runout')){humOn=false;crackle(false);hum()}}
     return true};
   $('dustSet').checked=on();$('dustSet').onchange=()=>{LS.set('vin_dust',$('dustSet').checked?'1':'0');if(on())dustNew();else{specks=[];h.classList.remove('dusty');draw();hum()}};
-  new MutationObserver(()=>hum()).observe(h,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>hum()).observe(h,{attributes:true,attributeFilter:['class','data-crk']});
   addEventListener('resize',()=>setTimeout(draw,200))}
 
 /* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
