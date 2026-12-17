@@ -454,27 +454,27 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   html[data-deck=opart] .ipod>.wheelwrap{background:repeating-linear-gradient(45deg,#111 0 10px,#f5f5f5 10px 20px);box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px #111,0 12px 26px rgba(0,0,0,.35)}
   html[data-deck=opart] .wb{background:rgba(0,0,0,.62);border-radius:10px}
   html[data-deck=opart] .deckn{background:#fff;color:#111;box-shadow:0 0 0 2px #111}
-  html[data-deck=opart] .arm,html[data-deck=opart] .armbase{filter:grayscale(1) contrast(1.4) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
+  html[data-deck=opart] .arm,html[data-deck=opart] .armbase,html[data-deck=opart] .tang{filter:grayscale(1) contrast(1.4) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
   html[data-deck=psy] .wdeco{background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.18) 30.5% 31%,transparent 31.5% 45%,rgba(0,0,0,.18) 45.5% 46%,transparent 46.5% 62%,rgba(0,0,0,.18) 62.5% 63%,transparent 63.5%),repeating-conic-gradient(from 0deg,#ff2d95 0 12deg,#ffb800 12deg 24deg,#2dfc89 24deg 36deg,#2d9bff 36deg 48deg,#a02dff 48deg 60deg)}
   @keyframes psyh{to{filter:hue-rotate(360deg)}}
   html.sp-play[data-deck=psy] .wdeco{animation:dspin var(--spd,1.8s) linear infinite,psyh 8s linear infinite}
   html[data-deck=psy] .ipod>.wheelwrap{background:radial-gradient(circle at 20% 20%,#ff6ec7 0,transparent 35%),radial-gradient(circle at 80% 30%,#ffd23f 0,transparent 32%),radial-gradient(circle at 30% 85%,#3df2c8 0,transparent 35%),radial-gradient(circle at 85% 85%,#7b5cff 0,transparent 38%),linear-gradient(135deg,#ff4f9a,#7b2ff7);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),0 12px 26px rgba(80,0,120,.4)}
   html.sp-play[data-deck=psy] .ipod>.wheelwrap{animation:psyh 12s linear infinite}
-  html[data-deck=psy] .arm,html[data-deck=psy] .armbase{filter:hue-rotate(280deg) saturate(4) drop-shadow(4px 7px 5px rgba(60,0,90,.5))}
+  html[data-deck=psy] .arm,html[data-deck=psy] .armbase,html[data-deck=psy] .tang{filter:hue-rotate(280deg) saturate(4) drop-shadow(4px 7px 5px rgba(60,0,90,.5))}
   html[data-deck=psy] .deckn{background:#fff;color:#7b2ff7;border-radius:20px}
   html[data-deck=scifi] .ipod>.wheelwrap{border-radius:22px 6px 22px 6px;background:radial-gradient(circle at 38% 50%,rgba(0,240,255,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,240,255,.07) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(0,240,255,.07) 0 1px,transparent 1px 18px),linear-gradient(160deg,#0d1726,#05080f);
     box-shadow:inset 0 0 0 1px rgba(0,240,255,.55),inset 0 0 22px rgba(0,240,255,.18),0 0 18px rgba(0,240,255,.25),0 12px 26px rgba(0,0,0,.5)}
   html[data-deck=scifi] .wheel{box-shadow:0 0 0 2px rgba(0,240,255,.7),0 0 22px 4px rgba(0,240,255,.45),0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.sp-play[data-deck=scifi] .wheel{animation:scig 2.4s ease-in-out infinite alternate}
   @keyframes scig{to{box-shadow:0 0 0 2px rgba(0,240,255,.95),0 0 34px 8px rgba(0,240,255,.6),0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}}
-  html[data-deck=scifi] .arm,html[data-deck=scifi] .armbase{filter:drop-shadow(0 0 4px rgba(0,240,255,.9)) drop-shadow(4px 7px 5px rgba(0,0,0,.6))}
+  html[data-deck=scifi] .arm,html[data-deck=scifi] .armbase,html[data-deck=scifi] .tang{filter:drop-shadow(0 0 4px rgba(0,240,255,.9)) drop-shadow(4px 7px 5px rgba(0,0,0,.6))}
   html[data-deck=scifi] .deckn{background:rgba(0,240,255,.12);color:#7ff6ff;box-shadow:inset 0 0 0 1px rgba(0,240,255,.6);font-family:ui-monospace,Menlo,monospace}
   html[data-deck=scifi] .lamp{background:radial-gradient(circle at 40% 35%,#2a4a55,#0b1a22);box-shadow:0 0 0 3px rgba(0,240,255,.4)}
   html[data-deck=scifi].sp-play .lamp{background:radial-gradient(circle at 40% 35%,#e8feff,#00e6ff);box-shadow:0 0 0 3px rgba(0,240,255,.6),0 0 16px 7px rgba(0,240,255,.55)}
   html[data-deck=neon] .ipod>.wheelwrap{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cg fill=%22%231a0b2e%22%3E%3Cpath d=%22M30 120 C33 90 36 70 44 52 l3 1 C40 72 38 92 37 120z%22/%3E%3Cpath d=%22M45 52 c-10-8-24-8-34-2 c12-2 22 0 32 6z M45 52 c-4-12-14-20-26-22 c10 6 17 13 22 24z M46 52 c6-11 17-17 30-16 c-11 4-20 10-26 19z M46 52 c11-4 23-1 31 8 c-10-5-20-6-29-4z M45 53 c-8 2-15 9-18 19 c6-8 12-12 19-15z%22/%3E%3Cpath d=%22M160 120 C158 96 156 80 150 64 l3-1 C160 80 163 96 166 120z%22/%3E%3Cpath d=%22M151 64 c-9-7-21-7-30-1 c11-2 20 0 29 6z M151 64 c-3-11-12-18-23-20 c9 5 15 12 20 22z M152 64 c6-10 16-15 27-14 c-10 3-18 9-23 17z M152 64 c10-3 21 0 28 8 c-9-5-18-6-26-4z%22/%3E%3Crect x=%220%22 y=%22112%22 width=%22200%22 height=%228%22/%3E%3C/g%3E%3C/svg%3E") bottom/100% auto no-repeat,linear-gradient(180deg,#2b0f4a 0%,#7a1f7a 40%,#ff4f8b 70%,#ffb347 100%);
     box-shadow:inset 0 0 0 2px #ff3fb4,inset 0 0 14px rgba(255,63,180,.6),0 0 0 2px #36f1ff,0 0 20px rgba(54,241,255,.45),0 12px 26px rgba(0,0,0,.45)}
   html[data-deck=neon] .wheel{box-shadow:0 0 0 2px #ff3fb4,0 0 18px 3px rgba(255,63,180,.55),0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
-  html[data-deck=neon] .arm,html[data-deck=neon] .armbase{filter:drop-shadow(0 0 4px rgba(255,63,180,.9)) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
+  html[data-deck=neon] .arm,html[data-deck=neon] .armbase,html[data-deck=neon] .tang{filter:drop-shadow(0 0 4px rgba(255,63,180,.9)) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
   html[data-deck=neon] .deckn{background:#1a0b2e;color:#ff6ad5;box-shadow:0 0 0 1px #ff3fb4,0 0 8px rgba(255,63,180,.7);font-style:italic}
   html[data-deck=neon].sp-play .lamp{background:radial-gradient(circle at 40% 35%,#fff,#ff3fb4);box-shadow:0 0 0 3px #36f1ff,0 0 16px 7px rgba(255,63,180,.6)}
 
@@ -526,7 +526,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html[data-deck=dj] .deckn{background:#16161a;color:#c9ccd2;box-shadow:inset 0 0 0 1px #3a3b40;letter-spacing:.14em}
   html[data-deck=silver] .ipod>.wheelwrap{background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,#e4e6e9 0 1px,#cfd2d6 1px 2px,#dcdee2 2px 4px);
     box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.3);border-radius:8px}
-  html[data-deck=silver] .arm,html[data-deck=silver] .armbase{filter:brightness(.42) contrast(1.3) drop-shadow(4px 7px 5px rgba(0,0,0,.4))}
+  html[data-deck=silver] .arm,html[data-deck=silver] .armbase,html[data-deck=silver] .tang{filter:brightness(.42) contrast(1.3) drop-shadow(4px 7px 5px rgba(0,0,0,.4))}
   html[data-deck=silver] .deckn{background:#16161a;color:#e8e9ec}
   html[data-deck=silver] .lamp{background:radial-gradient(circle at 40% 35%,#8a2a22,#3d0f0b);box-shadow:0 0 0 3px #9b9ea4}
   html[data-deck=silver].sp-play .lamp{background:radial-gradient(circle at 40% 35%,#ffb3a6,#ff3b22);box-shadow:0 0 0 3px #9b9ea4,0 0 12px 5px rgba(255,70,40,.5)}
@@ -632,7 +632,25 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 .wheel::before{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:conic-gradient(from -75deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.2) 28deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 185deg,rgba(255,255,255,.14) 208deg,rgba(255,255,255,0) 238deg)}
 .grv{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:center/100% 100% no-repeat;z-index:0}
 /* Tonarm-Formen: gerade (Standard), S-förmig, J-förmig */
-.arm .tbC,.arm .colC{display:none}html[data-tarm=s] .arm .colS,html[data-tarm=j] .arm .colS{display:none}html[data-tarm=s] .arm .colC,html[data-tarm=j] .arm .colC{display:inline}html[data-tarm=s] .arm .tbS,html[data-tarm=j] .arm .tbS{display:none}html[data-tarm=s] .arm .tbs,html[data-tarm=j] .arm .tbj{display:inline}
+.arm .tbC,.arm .colC{display:none}html[data-tarm=s] .arm .colS,html[data-tarm=j] .arm .colS,html[data-tarm=dj] .arm .colS,html[data-tarm=long] .arm .colS{display:none}html[data-tarm=s] .arm .colC,html[data-tarm=j] .arm .colC,html[data-tarm=dj] .arm .colC,html[data-tarm=long] .arm .colC{display:inline}html[data-tarm=s] .arm .tbS,html[data-tarm=j] .arm .tbS,html[data-tarm=dj] .arm .tbS,html[data-tarm=long] .arm .tbS{display:none}html[data-tarm=s] .arm .tbs,html[data-tarm=j] .arm .tbj,html[data-tarm=dj] .arm .tbs,html[data-tarm=long] .arm .tbj{display:inline}
+/* Unipivot: Einpunktlager (Kuppel) mit seitlichen Stabilisier-Gewichten statt Kardanbügel, mattschwarzes Rohr */
+.arm .uniP{display:none}html[data-tarm=uni] .arm .uniP{display:inline}html[data-tarm=uni] .arm .gimb,html[data-tarm=uni] .arm .yoke{display:none}
+html[data-tarm=uni] .arm .tbS rect{fill:#26272c;stroke:#111}html[data-tarm=uni] .arm .tbS rect{stroke:#5a5d65}html[data-tarm=uni] .arm .tbS path{stroke:rgba(255,255,255,.16)}
+/* DJ-Arm: S-Form, kräftig und dunkel, schwarzes Gegengewicht */
+html[data-tarm=dj] .arm .tbs path:nth-child(1){stroke:#4a4c53;stroke-width:16}html[data-tarm=dj] .arm .tbs path:nth-child(2){stroke:#2b2c31;stroke-width:13}html[data-tarm=dj] .arm .tbs path:nth-child(3){stroke:#1a1b1f}html[data-tarm=dj] .arm .tbs path:nth-child(4){stroke-opacity:.5}
+html[data-tarm=dj] .arm .cwtR{fill:#1d1e22;stroke:#000}
+/* Langer 12-Zoll-Arm: schlankes J-Rohr, kleineres Gegengewicht */
+html[data-tarm=long] .arm .tbj path:nth-child(1){stroke-width:10.5}html[data-tarm=long] .arm .tbj path:nth-child(2),html[data-tarm=long] .arm .tbj path:nth-child(3){stroke-width:8.5}html[data-tarm=long] .arm .tbj path:nth-child(4){stroke-width:2}
+html[data-tarm=long] .arm .cwt{transform:scale(.82,.9);transform-origin:0 -94px}
+/* Tangential-Tonarm: Schlitten fährt auf einer Schiene geradlinig zur Mitte; der Drehtonarm bleibt unsichtbar (liefert nur die Position) */
+.tang{display:none}html[data-tarm=tan] .tang{display:block}html[data-tarm=tan] .ttd .arm{opacity:0;pointer-events:none}html[data-tarm=tan] .armbase{visibility:hidden}
+.tang{position:absolute;inset:0;pointer-events:none}
+.tang .rail{position:absolute;height:5px;border-radius:3px;background:linear-gradient(#f4f5f8,#8a8d95);box-shadow:0 0 0 1px #5d6068,2px 4px 5px rgba(0,0,0,.45)}
+.tang .post{position:absolute;width:16px;height:22px;margin:-8px 0 0 -8px;border-radius:4px;background:linear-gradient(90deg,#8d9098,#f1f2f5 40%,#7a7d85);box-shadow:0 0 0 1px #5d6068,2px 4px 5px rgba(0,0,0,.45)}
+.tang .car{position:absolute;width:26px;height:16px;margin:-8px 0 0 -13px;border-radius:3px;background:linear-gradient(#2a2b30,#111214);box-shadow:0 0 0 1px #555861,2px 5px 6px rgba(0,0,0,.5);transition:scale .25s,box-shadow .25s}
+.tang .car::before{content:"";position:absolute;left:11px;top:14px;width:4px;height:calc(var(--stub,14px) + 3.5px);background:linear-gradient(90deg,#8d9098,#f1f2f5,#7a7d85)}
+.tang .car::after{content:"";position:absolute;left:6px;top:calc(17.5px + var(--stub,14px) - 4.5px);width:14px;height:9px;border-radius:2px;background:linear-gradient(var(--cbody,#1e1f23) 62%,var(--cstripe,#8d9098) 62% 80%,var(--cbody,#1e1f23) 80%);box-shadow:0 0 0 1px #555861}
+html.armlift .tang .car,html.armrest .tang .car{scale:1.05;box-shadow:0 0 0 1px #555861,5px 9px 9px rgba(0,0,0,.42)}
 /* Tonabnehmer: MM schwarz mit Farbstreifen je Nadelschliff, MC messingfarben */
 .arm .cbody{fill:#1e1f23;stroke:#555861;stroke-width:1}.arm .cneedle{stroke:#c9ccd3}.arm .cstripe{fill:#8d9098}
 html[data-cart=mc] .arm .cbody{fill:#b58a3c;stroke:#6e5220}html[data-cart=mc] .arm .cstripe{fill:#2a2a2e}
@@ -665,7 +683,7 @@ html.sp-scrub .labc{animation:none!important;transform:rotate(var(--gl,0deg));tr
 .wb.r{right:5%;top:50%;translate:0 -50%}
 .wb .tli{display:block}.wb .pt{display:none}
 /* Hochformat wie ein klassisches Klickrad: unten ▶❚❚ (Start/Pause); im Querformat bleibt unten ☰ (Titelliste) */
-.wb .ppi{display:none}@media (orientation:portrait),(max-aspect-ratio:5/4){.wb .ppi{display:block;width:calc(var(--w)*.1)}.wb .tli{display:none}}
+.wb .ppi{display:none}
 .wb.pz{color:var(--acc);transform:scale(.88)}
 .hub{position:absolute;inset:31.5%;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 0 0 5px #0a0a0c,inset 0 0 0 3px rgba(0,0,0,.15),inset 0 -8px 16px rgba(0,0,0,.12)}
 .hub:active{filter:brightness(.9)}
@@ -914,7 +932,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
     <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="ref">Referenz</option><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="dj">DJ-Deck</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="opart">Op-Art</option><option value="psy">Psychedelic</option><option value="mod">Strawberry Mod</option><option value="pizza">Pizza</option></select></label>
-    <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
+    <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option><option value="uni">Unipivot</option><option value="long">Lang (12 Zoll)</option><option value="dj">DJ-Arm</option><option value="tan">Tangential</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM Standard</option><option value="mc">MC Gold</option><option value="mi">MI Silber</option><option value="lomc">MC Holz (Referenz)</option><option value="dj">DJ-System</option><option value="cer">Keramik (Vintage)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
     <div class="note" id="nadelInfo" hidden style="margin:4px 0 10px"></div>
@@ -933,7 +951,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 303 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 304 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -984,10 +1002,11 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
       <circle cx="58" cy="-8" r="17" fill="#2a2b30" stroke="#17171a" stroke-width="1.5"/><path d="M74.0 -8.0 L71.0 -8.0 M73.7 -4.7 L70.7 -5.3 M72.6 -1.5 L69.9 -2.7 M70.9 1.4 L68.5 -0.4 M68.7 3.9 L66.7 1.7 M66.0 5.9 L64.5 3.3 M62.9 7.2 L62.0 4.4 M59.7 7.9 L59.4 4.9 M56.3 7.9 L56.6 4.9 M53.1 7.2 L54.0 4.4 M50.0 5.9 L51.5 3.3 M47.3 3.9 L49.3 1.7 M45.1 1.4 L47.5 -0.4 M43.4 -1.5 L46.1 -2.7 M42.3 -4.7 L45.3 -5.3 M42.0 -8.0 L45.0 -8.0 M42.3 -11.3 L45.3 -10.7 M43.4 -14.5 L46.1 -13.3 M45.1 -17.4 L47.5 -15.6 M47.3 -19.9 L49.3 -17.7 M50.0 -21.9 L51.5 -19.3 M53.1 -23.2 L54.0 -20.4 M56.3 -23.9 L56.6 -20.9 M59.7 -23.9 L59.4 -20.9 M62.9 -23.2 L62.0 -20.4 M66.0 -21.9 L64.5 -19.3 M68.7 -19.9 L66.7 -17.7 M70.9 -17.4 L68.5 -15.6 M72.6 -14.5 L69.9 -13.3 M73.7 -11.3 L70.7 -10.7 " stroke="#9fa2aa" stroke-width="1.1"/><circle cx="58" cy="-8" r="11.5" fill="url(#abg)" stroke="#5d6068" stroke-width="1.2"/><path d="M58 -18 v5" stroke="#1b1b20" stroke-width="2" stroke-linecap="round"/>
       <circle cx="34" cy="36" r="6" fill="#9a9da5" stroke="#5d6068" stroke-width="1.2"/><path d="M34 36 L50 70" stroke="#c9ccd3" stroke-width="5" stroke-linecap="round"/><path d="M47 64 L54 79" stroke="#16161a" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="tang" aria-hidden="true"><i class="rail"></i><i class="post p2"></i><i class="car"></i></div>
     <svg class="arm" viewBox="-45 -125 90 860" aria-hidden="true"><defs><linearGradient id="atb" x1="0" x2="1"><stop offset="0" stop-color="#7c7f87"/><stop offset=".45" stop-color="#f4f5f8"/><stop offset="1" stop-color="#8a8d95"/></linearGradient><linearGradient id="acw" x1="0" x2="1"><stop offset="0" stop-color="#8d9098"/><stop offset=".4" stop-color="#f1f2f5"/><stop offset="1" stop-color="#7a7d85"/></linearGradient></defs>
-      <rect x="-21" y="-122" width="42" height="56" rx="6" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-21" y="-78" width="42" height="10" fill="#2a2a30"/><path d="M-18 -119 v38 M-15 -119 v38 M-12 -119 v38 M-9 -119 v38 M-6 -119 v38 M-3 -119 v38 M0 -119 v38 M3 -119 v38 M6 -119 v38 M9 -119 v38 M12 -119 v38 M15 -119 v38 M18 -119 v38 " stroke="#5c5f67" stroke-opacity=".55" stroke-width="1.1"/><rect x="-21" y="-104" width="42" height="3" fill="#6a6d75" fill-opacity=".6"/>
+      <g class="cwt"><rect class="cwtR" x="-21" y="-122" width="42" height="56" rx="6" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-21" y="-78" width="42" height="10" fill="#2a2a30"/><path d="M-18 -119 v38 M-15 -119 v38 M-12 -119 v38 M-9 -119 v38 M-6 -119 v38 M-3 -119 v38 M0 -119 v38 M3 -119 v38 M6 -119 v38 M9 -119 v38 M12 -119 v38 M15 -119 v38 M18 -119 v38 " stroke="#5c5f67" stroke-opacity=".55" stroke-width="1.1"/><rect x="-21" y="-104" width="42" height="3" fill="#6a6d75" fill-opacity=".6"/></g>
       <rect x="-7" y="-68" width="14" height="70" fill="url(#atb)"/>
-      <g transform="rotate(-28)"><rect x="-36" y="-9" width="72" height="18" rx="8" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><circle cx="-27" r="4.5" fill="#c9ccd3" stroke="#6a6d75"/><path d="M-30 0 h6" stroke="#55585f" stroke-width="1.5"/></g><circle r="20" fill="#d9dbe0" stroke="#6a6d75" stroke-width="2"/><circle r="8" fill="#55585f"/><path d="M-5 0 h10" stroke="#9a9da5" stroke-width="2"/>
+      <g class="yoke" transform="rotate(-28)"><rect x="-36" y="-9" width="72" height="18" rx="8" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><circle cx="-27" r="4.5" fill="#c9ccd3" stroke="#6a6d75"/><path d="M-30 0 h6" stroke="#55585f" stroke-width="1.5"/></g><g class="gimb"><circle r="20" fill="#d9dbe0" stroke="#6a6d75" stroke-width="2"/><circle r="8" fill="#55585f"/><path d="M-5 0 h10" stroke="#9a9da5" stroke-width="2"/></g><g class="uniP"><rect x="-40" y="-4" width="80" height="8" rx="4" fill="#2a2b30"/><circle cx="-38" r="8" fill="url(#acw)" stroke="#55585f"/><circle cx="38" r="8" fill="url(#acw)" stroke="#55585f"/><circle r="17" fill="#1d1e22" stroke="#55585f" stroke-width="1.5"/><circle cx="-4" cy="-4" r="7" fill="#4a4c53"/></g>
       <g class="tbS"><rect x="-6.5" y="12" width="13" height="590" rx="6" fill="url(#atb)" stroke="#6f727a" stroke-width="1"/>
       <path d="M-6 40 h12 M-6 80 h12 M-6 120 h12 M-6 160 h12 M-6 200 h12 M-6 240 h12 M-6 280 h12 M-6 320 h12 M-6 360 h12 M-6 400 h12 M-6 440 h12 M-6 480 h12 M-6 520 h12 M-6 560 h12" stroke="rgba(60,60,70,.35)" stroke-width="5"/></g>
       <g class="tbC tbs" fill="none" stroke-linecap="round"><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
@@ -1549,12 +1568,12 @@ const CARTP={mm:{n:1,lp:0,pops:1,f0:160,dlp:1000,tb:1900,dg:1},mc:{n:.85,lp:600,
   mi:{n:.92,lp:300,pops:.9,f0:170,dlp:1150,tb:2150,dg:1},lomc:{n:.7,lp:900,pops:.75,f0:195,dlp:1450,tb:2700,dg:.85},
   dj:{n:1.25,lp:-500,pops:1.3,f0:135,dlp:850,tb:1600,dg:1.35},cer:{n:1.45,lp:-1100,pops:1.5,f0:120,dlp:750,tb:1400,dg:1.15}};
 const cartP=()=>CARTP[document.documentElement.dataset.cart||LS.get('vin_cart')||'mm']||CARTP.mm;
-const CART={mi:'MI (Moving Iron): bewegtes Eisenteil statt Magnet, sehr leichtes System, ausgewogen und neutral, Nadel tauschbar.',lomc:'Referenz-MC mit Holzgehäuse: sehr leises, feines System für hochwertige Anlagen. Leisestes Rauschen, sehr klare Höhen.',dj:'DJ-System: robust, hohe Auflagekraft, springt nicht beim Scratchen. Kräftig im Bass, etwas mehr Rauschen.',cer:'Keramik-System wie in alten Koffer-Plattenspielern: warm, dumpf, mehr Knistern, hohe Auflagekraft.',mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Nadel selbst tauschbar, günstiger.',mc:'MC: sehr leichtes bewegtes System, feinere Auflösung und schnelleres Ansprechen. Schwaches Signal, braucht einen MC-Vorverstärker, Nadeltausch meist nur beim Hersteller.'};
+const CART={mi:'MI (Moving Iron): bewegtes Eisenteil statt Magnet, sehr leichtes System, ausgewogen und neutral, Nadel tauschbar.',lomc:'Referenz-MC mit Holzgehäuse und feinem Nadelschliff: sehr leises, feines System für hochwertige Anlagen. Leisestes Rauschen, sehr klare Höhen.',dj:'DJ-System: robust, hohe Auflagekraft, springt nicht beim Scratchen. Kräftig im Bass, etwas mehr Rauschen.',cer:'Keramik-System wie in alten Koffer-Plattenspielern: warm, dumpf, mehr Knistern, hohe Auflagekraft.',mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Nadel selbst tauschbar, günstiger.',mc:'MC mit feinem Nadelschliff: sehr leichtes bewegtes System, feinere Auflösung und schnelleres Ansprechen. Schwaches Signal, braucht einen MC-Vorverstärker, Nadeltausch meist nur beim Hersteller.'};
 function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=CARTP[LS.get('vin_cart')]?LS.get('vin_cart'):'mm',n='konisch';// Nadelschliff entfernt (v278)
   if(ta)h.dataset.tarm=ta;else delete h.dataset.tarm;h.dataset.cart=c;h.dataset.nadel=n;
   $('tarmSel').value=ta;$('cartSel').value=c;$('nadelSel').value=n;
   const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML=esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
-  if(window.armReflow)armReflow()}
+  if(window.tangKick)tangKick()}
 [['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()&&!document.documentElement.classList.contains('runout')){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
 $('spdSel').value=LS.get('vin_spdf')==='real'?'real':'calm';$('spdSel').onchange=()=>{LS.set('vin_spdf',$('spdSel').value);spdSet()};spdSet();
@@ -2062,6 +2081,22 @@ function armGeo(){const arm=document.querySelector('.ipod .arm'),W=$('wheel');if
   const tp=arm.querySelector('.armtip'),pv=arm.querySelector('.armpv'),wr=W.getBoundingClientRect(),a=tp.getBoundingClientRect(),b=pv.getBoundingClientRect();if(!wr.width||(!a.width&&!a.height))return null;
   const P={x:b.left+b.width/2,y:b.top+b.height/2},T={x:a.left+a.width/2,y:a.top+a.height/2},C={x:wr.left+wr.width/2,y:wr.top+wr.height/2};
   return {arm,P,T,C,u:wr.width/200,rot:Math.atan2(new DOMMatrix(getComputedStyle(arm).transform).b,new DOMMatrix(getComputedStyle(arm).transform).a)*180/Math.PI}}
+/* Tangential-Tonarm: Schiene von außerhalb der Platte bis kurz vor das Etikett, auf Höhe der Plattenmitte; der Schlitten folgt dem Radius der (unsichtbaren) Drehtonarm-Spitze */
+{let raf=0,idle=0,last='',cb0=null;const step=()=>{raf=0;const h=document.documentElement;if(h.dataset.tarm!=='tan'||document.hidden)return;const tg=document.querySelector('.ipod .tang'),g=armGeo();if(!tg||!g)return; // Hochformat/unsichtbar: Schleife ruht bis resize/Klassenwechsel
+    // Schiene schräg nach rechts oben, seitlich versetzt über der Abtastlinie; frei tragend vom äußeren Turm (außerhalb der Platte), kein Stützpfosten auf der Platte
+    const tr=tg.getBoundingClientRect(),cx=g.C.x-tr.left,cy=g.C.y-tr.top,u=g.u,A=-42*Math.PI/180,dx=Math.cos(A),dy=Math.sin(A),ox=dy*19*u,oy=-dx*19*u,at=d=>[cx+dx*d*u+ox,cy+dy*d*u+oy];
+    let r=Math.hypot(g.T.x-g.C.x,g.T.y-g.C.y)/u;if(h.classList.contains('armrest')||!(h.classList.contains('sp-play')||h.classList.contains('armin')||h.classList.contains('armpause')))r=104;
+    r=Math.max(40,Math.min(104,r));const key=[cx,cy,u,r].map(v=>v.toFixed(2)).join();
+    if(key!==last){last=key;const rl=tg.querySelector('.rail'),[x0,y0]=at(34),[x1,y1]=at(118);rl.style.left=x0+'px';rl.style.top=(y0-2.5)+'px';rl.style.width=(84*u)+'px';rl.style.transformOrigin='0 50%';rl.style.transform='rotate(-42deg)';
+      const p2=tg.querySelector('.p2');p2.style.left=x1+'px';p2.style.top=y1+'px';p2.style.transform='rotate(-42deg)';
+      const c=tg.querySelector('.car'),[xc,yc]=at(r);c.style.left=xc+'px';c.style.top=yc+'px';c.style.rotate='-42deg';c.style.setProperty('--stub',(u*19-14)+'px');idle=0}
+    if(cb0){const c=tg.querySelector('.car');c.style.setProperty('--cbody',getComputedStyle(cb0[0]).fill);c.style.setProperty('--cstripe',getComputedStyle(cb0[1]).fill);cb0=null}
+    if(++idle<30)raf=requestAnimationFrame(step)}; // nach ~0,5 s ohne Bewegung anhalten
+  window.tangKick=()=>{if(document.documentElement.dataset.tarm!=='tan')return;const a=document.querySelector('.ipod .arm');if(a)cb0=[a.querySelector('.cbody'),a.querySelector('.cstripe')];idle=0;if(!raf)raf=requestAnimationFrame(step)};
+  document.addEventListener('visibilitychange',()=>tangKick());addEventListener('resize',()=>tangKick());
+  new MutationObserver(()=>tangKick()).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-deck','data-cart']});
+  document.addEventListener('transitionrun',e=>{if(e.target.classList&&e.target.classList.contains('arm'))tangKick()});
+  setTimeout(()=>tangKick(),500)}
 const armTipR=g=>Math.hypot(g.T.x-g.C.x,g.T.y-g.C.y)/g.u;
 // Radius → Titel und Zeitpunkt auf der laufenden Plattenseite
 function armToPos(r){const it=spSt&&spSt.item;if(!it||!tkList.length)return null;
@@ -2144,7 +2179,6 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
   glA+=d*Math.min(120,12+step/1000*3);document.documentElement.style.setProperty('--gl',glA+'deg');spDraw();
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
-  if(portraitQ()){plus('list');return}// Hochformat: Mitte in „Jetzt läuft“ = Titelliste
   spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
@@ -3606,9 +3640,9 @@ function choose(){
   if((topSheet()||{}).id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
-  if(!sh&&window.platPend&&LANDQ.matches){$('ssB').click();return}
-  // Querformat: Mitte der Platte = Start/Pause; Hochformat: Mitte nur auswählen (Start/Pause liegt unten auf ▶❚❚)
-  if(!sh&&LANDQ.matches&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
+  if(!sh&&window.platPend){$('ssB').click();return}
+  // Mitte der Platte = Start/Pause (Hoch- und Querformat); in Menüs = auswählen
+  if(!sh&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
   const list=sh?itemsIn(sh):listItems();
   const i=sh?navIdx.get(sh.id):sel;const el=list[i];
   if(!el||(sh&&!el.classList.contains('wsel'))){if(sh)nav(1);return}
@@ -3684,11 +3718,11 @@ function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}
    MENU = eine Ebene zurück · ⏮/⏭ = Titel zurück/vor (⏮ nach den ersten Sekunden: Titelanfang) · gedrückt halten = spulen
    ▶❚❚ unten = Start/Pause (überall) · Mitte = auswählen; in „Jetzt läuft“ Titelliste · Mitte gedrückt halten = Titelliste · Drehen = scrollen, in „Jetzt läuft“ spulen */
 window.portraitQ=()=>!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches;
-{const q=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),f=()=>{const b=document.getElementById('wPlus');if(b)b.setAttribute('aria-label',q.matches?'Titelliste':'Start / Pause')};try{q.addEventListener('change',f)}catch(e){}setTimeout(f,0)}
+{const q=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),f=()=>{const b=document.getElementById('wPlus');if(b)b.setAttribute('aria-label','Titelliste')};try{q.addEventListener('change',f)}catch(e){}setTimeout(f,0)}
 window.hasTrack=()=>spOn()&&!!(spSt&&spSt.item);
 // Titel springen/spulen nur, wenn nichts anderes läuft: keine wartende neue Platte, kein Anlaufen, kein Umdrehen, keine Seitenwahl
 window.trackSkipOk=()=>{const h=document.documentElement;return hasTrack()&&!window.platPend&&!leadBusy()&&$('sideOv').hidden&&!h.classList.contains('flipping')&&!h.classList.contains('armlift')};
-function wBottom(){if(portraitQ()){if(aoHide())return;$('ssB').click();return}plus('list')}
+function wBottom(){plus('list')}
 function skip(d){
   if(aoHide())return;
   if(portraitQ()&&!adj&&trackSkipOk()&&(topSheet()||{}).id!=='pickS'&&(topSheet()||{}).id!=='view'){spCmd(d);return}
@@ -3734,7 +3768,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
 function spinSec(){return 3}
 document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>wBottom();$('wOk').onclick=()=>{if(window._okHeld){window._okHeld=0;return}tick();choose()};
 // Hochformat: Mitte gedrückt halten = Titelliste der aufgelegten Platte (wie das Kontextmenü beim Klickrad)
-{let t=0;const ok=$('wOk'),cl=()=>clearTimeout(t);ok.addEventListener('pointerdown',()=>{cl();window._okHeld=0;if(!portraitQ())return;t=setTimeout(()=>{window._okHeld=Date.now();tick();if((topSheet()||{}).id==='nowS'&&backOn()&&nMode==='tk')return;plus('list')},600)});
+{let t=0;const ok=$('wOk'),cl=()=>clearTimeout(t);ok.addEventListener('pointerdown',()=>{cl();window._okHeld=0;return;t=setTimeout(()=>{window._okHeld=Date.now();tick();if((topSheet()||{}).id==='nowS'&&backOn()&&nMode==='tk')return;plus('list')},600)});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>ok.addEventListener(n,cl))}
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
