@@ -162,8 +162,9 @@ html.sp-play .ppl,html.spinup .ppl{background:radial-gradient(circle at 40% 35%,
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod>.screen{width:calc(.955*min(100%,calc(100dvh - 32px - var(--st) - var(--sb) - var(--ww) - clamp(12px,3.2dvh,30px))))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 /* im Display des Players */.updw.insc{position:absolute;z-index:60;border-radius:inherit;background:#000}
-.updw{flex-direction:column;gap:10px;overflow:hidden;padding:12px 16px}.updw:has(.updl) .updn{transform:scale(calc(var(--uk,1)*.72*var(--ukk,1)));margin:calc(-18px - 60px*(1 - var(--ukk,1))) 0 calc(-14px - 60px*(1 - var(--ukk,1)))}
-.updl{margin:0;padding:0 0 0 1.1em;max-width:min(92%,420px);color:#fff;font-size:14px;line-height:1.3;font-weight:600;text-align:left}.updl li{margin:0 0 5px}.updl li::marker{color:var(--acc)}
+.updw{flex-direction:column;gap:10px;overflow:hidden;padding:12px 16px}.updw:has(.updl) .updn{transform:none;padding:0}
+.updl{margin:0;padding:0;list-style:none;width:min(92%,440px);color:#fff;font-size:14px;line-height:1.3;font-weight:600;text-align:left}.updl li{padding:7px 2px;border-top:1px solid rgba(255,255,255,.16)}.updl li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.updw:has(.updl){gap:22px}.updw:has(.updl) .updn,.updw:has(.updl) .updn .sboard{background:none;border:0;box-shadow:none}
 .updt{margin:0;font-size:11px;color:rgba(255,255,255,.55)}.updw.insc .updn{transform:scale(var(--uk,1));padding:9px}
 .updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
 .ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px;position:fixed;left:0;right:0;top:var(--dotY,auto);height:7px}html.bigon #pgDots.out{visibility:hidden}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
@@ -956,7 +957,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 311 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 312 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1298,8 +1299,9 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){se
 
 /* ================= Sheets ================= */
 let zTop=20;
-const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon'))bigCov(false);if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{$(id).classList.remove('open');if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
+const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon')){bigCov(false);if(id==='cusS')el.dataset.big='1'}else if(id==='cusS')delete el.dataset.big;if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
+const close=id=>{$(id).classList.remove('open');if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
+  ;if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
 [['bkX','bkS'],['cX','conS'],['cuX','cusS'],['nX','nowS'],['pX','pickS'],['slX','slpS'],['mX','menuS'],['aX','addS'],['eX','edit'],['dX','view'],['iX','artS'],['sX','setS']].forEach(([b,s])=>$(b).onclick=()=>close(s));
@@ -1874,7 +1876,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
   addEventListener('resize',()=>setTimeout(draw,200))}
 
 // Stichpunkte der übersprungenen Versionen, neueste zuerst, höchstens 4
-function updList(old,now){const P=[];for(let v=now;v>old&&P.length<4;v--)(CHANGES[v]||[]).forEach(x=>{if(P.length<4)P.push(x)});
+function updList(old,now){const P=[];for(let v=now;v>old&&P.length<3;v--)(CHANGES[v]||[]).forEach(x=>{if(P.length<3)P.push(x)});
   return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="updt">'+esc(t('Tippen zum Schließen'))+'</p>':''}
 /* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
 /* Was ist neu – bei jedem Release ergänzen (kurz, einfach, höchstens 4 Punkte je Version) */
@@ -1886,15 +1888,16 @@ const CHANGES={
   308:['Albenstapel bleibt beim Umklappen auf Lautstärke ruhig liegen','Zahnrad nochmal drücken schließt die Einstellungen'],
   309:['Neue Version zeigt jetzt, was sich geändert hat'],
   310:['Titelliste: „Seite A“ steht oben, Seitenköpfe genau eine Zeile hoch, kein Rest-Streifen'],
-  311:['„Plattenspieler anpassen“ als Zeilenliste wie das Menü, alle Werte vollständig lesbar']};
+  311:['„Plattenspieler anpassen“ als Zeilenliste wie das Menü, alle Werte vollständig lesbar'],
+  312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
     const d=document.createElement('div');d.className='updw';d.setAttribute('role','status');d.innerHTML='<div class="updn"><div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div></div>'+updList(old,NOW);
     const sc=$('screen'),sr=sc&&sc.getBoundingClientRect();if(sr&&sr.width>120&&sr.height>120){d.classList.add('insc');d.style.setProperty('--uk',Math.min(1,sr.width/400).toFixed(3));sc.appendChild(d)}else document.body.appendChild(d);const hide=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.onclick=hide;
     // muss ganz ins Display passen: Tafel und Schrift verkleinern, bis nichts übersteht
-    {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const over=()=>{const kids=[...d.children].map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4};
-      for(let i=0;i<14&&over();i++){k*=.9;fs=Math.max(10,fs-.6);d.style.setProperty('--ukk',k.toFixed(3));ul.style.fontSize=fs+'px';d.style.gap=Math.round(10*k)+'px'}}}
+    {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const un=d.querySelector('.updn'),uk=+(d.style.getPropertyValue('--uk')||1),mg=()=>{un.style.zoom=(uk*.72*k).toFixed(3)};mg();/* zoom statt transform: das Layout schrumpft mit, nichts überlappt */const over=()=>{const kids=[...d.children].map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4};
+      for(let i=0;i<20&&over();i++){if(fs>12.5)fs-=.5;else{k*=.9;fs=Math.max(10.5,fs-.3)}d.style.setProperty('--ukk',k.toFixed(3));mg();ul.style.fontSize=fs+'px';d.style.gap=Math.round(22*k)+'px'}}}
     requestAnimationFrame(()=>d.classList.add('on'));
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
     setTimeout(hide,d.querySelector('.updl')?60000:4200)};
@@ -3496,7 +3499,7 @@ function fitRows(p){if(!p)return null;const S=p.closest('.sheet');if(!S||FIT_SHE
 function wheelMid(){const h=document.documentElement,w=$('wheel'),sc=$('screen');if(!w||!sc)return;
   if(LANDQ.matches||h.classList.contains('kb')){h.style.removeProperty('--wsh');return}
   const cur=parseFloat(h.style.getPropertyValue('--wsh'))||0,sr=sc.getBoundingClientRect(),wr=w.getBoundingClientRect(),sb=parseFloat(getComputedStyle(h).getPropertyValue('--sb'))||0;
-  const top0=wr.top-cur,above=top0-sr.bottom,below=innerHeight-sb-(wr.bottom-cur),sh=(below-above)/2;
+  const top0=wr.top-cur,above=top0-sr.bottom,below=innerHeight-(wr.bottom-cur),sh=(below-above)/2;// Bezug: sichtbare Bildschirmunterkante (nicht die Safe Area), so wirkt das Rad mittig
   if(Math.abs(sh-cur)>.5)h.style.setProperty('--wsh',sh.toFixed(1)+'px')}
 addEventListener('resize',()=>{setTimeout(wheelMid,60);setTimeout(wheelMid,400)});setTimeout(wheelMid,300);setTimeout(wheelMid,1200);try{LANDQ.addEventListener('change',()=>setTimeout(wheelMid,80))}catch(e){}
 setInterval(()=>{if(!document.hidden)wheelMid()},1000);// Safe Areas/Leisten können sich ohne resize ändern
