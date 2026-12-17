@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"This album is already on your wishlist. Add it anyway?",
   "Dieses Album steht schon auf der Wunschliste.": "This album is already on your wishlist.",
   "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Put a record on first, then you'll see its tracks here.",
   "Zurück zum Plattenspieler": "Back to the turntable",
@@ -706,6 +707,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"Ten album jest już na liście życzeń. Dodać mimo to?",
   "Dieses Album steht schon auf der Wunschliste.": "Ten album jest już na liście życzeń.",
   "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Najpierw połóż płytę, wtedy zobaczysz tu jej utwory.",
   "Zurück zum Plattenspieler": "Powrót do gramofonu",

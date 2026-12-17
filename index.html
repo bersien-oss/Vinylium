@@ -150,16 +150,17 @@ html.lefty .ppb{left:auto;right:max(18px,calc(50vw - 242px))}
 .apk{display:grid;place-items:center;color:rgba(60,64,72,.75)}.apk svg{position:relative;z-index:1;width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
 html.sp-play .apk,html.spinup .apk{transform:none}
 .ppw{width:15px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 58% 66%,#fff 0,#f1f3f5 14%,#d3d7dc 38%,#a7adb5 66%,#8e949c 82%,#c9cdd2 100%);
-  --ph:5px;box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #b9bec5,0 2px 0 #9ea4ac,0 3px 0 #8b9199,0 4px 0 #7a8088,0 var(--ph) 0 #6c727a,0 calc(var(--ph) + 3px) 7px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 4px 7px rgba(0,0,0,.28);transition:transform .11s cubic-bezier(.3,.6,.4,1),box-shadow .11s}
-.ppk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(155deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.6) 100%),radial-gradient(ellipse 60% 22% at 40% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
-html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 4px 7px rgba(0,0,0,.3)}
+.ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 53% 58%,#fbfcfd 0,#eef0f2 18%,#d6d9dd 44%,#b4b9c0 70%,#9da3ab 86%,#c9cdd2 100%);
+  --ph:5px;box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #b9bec5,0 2px 0 #9ea4ac,0 3px 0 #8b9199,0 4px 0 #7a8088,0 var(--ph) 0 #6c727a,0 calc(var(--ph) + 3px) 7px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 4px rgba(0,0,0,.13);transition:transform .11s cubic-bezier(.3,.6,.4,1),box-shadow .11s}
+.ppk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(155deg,rgba(0,0,0,.07) 0,rgba(0,0,0,0) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.32) 100%),radial-gradient(ellipse 60% 22% at 40% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 5px rgba(0,0,0,.16)}
 .ppl{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#dfe6ee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:background .3s,box-shadow .3s}
 html.sp-play .ppl,html.spinup .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
-.ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 5px 9px rgba(0,0,0,.36)}
+.ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 3px 6px rgba(0,0,0,.22)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
-.updn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99996;cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updn.on{opacity:1;pointer-events:auto}.updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
+.updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
 .ipod:has(.sheet.open) #pgDots.out{visibility:hidden}#pgDots.out{padding:0;gap:8px}#pgDots.out i{width:7px;height:7px;background:#fff;opacity:.4;box-shadow:0 0 0 1px rgba(0,0,0,.18)}#pgDots.out i.on{opacity:1;background:#fff}
 #pgDots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px;flex:none}#pgDots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.35}#pgDots i.on{opacity:1;background:var(--ink)}
 .grid.m-grid .rec{flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:5px;border:0;border-radius:8px}
@@ -893,7 +894,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 276 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 277 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1066,8 +1067,10 @@ function coverHTML(r){
 // Wunschliste: dasselbe Album nur einmal (gleicher Spotify-Link, gleiche Discogs-Nummer oder gleicher Künstler + Titel)
 const wishKey=x=>{const n=v=>String(v||'').toLowerCase().replace(/^the\s+/,'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/[^a-z0-9ąćęłńóśźżäöüß]+/g,'');const a=n(x.artist),b=n(x.title);return a&&b?a+'|'+b:''};
 const wishTwin=r=>r.wish&&!r.dig&&recs.find(x=>x.id!==r.id&&x.wish&&!x.dig&&((r.spUri&&x.spUri===r.spUri)||(r.discogsId&&x.discogsId===r.discogsId)||(wishKey(r)&&wishKey(x)===wishKey(r))));
+// steht schon drauf: keine Animation, nur Warnung mit Rückfrage; „Ja“ merkt sich das (dupOk), damit es beim Start nicht zusammengelegt wird
+const wishOk=r=>{if(r.dupOk||recs.some(x=>x.id===r.id)||!wishTwin(r))return true;if(confirm(t('Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?'))){r.dupOk=true;return true}return false};
 async function save(r){
-  if(!recs.some(x=>x.id===r.id)){const tw=wishTwin(r);if(tw){toast(t('Dieses Album steht schon auf der Wunschliste.'));return tw}}
+  if(!wishOk(r))return false;
   r.updated=Date.now();
   await dbPut(r);
   const i=recs.findIndex(x=>x.id===r.id);
@@ -1790,7 +1793,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
-    const d=document.createElement('div');d.className='updn';d.setAttribute('role','status');d.innerHTML='<div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div>';
+    const d=document.createElement('div');d.className='updw';d.setAttribute('role','status');d.innerHTML='<div class="updn"><div class="sboard"><div class="srow slab">'+[...lab].map(cell).join('')+'</div><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div></div>';
     document.body.appendChild(d);const hide=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.onclick=hide;
     requestAnimationFrame(()=>d.classList.add('on'));
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
@@ -2281,7 +2284,7 @@ $('nAdd').onclick=async e=>{e.stopPropagation();const it=spSt&&spSt.item,a=it&&i
     const rec={id:uid(),added:Date.now(),artist:(al.artists||[]).map(x=>x.name).join(', '),title:al.name||'',year:String(al.release_date||'').slice(0,4),format:'LP',label:al.label||'',cat:'',genre:((al.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:true,dig:false,origin:'',spUri:al.uri,srcNote:'Von Spotify'};
     const img=((al.images||[])[0]||{}).url;
     if(img){try{const bl=await (await fetch(img,{referrerPolicy:'no-referrer'})).blob();if(/^image\//.test(bl.type)){await covPut(rec.id,bl);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(bl))}}catch(_){rec.coverUrl=img}}
-    await save(rec);addDraw(it);showAdded(rec)}
+    if(!wishOk(rec))return;await save(rec);addDraw(it);showAdded(rec)}
   catch(err){toast(t('Konnte nicht gespeichert werden: {0}',err.message||err))}};
 function likeDraw(){const b=$('nLike');b.textContent=liked?'♥':'♡';b.setAttribute('aria-pressed',liked);b.setAttribute('aria-label',t(liked?'Aus Lieblingssongs entfernen':'Zu Lieblingssongs'))}
 async function likeCheck(it){const id=it?it.uri:'';if(id===likeId)return;likeId=id;liked=false;likeDraw();if(!it)return;
@@ -2430,10 +2433,11 @@ $('form').addEventListener('submit',async e=>{
   const r={...old,id:editing||uid(),added:old.added||Date.now()};
   for(const f of FIELDS)r[f]=$('f_'+f).value.trim();
   r.rating=rating;r.wish=$('f_wish').checked;r.origin=$('f_origin').value;r.pl=r.origin==='Polen';
+  if(d&&dupOk===d.id)r.dupOk=true;
   if(editing)delete r.srcNote;
   try{
     if(pendingBlob){await covPut(r.id,pendingBlob);r.hasCover=true;const o=covURL.get(r.id);if(o)URL.revokeObjectURL(o);covURL.set(r.id,URL.createObjectURL(pendingBlob))}
-    await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
+    if(!wishOk(r))return;await save(r);close('edit');toMain();if(editing)toast(t('Gespeichert'));else showAdded(r);
     // neue Vinylfarbe gleich auf dem Teller zeigen
     if(r.id===platId){VG.key='';const it=spSt&&spSt.item;vinylDraw(it&&it.album&&(it.album.uri===r.spUri)?it:{album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}
     if(!inView(r,view)){if(!r.wish&&view==='c'&&land!==ALL){land=landOf(r)||UNK;LS.set('vin_land',land)}setView(r.dig?'d':r.wish?'w':'c')}
@@ -2745,7 +2749,7 @@ let addSaving=false,plusQueued=false;
 async function finishAdd(rec,imgUrl,blob,noDup){
   const d=noDup?null:findDup(rec.artist,rec.title,null,rec.discogsId);
   const go=async()=>{
-    showAdded(rec);msg(t('Wird gespeichert …'),true);addSaving=true;
+    if(!wishOk(rec))return;showAdded(rec);msg(t('Wird gespeichert …'),true);addSaving=true;
     if(blob){await covPut(rec.id,blob);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(blob))}
     else if(imgUrl){
       try{const b=await (await fetch(imgUrl,{referrerPolicy:'no-referrer'})).blob();if(!/^image\//.test(b.type))throw 0;await covPut(rec.id,b);rec.hasCover=true;covURL.set(rec.id,URL.createObjectURL(b))}
@@ -2764,7 +2768,7 @@ async function finishAdd(rec,imgUrl,blob,noDup){
   $('aDup').innerHTML=`<b>${t('Schon vorhanden')}</b><span>${esc(dupText(d))} ${t('Trotzdem noch einmal hinzufügen?')}</span><div class="acts" style="margin-top:4px">${promote?'<button class="btn pri" id="dpP">'+t('Von der Wunschliste in die Sammlung')+'</button>':''}<button class="btn${promote?'':' pri'}" id="dpO">${t('Vorhandene ansehen')}</button><button class="btn" id="dpA">${t('Trotzdem hinzufügen')}</button></div>`;
   if(promote)$('dpP').onclick=async()=>{await save({...d,wish:false});close('addS');toMain();openView(d.id);showAdded({...d,wish:false},true)};
   $('dpO').onclick=()=>{close('addS');toMain();openView(d.id)};
-  $('dpA').onclick=()=>{$('aDup').hidden=true;go()};
+  $('dpA').onclick=()=>{$('aDup').hidden=true;rec.dupOk=true;go()};
 }
 
 /* Digitale Sammlung: Album per Spotify-Link */
@@ -3833,7 +3837,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     // ältere Einträge „Beatles, The“ → „The Beatles“
     for(const x of recs){const f=flipArt(x.artist);if(f!==x.artist){x.artist=f;try{await dbPut(x)}catch(e){}}}
     // doppelte Alben auf der Wunschliste zusammenführen: das älteste bleibt, Bewertung und Notizen der anderen werden übernommen
-    {const keep=new Map(),gone=[];for(const x of recs.slice().sort((a,b)=>(a.added||0)-(b.added||0))){if(!x.wish||x.dig)continue;const k=x.spUri||wishKey(x)||x.id;const o=keep.get(k)||(wishKey(x)&&keep.get(wishKey(x)));
+    {const keep=new Map(),gone=[];for(const x of recs.slice().sort((a,b)=>(a.added||0)-(b.added||0))){if(!x.wish||x.dig||x.dupOk)continue;const k=x.spUri||wishKey(x)||x.id;const o=keep.get(k)||(wishKey(x)&&keep.get(wishKey(x)));
       if(o){if(!o.rating&&x.rating)o.rating=x.rating;if(!o.notes&&x.notes)o.notes=x.notes;if(!o.hasCover&&x.hasCover){/* Cover bleibt beim ältesten */}gone.push(x)}else{keep.set(k,x);if(wishKey(x))keep.set(wishKey(x),x)}}
       for(const x of gone){try{await dbDel(x.id);await covDel(x.id).catch(()=>{})}catch(e){}}if(gone.length){recs=recs.filter(x=>!gone.includes(x));for(const o of new Set(keep.values()))try{await dbPut(o)}catch(e){}}}
     await Promise.all(recs.map(loadCover));
