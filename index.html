@@ -473,6 +473,25 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
       linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.3)) border-box,repeating-linear-gradient(97deg,#6e3f1e 0 3px,#5b3216 3px 6px,#7a4a26 6px 8px,#4f2a12 8px 13px,#66391b 13px 17px) border-box;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 6px rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.4)}
   html[data-deck=wood] .deckn{background:linear-gradient(#b58a3c,#8a6424);color:#2a1a08;box-shadow:inset 0 1px 0 rgba(255,240,200,.6)}
+  /* Referenz: schwarzer Holzsockel, matte schwarze Deckplatte, abgesetzte Tonarmplatte rechts, dicker Alu-Teller mit Riffelrand, Plattengewicht */
+  html[data-deck=ref] .ipod>.wheelwrap{border:12px solid transparent;--tw:calc(var(--twb) - 24px);--edge:linear-gradient(90deg,#0b0b0c,#2a2a2d 45%,#121214);
+    background:radial-gradient(circle at 6% 8%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,radial-gradient(circle at 6% 92%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,
+      radial-gradient(circle at 74% 7%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,radial-gradient(circle at 95% 7%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,
+      radial-gradient(circle at 74% 93%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,radial-gradient(circle at 95% 93%,#55575d 0 1.6px,#0c0c0e 2.2px,transparent 2.8px) padding-box,
+      linear-gradient(90deg,transparent 0 71%,#050506 71% 71.5%,rgba(255,255,255,.06) 71.5% 71.8%,transparent 71.8%) padding-box,
+      linear-gradient(90deg,transparent 0 71.5%,#232428 71.5% 100%) padding-box,
+      linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.25)) padding-box,linear-gradient(#1a1b1e,#1a1b1e) padding-box,
+      linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.35)) border-box,repeating-linear-gradient(95deg,#161617 0 2px,#0d0d0e 2px 5px,#1d1d1f 5px 6px,#0a0a0b 6px 11px,#141415 11px 14px) border-box;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08),0 14px 28px rgba(0,0,0,.5)}
+  html[data-deck=ref] .wheel{box-shadow:0 0 0 1.5px #eef0f3,0 0 0 3px #a9adb4,0 0 0 4px #e1e3e7,0 0 0 5px #9a9ea6,0 0 0 6px #d6d9de,0 0 0 7px #8d9199,0 0 0 8px #c9ccd2,0 0 0 9.5px #6f737b,0 3px 6px 9px rgba(0,0,0,.55)!important}
+  html[data-deck=ref]:not(.norec) .grvp{background-image:radial-gradient(circle closest-side,#26262b 0 91.6%,#4a4d53 91.6% 92.2%,#c3c6cc 92.4%,#eceef1 94%,#b6bac1 95.5%,#dfe1e5 97%,#a2a6ad 98.6%,#7d8189 99.4%,transparent 100%)!important}
+  html[data-deck=ref] .hub::after{content:"";position:absolute;left:50%;top:50%;width:24%;height:24%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%,#9a9ea6 0 9%,#e9ebee 10% 22%,#a7abb2 23%,#f4f5f7 40%,#c3c6cc 58%,#8c9098 76%,#d5d8dc 88%,#7b7f87 100%);
+    box-shadow:0 0 0 1px rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.12)}
+  /* Plattengewicht nur, solange eine Platte aufliegt; vor dem Umdrehen und beim Wechsel wird es abgenommen */
+  html[data-deck=ref]:is(.norec,.recout,.recmove,.flipping) .hub::after{display:none}
+  html[data-deck=ref] .wheel.droptgt{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 40px rgba(255,255,255,.35)!important}
+  html[data-deck=ref] .deckn{background:#232428;color:#c9ccd2;box-shadow:inset 0 0 0 1px #3a3b40;letter-spacing:.16em}
   html[data-deck=wood] .lamp{box-shadow:0 0 0 3px #8a6424}
   html[data-deck=wood].sp-play .lamp{box-shadow:0 0 0 3px #8a6424,0 0 14px 6px rgba(255,214,120,.55)}
   html[data-deck=dj] .ipod>.wheelwrap{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#2e2f33 0 1px,#28292d 1px 2px,#2b2c30 2px 4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px #0f0f12,0 12px 26px rgba(0,0,0,.45)}
@@ -873,7 +892,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
-    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option></select></label>
+    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option><option value="ref">Referenz</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
@@ -893,7 +912,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 285 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 286 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1495,7 +1514,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 
 
 /* Plattenspieler-Modell fürs Querformat */
-const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass','Glas'],['scifi','Sci-Fi'],['neon','Neon City'],['psy','Psychedelic'],['opart','Op-Art'],['pizza','Pizza'],['mod','Strawberry Mod'],['dj','DJ-Deck']];
+const DECKS=[['','Studio'],['wood','Nussbaum'],['silver','Hi-Fi Silber'],['glass','Glas'],['scifi','Sci-Fi'],['neon','Neon City'],['psy','Psychedelic'],['opart','Op-Art'],['pizza','Pizza'],['mod','Strawberry Mod'],['dj','DJ-Deck'],['ref','Referenz']];
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
 /* Tonarm, Tonabnehmer und Nadel: Optik, Steckbrief und die Geräusche von iNyl (der Spotify-Ton bleibt unverändert) */
