@@ -140,24 +140,39 @@ main.m-grid .hint{display:none}
 .slpn p{color:#444;font-size:13px;margin:0}
 html.vlight .dustc{filter:invert(.85)}html.recout .dustc{opacity:0!important}
 html.vlight:not(.norec) .wb{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6)}html.vlight:not(.norec) .wb svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
-html.recout .wheel,html.recmove .wheel{background-image:var(--mat)!important}html.recout .hub,html.recmove .hub{background:transparent!important;box-shadow:none!important}html.flipping .wheel{background-image:var(--mat)!important}
+html.recout .wheel,html.recmove .wheel{background-image:var(--mat)!important}html.recout .hub,html.recmove .hub{background:transparent!important;box-shadow:none!important}html.flipping .wheel{background-image:var(--mat)!important}html.flipping .wheel::before,html.flipping .wheel .dustc{opacity:0!important;animation:none!important}
 html.recmove #grv,html.recmove #lab,html.recmove .dustc{transition:translate .65s cubic-bezier(.4,0,.6,1),opacity .2s .45s}html.recout #grv,html.recout #lab,html.recout .dustc{translate:-75% 0;opacity:0}html.lefty.recout #grv,html.lefty.recout #lab,html.lefty.recout .dustc{translate:75% 0}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.focus #pgDots,html.focus .wb .pt,html.focus .wb .tli,html.focus .bkhint,html.focus .hint{visibility:hidden!important}html.focus .mixf{opacity:.35}html.focus .cusf{opacity:.45}}
 /* Hochformat: runder Start/Pause-Knopf aus gebürstetem Aluminium mit weißer LED, unten links (Linkshänder rechts) */
 .ppb{position:fixed;z-index:5;left:max(18px,calc(50vw - 242px));bottom:calc(16px + var(--sb,0px));width:64px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:rgba(70,74,84,.75)}
 html.lefty .ppb{left:auto;right:max(18px,calc(50vw - 242px))}
-.apb{left:auto;right:max(18px,calc(50vw - 242px));padding-top:21px}html.lefty .apb{right:auto;left:max(18px,calc(50vw - 242px))}
-.apk{display:grid;place-items:center;color:rgba(60,64,72,.75)}.apk svg{position:relative;z-index:1;width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
-html.sp-play .apk,html.spinup .apk{transform:none}
+.ppr{left:auto;right:max(18px,calc(50vw - 242px))}html.lefty .ppr{right:auto;left:max(18px,calc(50vw - 242px))}
 .ppw{width:15px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 .ppk{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 53% 58%,#fbfcfd 0,#eef0f2 18%,#d6d9dd 44%,#b4b9c0 70%,#9da3ab 86%,#c9cdd2 100%);
   --ph:5px;box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #b9bec5,0 2px 0 #9ea4ac,0 3px 0 #8b9199,0 4px 0 #7a8088,0 var(--ph) 0 #6c727a,0 calc(var(--ph) + 3px) 7px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 4px rgba(0,0,0,.13);transition:transform .11s cubic-bezier(.3,.6,.4,1),box-shadow .11s}
 .ppk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(155deg,rgba(0,0,0,.07) 0,rgba(0,0,0,0) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.32) 100%),radial-gradient(ellipse 60% 22% at 40% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
-html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 5px rgba(0,0,0,.16)}
+html:not(.poff) #pwB .ppk,html.sp-play #ppB .ppk,html.spinup #ppB .ppk{transform:translateY(3px);box-shadow:0 0 0 1px rgba(0,0,0,.32),0 1px 0 #9ea4ac,0 2px 0 #7a8088,0 4px 5px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 2.5px rgba(120,126,134,.55),inset 0 2px 5px rgba(0,0,0,.16)}
 .ppl{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#dfe6ee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:background .3s,box-shadow .3s}
-html.sp-play .ppl,html.spinup .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
+html:not(.poff) .ppl{background:#fff;box-shadow:0 0 4px 2px rgba(205,230,255,.95),0 0 12px 5px rgba(170,205,255,.6)}
 .ppb:active .ppk,html .ppb.dn .ppk{transform:translateY(4.5px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(120,126,134,.6),inset 0 3px 6px rgba(0,0,0,.22)}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){.ppb{display:none}}html.kb .ppb{display:none}
+/* Ein/Aus (nur Hochformat): aus = Bildschirm und Plattenrad nur als Umriss, kippen um eine waagerechte Achse und drehen sich langsam wie eine Münze */
+@keyframes pfold{from{transform:perspective(1800px) rotateX(0)}to{transform:perspective(1800px) rotateX(180deg)}}
+@keyframes pspin{from{transform:perspective(1800px) rotateX(180deg)}to{transform:perspective(1800px) rotateX(540deg)}}
+@keyframes crton{0%{transform:scale(.02,.004);filter:brightness(4)}35%{transform:scale(1,.006);filter:brightness(3.2)}70%{transform:scale(1,1);filter:brightness(1.7)}100%{transform:none;filter:none}}
+@keyframes crtoff{0%{transform:none;filter:none}45%{transform:scale(1,.006);filter:brightness(3)}85%{transform:scale(.02,.004);filter:brightness(4)}100%{transform:scale(0,0);filter:brightness(4)}}
+@media (orientation:portrait),(max-aspect-ratio:124/100){
+  html.poff:not(.kb) .ipod>.screen,html.poff:not(.kb) .wheelwrap .wheel{background:transparent!important;border-color:rgba(28,32,40,.55)!important;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 8px rgba(255,255,255,.25)!important;pointer-events:none;backface-visibility:visible;
+    animation:pfold 1.3s cubic-bezier(.45,0,.3,1) both,pspin 11s linear 1.3s infinite}
+  html.poff.pstill:not(.kb) .ipod>.screen,html.poff.pstill:not(.kb) .wheelwrap .wheel{animation:pspin 11s linear infinite}
+  html.poff:not(.kb) .wheelwrap .wheel{border:2px solid rgba(28,32,40,.55)}html.poff:not(.kb) .ipod>.screen{border-width:2px}
+  html.poff:not(.kb) .ipod>.screen>*,html.poff:not(.kb) .wheelwrap .wheel>*,html.poff:not(.kb) .wheelwrap .wheel::before{visibility:hidden!important;animation:none!important}
+  html.poff:not(.kb) #ppB,html.poff:not(.kb) #pgDots{opacity:.35;pointer-events:none}
+  html.pon .ipod>.screen>*{animation:crton .62s cubic-bezier(.3,.7,.3,1) both}
+  html.pgo .ipod>.screen>*{animation:crtoff .42s ease-in both}
+}
+@media (prefers-reduced-motion:reduce){html.poff:not(.kb) .ipod>.screen,html.poff:not(.kb) .wheelwrap .wheel{animation:none!important;transform:perspective(1800px) rotateX(72deg)}}
+
 @media (orientation:portrait),(max-aspect-ratio:5/4){.ipod{padding-bottom:calc(44px + var(--sb))}}
 .updw{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.6);cursor:pointer;opacity:0;transition:opacity .35s;pointer-events:none}.updw.on{opacity:1;pointer-events:auto}.updn{padding:12px;border-radius:18px;background:linear-gradient(160deg,#4a4e57,#23252b 55%,#15161a);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .updn .sboard{margin:0;padding:14px 16px 16px;box-shadow:inset 0 2px 10px #000}.updn .srow.sbig .fp{font-size:54px}.updn .fp.fl b{animation-duration:.5s}
@@ -183,7 +198,7 @@ main.m-full .hint{display:none}
 .grid.m-full .rec{position:relative;z-index:var(--fz,1)}
 .grid.m-full{overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-y}
 .grid.m-full .rec .cov{transform-origin:0 50%;filter:var(--ff,none)}
-.grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg))}
+.grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1800px) rotateY(var(--fr,0deg))}
 .grid.m-full .rec .rt{transform:translateX(var(--fx,0px));opacity:var(--fo,1)}
 .liftgh{position:fixed;z-index:100001;pointer-events:none;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:scale(1.06) rotate(-2deg);transition:transform .2s,box-shadow .2s;border-radius:2px}.liftgh.ondeck{transform:scale(.9) rotate(0);box-shadow:0 0 0 4px rgba(255,255,255,.6),0 18px 40px rgba(0,0,0,.45)}
 .rec.lifted .cov{opacity:0}
@@ -371,7 +386,7 @@ details{margin-top:12px}
 .sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
 html.flipping .wheel .grv,html.flipping .wheel .hub{animation:recflip 1.3s cubic-bezier(.45,0,.25,1)}
 /* Dicke der Platte beim Umdrehen: Ober- und Unterseite liegen um die echte Stärke auseinander (12": ca. 1,8 mm bei 30,2 cm, 7": ca. 1,5 mm bei 17,5 cm) */
-html.flipping .wheel .grv{transform-style:preserve-3d}html.flipping .wheel .grv::before,html.flipping .wheel .grv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;box-shadow:0 0 0 .5px #050506}html.flipping .wheel .grv::before{transform:translateZ(var(--rt,1px))}html.flipping .wheel .grv::after{transform:translateZ(calc(-1*var(--rt,1px)))}
+html.flipping .wheel .grv{transform-style:preserve-3d}html.flipping .wheel .grv::before,html.flipping .wheel .grv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit}html.flipping .wheel .grv::before{transform:translateZ(var(--rt,1px))}html.flipping .wheel .grv::after{transform:translateZ(calc(-1*var(--rt,1px)))}
 @keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,90deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,180deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,180deg)}}
 .spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -493,9 +508,8 @@ html.sp-play[data-deck=dj] .wdeco>b:nth-child(1){animation:djlock 2.6s 1 both,ds
 html.sp-play[data-deck=dj] .wdeco>b:nth-child(2){animation:djlock 2.6s 1 both,dspin 58s linear 2.6s infinite reverse}
 html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:calc(var(--tw)*.09);min-width:26px;min-height:18px;border-radius:3px;background:linear-gradient(#55575d,#3a3b40);box-shadow:0 0 0 2px #17171a,inset 0 1px 0 rgba(255,255,255,.25)}
   html[data-deck=dj].sp-play .lamp{background:linear-gradient(#4a4c52,#34353a);box-shadow:0 0 0 2px #17171a,inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 #ff3b30}
-  html[data-deck=dj] .ttd::after{content:"";position:absolute;right:12px;bottom:40px;width:calc(var(--tw)*.06);min-width:10px;height:calc(var(--tw)*.26);border-radius:3px;background:linear-gradient(#c9ccd2,#9ea2a9) center/100% 12% no-repeat,linear-gradient(90deg,transparent 42%,#0b0b0d 42% 58%,transparent 58%),repeating-linear-gradient(#5b5d63 0 1px,transparent 1px 8%);box-shadow:inset 0 0 0 1px #17171a}
-  html[data-deck=dj] .ttd::before{width:calc(var(--tw)*.07);height:calc(var(--tw)*.07);left:auto;right:calc(var(--tw)*.04 + 14px);top:auto;bottom:calc(var(--tw)*.38 + 18px);background:radial-gradient(circle at 40% 35%,#cfd2d8,#7c8088);opacity:1;box-shadow:0 0 0 2px #17171a}
-  html[data-deck=dj].sp-play .ttd::before{background:radial-gradient(circle at 40% 35%,#ffffff,#dfe7ff);box-shadow:0 0 0 2px #17171a,0 0 10px 3px rgba(210,225,255,.7)}
+  /* DJ-Deck: Pitch-Regler und Knopf ohne Funktion entfernt (v278) */
+  html[data-deck=dj] .ttd::before{content:none}
   html[data-deck=dj] .deckn{background:#16161a;color:#c9ccd2;box-shadow:inset 0 0 0 1px #3a3b40;letter-spacing:.14em}
   html[data-deck=silver] .ipod>.wheelwrap{background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,#e4e6e9 0 1px,#cfd2d6 1px 2px,#dcdee2 2px 4px);
     box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.3);border-radius:8px}
@@ -520,7 +534,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
   html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) .grid.m-full{margin:calc(-1*var(--gT,0px)) calc(-1*var(--gR,0px)) calc(-1*var(--gB,0px)) calc(-1*var(--gL,0px))}
   html.fullcov:not(.bigon) .screen:not(:has(.sheet.open)) main.m-full{overflow:visible}
   html.fullcov .grid.m-full .rec .cov{--rot:-7deg;overflow:visible;left:0;top:0;width:min(var(--covs,9999px),80cqh,84cqw);border-radius:2px;background:transparent;transform:rotate(var(--rot));box-shadow:1px 2px 3px rgba(0,0,0,.3),5px 9px 14px rgba(0,0,0,.35),9px 15px 22px rgba(0,0,0,.15)}
-  html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1100px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
+  html.fullcov .grid.m-full .rec[style*="--fx"] .cov{transform:translateX(var(--fx,0px)) perspective(1800px) rotateY(var(--fr,0deg)) rotate(var(--rot))}
   /* Stöbern (Plattenkiste) */
   /* Querformat: Alben liegen als Stapel neben dem Plattenspieler, das obere wird zur Seite geschoben */
   html.pileL .grid.m-full .rec .cov,html.pileL .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.pileL .grid.m-full .rec .cov,html.fullcov.pileL .grid.m-full .rec[style*="--fx"] .cov,html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov,html.fullcov.crate .grid.m-full .rec .cov,html.fullcov.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 50%;transform:translateX(var(--fx,0px)) translate(var(--sx,0px),var(--sy,0px)) rotate(var(--cr,0deg)) scale(.9);animation:none}
@@ -566,8 +580,7 @@ html[data-deck=dj] .lamp{left:12px;bottom:12px;width:calc(var(--tw)*.13);height:
 .mxk::after{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,0) 55%,rgba(0,0,0,.18))}
 .mxk b{position:absolute;left:50%;top:2.5px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:#222;z-index:1}
 html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,.7),0 2px 3px rgba(0,0,0,.5)}
-.mixf{display:grid;place-items:center;position:absolute;left:7px;top:7px;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
-  html.lefty .mixf{left:auto;right:7px}
+.mixf{display:grid;place-items:center;position:absolute;right:8px;bottom:38px;left:auto;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
   .cusf{display:grid;place-items:center;position:absolute;right:8px;bottom:7px;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.deckn{display:none!important}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
   html.mixon .mixp{display:flex}
@@ -877,7 +890,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="psy">Psychedelic</option><option value="opart">Op-Art</option><option value="pizza">Pizza</option><option value="mod">Strawberry Mod</option><option value="dj">DJ-Deck</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
-    <label class="chk" style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
+    <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
     <div class="note" id="nadelInfo" style="margin:4px 0 10px"></div>
     <div id="cuBox" hidden>
       <p class="note" style="margin:6px 0 4px">Regler mit der Mitte des Rads anwählen, dann drehen. Nochmal drücken oder MENU: fertig.</p>
@@ -894,7 +907,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 277 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 278 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -930,8 +943,8 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
 <div class="addok" id="addOk" hidden role="status"><div class="aol" aria-hidden="true"><img src="icons/heal-2.png?v=6" alt=""><img class="h1" src="icons/heal-1.png?v=6" alt=""><img class="h0" src="icons/heal-0.png?v=6" alt=""></div><div class="aotx"><em id="aoM"></em><span id="aoT"></span></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Rückgängig</button></div>
 </div>
-<button class="ppb apb" id="apB" type="button" tabindex="-1" aria-label="Platte hinzufügen" title="Platte hinzufügen"><i class="ppk apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></i></button>
-<button class="ppb" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 6.9a7 7 0 1 0 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3.5v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
+<button class="ppb pwb" id="pwB" type="button" tabindex="-1" aria-label="Ein / Aus" aria-pressed="true"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 6.9a7 7 0 1 0 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3.5v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
+<button class="ppb ppr" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><i class="ppk"></i></button>
 <div class="wheelwrap">
   <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
@@ -944,15 +957,15 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
       <path d="M-66 30 A72 72 0 0 0 -30 66" fill="none" stroke="#1b1b20" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="58" cy="-8" r="15" fill="#1e1e23" stroke="#555" stroke-width="2"/><path d="M58 -20 v6 M70 -8 h-6 M46 -8 h6" stroke="#bbb" stroke-width="1.5"/>
-      <rect x="26" y="40" width="12" height="24" rx="3" fill="#2a2a30"/></svg>
+      <circle cx="58" cy="-8" r="17" fill="#2a2b30" stroke="#17171a" stroke-width="1.5"/><path d="M74.0 -8.0 L71.0 -8.0 M73.7 -4.7 L70.7 -5.3 M72.6 -1.5 L69.9 -2.7 M70.9 1.4 L68.5 -0.4 M68.7 3.9 L66.7 1.7 M66.0 5.9 L64.5 3.3 M62.9 7.2 L62.0 4.4 M59.7 7.9 L59.4 4.9 M56.3 7.9 L56.6 4.9 M53.1 7.2 L54.0 4.4 M50.0 5.9 L51.5 3.3 M47.3 3.9 L49.3 1.7 M45.1 1.4 L47.5 -0.4 M43.4 -1.5 L46.1 -2.7 M42.3 -4.7 L45.3 -5.3 M42.0 -8.0 L45.0 -8.0 M42.3 -11.3 L45.3 -10.7 M43.4 -14.5 L46.1 -13.3 M45.1 -17.4 L47.5 -15.6 M47.3 -19.9 L49.3 -17.7 M50.0 -21.9 L51.5 -19.3 M53.1 -23.2 L54.0 -20.4 M56.3 -23.9 L56.6 -20.9 M59.7 -23.9 L59.4 -20.9 M62.9 -23.2 L62.0 -20.4 M66.0 -21.9 L64.5 -19.3 M68.7 -19.9 L66.7 -17.7 M70.9 -17.4 L68.5 -15.6 M72.6 -14.5 L69.9 -13.3 M73.7 -11.3 L70.7 -10.7 " stroke="#9fa2aa" stroke-width="1.1"/><circle cx="58" cy="-8" r="11.5" fill="url(#abg)" stroke="#5d6068" stroke-width="1.2"/><path d="M58 -18 v5" stroke="#1b1b20" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="34" cy="36" r="6" fill="#9a9da5" stroke="#5d6068" stroke-width="1.2"/><path d="M34 36 L50 70" stroke="#c9ccd3" stroke-width="5" stroke-linecap="round"/><path d="M47 64 L54 79" stroke="#16161a" stroke-width="8" stroke-linecap="round"/></svg>
     <svg class="arm" viewBox="-45 -125 90 860" aria-hidden="true"><defs><linearGradient id="atb" x1="0" x2="1"><stop offset="0" stop-color="#7c7f87"/><stop offset=".45" stop-color="#f4f5f8"/><stop offset="1" stop-color="#8a8d95"/></linearGradient><linearGradient id="acw" x1="0" x2="1"><stop offset="0" stop-color="#8d9098"/><stop offset=".4" stop-color="#f1f2f5"/><stop offset="1" stop-color="#7a7d85"/></linearGradient></defs>
-      <rect x="-21" y="-122" width="42" height="56" rx="6" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-21" y="-78" width="42" height="10" fill="#2a2a30"/>
+      <rect x="-21" y="-122" width="42" height="56" rx="6" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-21" y="-78" width="42" height="10" fill="#2a2a30"/><path d="M-18 -119 v38 M-15 -119 v38 M-12 -119 v38 M-9 -119 v38 M-6 -119 v38 M-3 -119 v38 M0 -119 v38 M3 -119 v38 M6 -119 v38 M9 -119 v38 M12 -119 v38 M15 -119 v38 M18 -119 v38 " stroke="#5c5f67" stroke-opacity=".55" stroke-width="1.1"/><rect x="-21" y="-104" width="42" height="3" fill="#6a6d75" fill-opacity=".6"/>
       <rect x="-7" y="-68" width="14" height="70" fill="url(#atb)"/>
-      <circle r="20" fill="#d9dbe0" stroke="#6a6d75" stroke-width="2"/><circle r="8" fill="#55585f"/>
+      <g transform="rotate(-28)"><rect x="-36" y="-9" width="72" height="18" rx="8" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><circle cx="-27" r="4.5" fill="#c9ccd3" stroke="#6a6d75"/><path d="M-30 0 h6" stroke="#55585f" stroke-width="1.5"/></g><circle r="20" fill="#d9dbe0" stroke="#6a6d75" stroke-width="2"/><circle r="8" fill="#55585f"/><path d="M-5 0 h10" stroke="#9a9da5" stroke-width="2"/>
       <g class="tbS"><rect x="-6.5" y="12" width="13" height="590" rx="6" fill="url(#atb)" stroke="#6f727a" stroke-width="1"/>
       <path d="M-6 40 h12 M-6 80 h12 M-6 120 h12 M-6 160 h12 M-6 200 h12 M-6 240 h12 M-6 280 h12 M-6 320 h12 M-6 360 h12 M-6 400 h12 M-6 440 h12 M-6 480 h12 M-6 520 h12 M-6 560 h12" stroke="rgba(60,60,70,.35)" stroke-width="5"/></g>
-      <g class="tbC tbs" fill="none" stroke-linecap="round"><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 L0 170 C0 270 19 300 19 390 C19 480 24 548 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
+      <g class="tbC tbs" fill="none" stroke-linecap="round"><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 C0 150 3 270 15 370 C25 450 30 530 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
       <g class="tbC tbj" fill="none" stroke-linecap="round"><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#5f626a" stroke-width="14"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="url(#atb)" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#7c7f87" stroke-opacity=".6" stroke-width="11.5"/><path d="M0 12 L17 455 C18.5 500 21 560 8.9 597.6" stroke="#f6f7fa" stroke-opacity=".85" stroke-width="2.6" transform="translate(-2.2 0)"/></g>
       <rect class="colS" x="-9" y="596" width="18" height="26" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/>
       <g transform="rotate(20 0 622)"><g class="colC"><rect x="-9" y="594" width="18" height="28" rx="3" fill="url(#acw)" stroke="#6a6d75" stroke-width="1"/><rect x="-10.5" y="604" width="21" height="7" rx="2" fill="#2c2d33"/><path d="M-10 606.5 h20" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g><path d="M-14 622 h28 l4 88 h-34 z" fill="url(#acw)" stroke="#6a6d75" stroke-width="1.5"/><rect x="-9" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><rect x="5" y="650" width="5" height="22" rx="2" fill="#4a4d55"/><path d="M14 668 l26 -6" stroke="#c9ccd3" stroke-width="4" stroke-linecap="round"/><g class="cart"><rect class="cbody" x="-11" y="676" width="23" height="24" rx="2.5"/><rect class="cstripe" x="-11" y="690" width="23" height="4"/><path class="cneedle" d="M0.5 700 l0 6" stroke-width="2.2" stroke-linecap="round"/></g><circle class="armtip" cx="0.5" cy="672" r="1" fill="none"/></g><circle class="armpv" cx="0" cy="0" r="1" fill="none"/></svg>
@@ -1503,10 +1516,10 @@ const NADEL={konisch:['Rund geschliffen, Radius etwa 15 µm (0,6 mil). Robust un
   shibata:['Linienkontakt-Schliff, berührt die Rillenflanken auf längerer Fläche. Sehr gute Höhen und Räumlichkeit, verteilt den Druck und schont die Platte.','ca. 800 Std.'],
   microline:['Feinster Schliff, ähnelt dem Schneidstichel beim Pressen. Höchste Detailtreue, tastet auch Rillenstellen ab, die andere Nadeln nicht erreichen. Teuer, braucht genaue Justage.','ca. 1000 Std.']};
 const CART={mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Nadel selbst tauschbar, günstiger.',mc:'MC: sehr leichtes bewegtes System, feinere Auflösung und schnelleres Ansprechen. Schwaches Signal, braucht einen MC-Vorverstärker, Nadeltausch meist nur beim Hersteller.'};
-function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=LS.get('vin_cart')||'mm',n=LS.get('vin_nadel')||'konisch';
+function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=LS.get('vin_cart')||'mm',n='konisch';// Nadelschliff entfernt (v278)
   if(ta)h.dataset.tarm=ta;else delete h.dataset.tarm;h.dataset.cart=c;h.dataset.nadel=n;
   $('tarmSel').value=ta;$('cartSel').value=c;$('nadelSel').value=n;
-  const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML='<b>'+esc(t($('nadelSel').selectedOptions[0].textContent))+'</b>: '+esc(t(N[0]))+' '+esc(t('Lebensdauer laut Audio-Technica: {0}',t(N[1])))+'<br>'+esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
+  const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML=esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
   if(window.armReflow)armReflow()}
 [['tarmSel','vin_tarm'],['cartSel','vin_cart'],['nadelSel','vin_nadel']].forEach(([id,k])=>$(id).onchange=()=>{LS.set(k,$(id).value);tonApply();if(id!=='tarmSel'&&clickOn()&&!document.documentElement.classList.contains('runout')){crackle(true);setTimeout(()=>crackle(false),900)}});
 tonApply();
@@ -1514,7 +1527,7 @@ $('spdSel').value=LS.get('vin_spdf')==='real'?'real':'calm';$('spdSel').onchange
 $('crkSel').value=LS.get('vin_crk')==='soft'?'soft':'vinyl';$('crkSel').onchange=()=>{LS.set('vin_crk',$('crkSel').value);if(clickOn()&&!leadBusy()&&!document.documentElement.classList.contains('runout')&&!document.documentElement.classList.contains('sp-play')){crackle(true,.5);setTimeout(()=>{if(!leadBusy()&&!document.documentElement.classList.contains('runout'))crackle(false)},1800)}};
 $('leadSet').checked=LS.get('vin_leadin')!=='0';$('leadSet').onchange=()=>LS.set('vin_leadin',$('leadSet').checked?'1':'0');
 // Geräusche je Nadel: feinere Schliffe rauschen leiser und knacken seltener, MC klingt etwas heller
-function crParm(){const n=LS.get('vin_nadel')||'konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
+function crParm(){const n='konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
   const P={konisch:[.0075,3200,18],elliptisch:[.006,3800,14],shibata:[.0045,4500,10],microline:[.0035,5200,7]}[n]||[.006,3800,14];
   return {noise:P[0]*(mc?.85:1),lp:P[1]+(mc?600:0),pops:P[2]}}
 $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));const a=e.target.closest&&e.target.closest('.dka'),d=a?+a.dataset.d:1;setDeck(DECKS[(i+d+DECKS.length)%DECKS.length][0])};
@@ -1605,7 +1618,33 @@ function volSet(v){volDrag=Date.now();const now=Date.now();clearTimeout(volT);
   const set=on=>{h.classList.toggle('focus',on);LS.set('vin_focus',on?'1':'0');lock()};$('focSet').checked=LS.get('vin_focus')==='1';set($('focSet').checked);$('focSet').onchange=()=>{set($('focSet').checked);tick()};document.addEventListener('visibilitychange',lock)}
 {const b=$('ppB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
   $('mixF').style.setProperty('--va',((+(LS.get('vin_vol')||50))/100*270-135)+'deg')}
-{const b=$('apB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));b.onclick=e=>{e.stopPropagation();plus('add')}}
+{const h=document.documentElement,b=$('pwB');let tm=0;b.addEventListener('pointerdown',()=>{clearTimeout(tm);b.classList.add('dn')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('dn'),120)}));
+  // Ein/Aus: Zustand bleibt über einen Neustart erhalten (vin_pwr)
+  const port=()=>!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches&&!h.classList.contains('kb');
+  const parts=()=>[document.querySelector('.ipod>.screen'),document.querySelector('.wheelwrap .wheel')].filter(Boolean);
+  const mark=on=>{b.setAttribute('aria-pressed',on?'true':'false');LS.set('vin_pwr',on?'1':'0')};
+  let busy=0;
+  const off=()=>{if(h.classList.contains('poff')||busy)return;busy=1;mark(false);
+    if(h.classList.contains('sp-play')||h.classList.contains('spinup'))$('ssB').click();// aus = Pause, nie Stopp
+    if(!port()){h.classList.add('poff','pstill');busy=0;return}
+    h.classList.add('pgo');setTimeout(()=>{h.classList.remove('pgo','pstill');h.classList.add('poff');busy=0},420)};
+  const on=quiet=>{if(!h.classList.contains('poff')||busy)return;mark(true);
+    if(quiet||!port()){h.classList.remove('poff','pstill');return}busy=1;
+    // aus der laufenden Drehung nach vorn klappen, bis die Fläche wieder gerade steht
+    const els=parts();els.forEach(el=>{const a=el.getAnimations().find(x=>x.animationName==='pspin'||x.animationName==='pfold');let deg=180;
+      if(a&&a.animationName==='pspin')deg=180+((a.currentTime||0)%11000)/11000*360;else if(a)deg=Math.min(1,(a.currentTime||0)/1300)*180;
+      deg=((deg%360)+360)%360;el.style.animation='none';el.style.transform='perspective(1800px) rotateX('+deg+'deg)';el.dataset.d=deg});
+    h.classList.remove('poff','pstill');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const d=+el.dataset.d,to=d>180?360:0,ms=Math.round(500+Math.abs(to-d)/180*700);
+      el.style.transition='transform '+ms+'ms cubic-bezier(.3,.6,.2,1)';el.style.transform='perspective(1800px) rotateX('+to+'deg)';el.dataset.ms=ms})));
+    const ms=Math.max(...els.map(el=>+el.dataset.ms||900),900);
+    setTimeout(()=>{els.forEach(el=>{el.style.transition='';el.style.transform='';el.style.animation='';delete el.dataset.d;delete el.dataset.ms});h.classList.add('pon');setTimeout(()=>{h.classList.remove('pon');busy=0},640)},ms+40)};
+  window.pwrOn=on;
+  b.onclick=e=>{e.stopPropagation();tick();h.classList.contains('poff')?on():off()};
+  if(LS.get('vin_pwr')==='0'){h.classList.add('poff','pstill');mark(false)}
+  // Musik startet (z. B. im Querformat): Gerät ist dann natürlich an
+  {const pl=()=>h.classList.contains('sp-play')||h.classList.contains('spinup');let was=pl();
+  new MutationObserver(()=>{const now=pl();if(now&&!was&&h.classList.contains('poff')&&!busy)on(true);was=now}).observe(h,{attributes:true,attributeFilter:['class']})}}
 $('ppB').onclick=e=>{e.stopPropagation();$('ssB').click()};
 $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbinde zuerst Spotify in den Einstellungen.'));return}
   const h=document.documentElement,pl=!!(spSt&&spSt.is_playing);
