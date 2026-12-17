@@ -913,7 +913,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 292 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 293 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2118,6 +2118,8 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
   glA+=d*Math.min(120,12+step/1000*3);document.documentElement.style.setProperty('--gl',glA+'deg');spDraw();
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
+  // Hochformat: Start/Pause nur über den runden Knopf unten links; die Mitte der Platte bestätigt nur
+  if(!matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches)return;
   spCmd('toggle')}
 $('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
@@ -3365,6 +3367,19 @@ function fsStep(now){
   if(Math.abs(fsA.target-fsA.pos)<0.5&&Math.abs(fsA.v)<20){g.scrollLeft=fsA.target;fsA=null;requestAnimationFrame(()=>{if(!fsA&&!fsDrag)g.style.scrollSnapType=''});return}
   g.scrollLeft=fsA.pos;requestAnimationFrame(fsStep);
 }
+/* Wächter: das Cover darf nie zwischen zwei Alben stehen bleiben (verschluckte Geste, abgebrochene Animation, App im Hintergrund) */
+{const ptr=new Set();let lastIn=0;const mark=e=>{lastIn=performance.now();if(e.type==='pointerdown')ptr.add(e.pointerId);else if(e.type!=='pointermove')ptr.delete(e.pointerId)};
+  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(n=>addEventListener(n,mark,{capture:true,passive:true}));
+  addEventListener('touchstart',e=>{lastIn=performance.now();if(e.touches.length)ptr.add('t')},{capture:true,passive:true});
+  addEventListener('touchmove',()=>{lastIn=performance.now()},{capture:true,passive:true});
+  ['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{lastIn=performance.now();if(!e.touches.length)ptr.clear()},{capture:true,passive:true}));
+  window.fsGuard=()=>{const g=$('grid');if(!g||!isFull())return;const now=performance.now(),held=ptr.size>0&&now-lastIn<4000;if(held||now-lastIn<250)return;
+    if(fsDrag)fsDrag=false;
+    if(fsA){if(now-fsA.t>400){fsA.t=now;requestAnimationFrame(fsStep)}return}
+    const w=Math.max(1,g.clientWidth),l=listItems();if(!l.length)return;const i=Math.max(0,Math.min(l.length-1,Math.round(g.scrollLeft/w)));
+    if(Math.abs(g.scrollLeft-i*w)>1){if(i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}fullTo(i)}};
+  window.__fsSet=(a,d)=>{fsA=a;fsDrag=d};// nur für die automatischen Tests
+  setInterval(()=>{if(!document.hidden)fsGuard()},600);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(fsA)fsA.t=performance.now();setTimeout(fsGuard,350)}})}
 function fsStop(){fsDrag=false;if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
 function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
@@ -3539,7 +3554,7 @@ function choose(){
   if((topSheet()||{}).id==='nowS'){if(backOn()&&nMode==='tk'&&tkSel>=0){tkPlay(tkSel);return}nowOk();return}
   const sh=topSheet();
   /* Radmitte: steht das laufende Album im Fokus (oder ist keins gewählt), Pause/Weiter – sonst das gewählte Album öffnen */
-  if(!sh&&window.platPend){$('ssB').click();return}
+  if(!sh&&window.platPend&&LANDQ.matches){$('ssB').click();return}
   // Querformat: Mitte der Platte = Start/Pause; Hochformat: Mitte nur Auswählen im Menü (Start/Pause über den Knopf)
   if(!sh&&LANDQ.matches&&spOn()&&$('lab').classList.contains('hasc')){const el=listItems()[sel],pr=spSt&&spRecOf(spSt.item);if(!el||(pr&&el.dataset.id===pr.id)){spCmd('toggle');return}}
   const list=sh?itemsIn(sh):listItems();
@@ -3798,7 +3813,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   });
   const end=e=>{
     if(!dr)return;const t=dr;dr=null;
-    if(t.wiped>2)return;
+    if(t.f!=null&&e.type!=='pointerup'){fsDrag=false;fullTo(sel);return}
+    if(t.wiped>2){if(t.f!=null){fsDrag=false;fullTo(sel)}return}
     if(t.sk){skCommit();return}
     if(t.f!=null){fsDrag=false;fullTo(sel);return}
     if(e.type!=='pointerup'||t.moved>.12||Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
@@ -3808,6 +3824,8 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const b=$(id);b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
   };
   onP('pointerup',end);onP('pointercancel',end);
+  // iOS verliert manchmal den Finger (kein pointerup): dann trotzdem sauber beenden, sonst bleibt das Cover zwischen zwei Alben stehen
+  W.addEventListener('lostpointercapture',e=>{if(dr)end(e)});
   // Trackpad/Mausrad am Computer: mit zwei Fingern über dem Rad schieben = Rad drehen
   let wAcc=0,wT=0;const onWheel=e=>{e.preventDefault();if(dr)return;
     const dx=e.deltaX,dy=e.deltaY,v=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?400:1);
