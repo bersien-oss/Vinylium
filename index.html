@@ -396,8 +396,8 @@ html.fullcov .grid.m-full .rec .cov{width:min(100cqw,100cqh);border-radius:var(-
   html.isl-l{--srf:.25}html.isl-r{--slf:.25}
   /* wie in echt: Plattenteller so groß wie das Cover (Display), daneben Platz für den Tonarm */
   .ipod{--lgap:clamp(22px,3vw,48px);--scw:max(120px,min(calc((100vw - var(--sl)*var(--slf,1) - var(--sr)*var(--srf,1) - 28px - clamp(36px,7vw,84px) - 28px)/2.26),calc(100dvh - 48px - 2*max(var(--st),var(--sb)))));--twb:var(--scw);--tw:var(--twb);
-    /* Display links so groß, wie Platz ist: den gesparten Abstand zum Plattenspieler bekommt das Display, nie höher als der Bildschirm */
-    --scwD:max(120px,min(calc(var(--scw) + clamp(36px,7vw,84px) - var(--lgap)),calc(100dvh - 24px - 2*max(var(--st),var(--sb)))))}
+    /* Display genau so hoch wie der Plattenspieler (Teller + 2×14px Rand): Ober- und Unterkante bündig */
+    --scwD:calc(var(--scw) + 28px)}
   /* Bildschirm so groß, wie neben dem Plattenspieler Platz ist (iPad, PC) */
   .ipod>.screen{flex:none;height:auto;aspect-ratio:1;min-width:0;align-self:center;width:var(--scwD)}
   .ipod{justify-content:center}
@@ -917,7 +917,7 @@ html.norec .grvp{display:none!important}html.flipping .wheel .grvp{animation:non
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 299 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 300 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
