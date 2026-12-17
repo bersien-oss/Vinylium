@@ -328,6 +328,10 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .yrbig{font-size:22px;font-weight:800;line-height:1.1;color:var(--wht);margin:0 0 4px;letter-spacing:.02em}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+#view .dpg1{display:flex;flex-direction:column;align-items:center;height:var(--pg1h,auto);overflow:hidden}#view .dpg1+div{padding-top:10px}
+#view .dpg1 .np{width:var(--npS,min(180px,50%));margin:4px auto 10px;flex:none}#view .dhead{align-self:stretch;margin-top:auto;padding:0 2px 8px}
+#view .dhead h3{font-size:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#view .dhead .art{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dplay.isnow{background:transparent!important;color:var(--wht)!important;border-color:rgba(255,255,255,.35)!important}
 .art{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;color:var(--link);margin:0 0 8px;padding:0;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.04em}
 .art::after{content:"›";text-decoration:none}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
@@ -957,7 +961,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 315 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 316 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1346,7 +1350,7 @@ function openView(id){setTimeout(saveSpot,0);
   if(r.wish){
     $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>${s}</small></a>`).join('')}
   $('dM').hidden=!r.wish;
-  open('view');
+  open('view');pg1Fit();$('view').querySelector('.panel').scrollTop=0;setTimeout(()=>{pg1Fit();$('view').querySelector('.panel').scrollTop=0},80);
 }
 $('dA').onclick=()=>{const r=recs.find(x=>x.id===current);if(r)openArtist(r.artist)};
 $('dE').onclick=()=>{close('view');openEdit(current)};
@@ -1422,6 +1426,15 @@ function spUi(){
   $('slpB').hidden=!on;$('spGo').textContent=t(on?'Neu verbinden':'Verbinden');
   connSt($('spSt'),on?'ok':'',null);$('spSt').textContent=on?t('Verbunden mit Spotify{0}.',LS.get('vin_sp_me')?' ('+LS.get('vin_sp_me')+')':''):t('Noch nicht verbunden.');
   if($('view').classList.contains('open'))spViewBtn()}
+/* „Jetzt im Regal“: erste Seite = Cover, Abspielen, Jahr, Titel, Interpret – füllt das Display genau, nichts wird abgeschnitten */
+{const det=document.querySelector('#view .det'),pg=document.createElement('div'),hd=document.createElement('div');pg.className='dpg1';hd.className='dhead';
+  det.insertBefore(pg,det.firstChild);pg.appendChild(det.querySelector('.np'));pg.appendChild($('dPlay'));['dAuto','dY','dT','dA'].forEach(id=>hd.appendChild($(id)));pg.appendChild(hd)}
+function pg1Fit(){const sh=$('view');if(!sh.classList.contains('open'))return;const p=sh.querySelector('.panel'),ph=p.querySelector(':scope>.ph'),pg=p.querySelector('.dpg1');if(!pg)return;
+  const cs=getComputedStyle(p),H=p.clientHeight-(ph?ph.offsetHeight:0)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);pg.style.setProperty('--pg1h',Math.max(200,H)+'px');
+  const np=pg.querySelector('.np'),hd=pg.querySelector('.dhead'),pb=$('dPlay');
+  for(let k=0;k<3;k++){const used=np.offsetHeight+14+pb.offsetHeight+(parseFloat(getComputedStyle(pb).marginTop)||0)+(parseFloat(getComputedStyle(pb).marginBottom)||0)+hd.offsetHeight+4,cur=np.offsetWidth,ratio=np.offsetHeight/Math.max(1,cur);
+    const nw=Math.max(70,Math.min(220,p.clientWidth*.6,cur+(H-used)/Math.max(.5,ratio)));if(Math.abs(nw-cur)<1)break;np.style.setProperty('--npS',nw+'px')}}
+addEventListener('resize',()=>setTimeout(pg1Fit,120));
 function spViewBtn(){const b=$('dSpot');b.innerHTML='Spotify<small>'+esc(t('anhören'))+'</small>';b.hidden=spOn();$('dPlay').hidden=!spOn();$('dSpFix').hidden=!spOn();if(spFixId!==current){spFixId=current;$('dSpFixR').hidden=true;$('dSpLink').value=''}}
 /* falsch zugeordnetes Spotify-Album selbst korrigieren: Link zum Album (oder zu einem Titel daraus) einfügen */
 var spFixId=null;
@@ -1717,7 +1730,7 @@ async function nLinkGo(){if(!nLinkRec)return;const a=await spAssign(nLinkRec,$('
 $('nLinkB').onclick=e=>{e.stopPropagation();tick();nLink($('nLinkP').hidden)};
 $('nLinkGo').onclick=e=>{e.stopPropagation();nLinkGo()};$('nLinkX').onclick=e=>{e.stopPropagation();nLink(false)};
 $('nLinkP').addEventListener('click',e=>e.stopPropagation());
-$('dPlay').onclick=()=>{const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();(document.querySelector('#view .np')||document.createElement('i')).classList.add('npplay');spPlay(r)};
+$('dPlay').onclick=()=>{if($('dPlay').classList.contains('isnow')){tick();spNowOpen();return}const r=recs.find(x=>x.id===current);if(!r)return;npForce=Date.now();(document.querySelector('#view .np')||document.createElement('i')).classList.add('npplay');spPlay(r)};
 $('spGo').onclick=spLogin;
 $('spUriC').onclick=async()=>{try{await navigator.clipboard.writeText($('spUri').value);toast('Kopiert.')}catch(e){$('spUri').select()}};
 $('spOff').onclick=()=>{LS.set('vin_sp_tok','');LS.set('vin_sp_me','');spSt=null;spPlayUi();spUi();toast('Spotify getrennt.')};
@@ -1892,7 +1905,8 @@ const CHANGES={
   312:['Rad im Hochformat genau mittig zwischen Display und Bildschirmunterkante','Zahnrad zurück führt wieder zum großen Cover','Versions-Tafel ohne Rahmen, Neuerungen als einzelne Zeilen'],
   313:['☰ nochmal drücken führt zurück zur Ansicht davor','„Jetzt läuft“: Herz entfernt, nur noch das Plus'],
   314:['Sammlung durchsuchen: Tastatur erst über den Schalter ⌨︎','Suchfeld und Sicherungs-Hinweis ohne pinke Rahmen'],
-  315:['Sammlung durchsuchen: Tastatur-Schalter ist zuerst ausgewählt','Zahnrad öffnet immer die Einstellungen (Tipp neben der Platte zählt nicht mehr als ☰)']};
+  315:['Sammlung durchsuchen: Tastatur-Schalter ist zuerst ausgewählt','Zahnrad öffnet immer die Einstellungen (Tipp neben der Platte zählt nicht mehr als ☰)'],
+  316:['Läuft das Album schon, steht „Läuft gerade …“ statt „Abspielen“','Albumansicht: Cover, Titel und Interpret passen ganz ins Display']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -1969,7 +1983,9 @@ let spSt=null,spPoll=0,spExp=null;// spExp: nach Play/Pause kurz den erwarteten 
 /* Platte dreht sich nur, während Spotify wirklich spielt: Rad-Etikett immer, Platte in der Albumansicht nur beim laufenden Album */
 function spPlayUi(){const pl=!!(spSt&&spSt.is_playing&&spOn());if(pl&&!$('sideOv').hidden&&Date.now()-sideShownAt>6000&&Date.now()-sideUser>6000)sideHide();if(pl&&window.landChk)landChk();{const h=document.documentElement;if(!pl&&h.classList.contains('sp-play')&&spSt&&spSt.item&&spOn())h.classList.add('armpause');if(pl||!spSt||!spSt.item||!spOn())h.classList.remove('armpause')}document.documentElement.classList.toggle('sp-play',pl);if(pl)document.documentElement.classList.remove('armin');if(!pl&&window.labReset)labReset();
   const au=pl&&spSt.item&&spSt.item.album?spSt.item.album.uri:'',r=current&&$('view').classList.contains('open')?recs.find(x=>x.id===current):null;
-  const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000)}
+  const np=document.querySelector('#view .np');if(np)np.classList.toggle('npplay',!!(au&&r&&r.spUri===au)||Date.now()-npForce<5000);
+  // läuft das angezeigte Album schon: statt „Abspielen“ steht „Läuft gerade …“, Tippen führt zu „Jetzt läuft“
+  {const b=$('dPlay'),now=!!(au&&r&&r.spUri===au);if(b.classList.contains('isnow')!==now||!b.dataset.l){b.classList.toggle('isnow',now);b.dataset.l=1;b.textContent=now?'♪ '+t('Läuft gerade …'):'▶ '+t('Abspielen')}}}
 let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
 setInterval(()=>{if(!spOn()||(!document.hidden&&$('nowS').classList.contains('open')))return;if(document.hidden&&!(spSt&&spSt.is_playing&&flipOn()))return;spRefresh()},20000);
