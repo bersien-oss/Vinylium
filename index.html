@@ -953,7 +953,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 306 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 307 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3744,9 +3744,27 @@ function skip(d){
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 let plusBig=false;
+/* ☰ ohne aufgelegte Platte: Titelliste des Albums, das gerade im Display steht (wie die Rückseite lesen) */
+async function browseTracks(){const sh=topSheet();if(sh&&sh.id!=='view'){toast(t('Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.'));return}
+  let r=null;if(sh&&sh.id==='view')r=recs.find(x=>x.id===current);else{const el=listItems()[sel];r=el&&recs.find(x=>x.id===el.dataset.id)}
+  if(!r){toast(t('Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.'));return}
+  const L=$('pL');$('pickS').dataset.kind='tracks';$('pT').textContent=r.title||t('Titelliste');L.innerHTML='<p class="lyh">'+esc(t('Lade die Titelliste …'))+'</p>';open('pickS');
+  const fill=h=>{L.innerHTML=h;if(window.fitAll)fitAll();const it=itemsIn($('pickS'));navIdx.set('pickS',0);hl(it,0,true);const pn=$('pickS').querySelector('.panel');pn.scrollTop=0;setTimeout(()=>pn.scrollTop=0,60)};
+  if(!r.spUri||!spOn()){fill('<p class="lyh">'+esc(t(r.spUri?'Zum Anzeigen der Titel zuerst Spotify verbinden.':'Diesem Album ist noch kein Spotify-Album zugeordnet.'))+'</p>');return}
+  try{const id=r.spUri.split(':').pop();let url='/albums/'+encodeURIComponent(id)+'/tracks?limit=50',out=[];
+    for(let k=0;k<4&&url;k++){const d=await spApi('GET',url);out=out.concat((d&&d.items)||[]);url=d&&d.next?d.next.replace('https://api.spotify.com/v1',''):''}
+    if(!$('pickS').classList.contains('open')||$('pickS').dataset.kind!=='tracks')return;
+    const n=out.length;let S=null,dg=false;
+    if(r.dg&&r.dg.v===1&&r.dg.sides&&r.dg.sides.length===n&&r.dg.sides.every(Boolean)){S=r.dg.sides;dg=true}
+    else if(n>=4){const tot=out.reduce((a,x)=>a+(x.duration_ms||0),0),ns=tot>50*60000?4:2;let acc=0;S=out.map(x=>{const l='ABCD'[Math.min(ns-1,Math.floor(acc/tot*ns))];acc+=x.duration_ms||0;return l})}
+    const let_=S?[...new Set(S)]:[],multi=let_.length>2;let h='';
+    out.forEach((x,i)=>{const l=S&&S[i];if(l&&(i===0||S[i-1]!==l)){const k=let_.indexOf(l);h+='<p class="pgh sec">'+esc((multi?t('Platte {0} · Seite {1}',Math.floor(k/2)+1,l):t('Seite {0}',l))+(dg?'':' '+t('(geschätzt)')))+'</p>'}
+      h+='<button type="button" class="mi tkb"><span>'+esc((x.track_number||i+1)+'. '+x.name)+'</span><span class="ok" style="font-weight:500;color:inherit;opacity:.7">'+fmtT(x.duration_ms||0)+'</span></button>'});
+    fill(h||'<p class="lyh">'+esc(t('Keine Titelliste gefunden.'))+'</p>');L.querySelectorAll('.tkb').forEach(b=>b.onclick=()=>{tick();close('pickS')})}
+  catch(e){fill('<p class="lyh">'+esc(t('Titelliste nicht verfügbar: {0}',e.message))+'</p>')}}
 function plus(mode){aoHide();// laufende „hinzugefügt“-Animation abbrechen und gleich weitermachen
   // Rad unten (☰): immer die Titelliste der aufgelegten Platte; Platte hinzufügen über den Plus-Knopf
-  if(mode==='list'&&!(spSt&&spSt.item)){tick();toast(t('Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.'));return}
+  if(mode==='list'&&!(spSt&&spSt.item)){tick();browseTracks();return}
   const spPl=mode==='add'?false:mode==='list'?true:document.documentElement.classList.contains('sp-play');
   // Titelliste nur, solange Musik läuft (dann zeigt die Taste ☰); sonst wie beschriftet: Platte hinzufügen
   // im Vollbild-Cover: erst zurück zu „Jetzt läuft“, dann gleich die Titelliste
