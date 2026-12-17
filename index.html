@@ -997,7 +997,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 325 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 326 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1960,7 +1960,8 @@ const CHANGES={
   322:['Runde Lichtöffnung, Bedienklicks nur ohne Musik','„Stöbern“ heißt jetzt „Plattenladen“, keine Suchleiste und kein Titel in den Sammlungen','Neue Modell-Reihenfolge, Versionstafel mit × zum Schließen'],
   323:['Lampe als Mondsichel-Kappe, Licht fächert auf die Platte','Digitale Alben: dezenter Hinweis, wenn es sie auf Vinyl gibt','Tippflächen auf der Platte kleiner, Schalterzeilen eingerückt'],
   324:['ON AIR auch im Vollbild, genau an derselben Stelle wie auf der Albumseite'],
-  325:['Plattenmitte: kurz = Start/Pause, lang = Albumseite','Digitale Alben: grüner Rahmen + DIGITAL, „Hab ich auf Vinyl“','Zahnrad auf jedem Gehäuse sichtbar, Lampe mit weichem Schein']};
+  325:['Plattenmitte: kurz = Start/Pause, lang = Albumseite','Digitale Alben: grüner Rahmen + DIGITAL, „Hab ich auf Vinyl“','Zahnrad auf jedem Gehäuse sichtbar, Lampe mit weichem Schein'],
+  326:['Barcode scannen geht auch ohne Internet: wird später abgeglichen','Gekaufte Pressung eines digitalen Albums: es wandert ins Plattenregal']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2786,9 +2787,7 @@ function showResults(list,info){
   $('aRes').onclick=e=>{const b=e.target.closest('.ri');if(b)pickRelease(list[+b.dataset.i])};
 }
 function msg(t,spin){$('aMsg').hidden=!t;$('aMsg').textContent=t||'';$('aMsg').className='status'+(spin?' spin':'')}
-async function pickRelease(x){
-  $('aRes').innerHTML='';msg(t('Lade die Daten von Discogs …'),true);
-  try{
+async function relToRec(x){
     const r=await dgs('/releases/'+x.id);
     let year=r.year?String(r.year):'';
     if(r.master_id){try{const m=await dgs('/masters/'+r.master_id);if(m.year)year=String(m.year)}catch(e){}}
@@ -2802,9 +2801,32 @@ async function pickRelease(x){
       discogsId:r.id,masterId:r.master_id||null,barcode:((r.identifiers||[]).find(i=>i.type==='Barcode')||{}).value||'',
       srcNote:'Daten von Discogs. Erscheinungsjahr = erste Veröffentlichung des Albums.'};
     const img=safeUrl(((r.images||[]).find(i=>i.type==='primary')||(r.images||[])[0]||{}).uri)||safeUrl(x.cover_image);
+    return {rec,img}}
+/* passt die Pressung zu einem digitalen Album? Dann gilt es als auf Vinyl gekauft (Rahmen und DIGITAL verschwinden) */
+function digMatch(rec){const a=norm(rec.artist),t=norm(rec.title);if(!a||!t)return null;
+  return recs.find(x=>x.dig&&norm(x.artist)===a&&(norm(x.title)===t||norm(x.title).startsWith(t+' ')||t.startsWith(norm(x.title)+' ')))||null}
+async function markBought(d,rec,img){const u={...d,dig:false,wish:false};['year','genre'].forEach(k=>{if(!d[k]&&rec[k])u[k]=rec[k]});['format','vcol','label','cat','country','discogsId','masterId','barcode'].forEach(k=>{if(rec[k])u[k]=rec[k]});if(!d.coverUrl&&!d.hasCover&&img)u.coverUrl=img;await save(u);return u}
+async function pickRelease(x){
+  $('aRes').innerHTML='';msg(t('Lade die Daten von Discogs …'),true);
+  try{const {rec,img}=await relToRec(x);
+    const d=digMatch(rec);if(d){await markBought(d,rec,img);close('addS');toast(t('„{0}“ ist jetzt im Plattenregal – auf Vinyl gekauft.',d.title));return}
     await finishAdd(rec,img);
   }catch(e){msg(e.message)}
 }
+/* Barcode ohne Internet: Code merken und später mit Discogs abgleichen */
+function bcQueued(){try{return JSON.parse(LS.get('vin_bcq')||'[]')}catch(e){return []}}
+function bcQueue(code){const q=bcQueued();if(!q.some(x=>x.c===code))q.push({c:code,t:Date.now()});LS.set('vin_bcq',JSON.stringify(q))}
+let bcBusy=false;
+async function bcFlush(){if(bcBusy||!navigator.onLine||!token())return;const q=bcQueued();if(!q.length)return;bcBusy=true;let done=0,bought=0,added=0;
+  try{for(const it of q){try{const l=await searchDiscogs(it.c,true);const x=l[0];
+        if(x){const {rec,img}=await relToRec(x);const d=digMatch(rec);if(d){await markBought(d,rec,img);bought++}else if(!findDup(rec.artist,rec.title,null,rec.discogsId)){rec.wish=false;rec.origin='';if(img)rec.coverUrl=img;await save(rec);added++}}
+        done++;LS.set('vin_bcq',JSON.stringify(bcQueued().filter(y=>y.c!==it.c)))}
+      catch(e){if(/Zu viele|429/.test(e.message))break}
+      await new Promise(z=>setTimeout(z,1200))}}
+  finally{bcBusy=false}
+  if(done){render();toast(t('Gescannte Barcodes abgeglichen: {0} gekauft markiert, {1} neu im Plattenregal.',bought,added))}}
+addEventListener('online',()=>setTimeout(bcFlush,1500));setTimeout(bcFlush,6000);
+function bcLater(code){bcQueue(code);$('aStart').hidden=true;$('aBack').hidden=false;msg(t('Barcode {0} gemerkt. iNyl gleicht ihn ab, sobald du online bist.',code))}
 /* ================= Digitale Alben: gibt es sie auch als Vinyl? =================
    Discogs-Suche nach einer Vinyl-Veröffentlichung, Ergebnis 14 Tage gemerkt; dezentes Symbol im Vollbild und ein Hinweis auf der Albumseite */
 var VAV=(()=>{try{return JSON.parse(LS.get('vin_vav')||'{}')}catch(e){return {}}})();
@@ -3077,7 +3099,7 @@ function scanFrames(onCode){
 }
 $('camStop').onclick=()=>{stopCam();openAdd()};
 $('oScan').onclick=async()=>{
-  if(!token()){toast('Bitte zuerst den Discogs-Token eintragen.');close('addS');openSettings();return}
+  if(!token()&&navigator.onLine){toast('Bitte zuerst den Discogs-Token eintragen.');close('addS');openSettings();return}
   if(!zxReady()||!navigator.mediaDevices){toast('Die Kamera ist hier nicht verfügbar – nimm „Foto von der Platte“.');return}
   $('aStart').hidden=true;$('aCam').hidden=false;msg('');
   let done=false,hintT=0;
@@ -3093,7 +3115,7 @@ $('oScan').onclick=async()=>{
     $('camHint').textContent=t('Halte den Strichcode ruhig in die Mitte des Bildes.');
     camStream=stream;camOn=true;const v=$('vid');v.setAttribute('playsinline','');v.muted=true;v.srcObject=stream;
     try{await v.play()}catch(e){}
-    scanFrames(code=>{if(done)return;done=true;clearTimeout(hintT);haptic(80,true);stopCam();runSearch(code)});
+    scanFrames(code=>{if(done)return;done=true;clearTimeout(hintT);haptic(80,true);stopCam();if(!navigator.onLine||!token())bcLater(code);else runSearch(code)});
   }catch(e){clearTimeout(hintT);stopCam();$('aStart').hidden=false;
     toast(e&&e.name==='NotAllowedError'?t('Kein Kamerazugriff. Erlaube die Kamera oder nimm „Foto von der Platte“.'):t('Kamera konnte nicht starten ({0}). Nimm „Foto vom Barcode hochladen“.',(e&&e.name)||'?'))}
 };
@@ -3122,8 +3144,8 @@ $('oBcPh').addEventListener('change',async e=>{
   let code='';for(const f of files){code=await readBarcode(f);if(code)break}
   if(!code&&LS.get('vin_key')){aiRecognize(files);return}
   if(!code){msg(t('Kein Barcode erkannt – das Foto ist wahrscheinlich zu unscharf. Tipp: nah ran, kurz auf den Strichcode tippen zum Scharfstellen, nicht zoomen, ohne Spiegelung. Oder die Ziffern unter dem Strichcode in die Suche tippen.'));return}
-  if(token()){runSearch(code);return}
-  msg(t('Barcode {0} erkannt. Für die Infos dazu fehlt noch der kostenlose Discogs-Zugang (Einstellungen).',code));
+  if(token()&&navigator.onLine){runSearch(code);return}
+  bcLater(code);
 });
 
 /* Foto von der Platte: erst Barcode suchen, sonst Cover mit Claude erkennen */
