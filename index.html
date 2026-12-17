@@ -636,6 +636,10 @@ box-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(0,0,0,.38),inset 0 0 0
 /* Tonabnehmer: MM schwarz mit Farbstreifen je Nadelschliff, MC messingfarben */
 .arm .cbody{fill:#1e1f23;stroke:#555861;stroke-width:1}.arm .cneedle{stroke:#c9ccd3}.arm .cstripe{fill:#8d9098}
 html[data-cart=mc] .arm .cbody{fill:#b58a3c;stroke:#6e5220}html[data-cart=mc] .arm .cstripe{fill:#2a2a2e}
+html[data-cart=mi] .arm .cbody{fill:#c3c6cc;stroke:#6e7178}html[data-cart=mi] .arm .cstripe{fill:#1f2024}html[data-cart=mi] .arm .cneedle{stroke:#8d9098}
+html[data-cart=lomc] .arm .cbody{fill:#7a4a26;stroke:#3e230f}html[data-cart=lomc] .arm .cstripe{fill:#d9c08a}
+html[data-cart=dj] .arm .cbody{fill:#e0e2e6;stroke:#6e7178;rx:6px}html[data-cart=dj] .arm .cstripe{fill:#e2471f}html[data-cart=dj] .arm .cneedle{stroke:#e2471f}
+html[data-cart=cer] .arm .cbody{fill:#e8dcc2;stroke:#8a7b5c}html[data-cart=cer] .arm .cstripe{fill:#8b2b22}
 html[data-nadel=elliptisch] .arm .cstripe{fill:#3d7bd9}html[data-nadel=shibata] .arm .cstripe{fill:#d23b3b}html[data-nadel=microline] .arm .cstripe{fill:#e0b23a}html[data-cart=mc][data-nadel=microline] .arm .cstripe{fill:#2a2a2e}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html.norec .grv{background-image:var(--mat)!important;transition:none}html.norec .hub{background:transparent!important;box-shadow:none!important}html.norec .hub .lab{opacity:0}html.norec .wheel::before{opacity:.12}}.wheel::before{z-index:1}.wheel>.wb,.wheel>.hub{z-index:2}
 html[data-deck=pizza] .grv,html[data-deck=opart] .grv,html[data-deck=psy] .grv,html[data-deck=mod] .grv{display:none}
@@ -911,7 +915,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
     <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="ref">Referenz</option><option value="">Studio</option><option value="wood">Nussbaum</option><option value="silver">Hi-Fi Silber</option><option value="glass">Glas</option><option value="dj">DJ-Deck</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="opart">Op-Art</option><option value="psy">Psychedelic</option><option value="mod">Strawberry Mod</option><option value="pizza">Pizza</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option></select></label>
-    <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM (Moving Magnet)</option><option value="mc">MC (Moving Coil)</option></select></label>
+    <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM Standard</option><option value="mc">MC Gold</option><option value="mi">MI Silber</option><option value="lomc">MC Holz (Referenz)</option><option value="dj">DJ-System</option><option value="cer">Keramik (Vintage)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
     <div class="note" id="nadelInfo" hidden style="margin:4px 0 10px"></div>
     <div id="cuBox" hidden>
@@ -929,7 +933,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 302 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 303 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1502,14 +1506,14 @@ $('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 let crSrc=null,crT=0;
 // Nadel setzt auf: leiser, dumpfer Schlag (tiefer Sinus, der schnell abklingt, plus etwas gefiltertes Rumpeln), selbst erzeugt
 function needleDrop(){document.documentElement.dataset.nd=Date.now();try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
-  const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),mc=document.documentElement.dataset.cart==='mc',f0=mc?185:160;let ph=0,nz=0;
+  const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),cp=cartP(),f0=cp.f0;let ph=0,nz=0;
   for(let i=0;i<len;i++){const t=i/sr,f=f0+90*Math.exp(-t/.02);ph+=2*Math.PI*f/sr;nz=.8*nz+.2*(Math.random()*2-1);
     d[i]=Math.sin(ph)*Math.exp(-t/.045)*(1-Math.exp(-t/.0015))*.8+nz*1.6*Math.exp(-t/.008)}
-  const src=ac.createBufferSource();src.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=mc?1300:1000;const g=ac.createGain();g.gain.value=.05;
+  const src=ac.createBufferSource();src.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cp.dlp;const g=ac.createGain();g.gain.value=.05*cp.dg;
   src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();
   // dazu das kurze Ticken der Nadelspitze (1–3 kHz): das ist der Teil, den auch ein Handy-Lautsprecher wiedergibt
   const tl=Math.round(sr*.006),tb=ac.createBuffer(1,tl,sr),td=tb.getChannelData(0);for(let i=0;i<tl;i++)td[i]=(Math.random()*2-1)*Math.exp(-i/(sr*.0012));
-  const ts=ac.createBufferSource();ts.buffer=tb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=mc?2400:1900;bp.Q.value=1.2;const tg=ac.createGain();tg.gain.value=.09;
+  const ts=ac.createBufferSource();ts.buffer=tb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=cp.tb;bp.Q.value=1.2;const tg=ac.createGain();tg.gain.value=.09*cp.dg;
   ts.connect(bp);bp.connect(tg);tg.connect(ac.destination);ts.start()}catch(e){}}
 function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.dataset.crk=on?'1':'';
   if(crSrc){try{crSrc.stop()}catch(e){}crSrc=null}
@@ -1539,8 +1543,14 @@ const NADEL={konisch:['Rund geschliffen, Radius etwa 15 µm (0,6 mil). Robust un
   elliptisch:['Zwei Radien, z. B. 0,3 × 0,7 mil. Liegt schmaler in der Rille: klarere Höhen und weniger Verzerrung in den Innenrillen. Braucht etwas genauere Justage.','ca. 300 Std.'],
   shibata:['Linienkontakt-Schliff, berührt die Rillenflanken auf längerer Fläche. Sehr gute Höhen und Räumlichkeit, verteilt den Druck und schont die Platte.','ca. 800 Std.'],
   microline:['Feinster Schliff, ähnelt dem Schneidstichel beim Pressen. Höchste Detailtreue, tastet auch Rillenstellen ab, die andere Nadeln nicht erreichen. Teuer, braucht genaue Justage.','ca. 1000 Std.']};
-const CART={mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Nadel selbst tauschbar, günstiger.',mc:'MC: sehr leichtes bewegtes System, feinere Auflösung und schnelleres Ansprechen. Schwaches Signal, braucht einen MC-Vorverstärker, Nadeltausch meist nur beim Hersteller.'};
-function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=LS.get('vin_cart')||'mm',n='konisch';// Nadelschliff entfernt (v278)
+/* Tonabnehmer: Aussehen am Tonkopf und Klang der iNyl-eigenen Geräusche (nie Spotify):
+   n = Rauschen ×, lp = Höhen +Hz, pops = Knackser ×, f0 = Aufsetz-Grundton, dlp = Aufsetz-Höhen, tb = Ticken (Hz), dg = Aufsetz-Lautstärke × */
+const CARTP={mm:{n:1,lp:0,pops:1,f0:160,dlp:1000,tb:1900,dg:1},mc:{n:.85,lp:600,pops:1,f0:185,dlp:1300,tb:2400,dg:.95},
+  mi:{n:.92,lp:300,pops:.9,f0:170,dlp:1150,tb:2150,dg:1},lomc:{n:.7,lp:900,pops:.75,f0:195,dlp:1450,tb:2700,dg:.85},
+  dj:{n:1.25,lp:-500,pops:1.3,f0:135,dlp:850,tb:1600,dg:1.35},cer:{n:1.45,lp:-1100,pops:1.5,f0:120,dlp:750,tb:1400,dg:1.15}};
+const cartP=()=>CARTP[document.documentElement.dataset.cart||LS.get('vin_cart')||'mm']||CARTP.mm;
+const CART={mi:'MI (Moving Iron): bewegtes Eisenteil statt Magnet, sehr leichtes System, ausgewogen und neutral, Nadel tauschbar.',lomc:'Referenz-MC mit Holzgehäuse: sehr leises, feines System für hochwertige Anlagen. Leisestes Rauschen, sehr klare Höhen.',dj:'DJ-System: robust, hohe Auflagekraft, springt nicht beim Scratchen. Kräftig im Bass, etwas mehr Rauschen.',cer:'Keramik-System wie in alten Koffer-Plattenspielern: warm, dumpf, mehr Knistern, hohe Auflagekraft.',mm:'MM: kräftiges Signal, passt an jeden normalen Phono-Eingang, Nadel selbst tauschbar, günstiger.',mc:'MC: sehr leichtes bewegtes System, feinere Auflösung und schnelleres Ansprechen. Schwaches Signal, braucht einen MC-Vorverstärker, Nadeltausch meist nur beim Hersteller.'};
+function tonApply(){const h=document.documentElement,ta=LS.get('vin_tarm')||'',c=CARTP[LS.get('vin_cart')]?LS.get('vin_cart'):'mm',n='konisch';// Nadelschliff entfernt (v278)
   if(ta)h.dataset.tarm=ta;else delete h.dataset.tarm;h.dataset.cart=c;h.dataset.nadel=n;
   $('tarmSel').value=ta;$('cartSel').value=c;$('nadelSel').value=n;
   const N=NADEL[n]||NADEL.konisch;$('nadelInfo').innerHTML=esc(t(CART[c]))+'<br><i>'+esc(t('Den Spotify-Klang ändert das nicht. Es ändern sich die Optik am Tonkopf und die Geräusche von iNyl beim Aufsetzen und in der Auslaufrille.'))+'</i>';
@@ -1551,9 +1561,9 @@ $('spdSel').value=LS.get('vin_spdf')==='real'?'real':'calm';$('spdSel').onchange
 $('crkSel').value=LS.get('vin_crk')==='soft'?'soft':'vinyl';$('crkSel').onchange=()=>{LS.set('vin_crk',$('crkSel').value);if(clickOn()&&!leadBusy()&&!document.documentElement.classList.contains('runout')&&!document.documentElement.classList.contains('sp-play')){crackle(true,.5);setTimeout(()=>{if(!leadBusy()&&!document.documentElement.classList.contains('runout'))crackle(false)},1800)}};
 $('leadSet').checked=LS.get('vin_leadin')!=='0';$('leadSet').onchange=()=>LS.set('vin_leadin',$('leadSet').checked?'1':'0');
 // Geräusche je Nadel: feinere Schliffe rauschen leiser und knacken seltener, MC klingt etwas heller
-function crParm(){const n='konisch',mc=(LS.get('vin_cart')||'mm')==='mc';
+function crParm(){const n='konisch',cp=cartP();
   const P={konisch:[.0075,3200,18],elliptisch:[.006,3800,14],shibata:[.0045,4500,10],microline:[.0035,5200,7]}[n]||[.006,3800,14];
-  return {noise:P[0]*(mc?.85:1),lp:P[1]+(mc?600:0),pops:P[2]}}
+  return {noise:P[0]*cp.n,lp:Math.max(1200,P[1]+cp.lp),pops:Math.round(P[2]*cp.pops)}}
 $('deckN').onclick=e=>{e.stopPropagation();tick();const i=DECKS.findIndex(d=>d[0]===(document.documentElement.dataset.deck||''));const a=e.target.closest&&e.target.closest('.dka'),d=a?+a.dataset.d:1;setDeck(DECKS[(i+d+DECKS.length)%DECKS.length][0])};
 /* Rückseite: Plattenspieler umklappen, großer Lautstärke-Regler (steuert Spotify, wo Spotify es erlaubt) */
 (function(){let d='';for(let i=0;i<11;i++){const a=(-135+i*27)*Math.PI/180,x=(Math.sin(a)*54).toFixed(1),y=(-Math.cos(a)*54).toFixed(1);d+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%5?2.2:3)+'"/>'}
