@@ -321,7 +321,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 @media(prefers-reduced-motion:no-preference){.lab b{animation:vspin var(--spd,1.8s) linear infinite paused;animation-delay:var(--gld,0s)}html.spinup .lab b,html.sp-play .lab b{animation-play-state:running}}
 .np .cov{position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .np::before{content:"";position:absolute;top:5%;height:90%;aspect-ratio:1;left:20%;border-radius:50%;background:radial-gradient(circle,#e6e6ec 0 2.4%,var(--acc) 2.6% 16%,transparent 16.3%),repeating-radial-gradient(circle,#202027 0 1.4px,#0c0c0f 1.4px 2.8px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
-.yrbig{font-size:40px;font-weight:800;line-height:1;color:var(--acc);margin:0 0 6px}
+.yrbig{font-size:22px;font-weight:800;line-height:1.1;color:var(--wht);margin:0 0 4px;letter-spacing:.02em}
 .yrmiss{font-size:16px;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px dashed var(--acc);background:none;color:var(--acc);cursor:pointer}
 .det h3{margin:0;font-size:24px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 .art{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;color:var(--link);margin:0 0 8px;padding:0;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.04em}
@@ -377,7 +377,7 @@ html.flipping .wheel .grv,html.flipping .wheel .hub{animation:recflip 1.3s cubic
 /* Dicke der Platte beim Umdrehen: Ober- und Unterseite liegen um die echte Stärke auseinander (12": ca. 1,8 mm bei 30,2 cm, 7": ca. 1,5 mm bei 17,5 cm) */
 html.flipping .wheel .grv{transform-style:preserve-3d}html.flipping .wheel .grv::before,html.flipping .wheel .grv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit}html.flipping .wheel .grv::before{transform:translateZ(var(--rt,1px))}html.flipping .wheel .grv::after{transform:translateZ(calc(-1*var(--rt,1px)))}
 @keyframes recflip{0%{transform:perspective(900px) rotate3d(1,-1,0,0deg)}15%{transform:perspective(900px) translateY(-6%) scale(1.04) rotate3d(1,-1,0,0deg)}50%{transform:perspective(900px) translateY(-10%) scale(1.06) rotate3d(1,-1,0,90deg)}85%{transform:perspective(900px) translateY(-4%) scale(1.03) rotate3d(1,-1,0,180deg)}100%{transform:perspective(900px) rotate3d(1,-1,0,180deg)}}
-.spfix{text-align:center;margin:-4px 0 10px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
+.spfix{text-align:center;margin:14px 0 4px}.spfb{background:none!important;border:0!important;color:var(--mut)!important;font-size:13px;text-decoration:underline;min-height:36px}#dSpFixR{text-align:left;margin-top:6px}
 .howto{margin:0 0 12px;background:rgba(127,127,127,.08);border-radius:10px;padding:0 12px}.howto summary{color:var(--acc);font-size:14px}.howto ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.45}.howto li{margin:0 0 8px}.howto li b{font-weight:700}.howto .note{margin:0 0 10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 /* ---------- Plattenrad ---------- */
 /* Tippen: Tastatur offen – Rad ausblenden, Bildschirm füllt den sichtbaren Bereich über der Tastatur */
@@ -827,7 +827,6 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="det">
     <div class="np"><div class="cov" id="dCov"></div></div>
     <button class="btn pri dplay" id="dPlay" type="button" hidden>▶ Abspielen</button>
-    <div class="spfix" id="dSpFix" hidden><button class="btn spfb" id="dSpFixB" type="button">Falsches Album? Spotify-Link einfügen</button><div id="dSpFixR" hidden><p class="note" id="dSpCur"></p><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><div class="row"><input class="in" id="dSpLink" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dSpLinkS" type="button">Zuordnen</button></div></div></div>
     <div>
       <p class="auto" id="dAuto" hidden></p>
       <div class="yrbig" id="dY"></div>
@@ -844,6 +843,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
       <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800">Kaufen</h4><div class="shops" id="dShops"></div></div>
       <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn del" id="dD">Löschen</button></div>
+      <div class="spfix" id="dSpFix" hidden><button class="btn spfb" id="dSpFixB" type="button">Falsches Album? Spotify-Link einfügen</button><div id="dSpFixR" hidden><p class="note" id="dSpCur"></p><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><div class="row"><input class="in" id="dSpLink" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dSpLinkS" type="button">Zuordnen</button></div></div></div>
     </div>
   </div>
 </div></div>
@@ -951,7 +951,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 304 · 17.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 305 · 17.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2291,7 +2291,7 @@ function tkSync(it,pos){if(!backOn()||nMode!=='tk')return;tkLoad(it);if(!tkList.
   for(let i=0;i<rows.length;i++){const on=i===ci;rows[i].classList.toggle('cur',on);if(on){const b=rows[i].querySelector('.tp b');if(b)b.style.width=(it.duration_ms?pos/it.duration_ms*100:0)+'%'}}
   if(tkSel<0&&ci>=0&&rows[ci]&&!tkScrolled){tkScrolled=true;const box=$('nFlip').querySelector('.nback');box.scrollTop=rows[ci].offsetTop-box.clientHeight*0.35}}
 let tkScrolled=false;
-try{window.__t={tkPlay:(...a)=>tkPlay(...a),sideMap:(...a)=>sideMap(...a),tkLoad:(...a)=>tkLoad(...a),platSet:(...a)=>platSet(...a),spSt:()=>spSt}}catch(e){}// nur für die automatischen Tests
+try{window.__t={tkPlay:(...a)=>tkPlay(...a),sideMap:(...a)=>sideMap(...a),tkLoad:(...a)=>tkLoad(...a),platSet:(...a)=>platSet(...a),spSt:()=>spSt,openView:id=>openView(id)}}catch(e){}// nur für die automatischen Tests
 async function tkPlay(i){const x=tkList[i];if(!x||!spSt)return;sideUser=Date.now();const ctx=spSt.item&&spSt.item.album?spSt.item.album.uri:'';
   try{await armFirst(i);await spApi('PUT','/me/player/play',ctx?{context_uri:ctx,offset:{uri:x.uri}}:{uris:[x.uri]});tkSel=-1;tkDraw();setTimeout(spRefresh,600)}catch(e){spErr(e)}}
 $('tkl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;e.stopPropagation();tick();tkPlay(+b.dataset.i)});
