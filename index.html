@@ -1081,6 +1081,8 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   /* v423 Deck „Submarine“ (user): genietete Stahlplatten, Bullauge rechts vom Teller mit Wasser, das beim Kippen des Handys schwappt (Bewegungssensor, Schalter), Luftblasen; Messing-Beschläge */
   html[data-deck=sub] .ipod>.wheelwrap{border-radius:18px;background:radial-gradient(circle at 50% 50%,#c9d3d6 0 1.3px,#4b5a60 1.6px,rgba(0,0,0,0) 2.2px) 0 0/22px 22px,linear-gradient(90deg,rgba(0,0,0,0) 0 calc(100% - 2px),rgba(0,0,0,.45) calc(100% - 2px)) 0 0/33.33% 100%,linear-gradient(rgba(0,0,0,0) 0 calc(100% - 2px),rgba(0,0,0,.45) calc(100% - 2px)) 0 0/100% 50%,linear-gradient(160deg,#5d7178,#33444b 45%,#24333a 70%,#3d5158);box-shadow:inset 0 0 0 3px #1a2428,inset 0 0 0 5px #8a6a2a,inset 0 0 0 6px #1a2428,0 12px 26px rgba(0,0,0,.5)}
   html[data-deck=sub] .ldk{display:block;width:var(--ldkH,90px);height:var(--ldkH,90px);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0) 0 62%,#3a2806 62.5%,#e9c868 64%,#8a6420 70%,#f6dc94 76%,#6e4c12 82%,rgba(0,0,0,0) 83%);filter:drop-shadow(1px 3px 3px rgba(0,0,0,.6))}
+  /* v427 Bug: Bullauge-Canvas blieb nach Deckwechsel in .ldk sichtbar (z. B. Bauhaus) */
+  #ldK>canvas{display:none}html[data-deck=sub] #ldK>canvas{display:block}
   html[data-deck=sub] .ldk canvas{position:absolute;left:18%;top:18%;width:64%;height:64%;border-radius:50%}
   html[data-deck=sub] .ldk::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 22.5deg,rgba(0,0,0,0) 0 40deg,#d9b45a 40deg 42deg,rgba(0,0,0,0) 42deg 45deg);-webkit-mask:radial-gradient(circle,rgba(0,0,0,0) 0 77%,#000 77.5% 80%,rgba(0,0,0,0) 80.5%);mask:radial-gradient(circle,rgba(0,0,0,0) 0 77%,#000 77.5% 80%,rgba(0,0,0,0) 80.5%)}
   html[data-deck=sub] .arm,html[data-deck=sub] .armbase,html[data-deck=sub] .tang{filter:url(#goldF) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
@@ -1569,7 +1571,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 426 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 427 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2267,7 +2269,7 @@ const LOOK_NAME={ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',xray:'Ash 
 const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['wood','Walnut'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Railway'],['bau',LOOK_NAME.bau],['sub','Submarine'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Chrome Mass Drive'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
-function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
+function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);setTimeout(()=>{try{ldFit()}catch(_){}},0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
 /* Tonarm, Tonabnehmer und Nadel: Optik, Steckbrief und die Geräusche von iNyl (der Spotify-Ton bleibt unverändert) */
 const NADEL={konisch:['Rund geschliffen, Radius etwa 15 µm (0,6 mil). Robust und günstig, verzeiht auch abgenutzte Platten. Klang eher warm, Höhen und Innenrillen etwas weniger genau.','ca. 300–500 Std.'],
@@ -2708,7 +2710,8 @@ const CHANGES={
   423:['Neuer Plattenspieler „Submarine“: genietete Stahlplatten, Messing','Bullauge mit Wasser, das beim Kippen des Handys schwappt (Schalter)'],
   424:['Clockwork-Player königsblau mit Sonnenschliff statt Streifen','Neue Zahnräder in Gold und Silber unter dem Rad, sie drehen beim Spielen richtig mit'],
   425:['Bauhaus: eigene dunkle Tellermatte, die Symbole auf dem Teller sind wieder gut zu sehen'],
-  426:['Code Rain: kein Code mehr auf dem Gehäuse, Ziffernregen nur im Display','Clockwork-Player in dunklerem Königsblau','Bauhaus-Player ähnelt jetzt dem Plattenspieler']};
+  426:['Code Rain: kein Code mehr auf dem Gehäuse, Ziffernregen nur im Display','Clockwork-Player in dunklerem Königsblau','Bauhaus-Player ähnelt jetzt dem Plattenspieler'],
+  427:['Bauhaus und andere Plattenspieler: kein Bullauge mehr vom U-Boot']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
