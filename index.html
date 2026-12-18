@@ -717,6 +717,16 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=cruiser] .vkr i{box-shadow:0 0 8px 2px rgba(255,170,70,.8)}
   html[data-deck=cruiser] .ipod>.wheelwrap::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:4px;border-radius:3px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(140,200,255,.55) 20%,rgba(220,240,255,.9) 50%,rgba(140,200,255,.55) 80%,transparent);box-shadow:0 4px 14px 3px rgba(120,190,255,.45);opacity:.3;transition:opacity 1.2s}
   html.sp-play[data-deck=cruiser] .ipod>.wheelwrap::after{opacity:1}
+  /* Wüste: Sandstein mit vom Wind gezeichneten Dünenrippeln, Abendlicht von rechts oben, Terrakotta-Kante */
+  html[data-deck=desert] .ipod>.wheelwrap{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 200%22 preserveAspectRatio=%22xMidYMid slice%22%3E %3Cg fill=%22none%22 stroke-linecap=%22round%22%3E %3Cg stroke=%22rgba%28120%2C70%2C30%2C.4%29%22 stroke-width=%221.1%22%3E %3Cpath d=%22M-5 30C25 22 45 36 75 28S125 18 160 30 215 34 245 24%22/%3E%3Cpath d=%22M-5 52C30 44 55 60 90 50S140 40 175 54 220 56 245 46%22/%3E %3Cpath d=%22M-5 150C20 142 50 158 85 148S135 136 170 150 220 154 245 144%22/%3E%3Cpath d=%22M-5 172C35 164 60 180 95 170S150 160 185 172 225 176 245 166%22/%3E %3Cpath d=%22M-5 192C30 186 70 198 110 190S170 182 245 190%22/%3E%3Cpath d=%22M-5 10C40 4 80 16 120 8S190 2 245 10%22/%3E%3C/g%3E %3Cg stroke=%22rgba%28255%2C240%2C210%2C.35%29%22 stroke-width=%22.8%22%3E %3Cpath d=%22M-5 32C25 24 45 38 75 30S125 20 160 32 215 36 245 26%22/%3E%3Cpath d=%22M-5 54C30 46 55 62 90 52S140 42 175 56 220 58 245 48%22/%3E %3Cpath d=%22M-5 152C20 144 50 160 85 150S135 138 170 152 220 156 245 146%22/%3E%3Cpath d=%22M-5 174C35 166 60 182 95 172S150 162 185 174 225 178 245 168%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(90% 70% at 100% 0%,rgba(255,170,90,.45),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(150,80,40,.35),transparent 65%),linear-gradient(160deg,#e8c48c,#d5a468 50%,#b9844c);
+    box-shadow:inset 0 1px 0 rgba(255,245,220,.6),inset 0 0 0 5px #a8693a,inset 0 0 0 6px #7c4a26,0 12px 26px rgba(80,40,10,.4);--edge:linear-gradient(90deg,#7c4a26,#b97a44 45%,#8a5430)}
+  html[data-deck=desert] .wheel{box-shadow:0 0 0 2px #6e4322,0 0 0 5px #c99a62,0 0 0 6px #7c4a26,0 0 0 9px rgba(124,74,38,.25),0 12px 26px rgba(80,40,10,.45),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=desert] .deckn{background:#7c4a26;color:#f6e2bf}
+  html[data-deck=desert] .lamp{box-shadow:0 0 0 3px #8a5430}
+  html[data-deck=desert].sp-play .lamp{box-shadow:0 0 0 3px #8a5430,0 0 6px 1px rgba(255,190,110,.5)}
+  html[data-deck=desert] .nlamp b{--nlr:rgba(60,30,12,.85)}
+  html[data-deck=desert] .mixf,html[data-deck=desert] .cusf{color:rgba(60,30,10,.65)}
+  html[data-deck=desert] .mixp{--sk:radial-gradient(circle,#c99a62 0 60%,#7c4a26 61% 63%,#a8693a 64%);--cap:radial-gradient(circle at 40% 35%,#f6e2bf,#d5a468 55%,#9c6a3a);--ptr:#5a3418;--dot:#5a3418;--lbl:#4a2a12}
   html[data-deck=neon] .mixp{--sk:radial-gradient(circle,#1a0322 0 60%,#ff3fb4 61% 63%,#120018 64%);--cap:radial-gradient(circle at 40% 35%,#3a1050,#12001a);--ptr:#36f1ff;--dot:#ff3fb4;--lbl:#ffd1ee}
   html[data-deck=neon] .vkc{box-shadow:0 0 22px 4px rgba(255,63,180,.45)}
   html[data-deck=psy] .mixp{--sk:conic-gradient(#ff4f9a,#ffd23f,#3df2c8,#7b5cff,#ff4f9a);--cap:radial-gradient(circle,#fff 0 30%,#ffd23f 31% 50%,#ff4f9a 51% 70%,#7b2ff7 71%);--ptr:#fff;--dot:#fff;--lbl:#fff}
@@ -1067,7 +1077,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 344 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 345 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1707,7 +1717,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 
 
 /* Plattenspieler-Modell fürs Querformat */
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Referenz'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['cruiser','Sternenkreuzer'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['pizza','Pizza']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Referenz'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['cruiser','Sternenkreuzer'],['desert','Wüste'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['pizza','Pizza']];
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
 $('deckSel').onchange=()=>setDeck($('deckSel').value);
 /* Tonarm, Tonabnehmer und Nadel: Optik, Steckbrief und die Geräusche von iNyl (der Spotify-Ton bleibt unverändert) */
@@ -2065,7 +2075,8 @@ const CHANGES={
   341:['Am Albumende kehrt der Arm zurück, der Teller bleibt stehen','„Auch als Vinyl erhältlich“ auch bei Titeln mit „(Mix)“, „Remaster“ usw.'],
   342:['Nach dem Umdrehen spielt Seite B weiter, ohne erneute Meldung','Drehen ins Querformat lässt Menüs und Einstellungen offen','Albumende im Hintergrund: beim Zurückkommen kehrt der Arm zurück'],
   343:['Neuer Liedtext-Look „Sternenflug“: Text gleitet in die Tiefe','Einschalten in On Air › L › „✦ Sternenflug“'],
-  344:['Neuer Plattenspieler „Sternenkreuzer“ (Zahnrad › Modell)','Lautstärkeknopf sitzt jetzt neben dem Zahnrad, der Tonarm liegt nicht mehr darauf']};
+  344:['Neuer Plattenspieler „Sternenkreuzer“ (Zahnrad › Modell)','Lautstärkeknopf sitzt jetzt neben dem Zahnrad, der Tonarm liegt nicht mehr darauf'],
+  345:['Neuer Plattenspieler „Wüste“: Sandstein mit Dünenrippeln (Zahnrad › Modell)']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
