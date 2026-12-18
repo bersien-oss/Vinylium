@@ -1046,7 +1046,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 341 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 342 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1640,10 +1640,13 @@ async function sideGo(){if(sideGo.busy)return;sideGo.busy=true;try{await sideRun
 async function sideRun(){const i=sideNext,x=i>=0?tkList[i]:null,h=document.documentElement,W=ms=>new Promise(r=>setTimeout(r,ms));$('sideOv').hidden=true;tick();setTimeout(sideHide,350);sideUser=Date.now();
   // wie in echt: Arm zurück auf die Stütze, Platte umdrehen, dann setzt der Arm in der Einlaufrille der neuen Seite auf
   armHold=Date.now()+12000;h.classList.add('armlift','armrest');await W(1250);
-  recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping','armrest','armlift');
+  recThick();h.classList.add('flipping');
+  if(x){try{const it=spSt&&spSt.item,S=it?sideMap(it):null;if(S&&S[i]){sideLabel.force={s:String(S[i]).toUpperCase(),uri:x.uri,id:x.id,until:Date.now()+25000};setTimeout(()=>sideLabel(spSt&&spSt.item),650)}}catch(_){}}
+  await W(1350);h.classList.remove('flipping','armrest','armlift');
   if(!x){armHold=0;return}
   if(LS.get('vin_leadin')!=='0')await leadIn();else{h.style.setProperty('--arm',armDeg(0).toFixed(2)+'deg');h.classList.add('spinup');await W(700);h.classList.add('armin','armlift');await W(1300);h.classList.remove('armlift');await W(180);if(clickOn())needleDrop();await W(150);clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout')&&!h.classList.contains('sp-play'))h.classList.remove('armin','spinup')},6000)}
-  try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});setTimeout(spRefresh,700)}catch(e){spErr(e)}}
+  sideUser=Date.now();sideLast={alb:sideCtx||(spSt&&spSt.item&&spSt.item.album?spSt.item.album.uri:''),ci:i};
+  try{await spApi('PUT','/me/player/play',sideCtx?{context_uri:sideCtx,offset:{uri:x.uri}}:{uris:[x.uri]});sideUser=Date.now();setTimeout(spRefresh,700)}catch(e){spErr(e)}}
 $('sideGo').onclick=e=>{e.stopPropagation();sideGo()};
 $('flipTest').onclick=e=>{e.stopPropagation();tick();sideNext=-1;sideCtx='';sideShow('A','B')};// Einstellungen bleiben offen, Meldung liegt darüber
 $('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
@@ -1809,7 +1812,7 @@ $('ssB').onclick=async e=>{e.stopPropagation();tick();if(!spOn()){toast(t('Verbi
   const armIn=async a=>{if(a!=null){armHold=Date.now()+1800;h.style.setProperty('--arm',armDeg(a).toFixed(2)+'deg')}
     h.classList.add('armin');await new Promise(z=>setTimeout(z,1300));setTimeout(()=>h.classList.remove('armin'),6000)};
   if(leadBusy()){tick();return}
-  if(window.platPend){const r=window.platPend;window.platGo=Date.now();if(LS.get('vin_leadin')==='0'){h.classList.remove('armrest');await armIn(0);if(clickOn())needleDrop()}spPlay(r);return}
+  if(window.platPend){await platWait();const r=window.platPend;if(!r)return;window.platGo=Date.now();if(LS.get('vin_leadin')==='0'){h.classList.remove('armrest');await armIn(0);if(clickOn())needleDrop()}spPlay(r);return}
   if(spSt&&spSt.item){spCmd('toggle');return}
   const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(!r){toast(t('Wähle zuerst ein Album aus.'));return}
   if(LS.get('vin_leadin')==='0')await armIn(0);spPlay(r)};
@@ -2038,7 +2041,8 @@ const CHANGES={
   338:['Wunschliste und Digital: kein Rahmen mehr, im Vollbild verblasstes Cover mit Wasserzeichen'],
   339:['Hauptmenü ist die oberste Ebene: kein Rücklink, MENU tut dort nichts','Wunschliste: Hinweis „Auch als Vinyl erhältlich“ mit Kauflinks'],
   340:['Nach App-Wechsel kein falsches „Platte ist zu Ende“ mehr','Beim Umdrehen keine durchsichtigen Ringe mehr'],
-  341:['Am Albumende kehrt der Arm zurück, der Teller bleibt stehen','„Auch als Vinyl erhältlich“ auch bei Titeln mit „(Mix)“, „Remaster“ usw.']};
+  341:['Am Albumende kehrt der Arm zurück, der Teller bleibt stehen','„Auch als Vinyl erhältlich“ auch bei Titeln mit „(Mix)“, „Remaster“ usw.'],
+  342:['Nach dem Umdrehen spielt Seite B weiter, ohne erneute Meldung','Drehen ins Querformat lässt Menüs und Einstellungen offen','Albumende im Hintergrund: beim Zurückkommen kehrt der Arm zurück']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2057,7 +2061,7 @@ window.inylAlb=LS.get('vin_inylalb')||'';
 function leadBusy(){const h=document.documentElement;return (h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout'))||(!!window.platPend&&!(spSt&&spSt.is_playing)&&Date.now()-(window.platGo||0)<15000)}
 async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   if(leadBusy()){toast(t('Einen Moment, die Platte läuft gerade an.'));return}
-  const n=platSet.n=(platSet.n||0)+1;window.platPend=r;window.platGo=0;const had=!quiet&&!h.classList.contains('norec'),pl=!!(spSt&&spSt.is_playing);
+  const n=platSet.n=(platSet.n||0)+1;platSet.busy=n;window.platPend=r;window.platGo=0;const had=!quiet&&!h.classList.contains('norec'),pl=!!(spSt&&spSt.is_playing);
   // Wechsel wie in echt: Musik stoppt, Arm hebt ab und fährt zur Stütze, die alte Platte gleitet zurück in ihre Hülle, dann kommt die neue auf den Teller
   if(pl)spCmd('toggle').catch(()=>{});
   if(had){const down=h.classList.contains('armin')||h.classList.contains('armpause')||pl;
@@ -2075,8 +2079,11 @@ async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new P
   // Farbe der Pressung bei älteren Discogs-Alben einmal nachladen
   if(r.discogsId&&!r.vcol&&!r.vcolChk){(async()=>{try{const d=await dgs('/releases/'+r.discogsId);r.vcol=vcolFromDiscogs(d&&d.formats);r.vcolChk=1;await dbPut(r);if(window.platPend===r){VG.key='';vinylDraw({album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}}catch(e){}})()}
   if(window.dustNew){dustNew();window._dustDone=true}
+  if(n===platSet.n)setTimeout(()=>{if(platSet.busy===n)platSet.busy=0},760);
   if(!quiet)toast(t('Die Platte liegt auf. Zum Abspielen Start drücken.'))}
-async function spPlay(r){if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
+/* Start gedrückt, während die neue Platte noch aufgelegt wird: erst fertig auflegen lassen, dann geht es los */
+async function platWait(){const t0=Date.now();while(platSet.busy&&Date.now()-t0<4000)await new Promise(z=>setTimeout(z,80))}
+async function spPlay(r){await platWait();if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);if(uri){window.inylAlb=uri;window.inylStart=Date.now();LS.set('vin_inylalb',uri)}
@@ -2122,7 +2129,12 @@ let npForce=0;
 // auch außerhalb von „Jetzt läuft“ ab und zu nachsehen, ob etwas spielt
 setInterval(()=>{if(!spOn()||(!document.hidden&&$('nowS').classList.contains('open')))return;if(document.hidden&&!(spSt&&spSt.is_playing&&flipOn()))return;spRefresh()},20000);
 // zurück im Fenster: sofort den echten Stand holen (Cover, Etikett, Seitenende)
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(sideT);sideT=0;sideKey=''}else if(spOn())spRefresh()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(sideT);sideT=0;sideKey=''}else if(spOn())Promise.resolve(spRefresh()).then(()=>setTimeout(endChk,400)).catch(()=>{})});
+/* Seite oder Album ist zu Ende gegangen, während die App im Hintergrund war: beim Zurückkommen das Ende zeigen (Arm kehrt zurück, Teller hält an) statt einer Pause */
+function endChk(){const s=spSt,it=s&&s.item;if(!it||s.is_playing||!$('sideOv').hidden||!it.album||it.album.uri!==window.inylAlb)return;
+  if((it.duration_ms||0)-(s.progress_ms||0)>3000)return;const ci=tkIdx(it);if(ci<0||!tkList.length)return;
+  const last=ci===tkList.length-1,S=sideMap(it);sideCtx=it.album.uri;
+  if(last){sideNext=0;sideShow('','')}else if(flipOn()&&S&&S[ci]!==S[ci+1]){sideNext=ci+1;sideShow(S[ci],S[ci+1])}}
 const fmtT=ms=>{const x=Math.max(0,Math.floor(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 async function spRefresh(){if(amOn())return amRefresh();if(spHeld())return;try{const s=await spApi('GET','/me/player?additional_types=track');
   if(spExp&&Date.now()<spExp.until&&s&&s.item&&spSt&&spSt.item&&s.item.id===spSt.item.id&&!!s.is_playing!==spExp.pl){clearTimeout(spExp.t);spExp.t=setTimeout(spRefresh,700);return}
@@ -2203,6 +2215,7 @@ function vinylGaps(it){if(!it||!tkList.length)return [.17,.38,.55,.79];
 // aktuelle Seite auf dem Etikett, wie aufgedruckt: „SEITE A“
 function sideLabel(it){const el=$('labS');if(!el)return;let s='';
   if(it&&tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number)),S=ci>=0?sideMap(it):null;if(S&&S[ci])s=String(S[ci]).toUpperCase()}
+  {const f=sideLabel.force;if(f&&Date.now()<f.until&&!(it&&(it.uri===f.uri||it.id===f.id)))s=f.s;else sideLabel.force=null}/* nach dem Umdrehen zeigt das Etikett gleich die neue Seite */
   if(el.textContent!==s)el.textContent=s}
 /* Plattentellermatte: liegt keine Platte auf, sieht man nur die Matte (Gummi, Filz oder Kork) */
 function matKind(){return 'leather'}// Wunsch: schwarze Ledermatte (Gummi/Filz/Kork bleiben vorbereitet)
@@ -2453,6 +2466,7 @@ async function tkLoad(it){const al=it&&it.album;const id=al?al.id||al.uri:'';if(
   try{let url='/albums/'+encodeURIComponent(al.id)+'/tracks?limit=50',out=[];
     for(let k=0;k<4&&url;k++){const d=await spApi('GET',url);out=out.concat((d&&d.items)||[]);url=d&&d.next?d.next.replace('https://api.spotify.com/v1',''):''}
     if(tkAlb!==id)return;tkList=out;
+    if(spSt&&spSt.item&&spSt.is_playing)setTimeout(()=>{try{sideWatch(spSt.item,spPos(),!!spSt.is_playing)}catch(_){}},0);
     $('tkl').innerHTML=out.map((x,i)=>`<button type="button" class="tk" data-i="${i}"><span class="tn">${x.track_number||i+1}</span><span class="tt">${esc(x.name)}</span><span class="td">${fmtT(x.duration_ms||0)}</span><i class="tp"><b></b></i></button>`).join('')||'<p class="lyh">'+esc(t('Keine Titelliste gefunden.'))+'</p>'}
   catch(e){if(tkAlb===id){tkAlb='';$('tkl').innerHTML='<p class="lyh">'+esc(t('Titelliste nicht verfügbar: {0}',e.message))+'</p>'}}}
 /* Seiten-Überschriften in der Titelliste (Discogs-Pressung, sonst geschätzt) */
@@ -2483,7 +2497,7 @@ $('nBig').onclick=e=>{e.stopPropagation();tick();bigCov(false)};
 // Handy quer drehen, während ein Album läuft: gleich die große Cover-Ansicht am Plattenspieler; Cover antippen zeigt „Jetzt läuft“. Zurück ins Hochformat stellt den vorigen Zustand wieder her.
 let landAuto=null,landAlb='';
 const LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
-function landShow(){const it=spSt&&spSt.item;if(!it||!spOn()||!$('nBig').hidden||!$('addOk').hidden)return;
+function landShow(){const it=spSt&&spSt.item;if(!it||!spOn()||!$('nBig').hidden||!$('addOk').hidden)return;{let ts=null;try{ts=topSheet()}catch(_){}if(ts&&ts.id!=='nowS')return}/* offenes Menü, Einstellungen usw. bleiben beim Drehen offen */
   landAlb=(it.album&&it.album.uri)||it.uri||'';const was=$('nowS').classList.contains('open');spNowOpen();bigCov(true);if(!$('nBig').hidden&&!landAuto)landAuto={now:was}}
 // auch wenn die App schon quer liegt oder ein Album erst im Querformat startet (einmal pro Album, nicht bei jedem Pause/Weiter)
 window.landChk=()=>{if(!LQ.matches)return;const it=spSt&&spSt.item;if(!it||!spSt.is_playing)return;const a=(it.album&&it.album.uri)||it.uri||'';if(a&&a!==landAlb)setTimeout(landShow,0)};
@@ -4340,7 +4354,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
       if(adj){nav(1);return}
       const sh=topSheet();
       // „Jetzt läuft“: tiefer = Titelliste auf der Rückseite
-      if((sh||{}).id==='nowS'&&!backOn()&&!scrubOn&&$('nLinkP').hidden&&$('nBig').hidden){lyFlip(true,'tk');return}
+      if((sh||{}).id==='nowS'&&!backOn()&&!scrubOn&&$('nLinkP').hidden){if(!$('nBig').hidden)bigCov(false);lyFlip(true,'tk');return}
       choose()}
     else if(k==='ArrowLeft'){e.preventDefault();
       if(adj){nav(-1);return}
