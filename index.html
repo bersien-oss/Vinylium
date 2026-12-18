@@ -1377,7 +1377,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 381 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 382 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2466,7 +2466,8 @@ const CHANGES={
   378:['Neue Looks „Luxus“ (Cognac-Leder, Naht, Palladium-Schloss) und „Berghain“ (Glanzleder, Schnalle, Kette)','Jeweils als Gehäuse und als Plattenspieler'],
   379:['Neuer Look „Rennrot“: Klarlack-Rot, gelbe Zierlinie, Lüftungsrippen','Ohne Platte zeigt der Teller eine Speichenfelge'],
   380:['Spice: Gehäuse und Plattenspieler jetzt matt schwarz, die Platte bleibt weiß'],
-  381:['G-Boy steht jetzt ganz am Ende der Gehäuse-Liste','Beim Durchblättern wird G-Boy nicht live gezeigt, erst nach Bestätigen']};
+  381:['G-Boy steht jetzt ganz am Ende der Gehäuse-Liste','Beim Durchblättern wird G-Boy nicht live gezeigt, erst nach Bestätigen'],
+  382:['Klick-Ton beim Blättern kommt wieder, wenn ein Start abgebrochen wurde','Ohne Musik hält der Teller nach spätestens 25 Sekunden an']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2482,7 +2483,7 @@ const CHANGES={
 // Album auf den Teller legen: es liegt nur da, bis Start gedrückt wird (läuft gerade etwas, wird es angehalten und der Arm geht zur Stütze)
 // Läuft gerade die Einlaufrille (Platte dreht an, Arm senkt sich, Knistern), ist der Plattenspieler beschäftigt
 window.inylAlb=LS.get('vin_inylalb')||'';
-function leadBusy(){const h=document.documentElement;return (h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout'))||(!!window.platPend&&!(spSt&&spSt.is_playing)&&Date.now()-(window.platGo||0)<15000)}
+function leadBusy(){const h=document.documentElement;return (h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&Date.now()-(window._spinAt||0)<25000)||(!!window.platPend&&!(spSt&&spSt.is_playing)&&Date.now()-(window.platGo||0)<15000)}
 async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   if(leadBusy()){toast(t('Einen Moment, die Platte läuft gerade an.'));return}
   const n=platSet.n=(platSet.n||0)+1;platSet.busy=n;window.platPend=r;window.platGo=0;const had=!quiet&&!h.classList.contains('norec'),pl=!!(spSt&&spSt.is_playing);
@@ -4368,6 +4369,10 @@ function haptic(ms=4,force){if(!force&&!hapOn())return;const now=performance.now
   try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';
     const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);
     document.head.appendChild(l);l.click();l.remove()}catch(e){}}
+/* v382: hängengebliebenes „spinup“ (Start abgebrochen, Spotify nie angesprungen) hielt die Bedienklicks stumm und den Teller in Bewegung.
+   Zeitpunkt merken; nach 25 s ohne Musik Teller anhalten */
+{const h=document.documentElement;let had=false;new MutationObserver(()=>{const on=h.classList.contains('spinup');if(on&&!had)window._spinAt=Date.now();had=on}).observe(h,{attributes:true,attributeFilter:['class']});
+  setInterval(()=>{if(h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&Date.now()-(window._spinAt||0)>25000&&!(spSt&&spSt.is_playing)){h.classList.remove('spinup','armin','armlift')}},3000)}
 function tick(){
   haptic(4);
   if(!clickOn())return;
