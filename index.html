@@ -66,20 +66,20 @@ html[data-shell=spice] .ipod>.screen .batt{border-color:#f4f4f4}html[data-shell=
   html[data-shell=saga] .ipod>.screen .batt{border-color:#ffe81f}html[data-shell=saga] .ipod>.screen .batt::after{background:#ffe81f}
 }
 /* Retro-Looks (user v359), frei gestaltet ohne Namen/Logos – Gehäuse + Display gelten in Hoch- UND Querformat:
-   „Retro-Player“ (amp): dunkles gebürstetes Metall, grüne LCD-Schrift, Equalizer-Balken
+   „Retro“ (amp): dunkles gebürstetes Metall, grüne LCD-Schrift, Equalizer-Balken
    „Desktop 95“ (w95): hellgraue 3D-Kanten, blaue Titelleiste, kleine Pixel-Schrift */
 html[data-shell=amp]{--shell:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(172deg,rgba(255,255,255,.12),transparent 30%,rgba(255,255,255,.05) 60%,transparent 80%),linear-gradient(160deg,#3a3e47,#22252c 50%,#2e323a);--shellc:#25282f;--edge:#0d0e11;background-size:100% 3px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat;background-blend-mode:normal}
 html[data-shell=amp] .ipod>.screen{--bg:#030603;--card:#071207;--line:#123d1c;--ink:#2dff6a;--mut:#1fae4c;--wht:#9dffb8;--acc:#2dff6a;--main:#0c4a1e;font-family:ui-monospace,Menlo,Consolas,monospace;text-shadow:0 0 4px rgba(45,255,106,.35)}
 html[data-shell=amp] .ipod>.screen .bar,html[data-shell=amp] .ipod>.screen .ph{background:repeating-linear-gradient(180deg,#4a4f5a 0 2px,#2b2e35 2px 4px);color:#e8e8e8;text-shadow:none;border-bottom:1px solid #000;letter-spacing:.06em}
 html[data-shell=amp] .ipod>.screen .batt{border-color:#2dff6a}html[data-shell=amp] .ipod>.screen .batt::after{background:#2dff6a}
 html[data-shell=amp] .ipod>.screen::after{background:linear-gradient(transparent 50%,rgba(0,0,0,.12) 50%);background-size:100% 3px;box-shadow:inset 0 0 18px rgba(0,0,0,.7)}
+@keyframes eqb2{0%{background-size:3px 85%,3px 55%,3px 100%,3px 55%,3px 100%,3px 100%,3px 100%,3px 85%,3px 25%}20%{background-size:3px 70%,3px 40%,3px 100%,3px 25%,3px 40%,3px 25%,3px 55%,3px 70%,3px 40%}40%{background-size:3px 70%,3px 85%,3px 25%,3px 85%,3px 40%,3px 25%,3px 100%,3px 40%,3px 70%}60%{background-size:3px 55%,3px 40%,3px 70%,3px 40%,3px 25%,3px 40%,3px 85%,3px 85%,3px 70%}80%{background-size:3px 40%,3px 40%,3px 25%,3px 25%,3px 40%,3px 40%,3px 40%,3px 40%,3px 55%}100%{background-size:3px 85%,3px 55%,3px 100%,3px 55%,3px 100%,3px 100%,3px 100%,3px 85%,3px 25%}}
 @keyframes eqb{0%{background-size:5px 30%,5px 70%,5px 45%,5px 90%,5px 55%,5px 35%,5px 65%}25%{background-size:5px 80%,5px 40%,5px 95%,5px 50%,5px 75%,5px 60%,5px 30%}50%{background-size:5px 45%,5px 90%,5px 60%,5px 70%,5px 35%,5px 85%,5px 50%}75%{background-size:5px 65%,5px 55%,5px 30%,5px 95%,5px 60%,5px 40%,5px 80%}100%{background-size:5px 30%,5px 70%,5px 45%,5px 90%,5px 55%,5px 35%,5px 65%}}
 @media (orientation:portrait),(max-aspect-ratio:5/4){
-  html[data-shell=amp] .ipod>.wheelwrap::before{content:"";position:absolute;left:50%;top:-34px;width:61px;height:22px;transform:translateX(-50%);border-radius:3px;z-index:3;pointer-events:none;
-    background:linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 4px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 11px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 18px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 25px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 32px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 39px 100%/5px 12% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 46px 100%/5px 12% no-repeat,#050805;
-    box-shadow:inset 0 0 0 1px #000,0 0 0 1px #5a5f6b;background-origin:content-box;padding:2px 3px 2px 0}
-  html.sp-play[data-shell=amp] .ipod>.wheelwrap::before{animation:eqb .9s steps(1) infinite}
-  @media (max-height:760px){html[data-shell=amp] .ipod>.wheelwrap::before{display:none}}
+  /* Equalizer (user v363): ohne Kasten, feine leuchtende Balken; nur in Sammlungen (kein Fenster offen) und nur wenn Musik läuft; Lage per JS (eqPos) mittig zwischen Seitenpunkten und Platte – verdeckt nie die Punkte */
+  html[data-shell=amp] .ipod>.wheelwrap::before{content:"";position:absolute;left:50%;top:var(--eqY,-30px);width:43px;height:16px;transform:translateX(-50%);z-index:3;pointer-events:none;display:none;
+    background:linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 0px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 5px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 10px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 15px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 20px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 25px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 30px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 35px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 40px 100%/3px 20% no-repeat;filter:drop-shadow(0 0 3px rgba(45,255,106,.55));border-radius:1px}
+  html.sp-play[data-shell=amp]:not(.noeq):not(.bigon) body:not(:has(.sheet.open)) .ipod>.wheelwrap::before{display:block;animation:eqb2 .8s steps(1) infinite}
   html[data-shell=amp] .ipod>.screen{box-shadow:inset 0 0 0 2px #0d0e11,0 0 0 2px #5a5f6b,0 0 0 3px #15171b}
   html[data-shell=amp] .ipod>.wheelwrap .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #5a5f6b,0 0 0 5px #0d0e11,0 10px 22px rgba(0,0,0,.5)}
   html.sp-play[data-shell=amp] .ipod>.wheelwrap .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #2dff6a,0 0 0 5px #0d0e11,0 0 10px 3px rgba(45,255,106,.25),0 10px 22px rgba(0,0,0,.5)}
@@ -802,8 +802,8 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   /* Retro-Player: dunkles gebürstetes Metall, grünes LCD mit Equalizer-Balken (läuft nur mit Musik) */
   html[data-deck=amp] .ipod>.wheelwrap{border-radius:8px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),linear-gradient(172deg,rgba(255,255,255,.14),transparent 30%,rgba(255,255,255,.06) 60%,transparent 80%),linear-gradient(160deg,#3a3e47,#22252c 50%,#2e323a);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 3px #2a2d34,inset 0 0 0 4px #0d0e11,0 12px 26px rgba(0,0,0,.5);--edge:linear-gradient(90deg,#15171b,#3a3e47 45%,#1c1e23)}
-  html[data-deck=amp] .ipod>.wheelwrap::after{content:"";position:absolute;right:var(--cuR);bottom:calc(var(--cuB) + 40px);width:61px;height:26px;border-radius:3px;pointer-events:none;z-index:2;background:linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 4px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 11px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 18px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 25px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 32px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 39px 100%/5px 14% no-repeat,linear-gradient(to top,#18d64b,#e8e82a 65%,#ff3b2f) 46px 100%/5px 14% no-repeat,#050805;background-origin:content-box;padding:3px 3px 3px 0;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #5a5f6b}
-  html.sp-play[data-deck=amp] .ipod>.wheelwrap::after{animation:eqb .9s steps(1) infinite}
+  html[data-deck=amp] .ipod>.wheelwrap::after{content:"";position:absolute;right:calc(var(--cuR) + 8px);bottom:calc(var(--cuB) + 44px);width:43px;height:18px;pointer-events:none;z-index:2;display:none;background:linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 0px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 5px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 10px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 15px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 20px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 25px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 30px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 35px 100%/3px 20% no-repeat,linear-gradient(to top,#1fd65a,#b8f04a 70%,#f0e04a) 40px 100%/3px 20% no-repeat;filter:drop-shadow(0 0 3px rgba(45,255,106,.55))}
+  html.sp-play[data-deck=amp] .ipod>.wheelwrap::after{display:block;animation:eqb2 .8s steps(1) infinite}
   html.norec[data-deck=amp] .grv{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Ccircle r=%22100%22 fill=%22%23050805%22/%3E%3Ccircle r=%2220%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2226%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2232%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2238%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2244%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2250%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2256%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2262%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2268%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2274%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2280%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2286%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2292%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Cpath d=%22M-98 0H98M0 -98V98%22 stroke=%22%232dff6a%22 stroke-opacity=%22.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2298.5%22 fill=%22none%22 stroke=%22%235a5f6b%22 stroke-width=%221.5%22/%3E%3Ccircle r=%223.2%22 fill=%22%239aa0aa%22 stroke=%22%233a3e47%22 stroke-width=%22.6%22/%3E%3C/svg%3E")!important;background-size:100% 100%!important}
   html[data-deck=amp] .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #5a5f6b,0 0 0 5px #0d0e11,0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.sp-play[data-deck=amp] .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #2dff6a,0 0 0 5px #0d0e11,0 0 10px 3px rgba(45,255,106,.22),0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
@@ -1021,7 +1021,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung<span class="mv" id="nA"></span></button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
-    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="list">Liste</option><option value="grid">Raster</option><option value="full">Vollbild</option><option value="crate">Box</option></select></label>
+    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="full">Vollbild ↔</option><option value="crate">Vollbild ↕</option><option value="grid">Raster</option><option value="list">Liste</option></select></label>
     <button class="mi" id="delB">Alben löschen</button>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
     <button class="mi" id="bkM">Backup</button>
@@ -1230,7 +1230,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 362 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 364 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1492,6 +1492,11 @@ function covFit(){const h=document.documentElement.style;if(!LANDQ.matches){['--
   // Raster genau von „fl“ bis „fr“ aufspannen: das Cover liegt mittig darin und kann den Plattenspieler nicht erreichen
   h.setProperty('--gL',(sc.left+B-fl)+'px');h.setProperty('--gR',(fr-(lefty?cv*.21:0)-sc.right+B)+'px');covFit.sig=covSig()}
 // Während das Gerät umklappt (Lautstärke/Plattenspieler) liefern die Maße die gedrehte Lage: nicht messen, sonst wandert der Stapel
+/* Equalizer im Retro-Gehäuse: genau mittig in die Lücke zwischen Seitenpunkten (bzw. Display) und Platte; zu wenig Platz = ausblenden */
+function eqPos(){const h=document.documentElement;if(h.dataset.shell!=='amp'||LANDQ.matches)return;const ww=document.querySelector('.ipod>.wheelwrap'),wh=$('wheel');if(!ww||!wh)return;
+  const dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),top=(dr&&dr.height)?dr.bottom:$('screen').getBoundingClientRect().bottom,w=wh.getBoundingClientRect(),r=ww.getBoundingClientRect(),gap=w.top-top;
+  h.classList.toggle('noeq',gap<30);if(gap>=30)ww.style.setProperty('--eqY',Math.round(top+(gap-16)/2-r.top)+'px')}
+setInterval(()=>{if(!document.hidden)try{eqPos()}catch(_){}},700);
 function wrBusy(wr){wr=wr||document.querySelector('.ipod>.wheelwrap');return !!(wr&&(wr.classList.contains('flp')||(wr.getAnimations&&wr.getAnimations().length)))}
 function covSig(){const a=$('wheel').getBoundingClientRect(),b=$('screen').getBoundingClientRect();const ip=$('screen').parentNode,cs=getComputedStyle(ip),wr=ip.querySelector('.wheelwrap'),c=wr?wr.getBoundingClientRect():a;return [innerWidth,innerHeight,a.left,a.width,b.left,b.width,c.left,c.width,parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0].map(Math.round).join()}
 // Selbstheilung: hat sich die Lage still verändert (Rückkehr aus anderer App, Bild-in-Bild, Safe-Area), einmal pro Sekunde prüfen und neu messen
@@ -1828,7 +1833,7 @@ async function sideRun(){const i=sideNext,x=i>=0?tkList[i]:null,h=document.docum
   armHold=Date.now()+12000;h.classList.add('armlift','armrest');await W(1250);
   recThick();h.classList.add('flipping');
   if(x){try{const it=spSt&&spSt.item,S=it?sideMap(it):null;if(S&&S[i]){sideLabel.force={s:String(S[i]).toUpperCase(),uri:x.uri,id:x.id,until:Date.now()+25000};setTimeout(()=>sideLabel(spSt&&spSt.item),650)}}catch(_){}}
-  await W(1350);h.classList.remove('flipping','armrest','armlift');
+  await W(1350);h.classList.remove('flipping','armrest','armlift');setTimeout(()=>{try{covFit();window.fsFlip&&fsFlip()}catch(_){}},60);
   if(!x){armHold=0;return}
   if(LS.get('vin_leadin')!=='0')await leadIn();else{h.style.setProperty('--arm',armDeg(0).toFixed(2)+'deg');h.classList.add('spinup');await W(700);h.classList.add('armin','armlift');await W(1300);h.classList.remove('armlift');await W(180);if(clickOn())needleDrop();await W(150);clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout')&&!h.classList.contains('sp-play'))h.classList.remove('armin','spinup')},6000)}
   sideUser=Date.now();sideLast={alb:sideCtx||(spSt&&spSt.item&&spSt.item.album?spSt.item.album.uri:''),ci:i};
@@ -1881,7 +1886,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 
 
 /* Plattenspieler-Modell fürs Querformat */
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Referenz'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['astro','Apollo'],['cruiser','Sternenkreuzer'],['saga','Weltraumsaga'],['amp','Retro-Player'],['w95','Desktop 95'],['desert','Wüste'],['brass','Silber-Messing'],['chrome','Chrom-Masselaufwerk'],['piano','Klavierlack'],['burl','Wurzelholz-Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Referenz'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['astro','Apollo'],['cruiser','Sternenkreuzer'],['saga','Weltraumsaga'],['amp','Retro'],['w95','Desktop 95'],['desert','Wüste'],['brass','Silber-Messing'],['chrome','Chrom-Masselaufwerk'],['piano','Klavierlack'],['burl','Wurzelholz-Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -2261,7 +2266,9 @@ const CHANGES={
   359:['Neue Looks „Retro-Player“ und „Desktop 95“: Gehäuse + Plattenspieler','Spice gilt jetzt auch im Querformat','Weltraumsaga-Linien symmetrisch, Auswahlrahmen dezent'],
   360:['Weltraumsaga-Gehäuse mit Paneel-Feldern, blauen Feldern, Lüftungsrillen und orangen Akzenten'],
   361:['Weltraumsaga-Gehäuse ruhiger: feine Linien, nichts mehr angeschnitten'],
-  362:['Weltraumsaga im Raumschiff-Stil: verwitterte Hülle, ockergelbe Felder, Rostspuren']};
+  362:['Weltraumsaga im Raumschiff-Stil: verwitterte Hülle, ockergelbe Felder, Rostspuren'],
+  363:['Equalizer im Retro-Look schöner, nur in Sammlungen, nie über den Punkten','„Retro-Player“ heißt jetzt „Retro“','Platte verschwindet beim Umdrehen nicht mehr kurz'],
+  364:['Ansichten heißen jetzt „Vollbild ↔“ und „Vollbild ↕“ (früher Box)']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2362,7 +2369,11 @@ let hdrAlb='';
 function spDraw(){const s=spSt,it=s&&s.item;
   if(window.platPend&&s&&s.is_playing&&!leadBusy()){const pu=it&&it.album&&it.album.uri,pr=window.platPend;
     if((pu&&pu===pr.spUri)||(pu&&pu===window.inylAlb&&Date.now()-(window.platGo||0)<60000)||Date.now()-(window.platGo||0)>20000){window.platPend=null;document.documentElement.classList.remove('armrest')}}
-  {const a=it&&it.album&&(it.album.uri||it.album.name)||'';if(a!==hdrAlb){hdrAlb=a;{const pr=a&&((platId&&recs.find(x=>x.id===platId&&x.spUri===it.album.uri))||spRecOf(it));platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}
+  {const a=it&&it.album&&(it.album.uri||it.album.name)||'';
+  /* Spotify meldet beim Umdrehen/Spulen manchmal kurz „kein Titel“ – die Platte darf dann nicht verschwinden (leere Matte). Erst wenn es 4 s so bleibt, gilt der Teller als leer. */
+  if(!a&&hdrAlb&&platId&&!window._noItGo){if(!window._noItT)window._noItT=setTimeout(()=>{window._noItT=0;const i2=spSt&&spSt.item;if(!(i2&&i2.album)){window._noItGo=1;try{spDraw()}catch(_){}window._noItGo=0}},4000)}
+  else{if(a&&window._noItT){clearTimeout(window._noItT);window._noItT=0}
+  if(a!==hdrAlb){hdrAlb=a;{const pr=a&&((platId&&recs.find(x=>x.id===platId&&x.spUri===it.album.uri))||spRecOf(it));platId=pr?pr.id:'';plMark()}setTimeout(navHdr,0);if(!$('nBig').hidden)bigCov(true);if(!a)vinylDraw(null)}}}
   $('nTr').textContent=it?it.name:t('Gerade läuft nichts auf Spotify.');
   $('nAr').textContent=it?(it.artists||[]).map(a=>a.name).join(', '):'';
   $('nAl').textContent=it&&it.album?it.album.name:'';
@@ -2474,7 +2485,7 @@ async function armFirst(i){const it=spSt&&spSt.item,h=document.documentElement;
   {const ci=it&&tkList.length?tkIdx(it):-1,S=ci>=0?sideMap(it):null;
     if(S&&i>=0&&i<tkList.length&&S[i]!==S[ci]&&flipOn()){const W=ms=>new Promise(z=>setTimeout(z,ms));sideUser=Date.now();armHold=Date.now()+9000;
       h.classList.add('armlift','armrest');try{await spApi('PUT','/me/player/pause')}catch(e){}if(spSt){spSt.is_playing=false;spSt.at=Date.now()}spPlayUi();
-      await W(1250);tick();recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');
+      await W(1250);tick();recThick();h.classList.add('flipping');await W(1350);h.classList.remove('flipping');setTimeout(()=>{try{covFit();window.fsFlip&&fsFlip()}catch(_){}},60);
       // erstes Lied der Seite: wie beim Auflegen mit Einlaufrille und Knistern; sonst setzt der Arm direkt auf dem gewählten Lied auf
       if((i===0||S[i-1]!==S[i])&&LS.get('vin_leadin')!=='0'){h.classList.remove('armrest','armlift');await leadIn();armHold=Date.now()+2500;sideUser=Date.now();return}
       h.style.setProperty('--arm',armDeg(armF(it,i,0)).toFixed(2)+'deg');h.classList.add('armin');h.classList.remove('armrest');
@@ -4435,7 +4446,7 @@ let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
 const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">Spice</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro-Player</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">Spice</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;
