@@ -1141,7 +1141,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div id="conB"></div>
 </div></div>
 <div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
-  <div class="ph"><h2 id="cuT">Plattenspieler anpassen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
+  <div class="ph"><h2 id="cuT">Einstellungen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Aussehen</h4></div>
   <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
   <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label></div>
@@ -1230,7 +1230,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 365 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 366 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1584,7 +1584,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b&&b.
 /* ================= Sheets ================= */
 let zTop=20;
 const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon')){bigCov(false);if(id==='cusS')el.dataset.big='1'}else if(id==='cusS')delete el.dataset.big;if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='nowS'||id==='pickS')window.listSnap=null;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
+const close=id=>{if(id==='pickS'&&window.pickLive){window.pickLive=null;const o=pickOrig;pickOrig=null;if(o&&o.se.value!==o.v){o.se.value=o.v;o.se.dispatchEvent(new Event('change',{bubbles:true}))}}$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='nowS'||id==='pickS')window.listSnap=null;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
   ;if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
@@ -2269,7 +2269,8 @@ const CHANGES={
   362:['Weltraumsaga im Raumschiff-Stil: verwitterte Hülle, ockergelbe Felder, Rostspuren'],
   363:['Equalizer im Retro-Look schöner, nur in Sammlungen, nie über den Punkten','„Retro-Player“ heißt jetzt „Retro“','Platte verschwindet beim Umdrehen nicht mehr kurz'],
   364:['Ansichten heißen jetzt „Vollbild ↔“ und „Vollbild ↕“ (früher Box)'],
-  365:['Sternenflug: im Vorspiel fliegt der Text langsam heran, statt zu warten']};
+  365:['Sternenflug: im Vorspiel fliegt der Text langsam heran, statt zu warten'],
+  366:['Eine Einstellungsseite für alles – über Menü und Zahnrad','Plattenspieler mit dem Rad durchblättern und live sehen, Mitte bestätigt']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3723,7 +3724,7 @@ $('obX').onclick=()=>{close('obS')};$('obAgain').onclick=()=>obStart();
 function openSettings(){
   $('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();bkStatus();prepareBackup().catch(()=>{});
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(s=>{$('stInfo').textContent=t('Belegter Speicher: {0} MB · {1} Einträge',(s.usage/1048576).toFixed(1),recs.length)}).catch(()=>{});
-  open('setS');
+  cusSnap=null;open('cusS');
 }
 $('setB').onclick=openSettings;
 /* Ordnung: Verbindungen (Menü), Plattenspieler anpassen (CUSTOMIZE am Deck), Einstellungen mit Darstellung und Allgemein */
@@ -3739,13 +3740,15 @@ $('setB').onclick=openSettings;
     // Bevorzugte Pressungen liegen direkt in der Discogs-Suche (Platte +)
     const first=cards.find(c=>c.parentNode===vis.parentNode);vis.style.marginTop='0';if(first&&first!==vis)first.before(vis);vis.after(bed);bed.after(spr)}})();
 /* „Plattenspieler anpassen“ als Zeilenraster wie das Menü: Kartenköpfe werden Abschnittszeilen, jede Einstellung eine Zeile */
+/* Eine Einstellungsseite (user v366): Menü › Einstellungen und Zahnrad öffnen dieselbe Seite; Gerät, Bedienung, Sprache aus der alten Einstellungsseite kommen dazu */
+(()=>{const P=$('cusS').querySelector('.panel'),S=$('setS').querySelector('.panel');[...S.querySelectorAll(':scope>.card2')].forEach(c=>{if(!c.hidden)P.appendChild(c)});})();
 (()=>{const P=$('cusS').querySelector('.panel'),M=document.createElement('div'),keep=document.createElement('div');M.className='menu cusm';keep.hidden=true;
   [...P.querySelectorAll(':scope>.card2')].forEach(c=>{if(c.hidden){keep.appendChild(c);return}const h=c.querySelector('h4'),sec=document.createElement('p');sec.className='pgh sec';sec.textContent=h?h.textContent:'';M.appendChild(sec);
     [...c.children].forEach(x=>{if(x===h)return;if(x.hidden||x.classList.contains('note')){keep.appendChild(x);return}
       if(x.tagName==='LABEL'){x.classList.add('mi');x.removeAttribute('style');if(!x.querySelector('input[type=checkbox]'))x.classList.remove('chk');const se=x.querySelector('select');if(se)se.removeAttribute('style')}
       else if(x.tagName==='BUTTON'){x.className='mi';x.removeAttribute('style')}
       M.appendChild(x)});c.remove()});
-  P.appendChild(M);P.appendChild(keep)})();
+  P.appendChild(M);P.appendChild(keep);const S=$('setS').querySelector('.panel');['stInfo'].forEach(id=>{const e=$(id);if(e)P.appendChild(e)});[...S.querySelectorAll(':scope>p.note')].forEach(e=>P.appendChild(e))})();
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 /* Zustand des Players merken und genau so wiederherstellen (Zahnrad und ☰ schalten um):
@@ -4049,6 +4052,7 @@ function fsStep(now){
 function fsStop(){fsDrag=false;if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
 function hl(list,i,scroll){
   list.forEach((el,k)=>el.classList.toggle('wsel',k===i));
+  if(window.pickLive&&list[i]&&list[i].closest&&list[i].closest('#pickS')&&list[i]._v!=null)pickLive(list[i]._v);
   const el=list[i];if(!scroll||!el)return;
   if(isFull()&&el.classList.contains('rec')&&el.parentNode===$('grid')){fullTo(i);updPos();return}
   if(vmode==='grid'&&el.classList.contains('rec')&&el.closest('#grid')){const pg=Math.floor(i/GRID_PG);preloadPage(pg);fullTo(pg,true);updPos();return}
@@ -4275,13 +4279,16 @@ function openPicker(se,title,onPick){
       const b=document.createElement('button');b.type='button';b.className='mi';
       const t=document.createElement('span');t.textContent=o.textContent||'–';b.appendChild(t);
       if(o.selected){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k);cur=b}
-      b.onclick=()=>{close('pickS');if(onPick){onPick(o.value);return}if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
+      b._v=o.value;b.onclick=()=>{window.pickLive=null;pickOrig=null;close('pickS');if(onPick){onPick(o.value);return}if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
       L.appendChild(b);
     }
   }
-  open('pickS');
+  /* Plattenspieler/Gehäuse (user v366): beim Blättern mit dem Rad sofort live anzeigen, Mitte bestätigt; Zurück ohne Bestätigen = alter Wert */
+  window.pickLive=null;pickOrig=null;open('pickS');
   const it=itemsIn($('pickS'));const i=Math.max(0,it.indexOf(cur));navIdx.set('pickS',i);hl(it,i,true);
+  if(!onPick&&LIVE_SEL.includes(se.id)){pickOrig={se,v:se.value};window.pickLive=v=>{if(se.value!==v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}}}
 }
+const LIVE_SEL=['deckSel','shell','lyLookSel','tarmSel'];let pickOrig=null;
 document.addEventListener('click',e=>{
   const lab=e.target.closest('label');if(!lab)return;
   const se=lab.querySelector('select');if(!se)return;
