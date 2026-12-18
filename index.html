@@ -1417,7 +1417,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 388 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 389 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2513,7 +2513,8 @@ const CHANGES={
   385:['Filter-Looks (Spice, Ash, Ivory & Ebony, G-Boy): auch das gezogene Album bleibt im Look'],
   386:['Neuer Klick-Ton „Geigerzähler“ – im Look Ash automatisch','Auswahl: Einstellungen › Allgemein › Klick-Ton'],
   387:['Neuer Look „Brothers“: 8-Bit-Pixelwelt mit Röhre, Ziegeln und ?-Blöcken','Chiptune-Klick beim Blättern, Gehäuse und Plattenspieler'],
-  388:['Neuer Look „Croco“: tiefblaues Hochglanz-Kroko, Goldschloss, rote Kante','Als Gehäuse und als Plattenspieler']};
+  388:['Neuer Look „Croco“: tiefblaues Hochglanz-Kroko, Goldschloss, rote Kante','Als Gehäuse und als Plattenspieler'],
+  389:['Querformat: nach dem Zahnrad verschwindet der Plattenstapel nicht mehr']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4013,7 +4014,7 @@ function uiRestore(S){if(!S)return;const want=S.sheets.map(x=>x.id);
   if(S.back&&!(backOn()&&nMode===S.nMode))lyFlip(true,S.nMode);else if(!S.back&&backOn())lyFlip(false);
   if(S.big&&spSt&&spSt.item)bigCov(true);
   const put=()=>{S.sheets.forEach(x=>{const sh=$(x.id),p=sh.querySelector('.panel');if(p)p.scrollTop=x.st;if(x.nav!=null){navIdx.set(x.id,x.nav);const it=itemsIn(sh);if(it[x.nav])hl(it,x.nav,false)}});
-    if(!S.sheets.length){sel=S.sel;const l=listItems();if(l[sel])hl(l,sel,false);const g=$('grid');if(g){g.scrollTop=S.gT;g.scrollLeft=S.gL}if(window.updPos)updPos()}};
+    if(!S.sheets.length){sel=S.sel;const l=listItems();if(l[sel])hl(l,sel,false);const g=$('grid');if(g){if(LANDQ.matches&&isFull()){try{covFit()}catch(_){}fullTo(Math.max(0,Math.min(l.length-1,sel)))}else{g.scrollTop=S.gT;g.scrollLeft=S.gL}}if(window.updPos)updPos()}};
   put();requestAnimationFrame(put);setTimeout(put,120)}
 let cusSnap=null;
 /* iPhone: Tipp direkt über touchend auslösen – sonst kann die Platte darunter (Dreh-/Wisch-Erkennung) den Klick verschlucken und der zweite Tipp kommt nie an */
@@ -4299,6 +4300,12 @@ function fsStep(now){
     const w=Math.max(1,g.clientWidth),l=listItems();if(!l.length)return;const i=Math.max(0,Math.min(l.length-1,Math.round(g.scrollLeft/w)));
     if(Math.abs(g.scrollLeft-i*w)>1){if(i!==sel){sel=i;l.forEach((e,k)=>e.classList.toggle('wsel',k===i));updPos()}fullTo(i)}};
   window.__fsSet=(a,d)=>{fsA=a;fsDrag=d};// nur für die automatischen Tests
+  /* v389 (user-Fehler): nach Zahnrad/Wiederherstellen war im Querformat kein Cover mehr im Display zu sehen (Stapel aus dem Bild gerutscht).
+     Wächter: ist kein Fenster offen und das gewählte Cover nicht sichtbar im Display, Lage neu messen und zum Cover zurück */
+  setInterval(()=>{if(document.hidden||!LANDQ.matches||!isFull())return;if(document.querySelector('.sheet.open'))return;const now=performance.now();if(ptr.size>0||now-lastIn<800||fsA)return;
+    const l=listItems();if(!l.length)return;const e=l[sel]||l[0],c=(e.querySelector('.cov')||e).getBoundingClientRect(),sc=$('screen').getBoundingClientRect();
+    const ok=c.width>40&&c.right>sc.left+10&&c.left<sc.right-10&&c.bottom>sc.top+10&&c.top<sc.bottom-10&&sc.width>100;
+    if(!ok){window.__fixCount=(window.__fixCount||0)+1;try{covFit()}catch(_){}fullTo(Math.max(0,Math.min(l.length-1,sel)))}},1000);
   setInterval(()=>{if(!document.hidden)fsGuard()},600);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(fsA)fsA.t=performance.now();setTimeout(fsGuard,350)}})}
 function fsStop(){fsDrag=false;if(fsA){fsA=null;$('grid').style.scrollSnapType=''}}
 function hl(list,i,scroll){
