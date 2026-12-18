@@ -272,6 +272,13 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 
 .grvl{display:none}@media (orientation:landscape) and (min-aspect-ratio:5/4){.grvl{display:block}}#tkH{display:none!important}/* Titelliste ohne Zeile Album – Band: man sieht, wo man ist */
 #bkM.bkdue::after{content:attr(data-d);margin-left:auto;padding-left:10px;font-size:13px;color:var(--mut);font-weight:500}#bkM.bkdue::before{content:"";order:2;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);flex:none}
+
+/* v338: Wunschliste und Digital ohne Rahmen; im Vollbild verblasstes Cover mit Wasserzeichen */
+.rec.dig .cov,.rec.wsh .cov{box-shadow:0 2px 8px rgba(0,0,0,.4)!important}
+.grid.m-full .rec.dig .cov,.grid.m-full .rec.wsh .cov{outline:none!important}
+.grid.m-full .rec.dig .cov img,.grid.m-full .rec.wsh .cov img{filter:grayscale(.6) brightness(.6) contrast(.9)}
+.grid.m-full .rec.dig .cov .dgl,.grid.m-full .rec.wsh .cov .dgl.wl{display:flex!important;inset:0!important;left:0!important;top:0!important;padding:0!important;align-items:center;justify-content:center;background:none!important;box-shadow:none!important;border-radius:0!important;
+  transform:rotate(-30deg);font:800 13cqmin/1 Archivo,system-ui,sans-serif!important;letter-spacing:.14em!important;color:rgba(255,255,255,.42)!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;pointer-events:none;white-space:nowrap}
 /* ---------- Vinyl News ---------- */
 #newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
 .nwh{margin:4px 12px 8px;font-size:13px;color:var(--mut);text-align:left}
@@ -1035,7 +1042,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 337 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 338 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2013,7 +2020,8 @@ const CHANGES={
   334:['Wunschliste: roter Rahmen und Label WISH'],
   335:['Rillenlicht: heller Streifen in der Mitte deutlich weicher'],
   336:['Plattenrand nach echten Maßen: schmaler glatter Rand, Einlaufrille mit Windungen'],
-  337:['Platte größer: sie bedeckt den Teller fast ganz, auf allen Modellen gleich']};
+  337:['Platte größer: sie bedeckt den Teller fast ganz, auf allen Modellen gleich'],
+  338:['Wunschliste und Digital: kein Rahmen mehr, im Vollbild verblasstes Cover mit Wasserzeichen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
