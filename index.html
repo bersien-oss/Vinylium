@@ -1665,7 +1665,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 438 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 439 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2816,7 +2816,8 @@ const CHANGES={
   435:['Typenschild auf der Rückseite wieder entfernt'],
   436:['Versionszeile ganz unten in den Einstellungen antippen: zeigt die Neuerungen'],
   437:['Submarine: Knopf „Neigung erlauben“, bis der Sensor arbeitet','Display läuft erst voll, wenn der Sensor wirklich Signale liefert'],
-  438:['Versionstafel: mit dem Rad ältere Versionen durchblättern']};
+  438:['Versionstafel: mit dem Rad ältere Versionen durchblättern'],
+  439:['Einstellungen im Hochformat: schneller hoch zu „Player“']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -4841,7 +4842,7 @@ function sheetChanged(id){
       const it=itemsIn(sh),i=it.indexOf(lb);if(i>=0){navIdx.set(id,i);hl(it,i)}
       const f=fitRows(pn);let to;if(f){const r=f.rows.indexOf(hd);if(r<0)return;to=Math.max(0,Math.min(r,f.rows.length-f.N))*f.h}else to=Math.max(0,hd.offsetTop-(pn.querySelector(':scope>.ph')||{offsetHeight:0}).offsetHeight);
       // v409 (user: „nicht so schnell springen, man soll sehen, dass oben was ist“): erst kurz oben stehen, dann sichtbar sanft hinrollen; v414 (user): „Player“ landet ganz oben im Fenster
-      const t0=performance.now()+380,D=900,sn=pn.style.scrollSnapType;pn.style.scrollSnapType='none';let stop=false;const st=()=>{stop=true};pn.addEventListener('pointerdown',st,{once:true});pn.addEventListener('wheel',st,{once:true,passive:true});
+      const t0=performance.now()+150,D=450,sn=pn.style.scrollSnapType;pn.style.scrollSnapType='none';let stop=false;const st=()=>{stop=true};pn.addEventListener('pointerdown',st,{once:true});pn.addEventListener('wheel',st,{once:true,passive:true});
       const step=ts=>{if(stop||topSheet()!==sh){pn.style.scrollSnapType=sn;return}const k=Math.max(0,Math.min(1,(ts-t0)/D)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;pn.scrollTop=to*e;if(k<1)requestAnimationFrame(step);else pn.style.scrollSnapType=sn};requestAnimationFrame(step)},40);
     if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
