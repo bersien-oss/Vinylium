@@ -277,6 +277,7 @@ html[data-shell=code] .ipod>.screen .batt{border-color:#3dff6a}html[data-shell=c
 }
 #codeRain{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#000}
 #codeRain.on{opacity:1;pointer-events:auto}#codeRain.eat{pointer-events:auto}
+#codeBg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s}#codeBg.on{opacity:1}
 html[data-shell=w95]{--shell:linear-gradient(#c3c3c3,#c3c3c3);--shellc:#c3c3c3;--edge:#808080;background:#c3c3c3}
 html[data-shell=w95] .ipod>.screen{--bg:#ffffff;--card:#f2f2f2;--line:#c3c3c3;--ink:#000;--mut:#555;--wht:#000;--acc:#000080;--main:#000080;--link:#000;color:var(--ink);color-scheme:light;font-family:Tahoma,Geneva,Verdana,"Segoe UI",sans-serif;-webkit-font-smoothing:none;font-smooth:never;border-radius:0!important;--scr-r:0px}
 html[data-shell=w95] .ipod>.screen::after{display:none}html[data-shell=w95] .ipod>.screen .mi.wsel .mv{color:#fff}
@@ -1500,7 +1501,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 406 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 407 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2619,7 +2620,8 @@ const CHANGES={
   403:['Brothers klickt automatisch mit Chiptune, auch als Plattenspieler'],
   404:['Surreal: Teller und Rad richtig verformt, wie zerflossen','Neue Matte „Melting Clock“: zerfließende Uhr, Standard bei Surreal','Plattenspieler „Sci-Fi“ heißt jetzt „Metron“'],
   405:['Neuer Look „Code Rain“ für Player und Plattenspieler','Im Player fallen nach 5 Sekunden Musik grüne Ziffern über das Display','Antippen oder Drehen blendet den Code-Regen aus'],
-  406:['Einstellungen im Hochformat öffnen direkt bei „Player“']};
+  406:['Einstellungen im Hochformat öffnen direkt bei „Player“'],
+  407:['Code Rain: beim Spielen fließt der Code über das ganze Gehäuse']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4907,26 +4909,35 @@ function syncCu(){const c=cfgOf($('shell').value);if(!c)return;for(const id in F
 {const upd=()=>{const v=$('shell').value,c=cfgOf(v);if(!c)return;for(const id in F)c[F[id]]=+$(id).value;for(const id in C)c[C[id]]=$(id).checked;
    if(v==='custom')LS.set('vin_custom',JSON.stringify(cu));else saveSaved();applyShell(v)};
  [...Object.keys(F),...Object.keys(C)].forEach(id=>{$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});}
-/* v405 Code Rain (user): im Player fallen nach 5 s Musik ohne Bedienung grüne Ziffern von oben nach unten über das Display; jede Berührung/Taste blendet sie aus */
-{const cv=document.createElement('canvas');cv.id='codeRain';cv.setAttribute('aria-hidden','true');$('screen').appendChild(cv);
- const H=document.documentElement,G='0123456789';let lastIn=Date.now(),playSince=0,on=false,raf=0,cols=[],fs=14,last=0,eatT=0;
- const hide=()=>{if(!on)return;on=false;cv.classList.remove('on');cv.classList.add('eat');clearTimeout(eatT);eatT=setTimeout(()=>cv.classList.remove('eat'),450);cancelAnimationFrame(raf)};
- const poke=()=>{lastIn=Date.now();hide()};
- ['pointerdown','touchstart','wheel','keydown'].forEach(e=>addEventListener(e,poke,{capture:true,passive:true}));
- const size=()=>{const r=$('screen').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));fs=Math.round(15*d);
-   const n=Math.ceil(cv.width/fs),rows=cv.height/fs;cols=Array.from({length:n},()=>({y:-Math.random()*rows,v:.25+Math.random()*.6,r:-1}));const c=cv.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,cv.width,cv.height)};
- const draw=ts=>{if(!on)return;raf=requestAnimationFrame(draw);if(ts-last<45)return;last=ts;const c=cv.getContext('2d'),rows=cv.height/fs;
-   c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,cv.width,cv.height);c.font=fs+'px ui-monospace,Menlo,Consolas,monospace';c.textAlign='center';c.textBaseline='top';
-   cols.forEach((k,i)=>{k.y+=k.v;const r=Math.floor(k.y);if(r===k.r)return;const x=i*fs+fs/2;
-     if(k.r>=0){c.fillStyle='#000';c.fillRect(i*fs,k.r*fs,fs,fs);c.fillStyle='#2bff5f';c.fillText(G[Math.random()*10|0],x,k.r*fs)}
-     k.r=r;if(r>=0){c.fillStyle='#e4ffe8';c.fillText(G[Math.random()*10|0],x,r*fs)}
-     if(r>rows+Math.random()*rows*.6){k.y=-Math.random()*6;k.r=-1;k.v=.25+Math.random()*.6}})};
- const show=()=>{on=true;size();cv.classList.add('on');last=0;raf=requestAnimationFrame(draw)};
- addEventListener('resize',()=>{if(on)size()});
+/* v405 Code Rain (user): im Player fallen nach 5 s Musik ohne Bedienung grüne Ziffern von oben nach unten über das Display; jede Berührung/Taste blendet sie aus.
+   v407 (user: „fließt nur im Display“): solange Musik läuft, fließt der Code auch über das ganze Gehäuse (#codeBg hinter allem, durchsichtig, Bedienung bleibt frei) */
+{const H=document.documentElement,G='0123456789';
+ const rain=(cv,o)=>{let on=false,raf=0,cols=[],fs=14,last=0;const c=cv.getContext('2d');
+   const size=()=>{const r=o.box(),d=Math.min(o.dpr,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));fs=Math.round(o.fs*d);
+     const n=Math.ceil(cv.width/fs),rows=cv.height/fs;cols=Array.from({length:n},()=>({y:-Math.random()*rows*(o.pre?-1:1),v:.25+Math.random()*.6,r:-1}));
+     if(o.bg){c.fillStyle=o.bg;c.fillRect(0,0,cv.width,cv.height)}else c.clearRect(0,0,cv.width,cv.height)};
+   const draw=ts=>{if(!on)return;raf=requestAnimationFrame(draw);if(ts-last<45)return;last=ts;const rows=cv.height/fs;
+     if(o.bg){c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,cv.width,cv.height)}else{c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over'}
+     c.font=fs+'px ui-monospace,Menlo,Consolas,monospace';c.textAlign='center';c.textBaseline='top';
+     cols.forEach((k,i)=>{k.y+=k.v;const r=Math.floor(k.y);if(r===k.r)return;const x=i*fs+fs/2;
+       if(k.r>=0){if(o.bg){c.fillStyle=o.bg;c.fillRect(i*fs,k.r*fs,fs,fs)}else c.clearRect(i*fs,k.r*fs,fs,fs);c.fillStyle=o.trail;c.fillText(G[Math.random()*10|0],x,k.r*fs)}
+       k.r=r;if(r>=0){c.fillStyle=o.head;c.fillText(G[Math.random()*10|0],x,r*fs)}
+       if(r>rows+Math.random()*rows*.6){k.y=-Math.random()*6;k.r=-1;k.v=.25+Math.random()*.6}})};
+   addEventListener('resize',()=>{if(on)size()});
+   return {get on(){return on},show(){if(on)return;on=true;size();cv.classList.add('on');last=0;raf=requestAnimationFrame(draw)},hide(){if(!on)return;on=false;cv.classList.remove('on');cancelAnimationFrame(raf)}}};
+ const cv=document.createElement('canvas');cv.id='codeRain';cv.setAttribute('aria-hidden','true');$('screen').appendChild(cv);
+ const bg=document.createElement('canvas');bg.id='codeBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
+ const R=rain(cv,{box:()=>$('screen').getBoundingClientRect(),dpr:2,fs:15,bg:'#000',trail:'#2bff5f',head:'#e4ffe8'}),
+   B=rain(bg,{box:()=>({width:innerWidth,height:innerHeight}),dpr:1,fs:14,pre:true,trail:'rgba(43,255,95,.55)',head:'rgba(214,255,222,.9)'});
+ let lastIn=Date.now(),playSince=0,eatT=0;
+ const hide=()=>{if(!R.on)return;R.hide();cv.classList.add('eat');clearTimeout(eatT);eatT=setTimeout(()=>cv.classList.remove('eat'),450)};
+ ['pointerdown','touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>{lastIn=Date.now();hide()},{capture:true,passive:true}));
  setInterval(()=>{const now=Date.now(),play=H.classList.contains('sp-play');if(!play)playSince=0;else if(!playSince)playSince=now;
-   const ok=H.dataset.shell==='code'&&play&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches&&!document.hidden&&!document.querySelector('.updw.on')&&!H.classList.contains('runout');
-   if(!ok){hide();return}if(!on&&now-playSince>=5000&&now-lastIn>=5000)show()},400);
- window.__rain=()=>on;}
+   const base=H.dataset.shell==='code'&&play&&!document.hidden&&!H.classList.contains('runout');
+   if(base)B.show();else B.hide();
+   const ok=base&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches&&!document.querySelector('.updw.on');
+   if(!ok){hide();return}if(!R.on&&now-playSince>=5000&&now-lastIn>=5000)R.show()},400);
+ window.__rain=()=>R.on;window.__rainBg=()=>B.on;}
 function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v)}
 $('cuSave').onclick=()=>{
   const c=cfgOf($('shell').value);if(!c)return;
