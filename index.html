@@ -124,6 +124,12 @@ html[data-shell=dots] .ipod>.screen{--acc:#ffb02e}
 html[data-shell=clock]{--shell:repeating-linear-gradient(118deg,rgba(255,255,255,.16) 0 7px,rgba(0,0,0,.05) 7px 8px,rgba(255,255,255,0) 8px 15px,rgba(0,0,0,.04) 15px 16px),radial-gradient(120% 80% at 30% 20%,#efe9db,#d6cdb8 55%,#bfb59d);--shellc:#d8cfbb;--edge:#9a9da3;background-size:100% 100%,100% 100%;background-blend-mode:normal,normal}
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=clock] .ckp{display:block}html[data-shell=clock] .ipod>.screen::after{box-shadow:inset 0 0 0 3px #c9ccd2,inset 0 0 0 4px #7d828a}
   html[data-shell=clock] .wheel{box-shadow:0 0 0 2px #8a8d94,0 0 0 5px #d9dce1,0 0 0 6px #6d7178,0 10px 22px rgba(60,40,10,.35)}}
+/* „Pop Art“ (user v377): 60er-Siebdruck-Stil, eigenes Motiv (Schallplatte) als Kacheln in Farbvarianten, Rasterpunkte, Druckversatz
+   (looks/pop-*.svg, Generator tests/popgen.py; Außenrand liegt im Weißrand, daher wird keine Kachel angeschnitten) */
+html[data-shell=pop]{--shell:url(looks/pop-shell.svg),linear-gradient(#fbf7ee,#fbf7ee);--shellc:#fbf7ee;--edge:#1b1b2e;background-size:cover,100% 100%;background-repeat:no-repeat;background-position:center;background-blend-mode:normal,normal}
+html[data-shell=pop] .ipod>.screen{--acc:#ff3fa4}html[data-shell=pop] .ipod>.screen::after{box-shadow:inset 0 0 0 3px #1b1b2e}
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=pop] .wheel{box-shadow:0 0 0 3px #1b1b2e,0 0 0 7px #ffe23a,0 0 0 9px #1b1b2e,6px 8px 0 2px #ff3fa4}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=pop]{--shell:radial-gradient(circle,rgba(255,63,164,.22) 1.3px,transparent 1.6px),linear-gradient(#fbf7ee,#fbf7ee);background-size:7px 7px,100% 100%;background-repeat:repeat,no-repeat}}
 /* Wärme: eigene Ebene über dem Gerät (nicht invertiert), Sockel etwas grauer, damit Wärme heller leuchten kann */
 #irGlow{display:none;position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:screen}#irGlow b{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.45) 45%,rgba(255,255,255,0));transition:opacity 1.2s}
 html[data-shell=ir] #irGlow.on{display:block}#irGlow b.m{background:radial-gradient(closest-side,rgba(255,255,255,0) 74%,rgba(255,255,255,.5) 86%,rgba(255,255,255,0));opacity:0}html.sp-play #irGlow b.m{opacity:1}
@@ -877,6 +883,13 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html.norec[data-deck=amp] .grv{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Ccircle r=%22100%22 fill=%22%23050805%22/%3E%3Ccircle r=%2220%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2226%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2232%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2238%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2244%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2250%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2256%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2262%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2268%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2274%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2280%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2286%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2292%22 fill=%22none%22 stroke=%22%232dff6a%22 stroke-opacity=%220.12%22 stroke-width=%22.5%22/%3E%3Cpath d=%22M-98 0H98M0 -98V98%22 stroke=%22%232dff6a%22 stroke-opacity=%22.12%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2298.5%22 fill=%22none%22 stroke=%22%235a5f6b%22 stroke-width=%221.5%22/%3E%3Ccircle r=%223.2%22 fill=%22%239aa0aa%22 stroke=%22%233a3e47%22 stroke-width=%22.6%22/%3E%3C/svg%3E")!important;background-size:100% 100%!important}
   html[data-deck=amp] .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #5a5f6b,0 0 0 5px #0d0e11,0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.sp-play[data-deck=amp] .wheel{box-shadow:0 0 0 2px #0d0e11,0 0 0 4px #2dff6a,0 0 0 5px #0d0e11,0 0 10px 3px rgba(45,255,106,.22),0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  /* Pop Art (v377): Kacheln als Sockel, schwarzer Druckrand, pinker Versatz-Schatten am Teller */
+  html[data-deck=pop] .ipod>.wheelwrap{border-radius:18px;background:url(looks/pop-deck.svg) center/cover no-repeat,#fbf7ee;box-shadow:inset 0 0 0 3px #1b1b2e,8px 10px 0 0 #1ec8c8}
+  html[data-deck=pop] .wheel{box-shadow:0 0 0 3px #1b1b2e,0 0 0 7px #ffe23a,0 0 0 9px #1b1b2e,7px 9px 0 3px #ff3fa4,inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html.sp-play[data-deck=pop] .wheel{box-shadow:0 0 0 3px #1b1b2e,0 0 0 7px #ff3fa4,0 0 0 9px #1b1b2e,7px 9px 0 3px #1ec8c8,inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=pop] .deckn{background:#ffe23a;color:#1b1b2e;box-shadow:inset 0 0 0 2px #1b1b2e;letter-spacing:.14em}
+  html[data-deck=pop] .nlamp b{--nlr:rgba(27,27,46,.9)}
+  html[data-deck=pop] .mixf,html[data-deck=pop] .cusf{color:#1b1b2e}
   /* Uhrwerk (v375): Werkplatte mit Streifenschliff, Stahlrand, goldener Tellerring; Räder rechts unter dem Tonarm */
   html[data-deck=clock] .ckl{display:block}
   html[data-deck=clock] .ipod>.wheelwrap{border-radius:22px;background:repeating-linear-gradient(118deg,rgba(255,255,255,.16) 0 7px,rgba(0,0,0,.05) 7px 8px,rgba(255,255,255,0) 8px 15px,rgba(0,0,0,.04) 15px 16px),radial-gradient(120% 90% at 30% 20%,#efe9db,#d6cdb8 55%,#bfb59d);box-shadow:inset 0 0 0 3px #d9dce1,inset 0 0 0 5px #7d828a,inset 0 1px 0 6px rgba(255,255,255,.4),0 12px 26px rgba(0,0,0,.4)}
@@ -1316,7 +1329,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 376 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 377 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1999,7 +2012,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 
 
 /* Plattenspieler-Modell fürs Querformat */
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Klassik'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['astro','Apollo'],['cruiser','Sternenkreuzer'],['saga','Weltraumsaga'],['dots','Tupfen'],['clock','Uhrwerk'],['amp','Retro'],['w95','Desktop 95'],['desert','Wüste'],['brass','Silber-Messing'],['chrome','Chrom-Masselaufwerk'],['piano','Klavierlack'],['burl','Wurzelholz-Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Klassik'],['silver','Hi-Fi Silber'],['wood','Nussbaum'],['glass','Glas'],['scifi','Sci-Fi'],['astro','Apollo'],['cruiser','Sternenkreuzer'],['saga','Weltraumsaga'],['dots','Tupfen'],['clock','Uhrwerk'],['pop','Pop Art'],['amp','Retro'],['w95','Desktop 95'],['desert','Wüste'],['brass','Silber-Messing'],['chrome','Chrom-Masselaufwerk'],['piano','Klavierlack'],['burl','Wurzelholz-Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -2393,7 +2406,8 @@ const CHANGES={
   373:['Handheld: Select und Start tiefer, mit klarem Abstand zum Steuerkreuz','Tasten passen sich jeder Handygröße an'],
   374:['Neuer Look „Tupfen“: leuchtende Punkte auf Schwarz, gewölbte Formen','Als Gehäuse und als eigener Plattenspieler'],
   375:['Neuer Look „Uhrwerk“: Streifenschliff, goldene Räder, Rubine, gebläute Schrauben','Die Räder drehen sich, solange Musik läuft – Gehäuse und Plattenspieler'],
-  376:['Der Look „Handheld“ heißt jetzt „G-Boy“']};
+  376:['Der Look „Handheld“ heißt jetzt „G-Boy“'],
+  377:['Neuer Look „Pop Art“: Siebdruck-Kacheln, Rasterpunkte, Farbversatz','Als Gehäuse und als eigener Plattenspieler']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4560,8 +4574,8 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['spice','ir','xray','gb','dots','clock','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['spice','ir','xray','gb','dots','clock','pop','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -4587,7 +4601,7 @@ const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={ir:'Spice',gb:'G-Boy'};
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">'+LOOK_NAME.gb+'</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">'+LOOK_NAME.gb+'</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="pop">Pop Art</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;
