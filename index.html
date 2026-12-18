@@ -335,6 +335,8 @@ html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenl
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 /* Liedtext-Look „Infrarot": Wärmebild-Farben auf tiefem Violett */
 html.lyir .nback:has(#lyV:not([hidden])){background:radial-gradient(120% 80% at 50% 40%,#2a2a2a,#0b0b0b 70%)}
+/* Liedtext: kein Rücklink oben links (user v355) – MENU bzw. L führen zurück */
+.sheet:has(#nFlip.ly.on) #nX{visibility:hidden;pointer-events:none}
 html.lyir #lyr p{opacity:1;transition:color .6s,text-shadow .6s}
 html.lyir #lyr p.cur{transform:scale(1.04)}
 /* Liedtext-Look „Sternenflug": Text gleitet schräg in die Tiefe vor einem Sternenhimmel (eigene Gestaltung) */
@@ -1153,7 +1155,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 354 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 355 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2176,7 +2178,8 @@ const CHANGES={
   351:['Liedtext-Look „Infrarot“ heißt jetzt „Spice“','Knopf „Look“ unter dem Liedtext: Tippen wechselt den Look','Künstlerseite zeigt, welche Alben dir noch fehlen'],
   352:['Neue Gehäuse-Looks „Spice“ (Infrarot) und „Weltraumsaga“','Auswahl: Einstellungen › Farbe des Gehäuses › Special'],
   353:['„Spice“ jetzt nur Schwarz-Weiß, fein schattiert und matt','Box-Ansicht füllt das Display ganz aus'],
-  354:['Plattenspieler „Astronomie“ heißt jetzt „Apollo“']};
+  354:['Plattenspieler „Astronomie“ heißt jetzt „Apollo“'],
+  355:['Liedtext ohne Rücklink oben links – zurück mit MENU']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
