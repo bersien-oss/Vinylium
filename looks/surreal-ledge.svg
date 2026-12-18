@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92"><defs><filter id="pt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.11" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0.22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><radialGradient id="vg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#121212"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b77a"/><stop offset="1" stop-color="#a7834c"/></linearGradient>
+<linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6d3e"/><stop offset="1" stop-color="#5c4426"/></linearGradient></defs>
+<g filter="url(#pt)">
+<path d="M150 42 L232 86 L150 88 Z" fill="#24190d" opacity=".55"/>
+<path d="M22 30 L160 30 L150 42 L12 42 Z" fill="url(#st)"/>
+<path d="M12 42 L150 42 L150 88 L12 88 Z" fill="url(#sf)"/>
+<path d="M150 42 L160 30 L160 76 L150 88 Z" fill="#4a361d"/>
+<path d="M14 64 h40 M70 74 h30 M110 58 h28" stroke="#4d3920" stroke-width="1.4" opacity=".6"/>
+<ellipse cx="62" cy="88" rx="60" ry="3" fill="#1d140a" opacity=".5"/>
+<path d="M36 36 C40 28 110 26 122 34 C126 38 124 42 120 44 C118 58 118 66 110 70 C104 74 102 64 96 70 C90 79 84 84 80 74 C76 66 70 78 64 76 C56 73 58 62 50 64 C44 66 42 56 42 46 C38 44 34 40 36 36 Z" fill="url(#vg)"/>
+<path d="M44 37 C52 31 106 30 114 36 M48 40 C56 35 104 34 110 39 M116 46 C114 56 112 62 106 66 M46 48 C46 56 48 60 54 62" stroke="#5a5a5a" stroke-width=".7" fill="none" opacity=".7"/>
+<path d="M54 36 C70 31 92 31 104 35" stroke="#fff" stroke-width="1.2" opacity=".35" fill="none"/>
+<path d="M68 50 C70 44 90 43 94 49 C97 56 92 62 82 62 C72 62 66 57 68 50 Z" fill="#c9852f"/>
+<path d="M72 50 C74 46 88 46 90 50" stroke="#f0d08a" stroke-width="1" fill="none" opacity=".8"/>
+<ellipse cx="81" cy="53" rx="1.8" ry="1.4" fill="#111"/>
+</g></svg>
