@@ -312,8 +312,9 @@ html[data-shell=scifi]{--shell:radial-gradient(70% 40% at 50% 30%,rgba(0,240,255
 html[data-shell=scifi] .ipod>.screen{--bg:#020c10;--card:#06181e;--line:#0b3a44;--ink:#bff8ff;--mut:#5fb8c4;--wht:#e8feff;--acc:#00e6ff;--main:#06303a;--link:#bff8ff;--hl:linear-gradient(180deg,#00b8cc,#00788a)}
 html[data-shell=astro]{--shell:radial-gradient(1px 1px at 8% 12%,#fff 50%,transparent 51%) 0 0/97px 89px,radial-gradient(1px 1px at 63% 37%,rgba(255,255,255,.8) 50%,transparent 51%) 0 0/97px 89px,radial-gradient(1.5px 1.5px at 31% 71%,#fff 50%,transparent 51%) 0 0/131px 113px,radial-gradient(1px 1px at 82% 84%,rgba(255,255,255,.7) 50%,transparent 51%) 0 0/131px 113px,radial-gradient(60% 50% at 85% 15%,rgba(120,60,200,.35),transparent 70%),radial-gradient(50% 45% at 10% 90%,rgba(30,90,200,.35),transparent 70%),linear-gradient(160deg,#0b1030,#05060f);--shellc:#0b1030;--edge:#05060f;background-blend-mode:normal}
 html[data-shell=astro] .ipod>.screen{--bg:#05071a;--card:#0d1236;--line:#1d2558;--ink:#e6e9ff;--mut:#8d95c8;--wht:#fff;--acc:#ffb840;--main:#141a44;--link:#e6e9ff;--hl:linear-gradient(180deg,#ff9a1a,#c05a00)}
-html[data-shell=rail]{--shell:url(looks/rail-deck.svg);--shellc:#2f5a22;--edge:#14280e;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
-html[data-shell=rail] .ipod>.screen{--bg:#13200f;--card:#1c2e16;--line:#2f4a24;--ink:#f4e9c8;--mut:#b9b088;--wht:#fffbea;--acc:#d42a2a;--main:#2a3f20;--link:#f4e9c8;--hl:linear-gradient(180deg,#8a5a2b,#5e3a18)}
+html[data-shell=rail]{--shell:url(looks/steam-shell.svg);--shellc:#0b2a1c;--edge:#3a2604;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=rail]{background:radial-gradient(90% 70% at 20% 10%,#2f7350,#174a32 35%,#0b2a1c 70%,#05140d)!important}}
+html[data-shell=rail] .ipod>.screen{--bg:#06140d;--card:#0c2418;--line:#1d3e2a;--ink:#f6ead0;--mut:#c4ad7c;--wht:#fff6dc;--acc:#e9c66a;--main:#123522;--link:#f6ead0;--hl:linear-gradient(180deg,#e9c66a,#a8782a)}
 html[data-shell=neon]{--shell:url(looks/neon-shell.svg);--shellc:#3b0a5e;--edge:#12002a;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=neon] .ipod>.screen{--bg:#12001a;--card:#22052e;--line:#3a1050;--ink:#ffd1ee;--mut:#c78ad0;--wht:#fff;--acc:#36f1ff;--main:#3a1050;--link:#ffd1ee;--hl:linear-gradient(180deg,#ff3fb4,#b0207a)}
 html[data-shell=pizza]{--shell:repeating-linear-gradient(0deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),repeating-linear-gradient(90deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),linear-gradient(#f6f2ea,#f6f2ea);--shellc:#f6f2ea;--edge:#8a5a2b;background-blend-mode:normal}
@@ -321,7 +322,7 @@ html[data-shell=pizza] .ipod>.screen{--bg:#fff8ec;--card:#f6ead2;--line:#e2c9a0;
 @media (orientation:portrait),(max-aspect-ratio:5/4){
   html[data-shell=scifi] .ipod>.screen{box-shadow:0 0 0 2px #00e6ff,0 0 18px 3px rgba(0,230,255,.45)}html[data-shell=scifi] .wheel{box-shadow:0 0 0 2px rgba(0,240,255,.8),0 0 22px 4px rgba(0,240,255,.45),0 10px 22px rgba(0,0,0,.5)}
   html[data-shell=astro] .ipod>.screen{box-shadow:0 0 0 1px rgba(160,180,255,.6),0 0 20px rgba(80,100,255,.3)}html[data-shell=astro] .wheel{box-shadow:0 0 0 2px #0b0e22,0 0 0 4px #8d95c8,0 0 0 5px #0b0e22,0 10px 22px rgba(0,0,0,.5)}html.sp-play[data-shell=astro] .wheel{box-shadow:0 0 0 2px #0b0e22,0 0 0 4px #ffb840,0 0 0 5px #0b0e22,0 0 16px 4px rgba(255,170,60,.35),0 10px 22px rgba(0,0,0,.5)}
-  html[data-shell=rail] .ipod>.screen{box-shadow:0 0 0 4px #5e3a18,0 0 0 6px #2a1a0a,0 6px 16px rgba(0,0,0,.45)}html[data-shell=rail] .wheel{box-shadow:0 0 0 3px #3a3a3a,0 0 0 5px #8d8f94,0 0 0 6px #2a2a2a,0 10px 22px rgba(0,0,0,.45)}
+  html[data-shell=rail] .ipod>.screen{box-shadow:0 0 0 1px #3a2604,0 0 0 3px #fff2c0,0 0 0 6px #c49434,0 0 0 7px #3a2604,0 8px 18px rgba(0,0,0,.55)}html[data-shell=rail] .wheel{box-shadow:0 0 0 1px #3a2604,0 0 0 3px #fff2c0,0 0 0 7px #c49434,0 0 0 8px #3a2604,0 12px 24px rgba(0,0,0,.55)}
   html[data-shell=neon] .ipod>.screen{box-shadow:0 0 0 2px #ff3fb4,0 0 18px 4px rgba(255,63,180,.5)}html[data-shell=neon] .wheel{box-shadow:0 0 0 2px #36f1ff,0 0 18px 4px rgba(54,241,255,.45),0 10px 22px rgba(0,0,0,.5)}
   html[data-shell=pizza] .ipod>.screen{box-shadow:0 0 0 6px #c98a45,0 0 0 8px #8a5a2b,0 6px 16px rgba(0,0,0,.3)}html[data-shell=pizza] .wheel{box-shadow:0 0 0 4px #e7b267,0 0 0 6px #8a5a2b,0 10px 22px rgba(0,0,0,.3)}
 }
@@ -1094,7 +1095,7 @@ html[data-deck=croco] .mxk{--mxc:#d9b45a;--mxr:#6e4c12;--mxa:#1c3460;--mxb:#0712
 html[data-deck=surreal] .mxk{--mxc:#f3df9e;--mxr:#7a5a30;--mxa:#c9a368;--mxb:#6a4a22;--mxp:#2b1f12}
 html[data-deck=analyst] .mxk{--mxc:#f2dc98;--mxr:#6e4c12;--mxa:#d9b45a;--mxb:#7a5a20;--mxp:#2a1a0a}
 html[data-deck=code] .mxk{--mxc:#020603;--mxr:#3dff6a;--mxa:#103a1c;--mxb:#020603;--mxp:#3dff6a;--mxg:0 0 6px 1px rgba(61,255,106,.6)}
-html[data-deck=rail] .mxk{--mxc:#b3261e;--mxr:#e9c868;--mxa:#3a3a3a;--mxb:#0e0e0e;--mxp:#fff}
+html[data-deck=rail] .mxk{--mxc:#123522;--mxr:#e9c868;--mxa:#c49434;--mxb:#3a2604;--mxp:#fff2c0}
 html[data-deck=bau] .mxk{--mxc:#f2c418;--mxr:#d62718;--mxa:#333;--mxb:#111;--mxp:#111}
 html[data-deck=sub] .mxk{--mxc:#f6dc94;--mxr:#5a4214;--mxa:#e9c868;--mxb:#8a6a2a;--mxp:#1a2428}
 html[data-deck=bhn] .mxk{--mxc:#c9ccd1;--mxr:#050505;--mxa:#2a2a2a;--mxb:#050505;--mxp:#050505}
@@ -1135,7 +1136,7 @@ html[data-deck=croco] .cusf{--gfa:#1c3460;--gfb:#07122a;--gfi:#d9b45a;--gfr:#6e4
 html[data-deck=surreal] .cusf{--gfa:#c9a368;--gfb:#6a4a22;--gfi:#f3df9e;--gfr:#7a5a30}
 html[data-deck=analyst] .cusf{--gfa:#d9b45a;--gfb:#7a5a20;--gfi:#2a1a0a;--gfr:#6e4c12}
 html[data-deck=code] .cusf{--gfa:#103a1c;--gfb:#020603;--gfi:#3dff6a;--gfr:#3dff6a;--mxg:0 0 6px 1px rgba(61,255,106,.6)}
-html[data-deck=rail] .cusf{--gfa:#3a3a3a;--gfb:#0e0e0e;--gfi:#fff;--gfr:#e9c868}
+html[data-deck=rail] .cusf{--gfa:#c49434;--gfb:#3a2604;--gfi:#fff2c0;--gfr:#123522}
 html[data-deck=bau] .cusf{--gfa:#333;--gfb:#111;--gfi:#f2c418;--gfr:#d62718}
 html[data-deck=sub] .cusf{--gfa:#e9c868;--gfb:#8a6a2a;--gfi:#1a2428;--gfr:#5a4214}
 html[data-deck=bhn] .cusf{--gfa:#2a2a2a;--gfb:#050505;--gfi:#c9ccd1;--gfr:#050505}
@@ -1249,6 +1250,17 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=rail] .armbase{display:none!important}
   html[data-deck=rail] .wheel{box-shadow:0 0 0 2px #14280e,0 0 0 3px #8b857a,0 12px 26px rgba(0,0,0,.45),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html[data-deck=rail] .deckn{background:#1b4a2a;color:#f4e9c8;box-shadow:inset 0 0 0 1px #d6b45a;letter-spacing:.14em}html[data-deck=rail] .mixf,html[data-deck=rail] .cusf{color:#f4e9c8}
+  /* v450 (user: Railway → „Steampunk“, fotorealistisch, viel Glanz auf Messing und Lack; Dampf + kreisende Lok bleiben). Grafik: tests/steamgen.py */
+  html[data-deck=rail] .ipod>.wheelwrap{border-radius:14px;background:url(looks/steam-deck.svg) center/100% 100% no-repeat,#0b2a1c;box-shadow:inset 0 0 0 1px #3a2604,0 12px 26px rgba(0,0,0,.55)}
+  html[data-deck=rail] .rltrk{background:radial-gradient(circle closest-side,rgba(0,0,0,0) calc(100% - 7.8px),#5a3c0c calc(100% - 7.8px),#fff2c0 calc(100% - 7.2px),#b8862a calc(100% - 6.5px),rgba(0,0,0,0) calc(100% - 6.4px) calc(100% - 2.6px),#5a3c0c calc(100% - 2.6px),#fff2c0 calc(100% - 2px),#b8862a calc(100% - 1.3px),rgba(0,0,0,0) calc(100% - 1.2px)),repeating-conic-gradient(#2a1a0c 0 1.1deg,rgba(0,0,0,0) 1.1deg 2.6deg),radial-gradient(circle closest-side,rgba(0,0,0,0) calc(100% - 9px),#151a12 calc(100% - 9px) 100%,rgba(0,0,0,0) 100%)}
+  html[data-deck=rail] .rllo{width:44px;height:14px;background:url(looks/steam-loco.svg) 0 0/100% 100% no-repeat;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.6))}
+  html[data-deck=rail] .rllo i{left:31px;top:4.5px}
+  html[data-deck=rail] .ldk{width:24px;height:40px;background:url(looks/steam-gauge.svg) 0 0/100% 100% no-repeat;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.55))}
+  html[data-deck=rail] .ldk::after{display:none}
+  html[data-deck=rail] .ldk::before,html.sp-play[data-deck=rail] .ldk::before{left:11.4px;top:6.6px;width:1.2px;height:6.6px;border-radius:1px;background:#1a0f04;box-shadow:none;transform-origin:50% 100%;transform:rotate(-120deg);transition:transform 2.4s cubic-bezier(.3,1.4,.5,1);animation:none}
+  html.sp-play[data-deck=rail] .ldk::before{transform:rotate(70deg)}
+  html[data-deck=rail] .arm .rbar,html[data-deck=rail] .arm .rbit{filter:url(#goldF)}
+  html[data-deck=rail] .wheel{box-shadow:0 0 0 2px #3a2604,0 0 0 4px #d9a940,0 0 0 5px #5a3c0c,0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   /* v416 Deck „Bauhaus“: Papierweiß, schwarze Linien, blauer Viertelkreis unten links, Formen-Säule rechts vom Teller, Tellerring Schwarz/Rot */
   html[data-deck=bau] .ipod>.wheelwrap{border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,0) calc(var(--tw) + 30px),#111 calc(var(--tw) + 30px) calc(var(--tw) + 32px),rgba(0,0,0,0) calc(var(--tw) + 32px)),linear-gradient(rgba(0,0,0,0) 78%,#111 78% calc(78% + 2px),rgba(0,0,0,0) calc(78% + 2px)),radial-gradient(circle at 0 100%,#1d4fa8 0 26%,rgba(0,0,0,0) calc(26% + 1px)),#efe9dc;box-shadow:inset 0 0 0 3px #111,0 12px 26px rgba(0,0,0,.35)}
   html[data-deck=bau] .ldk{display:block;width:34px;height:var(--ldkH,120px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 120'%3E%3Ccircle cx='17' cy='15' r='13' fill='%23d62718'/%3E%3Crect x='5' y='36' width='24' height='24' fill='%231d4fa8'/%3E%3Cpath d='M17 66 L30 90 L4 90 Z' fill='%23f2c418'/%3E%3Crect x='15' y='96' width='4' height='24' fill='%23111'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1778,7 +1790,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 449 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 450 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2473,7 +2485,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',xray:'Ash (Total)',croco:'Croco',surreal:'Surreal',analyst:'Analyst',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['wood','Walnut'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Railway'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['spice','Ivory & Ebony'],['xray','Ash'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Chrome Mass Drive'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza'],['gb','G-Boy']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['wood','Walnut'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['spice','Ivory & Ebony'],['xray','Ash'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Chrome Mass Drive'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza'],['gb','G-Boy']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);setTimeout(()=>{try{ldFit()}catch(_){}},0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -2940,7 +2952,8 @@ const CHANGES={
   446:['Jeder Plattenspieler hat jetzt seinen Player-Look: gleiche Namen, gleiche Reihenfolge','„Kombination speichern …“ steht über „Kombination“','Fehler behoben: Uhrwerk schimmerte bei Op-Art/Psychedelic/Strawberry Mod durch'],
   447:['Neon City Player neu: Streifensonne am Horizont, Neon-Gitterboden, keine Stacheldraht-Linien mehr'],
   448:['Die Frage nach der Neigung kommt nur noch beim Submarine-Look'],
-  449:['Neu: Einstellungen › Allgemein › „Rad-Drehrichtung umkehren“']};
+  449:['Neu: Einstellungen › Allgemein › „Rad-Drehrichtung umkehren“'],
+  450:['Railway heißt jetzt Steampunk: grüner Glanzlack, poliertes Messing, Kupferrohre','Die Lok fährt weiter im Kreis, jetzt im Steampunk-Stil, der Dampf bleibt','Statt Andreaskreuz ein Manometer, dessen Zeiger beim Spielen steigt']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
