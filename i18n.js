@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Dampf wegpusten (Mikrofon)": "Blow away steam (microphone)",
 "Tempo": "Speed",
 "Plattentellermatte": "Platter mat",
 "Automatisch (passend zum Plattenspieler)": "Automatic (matches the turntable)",
@@ -805,6 +806,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Dampf wegpusten (Mikrofon)": "Zdmuchnij parę (mikrofon)",
 "Tempo": "Prędkość",
 "Plattentellermatte": "Mata na talerz",
 "Automatisch (passend zum Plattenspieler)": "Automatycznie (pasuje do gramofonu)",
@@ -1609,6 +1611,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Dampf wegpusten (Mikrofon)": "Soplar el vapor (micrófono)",
 "Tempo": "Velocidad",
 "Plattentellermatte": "Alfombrilla del plato",
 "Automatisch (passend zum Plattenspieler)": "Automático (según el tocadiscos)",
@@ -2112,6 +2115,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Dampf wegpusten (Mikrofon)": "Soffia via il vapore (microfono)",
 "Tempo": "Velocità",
 "Plattentellermatte": "Tappetino del piatto",
 "Automatisch (passend zum Plattenspieler)": "Automatico (adatto al giradischi)",
@@ -2615,6 +2619,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Dampf wegpusten (Mikrofon)": "Souffler la vapeur (micro)",
 "Tempo": "Vitesse",
 "Plattentellermatte": "Couvre-plateau",
 "Automatisch (passend zum Plattenspieler)": "Automatique (selon la platine)",
@@ -3118,6 +3123,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Dampf wegpusten (Mikrofon)": "Soprar o vapor (microfone)",
 "Tempo": "Velocidade",
 "Plattentellermatte": "Tapete do prato",
 "Automatisch (passend zum Plattenspieler)": "Automático (conforme o gira-discos)",
@@ -3621,6 +3627,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Dampf wegpusten (Mikrofon)": "Здути пару (мікрофон)",
 "Tempo": "Швидкість",
 "Plattentellermatte": "Мат для диска",
 "Automatisch (passend zum Plattenspieler)": "Автоматично (під програвач)",
