@@ -298,6 +298,7 @@ html[data-shell=code] .ipod>.screen .batt{border-color:#3dff6a}html[data-shell=c
 .ld-cd{display:none}
 html[data-shell=code] #lookDeco{display:block}
 html[data-shell=code] .ld-cd{display:block;position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 30%,rgba(40,255,100,.10),rgba(40,255,100,0) 70%),url(looks/code-shell.png) center top/240px 480px repeat,#020603}
+#rlSteam{position:fixed;inset:0;width:100vw;height:100vh;z-index:99990;pointer-events:none}
 #codeRain{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#000}
 #codeRain.on{opacity:1;pointer-events:auto}#codeRain.eat{pointer-events:auto}
 /* v416 „Bauhaus“ (user): Grundformen Kreis/Quadrat/Dreieck, Rot/Gelb/Blau mit Schwarz auf Papierweiß, klare Linien, geometrische Schrift. Eigene Komposition */
@@ -1560,7 +1561,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 418 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 419 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2691,7 +2692,8 @@ const CHANGES={
   415:['G-Boy zeigt in der Look-Liste eine Vorschau, aktiv erst nach Bestätigen','Gold und Copper stehen jetzt nach G-Boy'],
   416:['Neuer Look „Bauhaus“ für Player und Plattenspieler','Code Rain: Code-Muster auf dem Gehäuse als eigene Ebene (iPhone)'],
   417:['Railway: Gleis und Lok berühren den Rand nicht mehr','Railway: Andreaskreuz steht frei, nicht mehr unter der Schranke'],
-  418:['Plattenspieler „Clockwork“ heißt jetzt „Timeless“','Neuer Teller: durchsichtiges Skelett-Uhrwerk ohne Zeiger (auch als Matte wählbar)']};
+  418:['Plattenspieler „Clockwork“ heißt jetzt „Timeless“','Neuer Teller: durchsichtiges Skelett-Uhrwerk ohne Zeiger (auch als Matte wählbar)'],
+  419:['Railway: Dampfpfiff beim Start der Platte','Railway: die Lok dampft, bis der Bildschirm im Nebel verschwindet – Antippen pustet ihn weg']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -5025,6 +5027,32 @@ function syncCu(){const c=cfgOf($('shell').value);if(!c)return;for(const id in F
    const ok=base&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches&&!document.querySelector('.updw.on');
    if(!ok){hide();return}if(!R.on&&now-playSince>=5000&&now-lastIn>=5000)R.show()},400);
  window.__rain=()=>R.on;window.__rainBg=()=>!!document.getElementById('codeBg');}
+/* v419 Railway (user): beim Start der Platte pfeift die Dampflok (eigener Synth-Klang, nur mit Klick-Tönen an); beim Spielen baut sich Dampf auf, bis man den Bildschirm kaum noch sieht. Berühren/Wischen/Taste pustet ihn weg, die Bedienung reagiert trotzdem */
+function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+  const t=ac.currentTime+.05,out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.11,t+.12);out.gain.setValueAtTime(.11,t+1.25);out.gain.linearRampToValueAtTime(.07,t+1.5);out.gain.linearRampToValueAtTime(.11,t+1.6);out.gain.setValueAtTime(.11,t+2.3);out.gain.exponentialRampToValueAtTime(.0005,t+2.9);out.connect(ac.destination);
+  [[523,1],[659,.8],[784,.6],[1046,.18]].forEach(([f,g])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f*.94,t);o.frequency.linearRampToValueAtTime(f,t+.25);o.frequency.setValueAtTime(f,t+2.3);o.frequency.linearRampToValueAtTime(f*.97,t+2.9);
+    const v=ac.createOscillator(),vg=ac.createGain();v.frequency.value=5.5;vg.gain.value=f*.006;v.connect(vg);vg.connect(o.frequency);gg.gain.value=g*.4;o.connect(gg);gg.connect(out);o.start(t);v.start(t);o.stop(t+3);v.stop(t+3)});
+  const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.9;const ng=ac.createGain();ng.gain.value=.5;n.connect(bp);bp.connect(ng);ng.connect(out);n.start(t);n.stop(t+3);
+  window.__whistle=(window.__whistle||0)+1}catch(e){}}
+{const H=document.documentElement;let was=false;new MutationObserver(()=>{const on=H.classList.contains('spinup');if(on&&!was&&H.dataset.deck==='rail')rlWhistle();was=on}).observe(H,{attributes:true,attributeFilter:['class']});
+ const cv=document.createElement('canvas');cv.id='rlSteam';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);const c=cv.getContext('2d');
+ let P=[],fog=0,raf=0,last=0,blow=0;
+ const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);cv._d=d};size();addEventListener('resize',size);
+ ['pointerdown','touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>{if(P.length||fog>.02)blow=performance.now()},{capture:true,passive:true}));
+ const puff=(x,y)=>P.push({x,y,r:6+Math.random()*6,vx:(Math.random()-.5)*.5,vy:-.25-Math.random()*.5,a:.5+Math.random()*.25,g:.25+Math.random()*.3});
+ const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-last<40)return;const dt=Math.min(.2,(ts-last)/1000);last=ts;
+   const play=H.classList.contains('sp-play')&&H.dataset.deck==='rail'&&LANDQ.matches&&!document.hidden,blowing=ts-blow<1400,d=cv._d;
+   if(play&&!blowing){const l=document.querySelector('.rllo');if(l){const b=l.getBoundingClientRect();if(b.width)for(let k=0;k<2;k++)puff((b.left+b.width/2)*d,(b.top+b.height/2)*d)}fog=Math.min(.9,fog+dt/75)}
+   else fog=Math.max(0,fog-dt*(blowing?1.6:.12));
+   const kill=blowing?.06:.0;
+   P=P.filter(p=>{p.x+=p.vx*d*2;p.y+=p.vy*d*2;p.r+=p.g*d*2.2;p.a*=(1-kill)*(.993);if(blowing){p.vx*=1.08;p.vy*=1.08;p.x+=(p.x>cv.width/2?1:-1)*6*d}return p.a>.02&&p.r<cv.width*.6});
+   if(P.length>420)P.splice(0,P.length-420);
+   c.clearRect(0,0,cv.width,cv.height);
+   if(fog>.003){c.fillStyle='rgba(236,238,240,'+fog.toFixed(3)+')';c.fillRect(0,0,cv.width,cv.height)}
+   for(const p of P){const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(250,250,250,'+p.a.toFixed(3)+')');g.addColorStop(1,'rgba(250,250,250,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+   if(!P.length&&fog<=.003&&!play){cancelAnimationFrame(raf);raf=0;c.clearRect(0,0,cv.width,cv.height)}};
+ setInterval(()=>{if(!raf&&H.classList.contains('sp-play')&&H.dataset.deck==='rail'&&LANDQ.matches&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}},500);
+ window.__steam=()=>({fog,n:P.length});window.__steamSet=v=>{fog=v};}
 function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v)}
 $('cuSave').onclick=()=>{
   const c=cfgOf($('shell').value);if(!c)return;
