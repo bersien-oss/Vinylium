@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Rad-Drehrichtung umkehren": "Reverse wheel direction",
 "Neigung erlauben": "Allow tilt",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Motion sensor denied. iPhone remembers this: delete the app from the Home Screen, add it again, then switch it on again.",
 "Sensor-Fehler: {0}": "Sensor error: {0}",
@@ -820,6 +821,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Rad-Drehrichtung umkehren": "Odwróć kierunek pokrętła",
 "Neigung erlauben": "Zezwól na przechylanie",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Czujnik ruchu odrzucony. iPhone to zapamiętuje: usuń aplikację z ekranu początkowego, dodaj ponownie i włącz jeszcze raz.",
 "Sensor-Fehler: {0}": "Błąd czujnika: {0}",
@@ -1639,6 +1641,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Rad-Drehrichtung umkehren": "Invertir el sentido de la rueda",
 "Neigung erlauben": "Permitir inclinación",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Sensor de movimiento denegado. El iPhone lo recuerda: borra la app de la pantalla de inicio, añádela de nuevo y vuelve a activarlo.",
 "Sensor-Fehler: {0}": "Error del sensor: {0}",
@@ -2157,6 +2160,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Rad-Drehrichtung umkehren": "Inverti il senso della rotella",
 "Neigung erlauben": "Consenti inclinazione",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Sensore di movimento negato. L’iPhone lo ricorda: elimina l’app dalla schermata Home, aggiungila di nuovo e riattivalo.",
 "Sensor-Fehler: {0}": "Errore del sensore: {0}",
@@ -2675,6 +2679,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Rad-Drehrichtung umkehren": "Inverser le sens de la molette",
 "Neigung erlauben": "Autoriser l’inclinaison",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Capteur de mouvement refusé. L’iPhone s’en souvient : supprime l’app de l’écran d’accueil, ajoute-la à nouveau, puis réactive.",
 "Sensor-Fehler: {0}": "Erreur du capteur : {0}",
@@ -3193,6 +3198,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Rad-Drehrichtung umkehren": "Inverter o sentido da roda",
 "Neigung erlauben": "Permitir inclinação",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Sensor de movimento recusado. O iPhone lembra-se disso: apaga a app do ecrã principal, adiciona-a de novo e volta a ativar.",
 "Sensor-Fehler: {0}": "Erro do sensor: {0}",
@@ -3711,6 +3717,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Rad-Drehrichtung umkehren": "Змінити напрямок колеса",
 "Neigung erlauben": "Дозволити нахил",
 "Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.": "Датчик руху відхилено. iPhone це запам’ятовує: видаліть застосунок з екрана «Додому», додайте знову й увімкніть ще раз.",
 "Sensor-Fehler: {0}": "Помилка датчика: {0}",

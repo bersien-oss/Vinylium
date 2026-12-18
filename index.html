@@ -1776,9 +1776,9 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     </div>
     <label class="chk"><input type="checkbox" id="clk"> Klickgeräusch</label><label class="chk">Klick-Ton<select id="clkSnd"><option value="">Automatisch</option><option value="click">Klick</option><option value="geiger">Geigerzähler</option><option value="chip">Chiptune</option></select></label>
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
-    <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
+    <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 448 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 449 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2939,7 +2939,8 @@ const CHANGES={
   445:['Neue Player-Looks: Metron, Apollo, Railway, Neon City, Pizza','Mit Pair passt der Plattenspieler automatisch dazu'],
   446:['Jeder Plattenspieler hat jetzt seinen Player-Look: gleiche Namen, gleiche Reihenfolge','„Kombination speichern …“ steht über „Kombination“','Fehler behoben: Uhrwerk schimmerte bei Op-Art/Psychedelic/Strawberry Mod durch'],
   447:['Neon City Player neu: Streifensonne am Horizont, Neon-Gitterboden, keine Stacheldraht-Linien mehr'],
-  448:['Die Frage nach der Neigung kommt nur noch beim Submarine-Look']};
+  448:['Die Frage nach der Neigung kommt nur noch beim Submarine-Look'],
+  449:['Neu: Einstellungen › Allgemein › „Rad-Drehrichtung umkehren“']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -4473,7 +4474,7 @@ $('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin
 (()=>{const P=$('cusS').querySelector('.panel'),old=[...P.querySelectorAll(':scope>.card2')].filter(c=>!c.hidden),el=id=>{const e=$(id);return e?(e.tagName==='BUTTON'?e:e.closest('label')):null};
   const mk=(h,ids)=>{const c=document.createElement('div');c.className='card2';c.innerHTML='<h4>'+esc(t(h))+'</h4>';ids.forEach(id=>{const x=el(id);if(x)c.appendChild(x)});return c};
   const a=mk('Plattenspieler',['deckSel','pairSet2','matSel','tarmSel','cartSel','nadelSel','spdSel','crkSel','leadSet','dustSet','blowSet','tiltSet','flipSet','flipTest']),
-    b=mk('Player',['shell','pairSet','comboSave','comboSel','comboDel','corner','lyLookSel']),c=mk('Allgemein',['langSel','clk','clkSnd','hap','lefty']),rest=document.createElement('div');rest.className='card2';rest.hidden=true;
+    b=mk('Player',['shell','pairSet','comboSave','comboSel','comboDel','corner','lyLookSel']),c=mk('Allgemein',['langSel','clk','clkSnd','hap','lefty','wrev']),rest=document.createElement('div');rest.className='card2';rest.hidden=true;
   old.forEach(o=>{[...o.children].forEach(x=>{if(x.tagName!=='H4')rest.appendChild(x)});o.remove()});
   [a,b,c,rest].forEach(x=>P.appendChild(x))})();
 (()=>{const P=$('cusS').querySelector('.panel'),M=document.createElement('div'),keep=document.createElement('div');M.className='menu cusm';keep.hidden=true;
@@ -5193,6 +5194,8 @@ document.querySelector('.batt').addEventListener('click',e=>{if(!document.docume
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});
+function wRev(){return LS.get('vin_wrev')==='1'}
+{const w=$('wrev');if(w){w.checked=wRev();w.onchange=()=>LS.set('vin_wrev',w.checked?'1':'0')}}
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
 const CSS_SHELLS=['cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','wood','glass','scifi','astro','rail','neon','pizza','sub','spice','ir','xray','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','analyst','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
@@ -5492,7 +5495,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const a=Math.atan2(e.clientY-dr.cy,e.clientX-dr.cx);let d=a-dr.a;
     if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
     if(Math.hypot(e.clientX-dr.cx,e.clientY-dr.cy)<dr.R*.18){dr.a=a;return}
-    dr.a=a;dr.moved+=Math.abs(d);dr.acc+=d;
+    dr.a=a;dr.moved+=Math.abs(d);/* v449 (user): Drehrichtung des Rads umkehrbar (Einstellungen › Allgemein); gilt fürs Blättern, nicht fürs Drehen/Spulen der Platte selbst */const dn=wRev()?-d:d;dr.acc+=dn;
     if(window.dustWipe&&dustWipe(e,dr)){dr.wiped=(dr.wiped||0)+1;return}
     if(dr.sk||(dr.sk==null&&dr.moved>.05&&skMode())){dr.sk=true;skTurn(d);return}
     if(document.documentElement.classList.contains('sp-play')){rot+=d*180/Math.PI;L.style.setProperty('--rot',rot+'deg')}
@@ -5500,7 +5503,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     if(isFull()&&!topSheet()&&!adj){if(LAND.matches)return;// Querformat: Alben wechselt man nur am Stapel, nicht am Plattenspieler
       const l=listItems();if(!l.length)return;
       if(dr.f==null){dr.f=sel;fsDrag=true}
-      dr.f=Math.max(0,Math.min(l.length-1,dr.f+d/STEP_FULL));
+      dr.f=Math.max(0,Math.min(l.length-1,dr.f+dn/STEP_FULL));
       const i=Math.round(dr.f);if(i!==sel){sel=i;hl(l,i,false);updPos();tick()}
       fullFollow(dr.f);return}
     /* v391 (user): im Hochformat 1,5-facher Drehwinkel je Zeile (27° statt 18°), sichereres Kreisen */
