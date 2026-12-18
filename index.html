@@ -1316,7 +1316,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 375 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 376 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2392,7 +2392,8 @@ const CHANGES={
   372:['Neuer Look „Handheld“: grünes Pixel-Display, Steuerkreuz statt Rad','A bestätigt, B Titelliste, Select = MENU, Start = Start/Pause'],
   373:['Handheld: Select und Start tiefer, mit klarem Abstand zum Steuerkreuz','Tasten passen sich jeder Handygröße an'],
   374:['Neuer Look „Tupfen“: leuchtende Punkte auf Schwarz, gewölbte Formen','Als Gehäuse und als eigener Plattenspieler'],
-  375:['Neuer Look „Uhrwerk“: Streifenschliff, goldene Räder, Rubine, gebläute Schrauben','Die Räder drehen sich, solange Musik läuft – Gehäuse und Plattenspieler']};
+  375:['Neuer Look „Uhrwerk“: Streifenschliff, goldene Räder, Rubine, gebläute Schrauben','Die Räder drehen sich, solange Musik läuft – Gehäuse und Plattenspieler'],
+  376:['Der Look „Handheld“ heißt jetzt „G-Boy“']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4583,8 +4584,10 @@ let cu={h:205,s:45,l:62,g:false,h2:330,r:true,t:true};try{Object.assign(cu,JSON.
 let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
 const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
+/* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
+const LOOK_NAME={ir:'Spice',gb:'G-Boy'};
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">Spice</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">Handheld</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">'+LOOK_NAME.gb+'</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;
