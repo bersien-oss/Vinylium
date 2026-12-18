@@ -1417,7 +1417,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 389 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 390 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2514,7 +2514,8 @@ const CHANGES={
   386:['Neuer Klick-Ton „Geigerzähler“ – im Look Ash automatisch','Auswahl: Einstellungen › Allgemein › Klick-Ton'],
   387:['Neuer Look „Brothers“: 8-Bit-Pixelwelt mit Röhre, Ziegeln und ?-Blöcken','Chiptune-Klick beim Blättern, Gehäuse und Plattenspieler'],
   388:['Neuer Look „Croco“: tiefblaues Hochglanz-Kroko, Goldschloss, rote Kante','Als Gehäuse und als Plattenspieler'],
-  389:['Querformat: nach dem Zahnrad verschwindet der Plattenstapel nicht mehr']};
+  389:['Querformat: nach dem Zahnrad verschwindet der Plattenstapel nicht mehr'],
+  390:['„Eigene Farbe …“ steht jetzt fest ganz am Ende der Gehäuse-Liste','G-Boy direkt davor – auch wenn neue Looks dazukommen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4726,7 +4727,11 @@ const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
 function buildSpecial(){
   $('spG').innerHTML='<option value="spice">Ivory &amp; Ebony</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+LOOK_NAME.xray+'</option><option value="dots">Dots</option><option value="clock">Clockwork</option><option value="pop">Pop Art</option><option value="lux">Monaco</option><option value="croco">'+LOOK_NAME.croco+'</option><option value="bhn">'+LOOK_NAME.bhn+'</option><option value="rosso">Racing Red</option><option value="bros">Brothers</option><option value="saga">Space Saga</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">Gold</option><option value="copper">Copper</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="gb">'+LOOK_NAME.gb+'</option>'+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  shellTail();
 }
+/* user v390: „Eigene Farbe“ ist IMMER der letzte Eintrag der Gehäuse-Liste, G-Boy direkt davor – egal welche Looks/Gruppen dazukommen */
+function shellTail(){const se=$('shell');if(!se)return;const sp=$('spG');if(sp&&se.lastElementChild!==sp)se.appendChild(sp);
+  const g=se.querySelector('option[value="gb"]'),c=se.querySelector('option[value="custom"]');if(g&&sp)sp.appendChild(g);if(c&&sp)sp.appendChild(c)}
 function applyShell(v){
   const h=document.documentElement;
   const c=cfgOf(v);
