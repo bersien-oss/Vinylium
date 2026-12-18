@@ -1230,7 +1230,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 364 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 365 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2268,7 +2268,8 @@ const CHANGES={
   361:['Weltraumsaga-Gehäuse ruhiger: feine Linien, nichts mehr angeschnitten'],
   362:['Weltraumsaga im Raumschiff-Stil: verwitterte Hülle, ockergelbe Felder, Rostspuren'],
   363:['Equalizer im Retro-Look schöner, nur in Sammlungen, nie über den Punkten','„Retro-Player“ heißt jetzt „Retro“','Platte verschwindet beim Umdrehen nicht mehr kurz'],
-  364:['Ansichten heißen jetzt „Vollbild ↔“ und „Vollbild ↕“ (früher Box)']};
+  364:['Ansichten heißen jetzt „Vollbild ↔“ und „Vollbild ↕“ (früher Box)'],
+  365:['Sternenflug: im Vorspiel fliegt der Text langsam heran, statt zu warten']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2793,7 +2794,7 @@ $('lySv').onclick=e=>{e.stopPropagation();if(!lyIt)return;const tx=$('lyTx').val
 $('lyDl').onclick=e=>{e.stopPropagation();if(!lyIt||!confirm(t('Eigenen Liedtext löschen?')))return;localStorage.removeItem(lyOwnKey(lyIt));bkChanged();lyReload();toast('Eigener Liedtext gelöscht.')};
 $('lyEd').addEventListener('click',e=>e.stopPropagation());
 function lyStarOn(){return LS.get('vin_lystar')==='1'}
-function lyStarPos(y){const L=$('lyr'),box=$('lyV'),H=box.clientHeight||300;L.style.setProperty('--lyo',Math.max(0,y)+'px');box.style.setProperty('--lyo',Math.max(0,y)+'px');
+function lyStarPos(y){const L=$('lyr'),box=$('lyV'),H=box.clientHeight||300;L.style.setProperty('--lyo',y+'px');box.style.setProperty('--lyo',y+'px');
   for(const p of L.children){const d=(p.offsetTop+p.offsetHeight/2-y)/H,o=d<0?1+d*1.05:1-d*2;p.style.opacity=lyStarOn()?Math.max(0,Math.min(1,o)).toFixed(2):''}L.style.setProperty('--lyy',Math.round((box.clientHeight||300)*.56)+'px')}
 /* Knopf unter dem Liedtext zeigt den aktuellen Look, Tippen = nächster (Klassisch › Sternenflug › Infrarot) – geht in beiden Formaten */
 function lyLookLbl(){const v=LS.get('vin_lystar')||'0';$('lyStB').textContent=t('Look')+': '+t(v==='1'?'✦ Sternenflug':v==='2'?'Spice':'Klassisch')+' ›'}
@@ -2810,10 +2811,11 @@ function lySync(it,pos){if(!lyOn())return;lyShow(it);
   const el=ps[i];if(!el)return;el.classList.add('cur');if(LS.get('vin_lystar')==='2')lyIr();
   if(lyStarOn()){$('lyr').closest('.nback').scrollTop=0;lyFlowGo();return}
   if(Date.now()-lyUser>4000){const box=$('lyr').closest('.nback');box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
-/* Sternenflug fließt wie ein Vorspann: Position wird jedes Bild zwischen aktueller und nächster Zeile gleitend berechnet (keine Zeilensprünge) */
+/* Vorspiel ohne Gesang (user v365): Text startet unterhalb des Bildes und fliegt langsam heran, bis die erste Zeile dran ist – nie Stillstand.
+   Sternenflug fließt wie ein Vorspann: Position wird jedes Bild zwischen aktueller und nächster Zeile gleitend berechnet (keine Zeilensprünge) */
 let lyRaf=0;const lyAnc=p=>p.offsetTop+Math.min(p.offsetHeight,30)/2;
 function lyFlowY(pos){const ps=$('lyr').children;let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos)i=k;else break}
-  const y0=i<0?0:(ps[i]?lyAnc(ps[i]):0),n=ps[i+1],t0=i<0?0:lyLines[i].t,t1=lyLines[i+1]?lyLines[i+1].t:0;
+  const y0=i<0?-(($('lyV').clientHeight||300)*.42):(ps[i]?lyAnc(ps[i]):0),n=ps[i+1],t0=i<0?0:lyLines[i].t,t1=lyLines[i+1]?lyLines[i+1].t:0;
   if(!n||!(t1>t0))return y0;const f=Math.max(0,Math.min(1,(pos-t0)/(t1-t0)));return y0+(lyAnc(n)-y0)*f}
 function lyFlowTick(){lyRaf=0;if(!(lyStarOn()&&lyOn()&&lyLines.length&&$('lyEd').hidden))return;lyStarPos(lyFlowY(spPos()-lyOffGet()));if(spSt&&spSt.is_playing&&!document.hidden)lyRaf=requestAnimationFrame(lyFlowTick)}
 function lyFlowGo(){if(!lyRaf)lyRaf=requestAnimationFrame(lyFlowTick)}
