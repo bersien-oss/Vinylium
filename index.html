@@ -328,7 +328,8 @@ html.lystar #lyr{position:absolute;z-index:1;left:7%;right:7%;top:0;text-align:c
 html.lystar #lyr p{color:#f2c84b;transition:opacity .9s linear;font-weight:800;font-size:21px;letter-spacing:.02em;line-height:1.25;transform:none;padding:5px 0}
 html.lystar #lyr p.cur{color:#ffe27a;opacity:1;transform:none}
 html.lystar #lyr.plain p{color:#f2c84b;font-size:19px;font-weight:700}
-html.lystar .nback:has(#lyV:not([hidden])) #lyActs{position:absolute;left:0;right:0;bottom:8px;margin:0!important;z-index:3;gap:6px}html.lystar .nback:has(#lyV:not([hidden])) #lyActs .btn{padding:6px 12px;font-size:13px;min-height:0;background:rgba(20,20,26,.85)}
+html:not(.lystar) .nback:has(#lyV:not([hidden])) #lyActs{position:sticky;bottom:-14px;z-index:3;gap:6px;margin:10px -16px 0!important;padding:14px 0 18px;background:linear-gradient(transparent,var(--bg,#0d0d10) 45%)}
+html.lystar .nback:has(#lyV:not([hidden])) #lyActs{position:absolute;left:0;right:0;bottom:8px;margin:0!important;z-index:3;gap:6px}html .nback:has(#lyV:not([hidden])) #lyActs .btn{padding:6px 12px;font-size:13px;min-height:0;background:rgba(20,20,26,.85)}
 @media(prefers-reduced-motion:reduce){html.lystar #lyr{transition:none}}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp>*{flex-shrink:0}.nowp{padding-bottom:6px!important;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
@@ -1035,6 +1036,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="shops" style="margin-top:14px"><a class="wiki" id="iWk" target="_blank" rel="noopener">Wikipedia<small>Artikel</small></a><a class="spot" id="iSp" target="_blank" rel="noopener">Spotify<small>Künstler</small></a></div>
   <h4 style="margin:20px 0 10px;font-size:17px;font-weight:800">In deinem Regal</h4>
   <div class="grid" id="iList" style="margin:0 -12px"></div>
+  <div id="iGapW" hidden><h4 style="margin:22px 0 4px;font-size:17px;font-weight:800">Fehlt dir noch</h4><p class="note" style="margin:0 0 8px">Studioalben laut Discogs, die nicht in deinem Regal oder auf der Wunschliste stehen.</p><div class="menu" id="iGap"></div></div>
 </div></div>
 
 <!-- Einstellungen -->
@@ -1114,7 +1116,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk" style="justify-content:space-between">Farbe des Gehäuses<select id="shell" style="width:auto;min-width:150px"><option value="">Automatisch</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18black">Schwarz</option><option value="p18silver">Silber</option><option value="glacier">Glacier</option><option value="burgundy">Burgund</option></optgroup><optgroup label="iPhone 17 Pro / Pro Max"><option value="p17silver">Silber</option><option value="orange">Cosmic Orange</option><option value="deepblue">Tiefblau</option></optgroup><optgroup label="iPhone Air"><option value="airblack">Space Schwarz</option><option value="airwhite">Wolkenweiß</option><option value="lightgold">Hellgold</option><option value="sky">Himmelblau</option></optgroup><optgroup label="iPhone 17"><option value="i17black">Schwarz</option><option value="white">Weiß</option><option value="lavender">Lavendel</option><option value="mist">Nebelblau</option><option value="sage">Salbei</option></optgroup><optgroup label="iPhone 17e"><option value="e17black">Schwarz</option><option value="e17white">Weiß</option><option value="e17pink">Soft Pink</option></optgroup><optgroup label="iPhone 16 Pro / Pro Max"><option value="tiblack">Titan Schwarz</option><option value="tiwhite">Titan Weiß</option><option value="tinatural">Titan Natur</option><option value="tidesert">Titan Wüstensand</option></optgroup><optgroup label="iPhone 16 / 16 Plus"><option value="i16black">Schwarz</option><option value="i16white">Weiß</option><option value="i16pink">Rosé</option><option value="i16teal">Blaugrün</option><option value="i16ultra">Ultramarin</option></optgroup><optgroup label="iPhone 16e"><option value="e16black">Schwarz</option><option value="e16white">Weiß</option></optgroup><optgroup label="Special" id="spG"></optgroup></select></label>
     <label class="chk" style="justify-content:space-between">Bildschirmecken<select id="corner" style="width:auto;min-width:150px"><option value="">Automatisch (dieses Handy)</option><optgroup label="iPhone 18 Pro / Pro Max"><option value="p18">18 Pro / Pro Max</option></optgroup><optgroup label="iPhone 17"><option value="p17">17 Pro / Pro Max</option><option value="air">Air</option><option value="i17">17</option><option value="e17">17e</option></optgroup><optgroup label="iPhone 16"><option value="p16">16 Pro / Pro Max</option><option value="i16">16 / 16 Plus</option><option value="e16">16e</option></optgroup><optgroup label="Special"><option value="ipod">iPod klassisch</option><option value="own">Eigene Rundung …</option></optgroup></select></label>
     <label class="rng" id="crL" hidden>Rundung<input type="range" id="crR" min="0" max="70" step="2"></label>
-    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="dj">DJ-Deck</option><option value="ref">Referenz</option><option value="silver">Hi-Fi Silber</option><option value="wood">Nussbaum</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="opart">Op-Art</option><option value="psy">Psychedelic</option><option value="mod">Strawberry Mod</option><option value="pizza">Pizza</option></select></label><label class="chk" style="justify-content:space-between">Liedtext-Look<select id="lyLookSel" style="width:auto;min-width:150px"><option value="0">Klassisch</option><option value="1">✦ Sternenflug</option><option value="2">Infrarot</option></select></label>
+    <label class="chk" style="justify-content:space-between">Modell<select id="deckSel" style="width:auto;min-width:150px"><option value="">Studio</option><option value="dj">DJ-Deck</option><option value="ref">Referenz</option><option value="silver">Hi-Fi Silber</option><option value="wood">Nussbaum</option><option value="glass">Glas</option><option value="scifi">Sci-Fi</option><option value="neon">Neon City</option><option value="opart">Op-Art</option><option value="psy">Psychedelic</option><option value="mod">Strawberry Mod</option><option value="pizza">Pizza</option></select></label><label class="chk" style="justify-content:space-between">Liedtext-Look<select id="lyLookSel" style="width:auto;min-width:150px"><option value="0">Klassisch</option><option value="1">✦ Sternenflug</option><option value="2">Spice</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonarm<select id="tarmSel" style="width:auto;min-width:150px"><option value="">Gerade (Standard)</option><option value="s">S-förmig</option><option value="j">J-förmig</option><option value="uni">Unipivot</option><option value="long">Lang (12 Zoll)</option><option value="dj">DJ-Arm</option><option value="tan">Tangential</option></select></label>
     <label class="chk" style="justify-content:space-between">Tonabnehmer<select id="cartSel" style="width:auto;min-width:150px"><option value="mm">MM Standard</option><option value="mc">MC Gold</option><option value="mi">MI Silber</option><option value="lomc">MC Holz (Referenz)</option><option value="dj">DJ-System</option><option value="cer">Keramik (Vintage)</option></select></label>
     <label class="chk" hidden style="justify-content:space-between">Nadelschliff<select id="nadelSel" style="width:auto;min-width:150px"><option value="konisch">Konisch</option><option value="elliptisch">Elliptisch</option><option value="shibata">Shibata</option><option value="microline">MicroLine</option></select></label>
@@ -1134,7 +1136,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 350 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 351 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2152,8 +2154,9 @@ const CHANGES={
   346:['Vier neue Plattenspieler nach deinen Fotos','Silber-Messing, Chrom-Masselaufwerk, Klavierlack, Wurzelholz-Gold'],
   347:['Neue Plattenspieler „Flower Power“ und „Astronomie“','Start und Licht rasten hörbar ein','Ansicht „Plattenladen“ heißt jetzt „Box“'],
   348:['Digitale Sammlung und Wunschliste sind jetzt eine Wunschliste','Im Vollbild dünner grüner Rahmen statt Wasserzeichen','Filter „Nur digital“ und „Als Vinyl erhältlich“ unter Sortieren'],
-  349:['Neuer Liedtext-Look „Infrarot“: Wärmebild-Farben','Auswahl unter Zahnrad › Liedtext-Look'],
-  350:['Wunschliste zeigt den günstigsten Vinyl-Preis auf Discogs','Tonarm springt nicht mehr, wenn man während des Einlaufens dreht']};
+  349:['Neuer Liedtext-Look „Spice“: Wärmebild-Farben','Auswahl unter Zahnrad › Liedtext-Look'],
+  350:['Wunschliste zeigt den günstigsten Vinyl-Preis auf Discogs','Tonarm springt nicht mehr, wenn man während des Einlaufens dreht'],
+  351:['Liedtext-Look „Infrarot“ heißt jetzt „Spice“','Knopf „Look“ unter dem Liedtext: Tippen wechselt den Look','Künstlerseite zeigt, welche Alben dir noch fehlen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2657,7 +2660,7 @@ function lyEdit(on){$('lyEd').hidden=!on;if(on)$('lyOff').hidden=true;else if(ly
     $('lyDl').hidden=!mine;$('lyEd').closest('.nback').scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
 function lyReload(){if(!lyIt)return;const it=lyIt;lyCache.delete(it.id||it.uri);lyId='';lyShow(it)}
 $('lyEdB').onclick=e=>{e.stopPropagation();lyEdit(true)};
-$('lyStB').onclick=e=>{e.stopPropagation();tick();lyLookSet(lyStarOn()?'0':'1');$('lyLookSel').value=LS.get('vin_lystar')||'0'};$('lyLookSel').value=LS.get('vin_lystar')||'0';$('lyLookSel').onchange=()=>{tick();lyLookSet($('lyLookSel').value)};document.documentElement.classList.toggle('lyir',LS.get('vin_lystar')==='2');document.documentElement.classList.toggle('lystar',LS.get('vin_lystar')==='1');$('lyStB').textContent=t(LS.get('vin_lystar')==='1'?'Klassisch':'✦ Sternenflug');
+$('lyStB').onclick=e=>{e.stopPropagation();tick();const c=LS.get('vin_lystar')||'0';lyLookSet(c==='0'?'1':c==='1'?'2':'0');$('lyLookSel').value=LS.get('vin_lystar')||'0';lyLookLbl()};$('lyLookSel').value=LS.get('vin_lystar')||'0';$('lyLookSel').onchange=()=>{tick();lyLookSet($('lyLookSel').value)};document.documentElement.classList.toggle('lyir',LS.get('vin_lystar')==='2');document.documentElement.classList.toggle('lystar',LS.get('vin_lystar')==='1');lyLookLbl();
 $('lyCa').onclick=e=>{e.stopPropagation();lyEdit(false)};
 $('lySv').onclick=e=>{e.stopPropagation();if(!lyIt)return;const tx=$('lyTx').value.trim();
   if(tx)LS.set(lyOwnKey(lyIt),tx);else localStorage.removeItem(lyOwnKey(lyIt));
@@ -2667,10 +2670,12 @@ $('lyEd').addEventListener('click',e=>e.stopPropagation());
 function lyStarOn(){return LS.get('vin_lystar')==='1'}
 function lyStarPos(y){const L=$('lyr'),box=$('lyV'),H=box.clientHeight||300;L.style.setProperty('--lyo',Math.max(0,y)+'px');
   for(const p of L.children){const d=(p.offsetTop+p.offsetHeight/2-y)/H,o=d<0?1+d*1.05:1-d*2;p.style.opacity=lyStarOn()?Math.max(0,Math.min(1,o)).toFixed(2):''}L.style.setProperty('--lyy',Math.round((box.clientHeight||300)*.56)+'px')}
+/* Knopf unter dem Liedtext zeigt den aktuellen Look, Tippen = nächster (Klassisch › Sternenflug › Infrarot) – geht in beiden Formaten */
+function lyLookLbl(){const v=LS.get('vin_lystar')||'0';$('lyStB').textContent=t('Look')+': '+t(v==='1'?'✦ Sternenflug':v==='2'?'Spice':'Klassisch')+' ›'}
 /* Liedtext-Looks: 0 Klassisch, 1 Sternenflug, 2 Infrarot (Wärmebild: aktuelle Zeile glüht, vergangene kühlen ab) */
-function lyLookSet(v){const h=document.documentElement;h.classList.toggle('lyir',v==='2');if(v==='2'){LS.set('vin_lystar','2');h.classList.remove('lystar');$('lyStB').textContent=t('✦ Sternenflug');lyStarPos(0);lyCur=-1;lyIr();if(spSt&&spSt.item)lySync(spSt.item,spPos())}else lyStarSet(v==='1')}
+function lyLookSet(v){const h=document.documentElement;h.classList.toggle('lyir',v==='2');if(v==='2'){LS.set('vin_lystar','2');h.classList.remove('lystar');lyLookLbl();lyStarPos(0);lyCur=-1;lyIr();if(spSt&&spSt.item)lySync(spSt.item,spPos())}else lyStarSet(v==='1')}
 function lyIr(){const on=LS.get('vin_lystar')==='2',ps=$('lyr').children,C=['#fff6c8','#ff8a00','#ff2d2d','#d4007a','#8a1fd6','#3a3cff'];for(let k=0;k<ps.length;k++){const d=lyCur<0?5:Math.min(5,Math.abs(k-lyCur));ps[k].style.color=on?C[d]:'';ps[k].style.textShadow=on?(d<3?'0 0 '+(14-d*4)+'px '+C[Math.min(5,d+1)]:'none'):''}}
-function lyStarSet(on){LS.set('vin_lystar',on?'1':'0');document.documentElement.classList.remove('lyir');lyIr();document.documentElement.classList.toggle('lystar',on);$('lyStB').textContent=t(on?'Klassisch':'✦ Sternenflug');lyCur=-1;lyStarPos(0);if(spSt&&spSt.item)lySync(spSt.item,spPos())}
+function lyStarSet(on){LS.set('vin_lystar',on?'1':'0');document.documentElement.classList.remove('lyir');lyIr();document.documentElement.classList.toggle('lystar',on);lyLookLbl();lyCur=-1;lyStarPos(0);if(spSt&&spSt.item)lySync(spSt.item,spPos())}
 function lySync(it,pos){if(!lyOn())return;lyShow(it);
   if(lyStarOn()&&$('lyEd').hidden&&!lyLines.length&&$('lyr').classList.contains('plain')&&it&&it.duration_ms){const L=$('lyr');lyStarPos((L.scrollHeight||0)*Math.min(1,Math.max(0,pos/it.duration_ms)));return}
   if(!lyLines.length||!$('lyEd').hidden)return;pos-=lyOffGet();
@@ -2789,7 +2794,7 @@ async function openArtist(name){
   for(const r of own)await loadCover(r);
   $('iList').innerHTML=own.map(card).join('');
   $('iInfo').className='txt spin';$('iInfo').textContent=t('Lade Infos aus Wikipedia …');$('iSrc').innerHTML='';
-  open('artS');
+  open('artS');gapLoad(name);
   try{
     const a=await artistInfo(name);if(curArtist!==name)return;
     $('iInfo').className='txt';
@@ -2797,6 +2802,17 @@ async function openArtist(name){
     else $('iInfo').textContent=t('Kein eindeutiger Wikipedia-Artikel gefunden.');
   }catch(err){if(curArtist===name){$('iInfo').className='txt';$('iInfo').textContent=navigator.onLine?t('Wikipedia ist gerade nicht erreichbar.'):t('Offline – Infos gibt es mit Internetverbindung.')}}
 }
+/* Lücken: Alben des Künstlers (Discogs-Hauptwerke), die dir noch fehlen – ein Tipp setzt sie auf die Wunschliste */
+async function gapLoad(name){const W=$('iGapW'),L=$('iGap');W.hidden=true;L.innerHTML='';if(!token())return;
+  try{const q=await dgs('/database/search',{q:name,type:'artist',per_page:5});const a=((q&&q.results)||[]).find(x=>norm(x.title)===norm(name))||((q&&q.results)||[])[0];if(!a||curArtist!==name)return;
+    const d=await dgs('/artists/'+a.id+'/releases',{sort:'year',sort_order:'asc',per_page:100});if(curArtist!==name)return;
+    const have=new Set(recs.filter(r=>norm(r.artist)===norm(name)).map(r=>norm(vavTitle(r.title))));const seen=new Set();
+    const gap=((d&&d.releases)||[]).filter(x=>x.type==='master'&&x.role==='Main'&&x.title&&!/compilation|greatest|best of|live|anthology|collection|hits|tales|dj-kicks|mixed by|remix|soundtrack/i.test(x.title)).filter(x=>{const k=norm(vavTitle(x.title));if(have.has(k)||seen.has(k))return false;seen.add(k);return true}).slice(0,15);
+    if(!gap.length)return;
+    L.innerHTML=gap.map(x=>`<button type="button" class="mi" data-m="${esc(String(x.id))}" data-t="${esc(x.title)}" data-y="${esc(String(x.year||''))}"><span>${esc(x.title)}${x.year?' <small style="color:var(--wht);font-weight:700">'+esc(String(x.year))+'</small>':''}</span><span class="mv">${esc(t('+ Wunschliste'))}</span></button>`).join('');W.hidden=false}catch(e){}}
+$('iGap').addEventListener('click',async e=>{const b=e.target.closest('.mi');if(!b||b.dataset.done)return;tick();b.dataset.done='1';
+  const rec={id:uid(),added:Date.now(),artist:curArtist,title:b.dataset.t,year:b.dataset.y,format:'LP',label:'',cat:'',genre:'',country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:true,origin:'',masterId:b.dataset.m,srcNote:'Discogs'};
+  try{await save(rec);b.querySelector('.mv').textContent='✓';toast(t('„{0}“ steht jetzt auf deiner Wunschliste.',rec.title))}catch(err){delete b.dataset.done}});
 $('iList').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b){close('artS');openView(b.dataset.id)}});
 
 /* ================= Bearbeiten ================= */
