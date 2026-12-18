@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Tupfen": "Dots",
 "Röntgen": "X-ray",
 "Infrarot": "Infrared",
 "Klassik": "Classic",
@@ -795,6 +796,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Tupfen": "Kropki",
 "Röntgen": "Rentgen",
 "Infrarot": "Podczerwień",
 "Klassik": "Klasyk",
@@ -1589,6 +1591,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Tupfen": "Lunares",
 "Röntgen": "Rayos X",
 "Infrarot": "Infrarrojo",
 "Klassik": "Clásico",
@@ -2082,6 +2085,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Tupfen": "Pois",
 "Röntgen": "Raggi X",
 "Infrarot": "Infrarosso",
 "Klassik": "Classico",
@@ -2575,6 +2579,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Tupfen": "Pois",
 "Röntgen": "Rayons X",
 "Infrarot": "Infrarouge",
 "Klassik": "Classique",
@@ -3068,6 +3073,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Tupfen": "Bolinhas",
 "Röntgen": "Raio-X",
 "Infrarot": "Infravermelho",
 "Klassik": "Clássico",
@@ -3561,6 +3567,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Tupfen": "Горошок",
 "Röntgen": "Рентген",
 "Infrarot": "Інфрачервоний",
 "Klassik": "Класик",
