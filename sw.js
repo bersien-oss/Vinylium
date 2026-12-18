@@ -1,8 +1,8 @@
 // iNyl – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'inyl-v392';
+const CACHE = 'inyl-v393';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
   './i18n.js', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png',
-  './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png', './vendor/fonts/vt323-latin.woff2', './vendor/fonts/vt323-latin-ext.woff2', './looks/dots-shell.svg', './looks/dots-deck.svg', './looks/pop-shell.svg', './looks/pop-deck.svg', './looks/bros-shell.svg', './looks/bros-deck.svg', './looks/croco.svg'];
+  './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png', './vendor/fonts/vt323-latin.woff2', './vendor/fonts/vt323-latin-ext.woff2', './looks/dots-shell.svg', './looks/dots-deck.svg', './looks/pop-shell.svg', './looks/pop-deck.svg', './looks/bros-shell.svg', './looks/bros-deck.svg', './looks/croco-shell.jpg', './looks/croco-deck.jpg'];
 
 self.addEventListener('install', e => {
   // cache:'reload' umgeht den Browser-Cache, damit wirklich die neue Version gespeichert wird
