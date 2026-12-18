@@ -306,6 +306,7 @@ html[data-shell=sub]{--shell:url(looks/sub-shell.svg);--shellc:#3a4c53;--edge:#1
 html[data-shell=sub] .ipod>.screen{--bg:#07131a;--card:#0d1f28;--line:#1d3a46;--ink:#e6f4f6;--mut:#8fb3bb;--wht:#fff;--acc:#e9c868;--main:#123241;--link:#e6f4f6;--hl:linear-gradient(180deg,#b8913c,#8a6a2a)}
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=sub] .ipod>.screen{box-shadow:0 0 0 2px #1a2428,0 0 0 6px #c9a24c,0 0 0 7px #5a4214,0 6px 16px rgba(0,0,0,.5)}
   html[data-shell=sub] .wheel{box-shadow:0 0 0 2px #1a2428,0 0 0 6px #8a6a2a,0 0 0 7px #1a2428,0 10px 22px rgba(0,0,0,.5)}html.sp-play[data-shell=sub] .wheel{box-shadow:0 0 0 2px #1a2428,0 0 0 6px #e9c868,0 0 0 7px #1a2428,0 0 14px 4px rgba(80,200,220,.25),0 10px 22px rgba(0,0,0,.5)}}
+#tiltAsk{display:none;position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:99995;padding:10px 18px;border:0;border-radius:22px;background:linear-gradient(180deg,#f6dc94,#c9a24c);color:#1a2428;font:600 15px/1 system-ui,-apple-system,sans-serif;box-shadow:0 0 0 2px #5a4214,0 6px 16px rgba(0,0,0,.5);cursor:pointer}#tiltAsk.on{display:block}
 #subWater{position:absolute;inset:0;width:100%;height:100%;z-index:58;border-radius:inherit;pointer-events:none;display:none}html[data-shell=sub] #subWater{display:block}
 /* v416 „Bauhaus“ (user): Grundformen Kreis/Quadrat/Dreieck, Rot/Gelb/Blau mit Schwarz auf Papierweiß, klare Linien, geometrische Schrift. Eigene Komposition */
 html[data-shell=bau]{--shell:radial-gradient(circle at 0 100%,#1d4fa8 0 30vmin,rgba(0,0,0,0) calc(30vmin + 1px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='900' viewBox='0 0 400 900' preserveAspectRatio='none'%3E%3Crect width='400' height='900' fill='%23efe9dc'/%3E%3Cpath d='M0 640H400M300 0V900' stroke='%23111' stroke-width='2.2'/%3E%3C/svg%3E");--shellc:#efe9dc;--edge:#111;background-size:100% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-blend-mode:normal,normal}
@@ -1664,7 +1665,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 436 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 437 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2813,7 +2814,8 @@ const CHANGES={
   433:['Lautstärkeregler passt jetzt zu jedem Plattenspieler'],
   434:['Versionsnummer: letzte Zeile in Einstellungen und Typenschild auf der Rückseite','Zahnrad passt jetzt zu jedem Plattenspieler','Neigung: Anzeige, ob der Sensor arbeitet'],
   435:['Typenschild auf der Rückseite wieder entfernt'],
-  436:['Versionszeile ganz unten in den Einstellungen antippen: zeigt die Neuerungen']};
+  436:['Versionszeile ganz unten in den Einstellungen antippen: zeigt die Neuerungen'],
+  437:['Submarine: Knopf „Neigung erlauben“, bis der Sensor arbeitet','Display läuft erst voll, wenn der Sensor wirklich Signale liefert']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5193,6 +5195,14 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked){on();if(needP())armTap()}else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
  /* iOS fragt nur nach einem Fingertipp: war der Schalter schon an, beim ersten Tippen nach dem Start die Erlaubnis holen (vorher reagierte das Wasser nach Neustart gar nicht) */
  if(sw.checked){if(needP())armTap();else on()}
+ /* v437 (user: Bullauge/Display reagieren am iPhone nicht): eigener Knopf „Neigung erlauben“, solange beim U-Boot-Look noch kein Sensorsignal kam (nur Touch-Geräte). Der Klick ruft requestPermission SOFORT im Klick-Handler auf – so verlangt es iOS */
+ const nb=document.createElement('button');nb.type='button';nb.id='tiltAsk';nb.textContent='💧 Neigung erlauben';document.body.appendChild(nb);
+ const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+ const nbVis=()=>{const want=touch&&!evN&&((H.dataset.deck==='sub'&&LANDQ.matches)||(H.dataset.shell==='sub'&&!LANDQ.matches));nb.classList.toggle('on',!!want)};setInterval(nbVis,700);
+ nb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();sw.checked=true;LS.set('vin_tilt','1');
+   if(needP()){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}else{sw.checked=false;LS.set('vin_tilt','0');toast('Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen.')}}).catch(err=>toast('Sensor-Fehler: '+(err&&err.message||err)))}
+   else{removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}nbVis()},true);
+ window.__tiltAsk=nbVis;
  window.__subTilt=v=>{tgt=v;haveS=true};
  const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
    const dk=dkOn(),sh=shOn();if(!(dk||sh)||document.hidden){cancelAnimationFrame(raf);raf=0;return}
@@ -5220,7 +5230,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  /* v432 (user): Beim Spielen läuft das Display langsam voll (nur mit aktivem Neigungssensor, ohne Sensor bleibt es halb); Ausgießen durch Kippen ab ~19° (deutlich unter dem Winkel, bei dem iOS ins Querformat dreht), Wasser tropft an der tieferen Seite heraus. Füllstand WL = Anteil der Display-Höhe */
  let WL=.5,DR=[];window.__subLevel=v=>{if(v!=null)WL=v;return WL};
  const dispWater=(dt,play)=>{const r=wv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),Hh=Math.round(r.height*d);if(!W||!Hh)return;if(wv.width!==W||wv.height!==Hh){wv.width=W;wv.height=Hh}
-   if(haveS){if(play)WL+=dt*.0035;const ex=Math.abs(ang)-.33;if(ex>0){WL-=dt*Math.min(.25,ex*.7);if(WL>.1&&Math.random()<.7)DR.push({x:ang<0?W-2*d:2*d,y:Hh*(1-WL*.6)+(Math.random()-.5)*Hh*.1,vx:(ang<0?1:-1)*(10+Math.random()*30)*d,vy:0,r:(1.5+Math.random()*2.5)*d})}}else WL+=(.5-WL)*Math.min(1,dt);WL=Math.max(.08,Math.min(.84,WL));
+   if(haveS){if(play&&(evN||window.__subFake))WL+=dt*.0035;const ex=Math.abs(ang)-.33;if(ex>0){WL-=dt*Math.min(.25,ex*.7);if(WL>.1&&Math.random()<.7)DR.push({x:ang<0?W-2*d:2*d,y:Hh*(1-WL*.6)+(Math.random()-.5)*Hh*.1,vx:(ang<0?1:-1)*(10+Math.random()*30)*d,vy:0,r:(1.5+Math.random()*2.5)*d})}}else WL+=(.5-WL)*Math.min(1,dt);WL=Math.max(.08,Math.min(.84,WL));
    const cx=W/2,cy=Hh/2,D=Math.hypot(W,Hh),L0=Hh*(.5-WL),amp=Hh*.012*Math.min(1,Math.abs(vel)*1.5+.3),wy=x=>L0+Math.sin(x/W*6+phase*2.4)*amp+Math.sin(x/W*13-phase*3.7)*amp*.4;
    wc.clearRect(0,0,W,Hh);wc.save();wc.translate(cx,cy);wc.rotate(ang);
    wc.beginPath();wc.moveTo(-D,wy(-D));for(let x=-D;x<=D;x+=W/24)wc.lineTo(x,wy(x));wc.lineTo(D,D);wc.lineTo(-D,D);wc.closePath();
