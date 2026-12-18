@@ -1665,7 +1665,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 439 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 440 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2817,7 +2817,8 @@ const CHANGES={
   436:['Versionszeile ganz unten in den Einstellungen antippen: zeigt die Neuerungen'],
   437:['Submarine: Knopf „Neigung erlauben“, bis der Sensor arbeitet','Display läuft erst voll, wenn der Sensor wirklich Signale liefert'],
   438:['Versionstafel: mit dem Rad ältere Versionen durchblättern'],
-  439:['Einstellungen im Hochformat: schneller hoch zu „Player“']};
+  439:['Einstellungen im Hochformat: schneller hoch zu „Player“'],
+  440:['Neigung: Richtung umgedreht (Wasser läuft jetzt zur richtigen Seite)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5194,8 +5195,8 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  let tgt=0,ang=0,vel=0,phase=0,B=[],raf=0,last=0,gx=0,gy=-1,haveS=false;
  /* v431 (user: Wasser soll sich der echten Handyneigung anpassen, links/rechts kippen = Wasser kippt mit): deviceorientation (beta/gamma sind auf iOS und Android gleich definiert) → Schwerkraft im Gerät x=sinγ·cosβ, y=-sinβ, dann in Bildschirmkoordinaten. Liegt das Handy fast flach, zählt das seitliche Kippen trotzdem (Nenner mind. .4) */
  const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;const b=e.beta*Math.PI/180,gm=e.gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b);
-   const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);gx=x;gy=y;haveS=true;tgt=Math.atan2(-x,Math.max(-y,.4))};
- window.__subOri=(beta,gamma,oa)=>{const b=beta*Math.PI/180,gm=gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b),o=(oa||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);return Math.atan2(-x,Math.max(-y,.4))};
+   const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);gx=x;gy=y;haveS=true;/* v440 (user am iPhone: „funktioniert, aber umgekehrt“) → Vorzeichen gedreht */tgt=-Math.atan2(-x,Math.max(-y,.4))};
+ window.__subOri=(beta,gamma,oa)=>{const b=beta*Math.PI/180,gm=gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b),o=(oa||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);return -Math.atan2(-x,Math.max(-y,.4))};
  const needP=()=>window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
  /* v434 (user: Kippen geht am iPhone nicht): sichtbare Diagnose beim Einschalten + Erlaubnis zusätzlich beim nächsten Tippen holen, falls der Schalter-Weg von iOS nicht als Fingertipp zählt */
  let evN=0,diagT=0;const diag=()=>{clearTimeout(diagT);const n0=evN;diagT=setTimeout(()=>{if(!sw.checked)return;if(evN>n0)toast('Neigung aktiv ✓ – Handy kippen');else toast(needP()?'Noch kein Sensorsignal – bitte einmal irgendwo tippen':'Kein Signal vom Bewegungssensor (Gerät hat evtl. keinen)')},2500)};
