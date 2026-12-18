@@ -1480,7 +1480,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 402 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 403 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2595,7 +2595,8 @@ const CHANGES={
   399:['Look-Liste endet mit Copper, G-Boy, „Eigene Farbe …“, danach deine gespeicherten Farben'],
   400:['Neue Matte „Starry Sky“: Sternenhimmel mit Raketen, UFOs und einem Satelliten, Standard bei Apollo'],
   401:['Matte „Starry Sky“: Raketen und UFOs zwischen den Sternen, nur noch ein Satellit'],
-  402:['Einstellungen: „Platte dreht“ heißt jetzt „Tempo“']};
+  402:['Einstellungen: „Platte dreht“ heißt jetzt „Tempo“'],
+  403:['Brothers klickt automatisch mit Chiptune, auch als Plattenspieler']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4082,7 +4083,7 @@ function openSettings(){
   cusSnap=null;open('cusS');
 }
 $('setB').onclick=openSettings;
-$('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin_clksnd',$('clkSnd').value);tick()};
+$('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin_clksnd',$('clkSnd').value);{const h=document.documentElement;LS.set('vin_clklook',(h.dataset.shell==='bros'||h.dataset.deck==='bros')?'bros':h.dataset.shell==='xray'?'xray':'')}tick()};
 /* Ordnung: Verbindungen (Menü), Plattenspieler anpassen (CUSTOMIZE am Deck), Einstellungen mit Darstellung und Allgemein */
 (()=>{const cards=[...$('setS').querySelectorAll('.card2')],byH=t=>cards.find(c=>{const h=c.querySelector('h4');return h&&h.textContent.trim().startsWith(t)});
   const cb=$('conB');['Discogs','Spotify','Apple Music','Claude'].forEach((n,k)=>{const c=byH(n);if(c){if(k)c.style.marginTop='12px';cb.appendChild(c)}});
@@ -4541,7 +4542,10 @@ function haptic(ms=4,force){if(!force&&!hapOn())return;const now=performance.now
 {const h=document.documentElement;let had=false;new MutationObserver(()=>{const on=h.classList.contains('spinup');if(on&&!had)window._spinAt=Date.now();had=on}).observe(h,{attributes:true,attributeFilter:['class']});
   setInterval(()=>{if(h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&Date.now()-(window._spinAt||0)>25000&&!(spSt&&spSt.is_playing)){h.classList.remove('spinup','armin','armlift')}},3000)}
 /* Klick-Ton (user v386): Automatisch = Geigerzähler im Look Ash, sonst Klick; wählbar unter Einstellungen › Allgemein */
-function clkKind(){const v=LS.get('vin_clksnd')||'',sh=document.documentElement.dataset.shell;return v||(sh==='xray'?'geiger':sh==='bros'?'chip':'click')}
+/* v403 (user): Brothers klickt automatisch Chiptune (Gehäuse oder Plattenspieler), Ash Geigerzähler – auch wenn vorher ein anderer Klick-Ton gewählt war.
+   Wer IM Look selbst einen anderen Ton wählt, behält ihn (vin_clklook merkt sich den Look der Wahl). */
+function clkKind(){const h=document.documentElement,v=LS.get('vin_clksnd')||'',sh=h.dataset.shell,dk=h.dataset.deck,lk=(sh==='bros'||dk==='bros')?'bros':sh==='xray'?'xray':'',ld=lk==='bros'?'chip':lk==='xray'?'geiger':'';
+  if(ld&&(!v||(LS.get('vin_clklook')||'')!==lk))return ld;return v||'click'}
 function chip(){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(988,t);o.frequency.setValueAtTime(1319,t+.03);g.gain.setValueAtTime(.03,t);g.gain.setValueAtTime(.03,t+.055);g.gain.linearRampToValueAtTime(0,t+.07);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.075)}
 let geiBuf=null;
 function geiger(){const t0=ac.currentTime;if(!geiBuf){const n=Math.round(ac.sampleRate*.006);geiBuf=ac.createBuffer(1,n,ac.sampleRate);const d=geiBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.18))}
