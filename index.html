@@ -65,6 +65,17 @@ html[data-shell=ir] .ipod>.screen{background-color:#060606;--bg:#fff;--card:#f3f
 html[data-shell=ir] .ipod>.screen::before{content:"";position:absolute;inset:0;z-index:100001;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='1' seed='17'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
 html[data-shell=ir] .ipod>.screen .bar,html[data-shell=ir] .ipod>.screen .ph{background:linear-gradient(#d6d6d6,#ececec);color:#181818;border-bottom-color:#c4c4c4}html[data-shell=ir] .ipod>.screen::after{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 html[data-shell=ir] .ipod>.screen .batt{border-color:#0b0b0b}html[data-shell=ir] .ipod>.screen .batt::after{background:#0b0b0b}
+/* „Röntgen“ (user v371): dichtes Metall hell, leichte Stoffe (Kunststoff, Holz, Vinyl) halb durchsichtig grau, Luft schwarz,
+   Grund bläulich-schwarz, Gehäuse milchig durchscheinend mit Innenteilen als feine Silhouetten (nichts am Rand) */
+html[data-shell=xray]{--shell:radial-gradient(120% 70% at 50% 35%,rgba(200,222,245,.10),rgba(200,222,245,.03) 60%,rgba(200,222,245,.07)),radial-gradient(140% 90% at 50% 40%,#13202d,#070b11 70%);--shellc:#0c141d;--edge:#2b3a4a;background-blend-mode:normal,normal;background-size:100% 100%,100% 100%;background-position:center}
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=xray]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 435' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23bcd6f0' stroke-width='.5'%3E%3Crect x='38' y='205' width='124' height='190' rx='6' stroke-opacity='.22'/%3E%3Crect x='52' y='222' width='96' height='150' rx='4' fill='%23bcd6f0' fill-opacity='.05' stroke-opacity='.3'/%3E%3Cpath d='M60 236h80M60 358h80' stroke-opacity='.18'/%3E%3Cpath d='M44 214h20l6 6h30M156 386h-24l-6-6h-34M100 205v-14h22l4-4h18' stroke-opacity='.25'/%3E%3Crect x='64' y='52' width='72' height='5' rx='2' stroke-opacity='.25'/%3E%3C/g%3E%3C/svg%3E"),var(--shell);background-size:cover,100% 100%,100% 100%;background-blend-mode:normal}}
+html[data-shell=xray] .ipod>.screen>*,html[data-shell=xray] .ipod>.wheelwrap{filter:grayscale(1) brightness(1.5) contrast(.72) sepia(.55) hue-rotate(168deg) saturate(1.7) brightness(.92)}
+html[data-shell=xray] .ipod>.screen{background-color:#05080c;--bg:#0a0f14;--card:#121a22;--line:#2a3846;--ink:#e8f1fa;--mut:#8ea3b8;--acc:#cfe2f5;--main:#3a4a5a;--wht:#ffffff}
+html[data-shell=xray] .ipod>.screen::after{background:none;box-shadow:inset 0 0 0 1px rgba(190,220,250,.14),inset 0 0 30px rgba(150,190,230,.08)}
+html[data-shell=xray] .ipod>.screen .bar,html[data-shell=xray] .ipod>.screen .ph{background:linear-gradient(#1a2632,#0f171f);color:#e8f1fa;border-bottom-color:#2a3846}
+html[data-shell=xray] .ipod>.screen .batt{border-color:#e8f1fa}html[data-shell=xray] .ipod>.screen .batt::after{background:#e8f1fa}
+html[data-shell=xray] #irGlow.on{display:block}html[data-shell=xray] #irGlow b.l,html[data-shell=xray] #irGlow b.a{display:none!important}
+html[data-shell=xray] #irGlow b.m{opacity:1;background:radial-gradient(closest-side,rgba(215,232,250,.12),rgba(215,232,250,.09) 30%,rgba(215,232,250,0) 33%,rgba(215,232,250,0) 70%,rgba(215,232,250,.10) 72%,rgba(215,232,250,.10) 75%,rgba(215,232,250,0) 78%)}
 /* Wärme: eigene Ebene über dem Gerät (nicht invertiert), Sockel etwas grauer, damit Wärme heller leuchten kann */
 #irGlow{display:none;position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:screen}#irGlow b{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.45) 45%,rgba(255,255,255,0));transition:opacity 1.2s}
 html[data-shell=ir] #irGlow.on{display:block}#irGlow b.m{background:radial-gradient(closest-side,rgba(255,255,255,0) 74%,rgba(255,255,255,.5) 86%,rgba(255,255,255,0));opacity:0}html.sp-play #irGlow b.m{opacity:1}
@@ -1011,7 +1022,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .lamp::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2012%22%3E%3Cpath%20d%3D%22M1%201l9%205-9%205z%22%20fill%3D%22%23ffd98a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22%23ffd98a%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%221.5%22%20width%3D%223.5%22%20height%3D%229%22%20rx%3D%22.6%22%20fill%3D%22%23ffd98a%22/%3E%3C/svg%3E");filter:drop-shadow(0 0 2px rgba(255,200,110,.95))}
 </style>
 </head>
-<body><div id="irGlow" aria-hidden="true"><b></b><b></b><b class="m"></b></div>
+<body><div id="irGlow" aria-hidden="true"><b class="l"></b><b class="a"></b><b class="m"></b></div>
 <div class="ipod">
 <div class="screen" id="screen"><div class="fsair" id="fsAir" aria-hidden="true"><span>ON AIR</span></div><div class="sideov" id="sideOv" hidden><div class="sdisc" aria-hidden="true"><i></i></div><b id="sideT"></b><p id="sideS"></p><div class="acts"><button class="btn pri" id="sideGo" type="button"></button><button class="btn" id="sideX" type="button">Aufhören</button></div></div>
 <div class="bar"><button class="navb" id="barB" type="button">☰ Menü</button><span class="barm"><span id="barT">Mein Plattenregal</span><span id="barPos"></span></span><span class="bt"><span><span id="sN">0</span> Platten · <span id="sW">0</span> Wünsche</span><span class="batt" aria-hidden="true"><i></i></span></span></div>
@@ -1241,7 +1252,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 370 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 371 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1509,9 +1520,9 @@ function eqPos(){const h=document.documentElement;if(h.dataset.shell!=='amp'||LA
   h.classList.toggle('noeq',gap<30);if(gap>=30)ww.style.setProperty('--eqY',Math.round(top+(gap-16)/2-r.top)+'px')}
 setInterval(()=>{if(!document.hidden)try{eqPos()}catch(_){}},700);
 /* Spice/Infrarot (v370): warme Teile – Lampe, Tonarmlager, laufender Motor unter dem Teller – glühen im Querformat */
-function irPos(){const g=$('irGlow');if(!g)return;const on=document.documentElement.dataset.shell==='ir'&&LANDQ.matches;g.classList.toggle('on',on);if(!on)return;
+function irPos(){const g=$('irGlow');if(!g)return;const sh=document.documentElement.dataset.shell,xr=sh==='xray',on=(sh==='ir'||xr)&&LANDQ.matches;g.classList.toggle('on',on);if(!on)return;
   const put=(b,el,k)=>{if(!el){b.style.display='none';return}const r=el.getBoundingClientRect();if(!r.width){b.style.display='none';return}b.style.display='';const d=Math.max(r.width,r.height)*k;Object.assign(b.style,{left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',width:d+'px',height:d+'px'})};
-  const b=g.children;put(b[0],document.querySelector('.nlamp'),2.6);put(b[1],document.querySelector('.armbase'),1.5);put(b[2],$('wheel'),1.12)}
+  const b=g.children;put(b[0],document.querySelector('.nlamp'),2.6);put(b[1],document.querySelector('.armbase'),1.5);if(xr){put(b[2],$('wheel'),.2);const w=$('wheel').getBoundingClientRect();b[2].style.left=w.left+w.width*.24+'px';b[2].style.top=w.top+w.height*.74+'px'}else put(b[2],$('wheel'),1.12)}
 setInterval(()=>{if(!document.hidden)try{irPos()}catch(_){}},400);
 function wrBusy(wr){wr=wr||document.querySelector('.ipod>.wheelwrap');return !!(wr&&(wr.classList.contains('flp')||(wr.getAnimations&&wr.getAnimations().length)))}
 function covSig(){const a=$('wheel').getBoundingClientRect(),b=$('screen').getBoundingClientRect();const ip=$('screen').parentNode,cs=getComputedStyle(ip),wr=ip.querySelector('.wheelwrap'),c=wr?wr.getBoundingClientRect():a;return [innerWidth,innerHeight,a.left,a.width,b.left,b.width,c.left,c.width,parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0].map(Math.round).join()}
@@ -2290,7 +2301,8 @@ const CHANGES={
   367:['Der Look „Spice“ heißt jetzt „Schwarz-Weiß“ – Gehäuse und Liedtext'],
   368:['Einstellungen in drei Bereichen: Plattenspieler, Player, Allgemein'],
   369:['Plattenspieler „Referenz“ heißt jetzt „Klassik“'],
-  370:['Neuer Look „Spice“ wie eine Infrarotkamera: alles invertiert, schwarze Platte wird weiß','Warme Teile glühen: Lampe, Tonarmlager, laufender Motor','Auswahl: Einstellungen › Player › Farbe des Gehäuses']};
+  370:['Neuer Look „Spice“ wie eine Infrarotkamera: alles invertiert, schwarze Platte wird weiß','Warme Teile glühen: Lampe, Tonarmlager, laufender Motor','Auswahl: Einstellungen › Player › Farbe des Gehäuses'],
+  371:['Neuer Look „Röntgen“: Metall hell, Vinyl und Kunststoff durchscheinend','Gehäuse milchig mit feinen Innenteilen, Motor schimmert durch die Platte']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4457,8 +4469,8 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['spice','ir','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['spice','ir','xray','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -4482,7 +4494,7 @@ let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
 const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">Spice</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">Spice</option><option value="xray">'+t('Röntgen')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;
