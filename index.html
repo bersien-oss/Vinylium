@@ -857,7 +857,8 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   html.sp-play[data-deck=psy] .ipod>.wheelwrap{animation:psyh 12s linear infinite}
   html[data-deck=psy] .arm,html[data-deck=psy] .armbase,html[data-deck=psy] .tang{filter:hue-rotate(280deg) saturate(4) drop-shadow(4px 7px 5px rgba(60,0,90,.5))}
   html[data-deck=psy] .deckn{background:#fff;color:#7b2ff7;border-radius:20px}
-  html[data-deck=scifi] .ipod>.wheelwrap{border-radius:22px 6px 22px 6px;background:radial-gradient(circle at 38% 50%,rgba(0,240,255,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,240,255,.07) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(0,240,255,.07) 0 1px,transparent 1px 18px),linear-gradient(160deg,#0d1726,#05080f);
+  /* v430 (user): Metron leuchtend Türkis, ungleichmäßig kariert (looks/metron-deck.svg, tests/metrongen.py) */
+  html[data-deck=scifi] .ipod>.wheelwrap{border-radius:22px 6px 22px 6px;background:radial-gradient(circle at 38% 50%,rgba(0,240,255,.14),transparent 55%),url(looks/metron-deck.svg) center/100% 100% no-repeat,#020a0e;
     box-shadow:inset 0 0 0 1px rgba(0,240,255,.55),inset 0 0 22px rgba(0,240,255,.18),0 0 18px rgba(0,240,255,.25),0 12px 26px rgba(0,0,0,.5)}
   html[data-deck=scifi] .wheel{box-shadow:0 0 0 2px rgba(0,240,255,.7),0 0 22px 4px rgba(0,240,255,.45),0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.sp-play[data-deck=scifi] .wheel{animation:scig 2.4s ease-in-out infinite alternate}
@@ -1588,7 +1589,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 429 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 430 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2730,7 +2731,8 @@ const CHANGES={
   426:['Code Rain: kein Code mehr auf dem Gehäuse, Ziffernregen nur im Display','Clockwork-Player in dunklerem Königsblau','Bauhaus-Player ähnelt jetzt dem Plattenspieler'],
   427:['Bauhaus und andere Plattenspieler: kein Bullauge mehr vom U-Boot'],
   428:['Neuer Player-Look Submarine: genietete Stahlplatten, Messing,Display halb mit Wasser, schwappt beim Neigen (Schalter Kippen)'],
-  429:['Timeless: beim Spielen sieht man das arbeitende Uhrwerk statt der Platte']};
+  429:['Timeless: beim Spielen sieht man das arbeitende Uhrwerk statt der Platte'],
+  430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -5097,11 +5099,16 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  const dkOn=()=>H.dataset.deck==='sub'&&LANDQ.matches,shOn=()=>H.dataset.shell==='sub'&&!LANDQ.matches;
  sw.checked=LS.get('vin_tilt')==='1';const vis=()=>{L.hidden=H.dataset.deck!=='sub'&&H.dataset.shell!=='sub'};vis();new MutationObserver(vis).observe(H,{attributes:true,attributeFilter:['data-deck','data-shell']});
  let tgt=0,ang=0,vel=0,phase=0,B=[],raf=0,last=0,gx=0,gy=-1,haveS=false;
- const onM=e=>{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180;
-   const x=g.x*Math.cos(o)+g.y*Math.sin(o),y=-g.x*Math.sin(o)+g.y*Math.cos(o);gx=x;gy=y;haveS=true;tgt=Math.atan2(-x,-y)*(navigator.userAgent.match(/Android/)?-1:1)};
- const on=async()=>{try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');return}}addEventListener('devicemotion',onM)}catch(e){sw.checked=false;LS.set('vin_tilt','0')}};
- sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked)on();else{removeEventListener('devicemotion',onM);haveS=false;tgt=0}};
- if(sw.checked&&!(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'))on();
+ /* v431 (user: Wasser soll sich der echten Handyneigung anpassen, links/rechts kippen = Wasser kippt mit): deviceorientation (beta/gamma sind auf iOS und Android gleich definiert) → Schwerkraft im Gerät x=sinγ·cosβ, y=-sinβ, dann in Bildschirmkoordinaten. Liegt das Handy fast flach, zählt das seitliche Kippen trotzdem (Nenner mind. .4) */
+ const onO=e=>{if(e.beta==null||e.gamma==null)return;const b=e.beta*Math.PI/180,gm=e.gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b);
+   const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);gx=x;gy=y;haveS=true;tgt=Math.atan2(-x,Math.max(-y,.4))};
+ window.__subOri=(beta,gamma,oa)=>{const b=beta*Math.PI/180,gm=gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b),o=(oa||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);return Math.atan2(-x,Math.max(-y,.4))};
+ const needP=()=>window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
+ const on=async()=>{try{if(needP()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');toast('Neigung: Zugriff auf Bewegungssensor nicht erlaubt');return}}removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO)}catch(e){/* ohne Fingertipp lehnt iOS ab – beim nächsten Tippen erneut */armTap()}};
+ const armTap=()=>{const f=()=>{removeEventListener('touchend',f,true);removeEventListener('click',f,true);if(sw.checked)on()};addEventListener('touchend',f,true);addEventListener('click',f,true)};
+ sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked)on();else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
+ /* iOS fragt nur nach einem Fingertipp: war der Schalter schon an, beim ersten Tippen nach dem Start die Erlaubnis holen (vorher reagierte das Wasser nach Neustart gar nicht) */
+ if(sw.checked){if(needP())armTap();else on()}
  window.__subTilt=v=>{tgt=v;haveS=true};
  const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
    const dk=dkOn(),sh=shOn();if(!(dk||sh)||document.hidden){cancelAnimationFrame(raf);raf=0;return}
@@ -5114,10 +5121,17 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    c.translate(R,R);c.rotate(ang);const lvl=R*.05,amp=R*.06*Math.min(1,Math.abs(vel)*1.5+.25);
    c.beginPath();c.moveTo(-R*1.5,lvl);for(let x=-R*1.5;x<=R*1.5;x+=R/12)c.lineTo(x,lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35);c.lineTo(R*1.5,R*1.6);c.lineTo(-R*1.5,R*1.6);c.closePath();
    const wg=c.createLinearGradient(0,lvl,0,R*1.4);wg.addColorStop(0,'rgba(70,200,215,.95)');wg.addColorStop(1,'rgba(8,60,90,.98)');c.fillStyle=wg;c.fill();
-   c.strokeStyle='rgba(210,250,255,.8)';c.lineWidth=d*1.2;c.beginPath();for(let x=-R*1.5;x<=R*1.5;x+=R/12){const y=lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35;x===-R*1.5?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
+   c.strokeStyle='rgba(210,250,255,.8)';c.lineWidth=d*1.2;c.beginPath();for(let x=-R*1.5;x<=R*1.5;x+=R/12){const y=lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35;x===-R*1.5?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();if(!sh)boatStep(dt,.3);{const X=bx*R*1.5,s=R*.24,yy=x=>lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35;boat(c,X,yy(X)-s*.05,s,Math.atan((yy(X+2)-yy(X-2))/4)+Math.sin(phase*1.7)*.06)}
    if(play&&Math.random()<.35)B.push({x:(Math.random()-.5)*R*1.2,y:R*.95,r:(1+Math.random()*2.5)*d,v:(14+Math.random()*20)*d});
    c.fillStyle='rgba(220,250,255,.55)';B=B.filter(b=>{b.y-=b.v*dt;b.x+=Math.sin(phase*4+b.y*.1)*.3*d;if(b.y<lvl)return false;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();return true});
    c.restore();const hl=c.createLinearGradient(0,0,W,W);hl.addColorStop(0,'rgba(255,255,255,.28)');hl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=hl;c.beginPath();c.arc(R,R,R,0,7);c.fill()};
+ /* v430 (user): kleines Papierboot schaukelt auf dem Wasser (Display und Bullauge), bleibt zur Schwerkraft aufrecht, neigt sich mit der Welle */
+ let bx=0,bv=.04;const boat=(g,x,y,s,tl)=>{g.save();g.translate(x,y);g.rotate(tl);g.lineJoin='round';
+   g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(0,s*.12,s*.95,s*.12,0,0,7);g.fill();
+   g.beginPath();g.moveTo(-s,-s*.32);g.lineTo(s,-s*.32);g.lineTo(s*.62,s*.12);g.lineTo(-s*.62,s*.12);g.closePath();g.fillStyle='#f4f1e8';g.fill();g.strokeStyle='rgba(60,70,80,.55)';g.lineWidth=Math.max(.6,s*.05);g.stroke();
+   g.beginPath();g.moveTo(-s*.55,-s*.32);g.lineTo(0,-s*1.12);g.lineTo(s*.55,-s*.32);g.closePath();g.fillStyle='#ffffff';g.fill();g.stroke();
+   g.beginPath();g.moveTo(0,-s*1.12);g.lineTo(0,-s*.32);g.moveTo(-s*.62,s*.12);g.lineTo(-s*.2,-s*.32);g.moveTo(s*.62,s*.12);g.lineTo(s*.2,-s*.32);g.strokeStyle='rgba(60,70,80,.35)';g.stroke();g.restore()};
+ const boatStep=(dt,lim)=>{bv+=(-Math.sin(ang)*.25-bv*.4)*dt;bx+=bv*dt;if(bx>lim){bx=lim;bv=-Math.abs(bv)*.5}if(bx<-lim){bx=-lim;bv=Math.abs(bv)*.5}};
  /* v428: Display halb mit Wasser – Oberfläche bleibt waagerecht zur Schwerkraft (dreht mit -ang), Text bleibt lesbar (Wasser nur leicht getönt) */
  const dispWater=(dt,play)=>{const r=wv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),Hh=Math.round(r.height*d);if(!W||!Hh)return;if(wv.width!==W||wv.height!==Hh){wv.width=W;wv.height=Hh}
    const cx=W/2,cy=Hh/2,D=Math.hypot(W,Hh),amp=Hh*.012*Math.min(1,Math.abs(vel)*1.5+.3),wy=x=>Math.sin(x/W*6+phase*2.4)*amp+Math.sin(x/W*13-phase*3.7)*amp*.4;
@@ -5125,11 +5139,12 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    wc.beginPath();wc.moveTo(-D,wy(-D));for(let x=-D;x<=D;x+=W/24)wc.lineTo(x,wy(x));wc.lineTo(D,D);wc.lineTo(-D,D);wc.closePath();
    const g=wc.createLinearGradient(0,0,0,Hh*.6);g.addColorStop(0,'rgba(60,190,215,.26)');g.addColorStop(1,'rgba(10,70,110,.42)');wc.fillStyle=g;wc.fill();
    wc.strokeStyle='rgba(210,250,255,.75)';wc.lineWidth=1.4*d;wc.beginPath();for(let x=-D;x<=D;x+=W/24){x===-D?wc.moveTo(x,wy(x)):wc.lineTo(x,wy(x))}wc.stroke();
+   boatStep(dt,.3);{const X=bx*W,s=W*.07,sl=(wy(X+2)-wy(X-2))/4;boat(wc,X,wy(X)-s*.05,s,Math.atan(sl)+Math.sin(phase*1.7)*.06)}
    if(play&&Math.random()<.3)WB.push({x:(Math.random()-.5)*W*.9,y:Hh*.75,r:(1.2+Math.random()*2.8)*d,v:(16+Math.random()*24)*d});
    wc.fillStyle='rgba(225,250,255,.35)';wc.strokeStyle='rgba(235,252,255,.55)';wc.lineWidth=.8*d;WB=WB.filter(b=>{b.y-=b.v*dt;b.x+=Math.sin(phase*4+b.y*.08)*.35*d;if(b.y<wy(b.x)+b.r)return false;wc.beginPath();wc.arc(b.x,b.y,b.r,0,7);wc.fill();wc.stroke();return true});
    wc.restore()};
  setInterval(()=>{if(!raf&&(dkOn()||shOn())&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}},500);
- window.__subWater=()=>{const x=wc.getImageData(0,0,wv.width,wv.height).data;let top=0,bot=0;for(let i=0;i<x.length;i+=4){const y=Math.floor(i/4/wv.width);if(x[i+3]>40){if(y<wv.height/2)top++;else bot++}}return {top,bot,w:wv.width,h:wv.height}};
+ window.__boat=()=>bx;window.__subWater=()=>{const x=wc.getImageData(0,0,wv.width,wv.height).data;let top=0,bot=0;for(let i=0;i<x.length;i+=4){const y=Math.floor(i/4/wv.width);if(x[i+3]>40){if(y<wv.height/2)top++;else bot++}}return {top,bot,w:wv.width,h:wv.height}};
  window.__subAng=()=>ang;}
 /* v429 Timeless: Uhrwerk-SVG erst laden, wenn das Deck gewählt ist */
 {const H=document.documentElement,ld=()=>{const e=$('tlw');if(!e||e.firstChild||H.dataset.deck!=='clock')return;fetch('looks/timeless-works.svg').then(r=>r.text()).then(s=>{if(!e.firstChild)e.innerHTML=s}).catch(()=>{})};ld();new MutationObserver(ld).observe(H,{attributes:true,attributeFilter:['data-deck']})}
