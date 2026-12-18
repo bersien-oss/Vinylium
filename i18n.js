@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Klassik": "Classic",
 "Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"This album is already on your wishlist. Add it anyway?",
   "Dieses Album steht schon auf der Wunschliste.": "This album is already on your wishlist.",
   "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Put a record on first, then you'll see its tracks here.",
@@ -792,6 +793,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Klassik": "Klasyk",
 "Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"Ten album jest już na liście życzeń. Dodać mimo to?",
   "Dieses Album steht schon auf der Wunschliste.": "Ten album jest już na liście życzeń.",
   "Leg zuerst eine Platte auf, dann siehst du hier ihre Titel.": "Najpierw połóż płytę, wtedy zobaczysz tu jej utwory.",
@@ -1583,6 +1585,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Klassik": "Clásico",
 "Menü": "Menú",
 "Alben löschen": "Eliminar álbumes",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Para instalarla como app: en Safari toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>.",
@@ -2073,6 +2076,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Klassik": "Classico",
 "Menü": "Menu",
 "Alben löschen": "Elimina album",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Per installarla come app: in Safari tocca <b>Condividi</b>, poi <b>«Aggiungi alla schermata Home»</b>.",
@@ -2563,6 +2567,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Klassik": "Classique",
 "Menü": "Menu",
 "Alben löschen": "Supprimer des albums",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Installer comme app : dans Safari, touche <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.",
@@ -3053,6 +3058,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Klassik": "Clássico",
 "Menü": "Menu",
 "Alben löschen": "Eliminar álbuns",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Instalar como app: no Safari, toca em <b>Partilhar</b> e depois em <b>«Adicionar ao ecrã principal»</b>.",
@@ -3543,6 +3549,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Klassik": "Класик",
 "Menü": "Меню",
 "Alben löschen": "Видалити альбоми",
 "Als App installieren: in Safari auf <b>Teilen</b> tippen, dann <b>„Zum Home-Bildschirm“</b>.": "Встановити як застосунок: у Safari торкнися <b>Поділитися</b>, потім <b>«На початковий екран»</b>.",
