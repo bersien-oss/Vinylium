@@ -59,7 +59,9 @@ html[data-shell=spice] .ipod>.screen .bar,html[data-shell=spice] .ipod>.screen .
 html[data-shell=spice] .ipod>.screen .batt{border-color:#f4f4f4}html[data-shell=spice] .ipod>.screen .batt::after{background:#f4f4f4}
 /* „Spice“ (Infrarot-Look, user v370): wie eine Infrarotkamera – alles invertiert und hart kontrastiert, schwarze Platte wird weiß, Gehäuse porzellanweiß,
    tiefschwarze Flächen, feine Körnung; warme Teile (Lampe, Tonarmlager, laufender Motor unter dem Teller) glühen weich */
-html[data-shell=ir]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' seed='41' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.45 0 0 0 0 0.45 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(130% 90% at 30% 18%,#fdfdfb,#ebeae6 55%,#d3d2ce);--shellc:#e9e8e4;--edge:#b9b8b4;background-blend-mode:multiply,normal}
+html[data-shell=ir]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='41' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(165deg,#1a1a1a,#0e0e0e 60%,#131313);--shellc:#111;--edge:#000;background-size:200px 200px,100% 100%;background-blend-mode:normal,normal}
+/* v380 (user): Zarge im Querformat ebenfalls matt schwarz – vor dem Invertieren hell, damit sie danach schwarz ist */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=ir] .ipod>.wheelwrap{background:#ececec!important;box-shadow:none!important}html[data-shell=ir] .ipod>.wheelwrap::before,html[data-shell=ir] .ipod>.wheelwrap::after{background:none!important;border-color:transparent!important;box-shadow:none!important}html[data-shell=ir] #irGlow b.m{opacity:.55}html[data-shell=ir] #irGlow b.l,html[data-shell=ir] #irGlow b.a{opacity:.7}}
 html[data-shell=ir] .ipod>.screen>*{filter:grayscale(1) invert(1) contrast(1.32) brightness(1.03)}html[data-shell=ir] .ipod>.wheelwrap{filter:grayscale(1) invert(1) contrast(1.3) brightness(.86)}
 html[data-shell=ir] .ipod>.screen{background-color:#060606;--bg:#fff;--card:#f3f3f3;--line:#d4d4d4;--ink:#181818;--mut:#6e6e6e;--acc:#2c2c2c;--main:#c2c2c2;--wht:#0c0c0c}
 html[data-shell=ir] .ipod>.screen::before{content:"";position:absolute;inset:0;z-index:100001;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='1' seed='17'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
@@ -1375,7 +1377,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 379 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 380 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2462,7 +2464,8 @@ const CHANGES={
   376:['Der Look „Handheld“ heißt jetzt „G-Boy“'],
   377:['Neuer Look „Pop Art“: Siebdruck-Kacheln, Rasterpunkte, Farbversatz','Als Gehäuse und als eigener Plattenspieler'],
   378:['Neue Looks „Luxus“ (Cognac-Leder, Naht, Palladium-Schloss) und „Berghain“ (Glanzleder, Schnalle, Kette)','Jeweils als Gehäuse und als Plattenspieler'],
-  379:['Neuer Look „Rennrot“: Klarlack-Rot, gelbe Zierlinie, Lüftungsrippen','Ohne Platte zeigt der Teller eine Speichenfelge']};
+  379:['Neuer Look „Rennrot“: Klarlack-Rot, gelbe Zierlinie, Lüftungsrippen','Ohne Platte zeigt der Teller eine Speichenfelge'],
+  380:['Spice: Gehäuse und Plattenspieler jetzt matt schwarz, die Platte bleibt weiß']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
