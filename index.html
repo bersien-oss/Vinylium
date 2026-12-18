@@ -275,10 +275,10 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 
 /* v338: Wunschliste und Digital ohne Rahmen; im Vollbild verblasstes Cover mit Wasserzeichen */
 .rec.dig .cov,.rec.wsh .cov{box-shadow:0 2px 8px rgba(0,0,0,.4)!important}
-.grid.m-full .rec.dig .cov,.grid.m-full .rec.wsh .cov{outline:none!important}
-.grid.m-full .rec.dig .cov img,.grid.m-full .rec.wsh .cov img{filter:grayscale(.6) brightness(.6) contrast(.9)}
-.grid.m-full .rec.dig .cov .dgl,.grid.m-full .rec.wsh .cov .dgl.wl{display:flex!important;inset:0!important;left:0!important;top:0!important;padding:0!important;align-items:center;justify-content:center;background:none!important;box-shadow:none!important;border-radius:0!important;
-  transform:rotate(-30deg);font:800 13cqmin/1 Archivo,system-ui,sans-serif!important;letter-spacing:.14em!important;color:rgba(255,255,255,.42)!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;pointer-events:none;white-space:nowrap}
+/* v348 (Wunsch): Wunschliste im Vollbild mit dünnem grünem Rahmen, ohne Wasserzeichen */
+.grid.m-full .rec.dig .cov,.grid.m-full .rec.wsh .cov{outline:2px solid #1db954!important;outline-offset:-2px!important}
+.grid.m-full .rec.wsh .cov .dgl,.grid.m-full .rec.dig .cov .dgl{display:none!important}
+.vno{color:var(--mut);font-size:13px}
 .navb[hidden]{display:block!important;visibility:hidden}
 #screen:has(#sideOv:not([hidden])) .updw{display:none!important}/* nie zwei Meldungen übereinander */
 html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenlicht und Lichtschein drehen nicht mit: beim Umdrehen ausblenden */
@@ -915,7 +915,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="mi" id="addB">Platte +</button>
     <button class="mi" id="nowB" hidden>On Air</button>
     <button class="mi" id="vC" aria-pressed="true">Mein Plattenregal<span class="mv" id="nC"></span></button>
-    <button class="mi" id="vD" aria-pressed="false">Digitale Sammlung<span class="mv" id="nD"></span></button>
+    <button class="mi" id="vD" aria-pressed="false" hidden>Digitale Sammlung<span class="mv" id="nD"></span></button>
     <button class="mi" id="vW" aria-pressed="false">Wunschliste<span class="mv" id="nW"></span></button>
     <button class="mi" id="newsB">Vinyl News<span class="mv" id="nNews"></span></button>
     <button class="mi" id="srchB">Sammlungen durchsuchen</button>
@@ -1130,7 +1130,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 347 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 348 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1274,7 +1274,7 @@ function fillOrigin(cur){
 }
 const ALL='*';
 // Land ist ein Filter auf die Sammlung (ALL = kein Filter)
-const inView=(r,v)=>v==='a'?!r.wish:v==='d'?!!r.dig:r.dig?false:v==='w'?!!r.wish:!r.wish&&(land===ALL||(landOf(r)||UNK)===land);
+const inView=(r,v)=>v==='a'?!r.wish:v==='d'?!!r.wish:v==='w'?!!r.wish&&wFiltOk(r):!r.wish&&(land===ALL||(landOf(r)||UNK)===land);
 const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(LS.onset)LS.onset(k)}};
 
 /* ================= Speicher (IndexedDB) ================= */
@@ -1357,7 +1357,7 @@ function render(){$('tools').hidden=isFull()||!window.srchMode;setTimeout(()=>{t
 ['q','genre','sort'].forEach(id=>$(id).addEventListener('input',render));
 // Sortierung und Genre merken
 ['genre','sort'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>LS.set('vin_'+id,$(id).value))));
-const VNAME={c:'Mein Plattenregal',w:'Wunschliste',d:'Digitale Sammlung',a:'Gesamte Sammlung'};
+const VNAME={c:'Mein Plattenregal',w:'Wunschliste',d:'Wunschliste',a:'Gesamte Sammlung'};
 let vmode=['list','grid','full','crate'].includes(LS.get('vin_vmode'))?LS.get('vin_vmode'):'list';
 const isFull=()=>vmode==='full'||vmode==='crate';
 let covDropT=0;
@@ -1417,7 +1417,7 @@ function updBar(){const g=$('genre').value;
   const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t(window.srchMode?'Sammlung durchsuchen':'Gesamte Sammlung')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   /* kein Titel in den Sammlungen – man sieht, wo man ist; nur beim Durchsuchen */$('barT').textContent=window.srchMode?t('Sammlung durchsuchen'):'';void parts;
   const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
-const setView=v=>{if(v==='l')v='c';
+const setView=v=>{if(v==='l')v='c';if(v==='d')v='w';
   if(land!==ALL&&!landsList().some(x=>x[0]===land)){land=ALL;LS.set('vin_land',land)}
   view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');$('vD').setAttribute('aria-pressed',v==='d');$('vA').setAttribute('aria-pressed',v==='a');render();updBar()};
 function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
@@ -1430,8 +1430,10 @@ function openSortPick(){
       const sp=document.createElement('span');sp.textContent=txt;b.appendChild(sp);
       if(on){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k)}
       b.onclick=()=>{fn();LS.set('vin_sort',$('sort').value);LS.set('vin_genre',$('genre').value);updBar();build(key)};L.appendChild(b)};
+    if(view==='w'){const WF=[['',t('Alle')],['vin',t('Als Vinyl erhältlich')],['dig',t('Nur digital')]];sec(t('Wunschliste'),(WF.find(x=>x[0]===wFilt)||WF[0])[1]);
+      WF.forEach(([k,txt])=>item(txt,wFilt===k,()=>{wFilt=k;LS.set('vin_wfilt',k);sel=0;render()},'w:'+k))}
     const LL=landsList();
-    if(LL.length){const tot=LL.reduce((a,x)=>a+x[1],0);sec(t('Land'),land===ALL?t('Alle Länder'):dispLand(land));
+    if(LL.length&&view!=='w'){const tot=LL.reduce((a,x)=>a+x[1],0);sec(t('Land'),land===ALL?t('Alle Länder'):dispLand(land));
       item(t('Alle Länder')+' ('+tot+')',land===ALL,()=>setLand(ALL),'l:'+ALL);
       LL.forEach(([l,n])=>item(dispLand(l)+' ('+n+')',l===land,()=>setLand(l),'l:'+l))}
     sec(t('Genre'),($('genre').options[$('genre').selectedIndex]||{}).textContent);
@@ -1521,7 +1523,7 @@ function openView(id){setTimeout(saveSpot,0);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<small>${s}</small></a>`).join('');
   vavView(r);if(r.dig||r.wish)vavCheck([r]);
-  $('dM').hidden=!r.wish;$('dHv').hidden=!r.dig;
+  $('dM').hidden=true;$('dHv').hidden=!r.wish;
   open('view');pg1Fit();$('view').querySelector('.panel').scrollTop=0;setTimeout(()=>{pg1Fit();$('view').querySelector('.panel').scrollTop=0},80);
 }
 $('dVav').onclick=()=>{tick();const b=$('dBuy');if(!b.hidden)b.scrollIntoView({block:'start',behavior:'smooth'})};
@@ -2142,7 +2144,8 @@ const CHANGES={
   344:['Neuer Plattenspieler „Sternenkreuzer“ (Zahnrad › Modell)','Lautstärkeknopf sitzt jetzt neben dem Zahnrad, der Tonarm liegt nicht mehr darauf'],
   345:['Neuer Plattenspieler „Wüste“: Sandstein mit Dünenrippeln (Zahnrad › Modell)'],
   346:['Vier neue Plattenspieler nach deinen Fotos','Silber-Messing, Chrom-Masselaufwerk, Klavierlack, Wurzelholz-Gold'],
-  347:['Neue Plattenspieler „Flower Power“ und „Astronomie“','Start und Licht rasten hörbar ein','Ansicht „Plattenladen“ heißt jetzt „Box“']};
+  347:['Neue Plattenspieler „Flower Power“ und „Astronomie“','Start und Licht rasten hörbar ein','Ansicht „Plattenladen“ heißt jetzt „Box“'],
+  348:['Digitale Sammlung und Wunschliste sind jetzt eine Wunschliste','Im Vollbild dünner grüner Rahmen statt Wasserzeichen','Filter „Nur digital“ und „Als Vinyl erhältlich“ unter Sortieren']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3003,7 +3006,7 @@ async function relToRec(x){
     return {rec,img}}
 /* passt die Pressung zu einem digitalen Album? Dann gilt es als auf Vinyl gekauft (Rahmen und DIGITAL verschwinden) */
 function digMatch(rec){const a=norm(rec.artist),t=norm(rec.title);if(!a||!t)return null;
-  return recs.find(x=>x.dig&&norm(x.artist)===a&&(norm(x.title)===t||norm(x.title).startsWith(t+' ')||t.startsWith(norm(x.title)+' ')))||null}
+  return recs.find(x=>x.wish&&norm(x.artist)===a&&(norm(x.title)===t||norm(x.title).startsWith(t+' ')||t.startsWith(norm(x.title)+' ')))||null}
 async function markBought(d,rec,img){const u={...d,dig:false,wish:false};['year','genre'].forEach(k=>{if(!d[k]&&rec[k])u[k]=rec[k]});['format','vcol','label','cat','country','discogsId','masterId','barcode'].forEach(k=>{if(rec[k])u[k]=rec[k]});if(!d.coverUrl&&!d.hasCover&&img)u.coverUrl=img;await save(u);return u}
 async function pickRelease(x){
   $('aRes').innerHTML='';msg(t('Lade die Daten von Discogs …'),true);
@@ -3030,7 +3033,9 @@ function bcLater(code){bcQueue(code);$('aStart').hidden=true;$('aBack').hidden=f
    Discogs-Suche nach einer Vinyl-Veröffentlichung, Ergebnis 14 Tage gemerkt; dezentes Symbol im Vollbild und ein Hinweis auf der Albumseite */
 var VAV=(()=>{try{return JSON.parse(LS.get('vin_vav')||'{}')}catch(e){return {}}})();
 var vavKey=r=>((r.artist||'')+'|'+(r.title||'')).toLowerCase();
-var vavHas=r=>!!(r&&(r.dig||r.wish)&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
+var vavNo=r=>!!(r&&r.wish&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v===false&&VAV[vavKey(r)].k===2);
+var wFilt=LS.get('vin_wfilt')||'';function wFiltOk(r){return wFilt==='dig'?vavNo(r):wFilt==='vin'?vavHas(r):true}
+var vavHas=r=>!!(r&&r.wish&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
 var VAV_ICON='<i class="vav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="11" r="8" fill="#111" stroke="rgba(255,255,255,.85)" stroke-width="1.1"/><circle cx="10" cy="11" r="5.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/><circle cx="10" cy="11" r="2.3" fill="#e8e8ea"/><path d="M15.2 15.2h6.6l-.9 6.3h-4.8z" fill="#fff"/><path d="M16.8 15.2v-1a1.7 1.7 0 0 1 3.4 0v1" fill="none" stroke="#fff" stroke-width="1.1"/></svg></i>';
 var vavQ=[],vavRun=false;
 /* Titel ohne Zusätze wie „(2026 Mix)", „- 2009 Remaster", „[Deluxe Edition]" – sonst findet Discogs die Vinyl-Pressung nicht */
@@ -3046,8 +3051,8 @@ async function vavPump(){vavRun=true;const W=ms=>new Promise(z=>setTimeout(z,ms)
     await W(1500)}
   vavRun=false}
 function vavMark(r){document.querySelectorAll('#grid .rec').forEach(b=>{if(b.dataset.id!==r.id)return;const c=b.querySelector('.cov');if(c&&!c.querySelector('.vav'))c.insertAdjacentHTML('beforeend',VAV_ICON)});if(current===r.id&&$('view').classList.contains('open')){vavView(r);pg1Fit()}}
-function vavView(r){const on=vavHas(r),b=$('dVav');if(b){b.hidden=!on;b.innerHTML=on?VAV_ICON+'<span>'+esc(t('Auch als Vinyl erhältlich'))+'</span>':''}
-  $('dBuy').hidden=!(r.wish||on);$('dBuyT').textContent=t(r.wish?'Kaufen':'Als Vinyl kaufen');$('dBuy').querySelector('.adl').textContent=t('Anzeige')}
+function vavView(r){const on=vavHas(r),no=!on&&vavNo(r),b=$('dVav');if(b){b.hidden=!on&&!no;b.innerHTML=on?VAV_ICON+'<span>'+esc(t('Auch als Vinyl erhältlich'))+'</span>':no?'<span class="vno">'+esc(t('Nur digital – keine Vinyl-Pressung gefunden'))+'</span>':''}
+  $('dBuy').hidden=!(on||(r.wish&&!no));$('dBuyT').textContent=t(r.wish?'Kaufen':'Als Vinyl kaufen');$('dBuy').querySelector('.adl').textContent=t('Anzeige')}
 /* ================= Kauflinks und Partnerprogramme =================
    Hier später die Partner-Kennungen eintragen; sie werden an alle Kauflinks der App angehängt.
    Beispiel Amazon: amazon:'tag=meintag-21'  ·  eBay Partner Network: ebay:'mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=1234567890&toolid=10001&mkevt=1' */
@@ -3271,8 +3276,8 @@ async function addDigital(){const v=$('oSp').value.trim();const m=v.match(/(albu
   msg(t('Hole das Album von Spotify …'),true);
   try{let a;if(m[1]==='track'){const tr=await spApi('GET','/tracks/'+m[2]);a=tr&&tr.album&&await spApi('GET','/albums/'+tr.album.id)}else a=await spApi('GET','/albums/'+m[2]);
     if(!a||!a.uri)throw new Error(t('Album auf Spotify nicht gefunden.'));
-    const old=recs.find(x=>x.dig&&x.spUri===a.uri);if(old){msg('');close('addS');toMain();platLink(old);return}
-    const rec={id:uid(),added:Date.now(),artist:(a.artists||[]).map(x=>x.name).join(', '),title:a.name||'',year:String(a.release_date||'').slice(0,4),format:'Digital',label:a.label||'',cat:'',genre:((a.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:false,dig:true,origin:'',spUri:a.uri,srcNote:'Von Spotify'};
+    const old=recs.find(x=>x.wish&&x.spUri===a.uri);if(old){msg('');close('addS');toMain();platLink(old);return}
+    const rec={id:uid(),added:Date.now(),artist:(a.artists||[]).map(x=>x.name).join(', '),title:a.name||'',year:String(a.release_date||'').slice(0,4),format:'Digital',label:a.label||'',cat:'',genre:((a.genres||[])[0]||''),country:'',media:'',sleeve:'',shop:'',notes:'',rating:0,wish:true,origin:'',spUri:a.uri,srcNote:'Von Spotify'};
     const img=((a.images||[])[0]||{}).url||null;
     await finishAdd(rec,img,null,true);platLink(rec,img)}
   catch(e){msg(e.message||t('Album auf Spotify nicht gefunden.'))}}
@@ -3283,7 +3288,7 @@ $('oSp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();a
 /* ================= Hinzufügen: Ablauf ================= */
 function openAdd(){
   addBack=null;$('aStart').hidden=false;$('aCam').hidden=true;$('aBack').hidden=true;$('aDup').hidden=true;$('aRes').innerHTML='';msg('');
-  const dg=view==='d';$('oSpC').hidden=!(dg||view==='a');$('aT').textContent=t(dg?'Album hinzufügen':'Platte hinzufügen');$('oSp').value='';
+  const dg=false;$('oSpC').hidden=!(view==='w'||view==='a');$('aT').textContent=t(dg?'Album hinzufügen':'Platte hinzufügen');$('oSp').value='';
   $('aStart').querySelector('.opt').hidden=dg;
   $('aNoTok').hidden=dg||!!token();$('aNoKey').hidden=dg||!!LS.get('vin_key');$('oQ').value=lastQ;$('aSrch').hidden=true;$('aSrchW').hidden=true;qHistRender();
   open('addS');
@@ -3680,7 +3685,7 @@ $('bkI').addEventListener('change',async e=>{
       const r={};for(const k of [...FIELDS,'id','added','updated','rating','wish','story','sources','discogsId','masterId','barcode','coverUrl','srcNote','pl','origin','spUri','dig'])if(raw[k]!==undefined)r[k]=raw[k];
       if(typeof r.pl!=='boolean')delete r.pl;
       for(const k of FIELDS)r[k]=r[k]==null?'':String(r[k]);
-      r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!r.wish;if(r.dig)r.dig=true;else delete r.dig;r.added=+r.added||Date.now();
+      r.id=String(r.id||uid());r.rating=Math.max(0,Math.min(5,+r.rating||0));r.wish=!!(r.wish||r.dig);if(r.dig)r.digOld=true;delete r.dig;r.added=+r.added||Date.now();
       if(!Array.isArray(r.sources))delete r.sources;else r.sources=r.sources.filter(s=>s&&safeUrl(s.u)).map(s=>({t:String(s.t||''),u:s.u}));
       if(r.coverUrl&&!safeUrl(r.coverUrl))delete r.coverUrl;
       if(recs.some(x=>x.id===r.id)){skip++;continue}
@@ -4182,7 +4187,7 @@ function skip(d){
   const L=[ALL,...landsList().map(x=>x[0])];
   // ⏮ ⏭: Sammlung → einzelne Länder → Wunschliste (und zurück)
   if(view==='c'){const j=L.indexOf(land)+d;if(j>=0&&j<L.length)setLand(L[j]);else setView('w');return}
-  if(view==='w'&&d>0){setView('d');return}if(view==='d'){setView(d>0?'a':'w');return}if(view==='a'&&d<0){setView('d');return}
+  if(view==='w'&&d>0){setView('a');return}if(view==='a'&&d<0){setView('w');return}
   if(d>0)setLand(ALL);else if(L.length>1)setLand(L[L.length-1]);else setLand(ALL);
 }
 let plusBig=false;
@@ -4480,6 +4485,9 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
   try{
     idb=await openDB();
     recs=await dbAll();
+    // v348: Digitale Sammlung geht in der Wunschliste auf (vorher Sicherung der betroffenen Alben)
+    {const dg=recs.filter(x=>x.dig);if(dg.length){try{if(!LS.get('vin_digbak'))LS.set('vin_digbak',JSON.stringify(dg))}catch(e){}
+      for(const x of dg){x.wish=true;x.digOld=true;delete x.dig;try{await dbPut(x)}catch(e){}}}}
     // ältere Einträge „Beatles, The“ → „The Beatles“
     for(const x of recs){const f=flipArt(x.artist);if(f!==x.artist){x.artist=f;try{await dbPut(x)}catch(e){}}}
     // doppelte Alben auf der Wunschliste zusammenführen: das älteste bleibt, Bewertung und Notizen der anderen werden übernommen
