@@ -90,25 +90,25 @@ html[data-shell=gb] .ipod>.screen .bar,html[data-shell=gb] .ipod>.screen .ph{bac
 @media (orientation:portrait),(max-aspect-ratio:5/4){
   html[data-shell=gb] .ipod>.wheelwrap{position:relative}
   html[data-shell=gb] .ipod>.wheelwrap>.wheel,html[data-shell=gb] .ipod>.wheelwrap>.ttd{visibility:hidden}
-  html[data-shell=gb] .gbpad{display:block;visibility:visible;position:absolute;left:50%;top:50%;width:min(calc(100vw - 28px),400px);height:340px;transform:translate(-50%,-46%);z-index:5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html[data-shell=gb] .gbpad{display:block;visibility:visible;position:absolute;left:var(--gbx,50%);top:var(--gby,50%);width:400px;height:340px;transform:translate(-50%,-50%) scale(var(--gbk,1));z-index:5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .gbpad button{-webkit-tap-highlight-color:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-  .gbx{position:absolute;left:5%;top:14%;width:126px;height:126px}
+  .gbx{position:absolute;left:22px;top:56px;width:126px;height:126px}
   .gbd{position:absolute;background:linear-gradient(#2c2d31,#18191c);box-shadow:0 3px 0 #0b0b0d,0 5px 8px rgba(0,0,0,.25)}
   .gbd.u,.gbd.d{left:42px;width:42px;height:46px}.gbd.u{top:0;border-radius:6px 6px 0 0}.gbd.d{bottom:0;border-radius:0 0 6px 6px}
   .gbd.l,.gbd.r{top:42px;width:46px;height:42px}.gbd.l{left:0;border-radius:6px 0 0 6px}.gbd.r{right:0;border-radius:0 6px 6px 0}
   .gbc{position:absolute;left:38px;top:38px;width:50px;height:50px;background:#1f2023;pointer-events:none;box-shadow:0 3px 0 #0b0b0d}.gbc::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#18191b,#2b2c30)}
   .gbd::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:6px solid transparent;opacity:.35}.gbd.u::after{border-bottom-color:#555;margin-top:8px}.gbd.d::after{border-top-color:#555;margin-bottom:8px}.gbd.l::after{border-right-color:#555;margin-left:8px}.gbd.r::after{border-left-color:#555;margin-right:8px}
   .gbd:active,.gbd.dn{transform:translateY(2px);box-shadow:0 1px 0 #0b0b0d}
-  .gbab{position:absolute;right:3%;top:12%;width:172px;height:92px;transform:rotate(-24deg);border-radius:46px;background:rgba(0,0,0,.06);box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
-  .gbb{position:absolute;top:10px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 42% 35%,#b23a61,#8a1f45 62%,#6d1636);box-shadow:0 4px 0 #4f0f27,0 6px 10px rgba(0,0,0,.28)}#gbB{left:8px}#gbA{right:8px}
+  .gbab{position:absolute;right:14px;top:40px;width:184px;height:90px;transform:rotate(-24deg);border-radius:46px;background:rgba(0,0,0,.06);box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+  .gbb{position:absolute;top:12px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 42% 35%,#b23a61,#8a1f45 62%,#6d1636);box-shadow:0 4px 0 #4f0f27,0 6px 10px rgba(0,0,0,.28)}#gbB{left:10px}#gbA{right:10px}
   .gbb:active,.gbb.dn{transform:translateY(3px);box-shadow:0 1px 0 #4f0f27}
   .gbl{position:absolute;font:700 15px/1 'Arial Rounded MT Bold',system-ui,sans-serif;font-style:normal;color:#2f3a7a;letter-spacing:.08em;pointer-events:none}
   .gbab .lb{left:38px;bottom:-22px}.gbab .la{right:38px;bottom:-22px}
-  .gbss{position:absolute;left:44%;bottom:24%;width:170px;height:60px;transform:translateX(-50%)}
+  .gbss{position:absolute;left:78px;top:262px;width:176px;height:60px}
   .gbs{position:absolute;top:6px;width:58px;height:16px;border-radius:9px;transform:rotate(-24deg);background:linear-gradient(#8d8a86,#6c6965);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #4f4c48;outline:6px solid rgba(0,0,0,.05);outline-offset:3px}
   #gbSel{left:12px}#gbSt{right:12px}.gbs:active,.gbs.dn{transform:rotate(-24deg) translateY(2px);box-shadow:0 0 0 #4f4c48}
   .gbss .gbl{font-size:11px;bottom:4px;transform:rotate(-24deg)}.gbss .ls{left:14px}.gbss .lt{right:22px}
-  .gbsp{position:absolute;right:7%;bottom:2%;width:96px;height:62px;pointer-events:none}.gbsp b{position:absolute;bottom:0;width:7px;height:56px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.12));box-shadow:1px 0 0 rgba(255,255,255,.5);transform:rotate(-28deg);transform-origin:bottom}
+  .gbsp{position:absolute;right:16px;bottom:6px;width:96px;height:62px;pointer-events:none}.gbsp b{position:absolute;bottom:0;width:7px;height:56px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.12));box-shadow:1px 0 0 rgba(255,255,255,.5);transform:rotate(-28deg);transform-origin:bottom}
   .gbsp b:nth-child(1){left:6px}.gbsp b:nth-child(2){left:20px}.gbsp b:nth-child(3){left:34px}.gbsp b:nth-child(4){left:48px}.gbsp b:nth-child(5){left:62px}.gbsp b:nth-child(6){left:76px}
 }
 /* Wärme: eigene Ebene über dem Gerät (nicht invertiert), Sockel etwas grauer, damit Wärme heller leuchten kann */
@@ -1287,7 +1287,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 372 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 373 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1566,6 +1566,10 @@ setInterval(()=>{if(!document.hidden)try{eqPos()}catch(_){}},700);
     const k=b.dataset.k;if(k){if(k==='ArrowUp'||k==='ArrowDown')tick();key(k);if(k==='ArrowUp'||k==='ArrowDown')rt=setTimeout(()=>{ri=setInterval(()=>key(k),90)},420);return}
     (act[b.id]||(()=>{}))()});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>P.addEventListener(n,stop));P.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});P.addEventListener('contextmenu',e=>e.preventDefault())})();
+function gbFit(){const P=$('gbPad');if(!P||document.documentElement.dataset.shell!=='gb'||LANDQ.matches)return;const ww=P.parentNode.getBoundingClientRect(),sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),
+  top=Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0)+8,sb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sb'))||0,bot=innerHeight-sb-10,k=Math.max(.5,Math.min(1.1,(innerWidth-20)/400,(bot-top)/340));
+  P.style.setProperty('--gbk',k.toFixed(3));P.style.setProperty('--gbx',(innerWidth/2-ww.left)+'px');P.style.setProperty('--gby',((top+bot)/2-ww.top)+'px')}
+addEventListener('resize',()=>setTimeout(gbFit,50));setInterval(()=>{if(!document.hidden)try{gbFit()}catch(_){}},800);
 /* Spice/Infrarot (v370): warme Teile – Lampe, Tonarmlager, laufender Motor unter dem Teller – glühen im Querformat */
 function irPos(){const g=$('irGlow');if(!g)return;const sh=document.documentElement.dataset.shell,xr=sh==='xray',on=(sh==='ir'||xr)&&LANDQ.matches;g.classList.toggle('on',on);if(!on)return;
   const put=(b,el,k)=>{if(!el){b.style.display='none';return}const r=el.getBoundingClientRect();if(!r.width){b.style.display='none';return}b.style.display='';const d=Math.max(r.width,r.height)*k;Object.assign(b.style,{left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',width:d+'px',height:d+'px'})};
@@ -2350,7 +2354,8 @@ const CHANGES={
   369:['Plattenspieler „Referenz“ heißt jetzt „Klassik“'],
   370:['Neuer Look „Spice“ wie eine Infrarotkamera: alles invertiert, schwarze Platte wird weiß','Warme Teile glühen: Lampe, Tonarmlager, laufender Motor','Auswahl: Einstellungen › Player › Farbe des Gehäuses'],
   371:['Neuer Look „Röntgen“: Metall hell, Vinyl und Kunststoff durchscheinend','Gehäuse milchig mit feinen Innenteilen, Motor schimmert durch die Platte'],
-  372:['Neuer Look „Handheld“: grünes Pixel-Display, Steuerkreuz statt Rad','A bestätigt, B Titelliste, Select = MENU, Start = Start/Pause']};
+  372:['Neuer Look „Handheld“: grünes Pixel-Display, Steuerkreuz statt Rad','A bestätigt, B Titelliste, Select = MENU, Start = Start/Pause'],
+  373:['Handheld: Select und Start tiefer, mit klarem Abstand zum Steuerkreuz','Tasten passen sich jeder Handygröße an']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
