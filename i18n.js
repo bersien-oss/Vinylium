@@ -1,6 +1,9 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Klick-Ton": "Click sound",
+"Klick": "Click",
+"Geigerzähler": "Geiger counter",
 "Rennrot": "Racing Red",
 "Luxus": "Luxury",
 "Uhrwerk": "Clockwork",
@@ -799,6 +802,9 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Klick-Ton": "Dźwięk kliknięcia",
+"Klick": "Klik",
+"Geigerzähler": "Licznik Geigera",
 "Rennrot": "Wyścigowa czerwień",
 "Luxus": "Luksus",
 "Uhrwerk": "Mechanizm zegarka",
@@ -1597,6 +1603,9 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Klick-Ton": "Sonido de clic",
+"Klick": "Clic",
+"Geigerzähler": "Contador Geiger",
 "Rennrot": "Rojo carreras",
 "Luxus": "Lujo",
 "Uhrwerk": "Relojería",
@@ -2094,6 +2103,9 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Klick-Ton": "Suono del clic",
+"Klick": "Clic",
+"Geigerzähler": "Contatore Geiger",
 "Rennrot": "Rosso corsa",
 "Luxus": "Lusso",
 "Uhrwerk": "Meccanismo",
@@ -2591,6 +2603,9 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Klick-Ton": "Son du clic",
+"Klick": "Clic",
+"Geigerzähler": "Compteur Geiger",
 "Rennrot": "Rouge course",
 "Luxus": "Luxe",
 "Uhrwerk": "Mouvement",
@@ -3088,6 +3103,9 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Klick-Ton": "Som do clique",
+"Klick": "Clique",
+"Geigerzähler": "Contador Geiger",
 "Rennrot": "Vermelho corrida",
 "Luxus": "Luxo",
 "Uhrwerk": "Relojoaria",
@@ -3585,6 +3603,9 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Klick-Ton": "Звук клацання",
+"Klick": "Клац",
+"Geigerzähler": "Лічильник Гейгера",
 "Rennrot": "Гоночний червоний",
 "Luxus": "Люкс",
 "Uhrwerk": "Годинниковий механізм",
