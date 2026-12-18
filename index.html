@@ -1480,7 +1480,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 398 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 399 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2591,7 +2591,8 @@ const CHANGES={
   395:['Neuer Look „Analyst“: dunkles Holz, Perserteppich, grüner Samt, Messing','Der Tonarm ist eine Tabakpfeife, beim Spielen steigt ein dünner Rauchfaden auf'],
   396:['Plattentellermatten: 15 eigene Matten unter Einstellungen › Plattenspieler','Jeder Plattenspieler hat eine passende Standardmatte (Automatisch)','„Farbe des Gehäuses“ heißt jetzt „Look“'],
   397:['Surreal stärker geschmolzen: das Rad zerfließt nach unten, der Plattenspieler tropft','Pferde auf langen dünnen Beinen, eine weiche Platte hängt unter dem Display hervor'],
-  398:['Versionshinweis: „Schließen“ steht genau mittig unter der letzten Zeile']};
+  398:['Versionshinweis: „Schließen“ steht genau mittig unter der letzten Zeile'],
+  399:['Look-Liste endet mit Copper, G-Boy, „Eigene Farbe …“, danach deine gespeicherten Farben']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4833,7 +4834,7 @@ function buildSpecial(){
 }
 /* user v390: „Eigene Farbe“ ist IMMER der letzte Eintrag der Gehäuse-Liste, G-Boy direkt davor – egal welche Looks/Gruppen dazukommen */
 function shellTail(){const se=$('shell');if(!se)return;const sp=$('spG');if(sp&&se.lastElementChild!==sp)se.appendChild(sp);
-  const g=se.querySelector('option[value="gb"]'),c=se.querySelector('option[value="custom"]');if(g&&sp)sp.appendChild(g);if(c&&sp)sp.appendChild(c)}
+  const g=se.querySelector('option[value="gb"]'),c=se.querySelector('option[value="custom"]');if(g&&sp)sp.appendChild(g);if(c&&sp)sp.appendChild(c);/* v399 (user): gespeicherte eigene Farben stehen NACH „Eigene Farbe …“ */if(sp)se.querySelectorAll('option[value^="cu:"]').forEach(o=>sp.appendChild(o))}
 function applyShell(v){
   const h=document.documentElement;
   const c=cfgOf(v);
