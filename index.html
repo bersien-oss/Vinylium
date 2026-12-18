@@ -1799,7 +1799,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 452 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 453 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2964,7 +2964,8 @@ const CHANGES={
   449:['Neu: Einstellungen › Allgemein › „Rad-Drehrichtung umkehren“'],
   450:['Railway heißt jetzt Steampunk: grüner Glanzlack, poliertes Messing, Kupferrohre','Die Lok fährt weiter im Kreis, jetzt im Steampunk-Stil, der Dampf bleibt','Statt Andreaskreuz ein Manometer, dessen Zeiger beim Spielen steigt'],
   451:['Ash: Aschenbecher aus dickem Glas mit Kerben, Sternschliff, Asche und ausgedrückter Kippe','Tonarm: schwarze Zigarettenspitze mit echter Zigarette (Filter, Papier, Asche, Glut)','Ash-Look + Ash-Plattenspieler: Zigarette bleibt farbig'],
-  452:['Fehler behoben: heller Papierstreifen auf den Tonarmen fast aller Plattenspieler','Steampunk-Dampf verschwindet beim Wechsel, Glut glimmt nur beim Spielen','Markierte Zeile in mehreren Looks besser lesbar, Apollo mit Sternen']};
+  452:['Fehler behoben: heller Papierstreifen auf den Tonarmen fast aller Plattenspieler','Steampunk-Dampf verschwindet beim Wechsel, Glut glimmt nur beim Spielen','Markierte Zeile in mehreren Looks besser lesbar, Apollo mit Sternen'],
+  453:['Steampunk: schlanker Messingrahmen, Gleis und Lok berühren ihn nicht mehr']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
