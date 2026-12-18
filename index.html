@@ -1778,7 +1778,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 447 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 448 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2938,7 +2938,8 @@ const CHANGES={
   444:['Ash: Plattenteller ist ein gläserner Aschenbecher, Tonarm eine qualmende Zigarette','Neue Plattenspieler: Ivory & Ebony (Elfenbein mit Tasten-Intarsie) und G-Boy','Pair findet jetzt auch zu diesen Looks den passenden Plattenspieler'],
   445:['Neue Player-Looks: Metron, Apollo, Railway, Neon City, Pizza','Mit Pair passt der Plattenspieler automatisch dazu'],
   446:['Jeder Plattenspieler hat jetzt seinen Player-Look: gleiche Namen, gleiche Reihenfolge','„Kombination speichern …“ steht über „Kombination“','Fehler behoben: Uhrwerk schimmerte bei Op-Art/Psychedelic/Strawberry Mod durch'],
-  447:['Neon City Player neu: Streifensonne am Horizont, Neon-Gitterboden, keine Stacheldraht-Linien mehr']};
+  447:['Neon City Player neu: Streifensonne am Horizont, Neon-Gitterboden, keine Stacheldraht-Linien mehr'],
+  448:['Die Frage nach der Neigung kommt nur noch beim Submarine-Look']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5329,7 +5330,8 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  let evN=0,diagT=0;const diag=()=>{clearTimeout(diagT);const n0=evN;diagT=setTimeout(()=>{if(!sw.checked)return;if(evN>n0)toast(t('Neigung aktiv ✓ – Handy kippen'));else toast(t(needP()?'Noch kein Sensorsignal – bitte einmal irgendwo tippen':'Kein Signal vom Bewegungssensor (Gerät hat evtl. keinen)'))},2500)};
  const on=async()=>{try{if(needP()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');tDenied=true;toast(t('Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.'));return}}removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}catch(e){toast(t('Neigung: bitte einmal auf den Bildschirm tippen, um den Sensor zu erlauben'));armTap()}};
  let armF=null;const disarm=()=>{if(armF){removeEventListener('touchend',armF,true);removeEventListener('click',armF,true);armF=null}};
- const armTap=()=>{disarm();const f=e=>{if(e&&e.target&&e.target.id==='tiltAsk')return;disarm();if(sw.checked)on()};armF=f;addEventListener('touchend',f,true);addEventListener('click',f,true)};
+ /* v448 (user): nur nach der Neigung fragen, wenn ein Submarine-Look (Player oder Plattenspieler) aktiv ist – sonst bleibt der Tipp unbeachtet */const subOn=()=>H.dataset.deck==='sub'||H.dataset.shell==='sub';window.__tiltAsked=0;
+ const armTap=()=>{disarm();const f=e=>{if(e&&e.target&&e.target.id==='tiltAsk')return;if(!subOn())return;disarm();if(sw.checked){window.__tiltAsked++;on()}};armF=f;addEventListener('touchend',f,true);addEventListener('click',f,true)};
  sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked){on();if(needP())armTap()}else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
  /* iOS fragt nur nach einem Fingertipp: war der Schalter schon an, beim ersten Tippen nach dem Start die Erlaubnis holen (vorher reagierte das Wasser nach Neustart gar nicht) */
  if(sw.checked){if(needP())armTap();else on()}
