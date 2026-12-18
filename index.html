@@ -336,16 +336,19 @@ html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenl
 /* Liedtext-Look „Infrarot": Wärmebild-Farben auf tiefem Violett */
 html.lyir .nback:has(#lyV:not([hidden])){background:radial-gradient(120% 80% at 50% 40%,#2a2a2a,#0b0b0b 70%)}
 /* Liedtext: kein Rücklink oben links (user v355) – MENU bzw. L führen zurück */
-.sheet:has(#nFlip.ly.on) #nX{visibility:hidden;pointer-events:none}
+.sheet:has(#nFlip.ly.on) #nX,.sheet:has(#nFlip.ly.on)>.panel>.ph .navb{visibility:hidden;pointer-events:none}
 html.lyir #lyr p{opacity:1;transition:color .6s,text-shadow .6s}
 html.lyir #lyr p.cur{transform:scale(1.04)}
 /* Liedtext-Look „Sternenflug": Text gleitet schräg in die Tiefe vor einem Sternenhimmel (eigene Gestaltung) */
 html.lystar .nback:has(#lyV:not([hidden])){overflow:hidden;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 33% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 47%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 52% 31%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1px 1px at 6% 83%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 93% 78%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 61% 92%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 24% 41%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 44% 6%,rgba(255,255,255,.7) 50%,transparent 51%) #000;background-size:190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px}
 html.lystar .nback:has(#lyV:not([hidden])) .nbar{position:relative;z-index:2}
 html.lystar #lyV:not([hidden]){position:absolute;inset:10px 0 0;overflow:hidden;isolation:isolate;transform-style:flat}html.lystar #lyV .lyh,html.lystar #lyV .lyoff,html.lystar #lyV .lysrc{display:none!important}
-html.lystar #lyr{position:absolute;z-index:1;left:7%;right:7%;top:0;text-align:center;transform-origin:50% var(--lyo,0px);transform:translateY(calc(var(--lyy,240px) - var(--lyo,0px))) perspective(340px) rotateX(30deg);transition:transform .9s linear;will-change:transform}
-html.lystar #lyr p{color:#f2c84b;transition:opacity .9s linear;font-weight:800;font-size:21px;letter-spacing:.02em;line-height:1.25;transform:none;padding:5px 0}
+html.lystar #lyr{position:absolute;z-index:1;left:7%;right:7%;top:0;text-align:center;transform-origin:50% var(--lyo,0px);transform:translateY(calc(var(--lyy,240px) - var(--lyo,0px))) perspective(230px) rotateX(44deg);will-change:transform}
+html.lystar #lyr p{color:#f2c84b;font-weight:800;font-size:21px;letter-spacing:.02em;line-height:1.25;transform:none;padding:5px 0}
 html.lystar #lyr p.cur{color:#ffe27a;opacity:1;transform:none}
+/* Pause ohne Gesang: eigener Raumsoldaten-Helm zwischen den Zeilen (frei entworfen) */
+html.lystar #lyr p.pz::after,html.lystar #lyr p.pzb::before,html.lystar #lyr p.gap::after{content:"";display:block;height:64px;margin:16px auto;width:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C18 4 9 14 9 28v10l-3 9 9 6h34l9-6-3-9V28C55 14 46 4 32 4z' fill='%23e9e9e4'/%3E%3Cpath d='M12 30h40v5H12z' fill='%23222'/%3E%3Cpath d='M16 30c0 6 5 9 11 9l5-5 5 5c6 0 11-3 11-9z' fill='%23111'/%3E%3Cpath d='M26 44h12l-2 8h-8z' fill='%23333'/%3E%3Cpath d='M20 46l4 4M44 46l-4 4M28 12h8' stroke='%23999' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='20' r='3' fill='%23f2c84b'/%3E%3C/svg%3E") center/contain no-repeat}html.lystar #lyr p.gap.pz::after{content:""}
+html:not(.lystar) #lyr p.gap::after{content:none}
 html.lystar #lyr.plain p{color:#f2c84b;font-size:19px;font-weight:700}
 html:not(.lystar) .nback:has(#lyV:not([hidden])) #lyActs{position:sticky;bottom:-14px;z-index:3;gap:6px;margin:10px -16px 0!important;padding:14px 0 18px;background:linear-gradient(transparent,var(--bg,#0d0d10) 45%)}
 html.lystar .nback:has(#lyV:not([hidden])) #lyActs{position:absolute;left:0;right:0;bottom:8px;margin:0!important;z-index:3;gap:6px}html .nback:has(#lyV:not([hidden])) #lyActs .btn{padding:6px 12px;font-size:13px;min-height:0;background:rgba(20,20,26,.85)}
@@ -1155,7 +1158,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 355 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 356 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2179,7 +2182,8 @@ const CHANGES={
   352:['Neue Gehäuse-Looks „Spice“ (Infrarot) und „Weltraumsaga“','Auswahl: Einstellungen › Farbe des Gehäuses › Special'],
   353:['„Spice“ jetzt nur Schwarz-Weiß, fein schattiert und matt','Box-Ansicht füllt das Display ganz aus'],
   354:['Plattenspieler „Astronomie“ heißt jetzt „Apollo“'],
-  355:['Liedtext ohne Rücklink oben links – zurück mit MENU']};
+  355:['Liedtext ohne Rücklink oben links – zurück mit MENU'],
+  356:['Sternenflug: Text fließt gleichmäßig wie im Vorspann, spitzer nach hinten','In Pausen ohne Gesang erscheint ein Raumsoldaten-Helm','Rücklink im Liedtext jetzt wirklich weg']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2662,7 +2666,7 @@ async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyI
   if(!it){L.innerHTML='';$('lyH').textContent='';return}
   $('lyH').textContent=it.name+' – '+(it.artists||[]).map(a=>a.name).join(', ');L.innerHTML='<p>'+esc(t('Lade den Liedtext …'))+'</p>';
   const v=await lyLoad(it);if(lyId!==id)return;
-  if(v.sync&&v.sync.length){lyLines=v.sync;L.innerHTML=v.sync.map(l=>l.x?`<p>${esc(l.x)}</p>`:'<p class="gap"></p>').join('')}
+  if(v.sync&&v.sync.length){lyLines=v.sync;const S=v.sync;L.innerHTML=S.map((l,k)=>{const pz=(S[k+1]&&S[k+1].t-l.t>9000)?' pz':'',pb=(k===0&&l.t>9000)?' pzb':'';return l.x?`<p class="${(pz+pb).trim()}">${esc(l.x)}</p>`:`<p class="gap${pz}${pb}"></p>`}).join('')}
   else if(v.plain){L.classList.add('plain');L.innerHTML=v.plain.split(/\r?\n/).map(x=>x.trim()?`<p>${esc(x)}</p>`:'<p class="gap"></p>').join('')}
   else L.innerHTML='<p>'+esc(t(v.instr?'Instrumental – ohne Text.':'Kein Liedtext gefunden.'))+'</p>';
   const has=!!((v.sync&&v.sync.length)||v.plain);
@@ -2703,10 +2707,18 @@ function lySync(it,pos){if(!lyOn())return;lyShow(it);
   if(lyStarOn()&&$('lyEd').hidden&&!lyLines.length&&$('lyr').classList.contains('plain')&&it&&it.duration_ms){const L=$('lyr');lyStarPos((L.scrollHeight||0)*Math.min(1,Math.max(0,pos/it.duration_ms)));return}
   if(!lyLines.length||!$('lyEd').hidden)return;pos-=lyOffGet();
   let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos+250)i=k;else break}
+  if(lyStarOn())lyFlowGo();
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');if(LS.get('vin_lystar')==='2')lyIr();
-  if(lyStarOn()){$('lyr').closest('.nback').scrollTop=0;lyStarPos(el.offsetTop+el.offsetHeight/2);return}
+  if(lyStarOn()){$('lyr').closest('.nback').scrollTop=0;lyFlowGo();return}
   if(Date.now()-lyUser>4000){const box=$('lyr').closest('.nback');box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
+/* Sternenflug fließt wie ein Vorspann: Position wird jedes Bild zwischen aktueller und nächster Zeile gleitend berechnet (keine Zeilensprünge) */
+let lyRaf=0;const lyAnc=p=>p.offsetTop+Math.min(p.offsetHeight,30)/2;
+function lyFlowY(pos){const ps=$('lyr').children;let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos)i=k;else break}
+  const y0=i<0?0:(ps[i]?lyAnc(ps[i]):0),n=ps[i+1],t0=i<0?0:lyLines[i].t,t1=lyLines[i+1]?lyLines[i+1].t:0;
+  if(!n||!(t1>t0))return y0;const f=Math.max(0,Math.min(1,(pos-t0)/(t1-t0)));return y0+(lyAnc(n)-y0)*f}
+function lyFlowTick(){lyRaf=0;if(!(lyStarOn()&&lyOn()&&lyLines.length&&$('lyEd').hidden))return;lyStarPos(lyFlowY(spPos()-lyOffGet()));if(spSt&&spSt.is_playing&&!document.hidden)lyRaf=requestAnimationFrame(lyFlowTick)}
+function lyFlowGo(){if(!lyRaf)lyRaf=requestAnimationFrame(lyFlowTick)}
 /* Herz unten rechts: zeigt, ob der Song schon in den Lieblingssongs ist; Tippen fügt hinzu bzw. nimmt heraus */
 let likeId='',liked=false;
 // „+“ neben dem Herz: laufendes Album mit einem Tipp auf die Wunschliste
