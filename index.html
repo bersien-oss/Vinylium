@@ -270,7 +270,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
 
-#tkH{display:none!important}/* Titelliste ohne Zeile Album – Band: man sieht, wo man ist */
+.grvl{display:none}@media (orientation:landscape) and (min-aspect-ratio:5/4){.grvl{display:block}}#tkH{display:none!important}/* Titelliste ohne Zeile Album – Band: man sieht, wo man ist */
 #bkM.bkdue::after{content:attr(data-d);margin-left:auto;padding-left:10px;font-size:13px;color:var(--mut);font-weight:500}#bkM.bkdue::before{content:"";order:2;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);flex:none}
 /* ---------- Vinyl News ---------- */
 #newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
@@ -482,6 +482,13 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   html.nlon .nlrim{opacity:1}html[data-deck=silver] .nlamp b,html[data-deck=glass] .nlamp b,html[data-deck=wood] .nlamp b,html[data-deck=opart] .nlamp b,html[data-deck=mod] .nlamp b,html[data-deck=pizza] .nlamp b{--nlr:rgba(20,20,24,.85)}html[data-deck=ref] .nlamp,html[data-deck=opart] .nlamp,html[data-deck=mod] .nlamp{--d:calc(var(--tw)/2 + max(24px,var(--tw)*.075) + var(--cs)*.5)}html.mixon .nlrim{visibility:hidden}
   .nlglow{position:absolute;left:14px;top:14px;width:var(--tw);height:var(--tw);border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
     background:radial-gradient(ellipse 58% 46% at 22% 20%,rgba(255,228,170,.30),rgba(255,222,160,.12) 45%,rgba(255,220,150,0) 75%)}
+  /* Plattenlicht macht die Rillen sichtbar: dieselben Rillen hell und kontrastreich, nur im Lichtkegel (von oben links), mit feinem Streiflicht-Glanz */
+  .grvl{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1;background:center/100% 100% no-repeat;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
+    filter:brightness(3.2) contrast(1.9) sepia(.55) saturate(1.3);
+    -webkit-mask:radial-gradient(ellipse 62% 52% at 22% 20%,#000,rgba(0,0,0,.55) 40%,transparent 78%);mask:radial-gradient(ellipse 62% 52% at 22% 20%,#000,rgba(0,0,0,.55) 40%,transparent 78%)}
+  .grvl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 285deg,transparent 0deg,rgba(255,236,190,.22) 14deg,rgba(255,244,215,.38) 20deg,rgba(255,236,190,.22) 26deg,transparent 40deg);
+    -webkit-mask:radial-gradient(circle closest-side,transparent 34%,#000 38% 96%,transparent 99%);mask:radial-gradient(circle closest-side,transparent 34%,#000 38% 96%,transparent 99%)}
+  html.nlon .grvl{opacity:.75}html.mixon .grvl,html.norec .grvl,html.recout .grvl{visibility:hidden}
   html.nlon .nlglow{opacity:1}html.mixon .nlglow,html.mixon .nlamp,html.norec .nlglow{visibility:hidden}
   .ttd .arm{pointer-events:auto;cursor:grab;touch-action:none}html.armdrag .arm{transition:none!important;cursor:grabbing}html.armdrag .arm,html.armlift .arm{filter:drop-shadow(14px 22px 9px rgba(0,0,0,.32))}
   .armbase{position:absolute;left:calc(14px + var(--tw)*1.01);top:calc(14px + var(--tw)*.07);width:calc(var(--tw)*.18);height:calc(var(--tw)*.18);filter:drop-shadow(2px 4px 4px rgba(0,0,0,.45))}
@@ -1028,7 +1035,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 332 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 333 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1066,7 +1073,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 </div>
 <button class="ppb" id="ppB" type="button" tabindex="-1" aria-label="Start / Pause"><svg class="ppw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><i class="ppk"><b class="ppl"></b></i></button>
 <div class="wheelwrap">
-  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
+  <div class="wheel" id="wheel" tabindex="0" role="group" aria-label="Plattenrad: drehen zum Blättern"><i class="grv grvp" id="grvp" aria-hidden="true"></i><i class="grv" id="grv" aria-hidden="true"></i><i class="grvl" id="grvl" aria-hidden="true"></i><i class="wdeco" aria-hidden="true"><b></b><b></b></i>
     <button class="wb t" id="wMenu" tabindex="-1">MENU</button>
     <button class="wb l" id="wPrev" tabindex="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14l-10-7z"/></svg></button>
     <button class="wb r" id="wNext" tabindex="-1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM5 5v14l10-7z"/></svg></button>
@@ -2001,7 +2008,8 @@ const CHANGES={
   329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten'],
   330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner'],
   331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band'],
-  332:['Backup-Erinnerung: kleiner Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist','Kein Sicherungs-Banner mehr in der Sammlung','Mitte lang drücken führt überall zu On Air']};
+  332:['Backup-Erinnerung: kleiner Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist','Kein Sicherungs-Banner mehr in der Sammlung','Mitte lang drücken führt überall zu On Air'],
+  333:['Plattenlicht macht die Rillen sichtbar: Rillen, Pausen und Einlaufrille im Licht, mit feinem Glanz']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2189,7 +2197,7 @@ function matDraw(){const k=matKind();if(matDraw.k===k)return;matDraw.k=k;documen
 function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const au=it&&it.album&&it.album.uri,pr=platId&&recs.find(x=>x.id===platId&&(x.spUri===au||'rec:'+x.id===au)),r=it?(pr||spRecOf(it)||recs.find(x=>'rec:'+x.id===au)):null,inch=vinylSize(r),gaps=vinylGaps(it),vc=r&&r.vcol||'';
   const key=inch+'|'+vc+'|'+gaps.map(x=>x.toFixed(3)).join(',');if(key===VG.key)return;
   const g=vinylGeo(inch);Object.assign(VG,g,{key});
-  const el=$('grv');if(el)el.style.backgroundImage=vinylSVG(g,gaps,false,vc);document.documentElement.classList.toggle('vlight',/^(white|clear|yellow|gold|splatter:(white|clear|yellow)|trans:(white|yellow))/.test(vc));const ep=$('grvp');if(ep)ep.style.backgroundImage=vinylSVG(g,gaps,true);
+  const el=$('grv');if(el){el.style.backgroundImage=vinylSVG(g,gaps,false,vc);const gl=$('grvl');if(gl)gl.style.backgroundImage=el.style.backgroundImage}document.documentElement.classList.toggle('vlight',/^(white|clear|yellow|gold|splatter:(white|clear|yellow)|trans:(white|yellow))/.test(vc));const ep=$('grvp');if(ep)ep.style.backgroundImage=vinylSVG(g,gaps,true);
   spdSet(inch)}
 // Drehtempo der Platte auf dem Bildschirm: echt (33⅓ bzw. 45 U/min) oder ruhiger; das Spulen beim Drehen von Hand bleibt im echten Maßstab
 function spdSet(inch){if(inch==null)inch=spdSet.i||12;spdSet.i=inch;const f=LS.get('vin_spdf')==='real'?1:2;document.documentElement.style.setProperty('--spd',((inch===7?1.333:1.8)*f).toFixed(3)+'s')}
