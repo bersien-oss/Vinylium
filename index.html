@@ -792,7 +792,7 @@ html.pileL .grid.m-full .rec .cov,html.crate .grid.m-full .rec .cov{will-change:
 /* Vollbild: Kennzeichen (DIGITAL/Vinyl) nicht aufs Cover, sondern neben die Seitenpunkte */
 .grid.m-full .rec.dig .cov::after,.grid.m-full .rec.vin .cov::after{display:none}
 /* digitale Alben (noch nicht auf Vinyl gekauft): grüner Rahmen und DIGITAL auch im Vollbild (v325) */
-.grid.m-full .rec.dig .cov{outline:3px solid #1db954;outline-offset:-3px}.dgl{display:none}.grid.m-full .rec.dig .cov .dgl{display:block;font-style:normal;position:absolute;left:10px;top:10px;z-index:3;padding:4px 8px;border-radius:6px;background:#0a0f0a;color:#4dff88;font:700 11px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45)}
+.grid.m-full .rec.dig .cov{outline:3px solid #1db954;outline-offset:-3px}.rec.wsh .cov{box-shadow:0 0 0 2px #e5383b,0 2px 8px rgba(0,0,0,.4)}.grid.m-full .rec.wsh .cov{outline:3px solid #e5383b;outline-offset:-3px}.grid.m-full .rec.wsh .cov .dgl.wl{display:block;font-style:normal;position:absolute;left:10px;top:10px;z-index:3;padding:4px 8px;border-radius:6px;background:#140808;color:#ff5a5f;font:700 11px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em;text-shadow:0 0 4px rgba(255,90,95,.9);box-shadow:inset 0 0 0 1px rgba(255,90,95,.45)}.dgl{display:none}.grid.m-full .rec.dig .cov .dgl{display:block;font-style:normal;position:absolute;left:10px;top:10px;z-index:3;padding:4px 8px;border-radius:6px;background:#0a0f0a;color:#4dff88;font:700 11px/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em;text-shadow:0 0 4px rgba(77,255,136,.9);box-shadow:inset 0 0 0 1px rgba(77,255,136,.45)}
 .grid.m-full .rec.dig .cov img{border-radius:inherit}
 
 html.curdig #pgDots::before,html.curvin #pgDots::before{display:none}
@@ -1035,7 +1035,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 333 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 334 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1220,7 +1220,7 @@ async function save(r){
 }
 
 /* ================= Liste ================= */
-const card=r=>`<button class="rec${r.dig?' dig':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}${vavHas(r)?VAV_ICON:''}${r.dig?'<i class="dgl" aria-hidden="true">DIGITAL</i>':''}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
+const card=r=>`<button class="rec${r.dig?' dig':r.wish?' wsh':view==='a'?' vin':''}" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}${vavHas(r)?VAV_ICON:''}${r.dig?'<i class="dgl" aria-hidden="true">DIGITAL</i>':r.wish?'<i class="dgl wl" aria-hidden="true">WISH</i>':''}</div><div class="rt"><h3>${esc(r.title||t('Ohne Titel'))}</h3><p>${esc(r.artist||'')}${r.year?` · <span class="yr">${esc(r.year)}</span>`:''}${r.wish?' · <span class="tg">'+t('Wunsch')+'</span>':''}${r.rating?` · <span class="stars">${'★'.repeat(r.rating)}</span>`:''}</p></div><span class="chev" aria-hidden="true">›</span></button>`;
 let platId='';
 function plMark(){document.querySelectorAll('#grid .rec').forEach(e=>e.classList.toggle('onplat',!!platId&&e.dataset.id===platId))}
 function render(){$('tools').hidden=isFull()||!window.srchMode;setTimeout(()=>{try{vavCheck(recs)}catch(e){}},2500);setTimeout(nrShow,0);setTimeout(plMark,0);setTimeout(()=>window.fsFlip&&fsFlip(),0);$('grid').dataset.v=view;
@@ -2009,7 +2009,8 @@ const CHANGES={
   330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner'],
   331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band'],
   332:['Backup-Erinnerung: kleiner Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist','Kein Sicherungs-Banner mehr in der Sammlung','Mitte lang drücken führt überall zu On Air'],
-  333:['Plattenlicht macht die Rillen sichtbar: Rillen, Pausen und Einlaufrille im Licht, mit feinem Glanz']};
+  333:['Plattenlicht macht die Rillen sichtbar: Rillen, Pausen und Einlaufrille im Licht, mit feinem Glanz'],
+  334:['Wunschliste: roter Rahmen und Label WISH']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
