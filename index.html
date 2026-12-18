@@ -1590,7 +1590,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 431 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 432 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2734,7 +2734,8 @@ const CHANGES={
   428:['Neuer Player-Look Submarine: genietete Stahlplatten, Messing,Display halb mit Wasser, schwappt beim Neigen (Schalter Kippen)'],
   429:['Timeless: beim Spielen sieht man das arbeitende Uhrwerk statt der Platte'],
   430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)'],
-  431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig']};
+  431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig'],
+  432:['Submarine: Display läuft beim Spielen voll – Handy kippen zum Ausgießen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -5135,16 +5136,19 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    g.beginPath();g.moveTo(0,-s*1.12);g.lineTo(0,-s*.32);g.moveTo(-s*.62,s*.12);g.lineTo(-s*.2,-s*.32);g.moveTo(s*.62,s*.12);g.lineTo(s*.2,-s*.32);g.strokeStyle='rgba(60,70,80,.35)';g.stroke();g.restore()};
  const boatStep=(dt,lim)=>{bv+=(-Math.sin(ang)*.25-bv*.4)*dt;bx+=bv*dt;if(bx>lim){bx=lim;bv=-Math.abs(bv)*.5}if(bx<-lim){bx=-lim;bv=Math.abs(bv)*.5}};
  /* v428: Display halb mit Wasser – Oberfläche bleibt waagerecht zur Schwerkraft (dreht mit -ang), Text bleibt lesbar (Wasser nur leicht getönt) */
+ /* v432 (user): Beim Spielen läuft das Display langsam voll (nur mit aktivem Neigungssensor, ohne Sensor bleibt es halb); Ausgießen durch Kippen ab ~19° (deutlich unter dem Winkel, bei dem iOS ins Querformat dreht), Wasser tropft an der tieferen Seite heraus. Füllstand WL = Anteil der Display-Höhe */
+ let WL=.5,DR=[];window.__subLevel=v=>{if(v!=null)WL=v;return WL};
  const dispWater=(dt,play)=>{const r=wv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),Hh=Math.round(r.height*d);if(!W||!Hh)return;if(wv.width!==W||wv.height!==Hh){wv.width=W;wv.height=Hh}
-   const cx=W/2,cy=Hh/2,D=Math.hypot(W,Hh),amp=Hh*.012*Math.min(1,Math.abs(vel)*1.5+.3),wy=x=>Math.sin(x/W*6+phase*2.4)*amp+Math.sin(x/W*13-phase*3.7)*amp*.4;
+   if(haveS){if(play)WL+=dt*.0035;const ex=Math.abs(ang)-.33;if(ex>0){WL-=dt*Math.min(.25,ex*.7);if(WL>.1&&Math.random()<.7)DR.push({x:ang<0?W-2*d:2*d,y:Hh*(1-WL*.6)+(Math.random()-.5)*Hh*.1,vx:(ang<0?1:-1)*(10+Math.random()*30)*d,vy:0,r:(1.5+Math.random()*2.5)*d})}}else WL+=(.5-WL)*Math.min(1,dt);WL=Math.max(.08,Math.min(.84,WL));
+   const cx=W/2,cy=Hh/2,D=Math.hypot(W,Hh),L0=Hh*(.5-WL),amp=Hh*.012*Math.min(1,Math.abs(vel)*1.5+.3),wy=x=>L0+Math.sin(x/W*6+phase*2.4)*amp+Math.sin(x/W*13-phase*3.7)*amp*.4;
    wc.clearRect(0,0,W,Hh);wc.save();wc.translate(cx,cy);wc.rotate(ang);
    wc.beginPath();wc.moveTo(-D,wy(-D));for(let x=-D;x<=D;x+=W/24)wc.lineTo(x,wy(x));wc.lineTo(D,D);wc.lineTo(-D,D);wc.closePath();
    const g=wc.createLinearGradient(0,0,0,Hh*.6);g.addColorStop(0,'rgba(60,190,215,.26)');g.addColorStop(1,'rgba(10,70,110,.42)');wc.fillStyle=g;wc.fill();
    wc.strokeStyle='rgba(210,250,255,.75)';wc.lineWidth=1.4*d;wc.beginPath();for(let x=-D;x<=D;x+=W/24){x===-D?wc.moveTo(x,wy(x)):wc.lineTo(x,wy(x))}wc.stroke();
    boatStep(dt,.3);{const X=bx*W,s=W*.07,sl=(wy(X+2)-wy(X-2))/4;boat(wc,X,wy(X)-s*.05,s,Math.atan(sl)+Math.sin(phase*1.7)*.06)}
-   if(play&&Math.random()<.3)WB.push({x:(Math.random()-.5)*W*.9,y:Hh*.75,r:(1.2+Math.random()*2.8)*d,v:(16+Math.random()*24)*d});
+   if(play&&Math.random()<.3)WB.push({x:(Math.random()-.5)*W*.9,y:Hh*.7,r:(1.2+Math.random()*2.8)*d,v:(16+Math.random()*24)*d});
    wc.fillStyle='rgba(225,250,255,.35)';wc.strokeStyle='rgba(235,252,255,.55)';wc.lineWidth=.8*d;WB=WB.filter(b=>{b.y-=b.v*dt;b.x+=Math.sin(phase*4+b.y*.08)*.35*d;if(b.y<wy(b.x)+b.r)return false;wc.beginPath();wc.arc(b.x,b.y,b.r,0,7);wc.fill();wc.stroke();return true});
-   wc.restore()};
+   wc.restore();wc.fillStyle='rgba(120,215,235,.7)';DR=DR.filter(q=>{q.vy+=900*d*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>Hh+10)return false;wc.beginPath();wc.ellipse(q.x,q.y,q.r*.8,q.r*1.3,0,0,7);wc.fill();return true})};
  setInterval(()=>{if(!raf&&(dkOn()||shOn())&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}},500);
  window.__boat=()=>bx;window.__subWater=()=>{const x=wc.getImageData(0,0,wv.width,wv.height).data;let top=0,bot=0;for(let i=0;i<x.length;i+=4){const y=Math.floor(i/4/wv.width);if(x[i+3]>40){if(y<wv.height/2)top++;else bot++}}return {top,bot,w:wv.width,h:wv.height}};
  window.__subAng=()=>ang;}
