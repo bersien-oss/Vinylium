@@ -1480,7 +1480,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 397 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 398 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2590,15 +2590,18 @@ const CHANGES={
   394:['Neuer Look „Surreal“: gemalte Wüste am Meer, Himmel blau bis gelb','Die Platte tropft und schmilzt, eine weiche Platte hängt über Stein und Ast'],
   395:['Neuer Look „Analyst“: dunkles Holz, Perserteppich, grüner Samt, Messing','Der Tonarm ist eine Tabakpfeife, beim Spielen steigt ein dünner Rauchfaden auf'],
   396:['Plattentellermatten: 15 eigene Matten unter Einstellungen › Plattenspieler','Jeder Plattenspieler hat eine passende Standardmatte (Automatisch)','„Farbe des Gehäuses“ heißt jetzt „Look“'],
-  397:['Surreal stärker geschmolzen: das Rad zerfließt nach unten, der Plattenspieler tropft','Pferde auf langen dünnen Beinen, eine weiche Platte hängt unter dem Display hervor']};
+  397:['Surreal stärker geschmolzen: das Rad zerfließt nach unten, der Plattenspieler tropft','Pferde auf langen dünnen Beinen, eine weiche Platte hängt unter dem Display hervor'],
+  398:['Versionshinweis: „Schließen“ steht genau mittig unter der letzten Zeile']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
     const d=document.createElement('div');d.className='updw';d.setAttribute('role','status');d.innerHTML='<div class="updn"><p class="updh">'+lab+'</p><div class="sboard"><div class="srow sbig">'+[...o].map(cell).join('')+'</div></div></div>'+updList(old,NOW);
     const sc=$('screen'),sr=sc&&sc.getBoundingClientRect();if(sr&&sr.width>120&&sr.height>120){d.classList.add('insc');d.style.setProperty('--uk',Math.min(1,sr.width/400).toFixed(3));sc.appendChild(d)}else document.body.appendChild(d);const hide=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.onclick=hide;
     // muss ganz ins Display passen: Tafel und Schrift verkleinern, bis nichts übersteht
-    {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const un=d.querySelector('.updn'),uk=+(d.style.getPropertyValue('--uk')||1),mg=()=>{un.style.zoom=(uk*1.05*k).toFixed(3)};mg();/* zoom statt transform: das Layout schrumpft mit, nichts überlappt */const over=()=>{const kids=[...d.children].filter(e=>!e.classList.contains('updx')).map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4};
+    {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const un=d.querySelector('.updn'),uk=+(d.style.getPropertyValue('--uk')||1),mg=()=>{un.style.zoom=(uk*1.05*k).toFixed(3)};mg();/* zoom statt transform: das Layout schrumpft mit, nichts überlappt */const over=()=>{const kids=[...d.children].filter(e=>!e.classList.contains('updx')&&!e.classList.contains('updt')).map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4-((d.querySelector('.updt')||{}).offsetHeight||0)*2.6};
       for(let i=0;i<20&&over();i++){if(fs>12.5)fs-=.5;else{k*=.9;fs=Math.max(10.5,fs-.3)}d.style.setProperty('--ukk',k.toFixed(3));mg();ul.style.fontSize=fs+'px';d.style.gap=Math.round(22*k)+'px'}}}
+    /* v398 (user): „Schließen“ genau mittig zwischen letzter Zeile und Unterkante des Displays */
+    {const tt=d.querySelector('.updt'),ul=d.querySelector('.updl');if(tt&&ul){const place=()=>{tt.style.position='absolute';tt.style.left='0';tt.style.right='0';tt.style.textAlign='center';const D=d.getBoundingClientRect(),u=ul.getBoundingClientRect(),h=tt.getBoundingClientRect().height;tt.style.top=Math.round((u.bottom+D.bottom)/2-D.top-h/2)+'px'};place();requestAnimationFrame(place);setTimeout(place,400)}}
     requestAnimationFrame(()=>d.classList.add('on'));
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
     setTimeout(hide,d.querySelector('.updl')?60000:4200)};
