@@ -486,7 +486,7 @@ html.kb .wheelwrap{display:none}html.kb .ipod>.screen{flex:1 1 auto;width:100%;h
   .grvl{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1;background:center/100% 100% no-repeat;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
     filter:brightness(3.2) contrast(1.9) sepia(.55) saturate(1.3);
     -webkit-mask:radial-gradient(ellipse 62% 52% at 22% 20%,#000,rgba(0,0,0,.55) 40%,transparent 78%);mask:radial-gradient(ellipse 62% 52% at 22% 20%,#000,rgba(0,0,0,.55) 40%,transparent 78%)}
-  .grvl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 285deg,transparent 0deg,rgba(255,236,190,.22) 14deg,rgba(255,244,215,.38) 20deg,rgba(255,236,190,.22) 26deg,transparent 40deg);
+  .grvl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 270deg,transparent 0deg,rgba(255,236,190,.04) 12deg,rgba(255,240,205,.09) 25deg,rgba(255,236,190,.04) 38deg,transparent 50deg);
     -webkit-mask:radial-gradient(circle closest-side,transparent 34%,#000 38% 96%,transparent 99%);mask:radial-gradient(circle closest-side,transparent 34%,#000 38% 96%,transparent 99%)}
   html.nlon .grvl{opacity:.75}html.mixon .grvl,html.norec .grvl,html.recout .grvl{visibility:hidden}
   html.nlon .nlglow{opacity:1}html.mixon .nlglow,html.mixon .nlamp,html.norec .nlglow{visibility:hidden}
@@ -1035,7 +1035,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 334 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 335 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2010,7 +2010,8 @@ const CHANGES={
   331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band'],
   332:['Backup-Erinnerung: kleiner Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist','Kein Sicherungs-Banner mehr in der Sammlung','Mitte lang drücken führt überall zu On Air'],
   333:['Plattenlicht macht die Rillen sichtbar: Rillen, Pausen und Einlaufrille im Licht, mit feinem Glanz'],
-  334:['Wunschliste: roter Rahmen und Label WISH']};
+  334:['Wunschliste: roter Rahmen und Label WISH'],
+  335:['Rillenlicht: heller Streifen in der Mitte deutlich weicher']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
