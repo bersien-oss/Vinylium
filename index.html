@@ -316,6 +316,16 @@ html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenl
 .lyr p.gap{height:14px;padding:0}
 .lyed textarea{width:100%;min-height:220px;font-size:16px;line-height:1.4}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
+/* Liedtext-Look „Sternenflug": Text gleitet schräg in die Tiefe vor einem Sternenhimmel (eigene Gestaltung) */
+html.lystar .nback:has(#lyV:not([hidden])){overflow:hidden;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 33% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 47%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 52% 31%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1px 1px at 6% 83%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 93% 78%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 61% 92%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 24% 41%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 44% 6%,rgba(255,255,255,.7) 50%,transparent 51%) #000;background-size:190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px,190px 170px}
+html.lystar .nback:has(#lyV:not([hidden])) .nbar{position:relative;z-index:2}
+html.lystar #lyV:not([hidden]){position:absolute;inset:10px 0 0;overflow:hidden;isolation:isolate;transform-style:flat}html.lystar #lyV .lyh,html.lystar #lyV .lyoff,html.lystar #lyV .lysrc{display:none!important}
+html.lystar #lyr{position:absolute;z-index:1;left:7%;right:7%;top:0;text-align:center;transform-origin:50% var(--lyo,0px);transform:translateY(calc(var(--lyy,240px) - var(--lyo,0px))) perspective(340px) rotateX(30deg);transition:transform .9s linear;will-change:transform}
+html.lystar #lyr p{color:#f2c84b;transition:opacity .9s linear;font-weight:800;font-size:21px;letter-spacing:.02em;line-height:1.25;transform:none;padding:5px 0}
+html.lystar #lyr p.cur{color:#ffe27a;opacity:1;transform:none}
+html.lystar #lyr.plain p{color:#f2c84b;font-size:19px;font-weight:700}
+html.lystar .nback:has(#lyV:not([hidden])) #lyActs{position:absolute;left:0;right:0;bottom:8px;margin:0!important;z-index:3;gap:6px}html.lystar .nback:has(#lyV:not([hidden])) #lyActs .btn{padding:6px 12px;font-size:13px;min-height:0;background:rgba(20,20,26,.85)}
+@media(prefers-reduced-motion:reduce){html.lystar #lyr{transition:none}}
 @media (prefers-reduced-motion:reduce){.ncard{transition:none}}
 .nowp>*{flex-shrink:0}.nowp{padding-bottom:6px!important;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px}.nheart{position:absolute;right:max(8px,calc(var(--scr-pad,10px)*.75));bottom:max(6px,calc(var(--scr-pad,10px)*.6));z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:28px;line-height:44px;padding:0;cursor:pointer;transition:transform .2s,color .2s}
 .nheart[aria-pressed=true]{color:var(--acc)}
@@ -1046,7 +1056,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 342 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 343 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1060,7 +1070,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <div id="lyV" hidden><p class="lyh" id="lyH"></p><div class="lyoff" id="lyOff" hidden><button class="btn" type="button" id="lyOm" data-i18n>− Text früher</button><span id="lyOv">0,0 s</span><button class="btn" type="button" id="lyOp" data-i18n>Text später +</button></div><div class="lyr" id="lyr"></div>
     <div class="lyed" id="lyEd" hidden><textarea class="in" id="lyTx" rows="12" placeholder="Liedtext hier einfügen – eine Zeile pro Zeile. Mit Zeitangaben wie [01:23.45] läuft er mit."></textarea>
       <div class="acts" style="margin-top:8px"><button class="btn pri" id="lySv">Speichern</button><button class="btn" id="lyCa">Abbrechen</button><button class="btn del" id="lyDl" hidden>Eigenen Text löschen</button></div></div>
-    <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button></div>
+    <div class="acts" style="justify-content:center;margin-top:14px" id="lyActs"><button class="btn" id="lyEdB">✎ Liedtext selbst eintragen</button><button class="btn" type="button" id="lyStB" data-i18n>✦ Sternenflug</button></div>
     <p class="lysrc" id="lySrc"></p></div></div>
   </div></div>
 </div><div class="nlinkp" id="nLinkP" hidden><h3>Spotify-Album ändern</h3><p class="nlt" id="nLinkT"></p><p class="note" id="nLinkCur"></p><div id="nLinkF"><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><input class="in" id="nLinkIn" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acts"><button class="btn pri" id="nLinkGo" type="button">Zuordnen und abspielen</button></div></div><div class="acts"><button class="btn" id="nLinkX" type="button">Abbrechen</button></div></div><div class="nbig" id="nBig" hidden><i id="nBigBg"></i><img id="nBigI" alt=""></div><button class="nheart" id="nLike" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false">♡</button><button class="nheart nadd" id="nAdd" type="button" hidden>+</button><button class="nheart nly" id="nLy" type="button" aria-label="Liedtext">L</button></div>
@@ -2042,7 +2052,8 @@ const CHANGES={
   339:['Hauptmenü ist die oberste Ebene: kein Rücklink, MENU tut dort nichts','Wunschliste: Hinweis „Auch als Vinyl erhältlich“ mit Kauflinks'],
   340:['Nach App-Wechsel kein falsches „Platte ist zu Ende“ mehr','Beim Umdrehen keine durchsichtigen Ringe mehr'],
   341:['Am Albumende kehrt der Arm zurück, der Teller bleibt stehen','„Auch als Vinyl erhältlich“ auch bei Titeln mit „(Mix)“, „Remaster“ usw.'],
-  342:['Nach dem Umdrehen spielt Seite B weiter, ohne erneute Meldung','Drehen ins Querformat lässt Menüs und Einstellungen offen','Albumende im Hintergrund: beim Zurückkommen kehrt der Arm zurück']};
+  342:['Nach dem Umdrehen spielt Seite B weiter, ohne erneute Meldung','Drehen ins Querformat lässt Menüs und Einstellungen offen','Albumende im Hintergrund: beim Zurückkommen kehrt der Arm zurück'],
+  343:['Neuer Liedtext-Look „Sternenflug“: Text gleitet in die Tiefe','Einschalten in On Air › L › „✦ Sternenflug“']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2521,7 +2532,7 @@ async function lyLoad(it){const key=it.id||it.uri;if(lyCache.has(key))return lyC
   const v=d?{sync:d.syncedLyrics?lyParse(d.syncedLyrics):null,plain:d.plainLyrics||'',instr:!!d.instrumental,own:false}:{sync:null,plain:'',instr:false,own:false};
   lyCache.set(key,v);return v}
 let lyIt=null;
-async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyId=id;lyIt=it||null;lyLines=[];lyCur=-1;const L=$('lyr');L.className='lyr';lyEdit(false);$('lyActs').hidden=!it;$('lySrc').textContent='';
+async function lyShow(it){const id=it?(it.id||it.uri):'';if(id===lyId)return;lyId=id;lyIt=it||null;lyLines=[];lyCur=-1;const L=$('lyr');L.className='lyr';L.style.setProperty('--lyo','0px');lyEdit(false);$('lyActs').hidden=!it;$('lySrc').textContent='';
   if(!it){L.innerHTML='';$('lyH').textContent='';return}
   $('lyH').textContent=it.name+' – '+(it.artists||[]).map(a=>a.name).join(', ');L.innerHTML='<p>'+esc(t('Lade den Liedtext …'))+'</p>';
   const v=await lyLoad(it);if(lyId!==id)return;
@@ -2546,16 +2557,24 @@ function lyEdit(on){$('lyEd').hidden=!on;if(on)$('lyOff').hidden=true;else if(ly
     $('lyDl').hidden=!mine;$('lyEd').closest('.nback').scrollTop=0;setTimeout(()=>$('lyTx').focus(),50)}}
 function lyReload(){if(!lyIt)return;const it=lyIt;lyCache.delete(it.id||it.uri);lyId='';lyShow(it)}
 $('lyEdB').onclick=e=>{e.stopPropagation();lyEdit(true)};
+$('lyStB').onclick=e=>{e.stopPropagation();tick();lyStarSet(!lyStarOn())};document.documentElement.classList.toggle('lystar',LS.get('vin_lystar')==='1');$('lyStB').textContent=t(LS.get('vin_lystar')==='1'?'Klassisch':'✦ Sternenflug');
 $('lyCa').onclick=e=>{e.stopPropagation();lyEdit(false)};
 $('lySv').onclick=e=>{e.stopPropagation();if(!lyIt)return;const tx=$('lyTx').value.trim();
   if(tx)LS.set(lyOwnKey(lyIt),tx);else localStorage.removeItem(lyOwnKey(lyIt));
   bkChanged();lyReload();toast(tx?'Liedtext gespeichert.':'Eigener Liedtext gelöscht.')};
 $('lyDl').onclick=e=>{e.stopPropagation();if(!lyIt||!confirm(t('Eigenen Liedtext löschen?')))return;localStorage.removeItem(lyOwnKey(lyIt));bkChanged();lyReload();toast('Eigener Liedtext gelöscht.')};
 $('lyEd').addEventListener('click',e=>e.stopPropagation());
-function lySync(it,pos){if(!lyOn())return;lyShow(it);if(!lyLines.length||!$('lyEd').hidden)return;pos-=lyOffGet();
+function lyStarOn(){return LS.get('vin_lystar')==='1'}
+function lyStarPos(y){const L=$('lyr'),box=$('lyV'),H=box.clientHeight||300;L.style.setProperty('--lyo',Math.max(0,y)+'px');
+  for(const p of L.children){const d=(p.offsetTop+p.offsetHeight/2-y)/H,o=d<0?1+d*1.05:1-d*2;p.style.opacity=lyStarOn()?Math.max(0,Math.min(1,o)).toFixed(2):''}L.style.setProperty('--lyy',Math.round((box.clientHeight||300)*.56)+'px')}
+function lyStarSet(on){LS.set('vin_lystar',on?'1':'0');document.documentElement.classList.toggle('lystar',on);$('lyStB').textContent=t(on?'Klassisch':'✦ Sternenflug');lyCur=-1;lyStarPos(0);if(spSt&&spSt.item)lySync(spSt.item,spPos())}
+function lySync(it,pos){if(!lyOn())return;lyShow(it);
+  if(lyStarOn()&&$('lyEd').hidden&&!lyLines.length&&$('lyr').classList.contains('plain')&&it&&it.duration_ms){const L=$('lyr');lyStarPos((L.scrollHeight||0)*Math.min(1,Math.max(0,pos/it.duration_ms)));return}
+  if(!lyLines.length||!$('lyEd').hidden)return;pos-=lyOffGet();
   let i=-1;for(let k=0;k<lyLines.length;k++){if(lyLines[k].t<=pos+250)i=k;else break}
   if(i===lyCur)return;const ps=$('lyr').children;if(ps[lyCur])ps[lyCur].classList.remove('cur');lyCur=i;
   const el=ps[i];if(!el)return;el.classList.add('cur');
+  if(lyStarOn()){$('lyr').closest('.nback').scrollTop=0;lyStarPos(el.offsetTop+el.offsetHeight/2);return}
   if(Date.now()-lyUser>4000){const box=$('lyr').closest('.nback');box.scrollTop=el.offsetTop-box.clientHeight*0.4}}
 /* Herz unten rechts: zeigt, ob der Song schon in den Lieblingssongs ist; Tippen fügt hinzu bzw. nimmt heraus */
 let likeId='',liked=false;
