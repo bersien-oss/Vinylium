@@ -1,5 +1,5 @@
 // iNyl – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'inyl-v435';
+const CACHE = 'inyl-v436';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
   './i18n.js', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png',
   './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png', './vendor/fonts/vt323-latin.woff2', './vendor/fonts/vt323-latin-ext.woff2', './looks/sub-shell.svg', './looks/timeless-works.svg', './looks/metron-deck.svg', './looks/dots-shell.svg', './looks/dots-deck.svg', './looks/pop-shell.svg', './looks/pop-deck.svg', './looks/bros-shell.svg', './looks/bros-deck.svg', './looks/croco-shell.jpg', './looks/croco-deck.jpg', './looks/surreal-deck.svg', './looks/surreal-ledge.svg', './looks/surreal-tree.svg', './looks/surreal-drip.svg', './looks/surreal-droop.svg', './looks/surreal-drape.svg', './looks/surreal-horse.svg', './looks/analyst-wood.svg', './looks/analyst-deck.svg', './looks/analyst-rug.svg', './looks/analyst-rugtile.svg', './looks/analyst-wall.svg', './looks/analyst-couch.svg', './looks/rail-deck.svg'];
