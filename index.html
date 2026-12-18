@@ -1025,8 +1025,6 @@ html[data-deck=mod] .mxk{--mxc:#d81e2c;--mxr:#1d3f9e;--mxa:#f7f3ea;--mxb:#c9c2b0
 html[data-deck=flower] .mxk{--mxc:#5a3a1a;--mxr:#2f6b1f;--mxa:#ffd23f;--mxb:#d89a00;--mxp:#ffd23f}
 html[data-deck=pizza] .mxk{--mxc:#b0201e;--mxr:#f3d27a;--mxa:#e7b267;--mxb:#b8742e;--mxp:#f3d27a}
 html[data-deck=w95] .mxk{--mxc:#c3c3c3;--mxr:#808080;--mxa:#dfdfdf;--mxb:#808080;--mxp:#000080}
-/* v434 (user): Versionsnummer auch auf der Rückseite des Plattenspielers – Typenschild wie bei echten Geräten */
-.tplate{position:absolute;left:14px;top:14px;padding:4px 8px 5px;border-radius:3px;background:linear-gradient(100deg,#d9dce1,#f4f5f7 40%,#b9bdc4 70%,#e6e8eb);box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.4);color:#2a2c30;font:600 8px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:left;text-transform:uppercase;pointer-events:none;white-space:pre}
 /* v434 (user „Ja“): Zahnrad-Knopf passt wie der Lautstärkeregler zum Look jedes Plattenspielers */
 html[data-deck=dj] .cusf{--gfa:#4a4a50;--gfb:#111114;--gfi:#fff;--gfr:#151517}
 html[data-deck=ref] .cusf{--gfa:#e6e7ea;--gfb:#9a9ea6;--gfi:#111;--gfr:#b9bcc2}
@@ -1666,7 +1664,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 434 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 435 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1738,7 +1736,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1" aria-label="Lautstärke" title="Lautstärke"><i class="mxk" aria-hidden="true"><b></b></i></button>
   <button class="cusf" id="cusF" type="button" tabindex="-1" aria-label="Plattenspieler anpassen" title="Plattenspieler anpassen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
-  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span><span class="tplate" id="tPlate" aria-hidden="true"></span></div>
+  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
 </div>
 </div>
 
@@ -2813,7 +2811,8 @@ const CHANGES={
   431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig'],
   432:['Submarine: Display läuft beim Spielen voll – Handy kippen zum Ausgießen'],
   433:['Lautstärkeregler passt jetzt zu jedem Plattenspieler'],
-  434:['Versionsnummer: letzte Zeile in Einstellungen und Typenschild auf der Rückseite','Zahnrad passt jetzt zu jedem Plattenspieler','Neigung: Anzeige, ob der Sensor arbeitet']};
+  434:['Versionsnummer: letzte Zeile in Einstellungen und Typenschild auf der Rückseite','Zahnrad passt jetzt zu jedem Plattenspieler','Neigung: Anzeige, ob der Sensor arbeitet'],
+  435:['Typenschild auf der Rückseite wieder entfernt']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4347,9 +4346,6 @@ $('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin
       else if(x.tagName==='BUTTON'){x.className='mi';x.removeAttribute('style')}
       M.appendChild(x)});c.remove()});
   P.appendChild(M);P.appendChild(keep);const S=$('setS').querySelector('.panel');['stInfo'].forEach(id=>{const e=$(id);if(e)P.appendChild(e)});[...S.querySelectorAll(':scope>p.note')].forEach(e=>{/* v434 (user fand sie nicht): Versionsnummer als letzte Zeile der Liste – Notizen unter der Liste sind in der Zeilen-Ansicht ausgeblendet */if(/iNyl-Version/.test(e.textContent)){e.className='pgh vrow';e.removeAttribute('style');M.appendChild(e)}else P.appendChild(e)})})();
-/* v434 Typenschild auf der Rückseite: Modellname + Version */
-function tPlate(){const e=$('tPlate');if(!e)return;const v=(document.querySelector('.vrow')||{}).textContent||'',m=v.match(/Version\s*(\d+)\s*·\s*([\d.]+)/),d=DECKS.find(x=>x[0]===(document.documentElement.dataset.deck||''));e.textContent='iNyl  '+(d?d[1]:'')+'\nVersion '+(m?m[1]:'')+(m?'  ·  '+m[2]:'')}
-setTimeout(tPlate,0);new MutationObserver(tPlate).observe(document.documentElement,{attributes:true,attributeFilter:['data-deck']});
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 /* Zustand des Players merken und genau so wiederherstellen (Zahnrad und ☰ schalten um):
