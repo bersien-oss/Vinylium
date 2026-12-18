@@ -985,9 +985,46 @@ html[data-deck=dj] .lamp{left:var(--cIn);bottom:var(--cInB);width:calc(var(--tw)
   html[data-deck=wood] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#3d2412,#7a4f2c 45%,#4a2c16)}
   html[data-deck=silver] .ipod>.wheelwrap,html[data-deck=glass] .ipod>.wheelwrap,html[data-deck=pizza] .ipod>.wheelwrap,html[data-deck=mod] .ipod>.wheelwrap,html[data-deck=opart] .ipod>.wheelwrap{--edge:linear-gradient(90deg,#8d9096,#d9dbdf 45%,#a3a6ac)}
   /* Lautstärke: kleiner Drehknauf aus Metall mit Riffelrand; die Markierung zeigt die eingestellte Lautstärke */
-.mxk{position:relative;display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#eef0f2 0 34%,#c3c8ce 35% 52%,transparent 53%),repeating-conic-gradient(#d8dce0 0 6deg,#7f858d 6deg 12deg);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(var(--va,0deg));transition:transform .2s}
+.mxk{--mxc:#eef0f2;--mxr:#c3c8ce;--mxa:#d8dce0;--mxb:#7f858d;--mxp:#222;--mxg:0 0 0 0 transparent;position:relative;display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--mxc) 0 34%,var(--mxr) 35% 52%,transparent 53%),repeating-conic-gradient(var(--mxa) 0 6deg,var(--mxb) 6deg 12deg);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35),var(--mxg);transform:rotate(var(--va,0deg));transition:transform .2s}
 .mxk::after{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,0) 55%,rgba(0,0,0,.18))}
-.mxk b{position:absolute;left:50%;top:2.5px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:#222;z-index:1}
+.mxk b{position:absolute;left:50%;top:2.5px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--mxp);z-index:1}
+/* v433 (user): Lautstärkeregler passt stets zum Look des Plattenspielers – eigene Farben je Deck (Kappe, Ring, Rändelung, Zeiger) */
+html[data-deck=dj] .mxk{--mxc:#2a2a2e;--mxr:#151517;--mxa:#4a4a50;--mxb:#111114;--mxp:#fff}
+html[data-deck=ref] .mxk{--mxc:#f4f5f7;--mxr:#b9bcc2;--mxa:#e6e7ea;--mxb:#9a9ea6;--mxp:#111}
+html[data-deck=silver] .mxk{--mxc:#eef0f2;--mxr:#b9bcc2;--mxa:#d8dce0;--mxb:#7f858d;--mxp:#c8102e}
+html[data-deck=wood] .mxk{--mxc:#e3c46e;--mxr:#a8842e;--mxa:#7d4a22;--mxb:#4e2c12;--mxp:#3a2410}
+html[data-deck=glass] .mxk{--mxc:rgba(255,255,255,.85);--mxr:rgba(220,240,236,.6);--mxa:rgba(255,255,255,.7);--mxb:rgba(160,190,186,.5);--mxp:#2b3a38}
+html[data-deck=scifi] .mxk{--mxc:#06131a;--mxr:#00e6ff;--mxa:#12303a;--mxb:#061018;--mxp:#00e6ff;--mxg:0 0 6px 1px rgba(0,230,255,.7)}
+html[data-deck=astro] .mxk{--mxc:#ffb840;--mxr:#c05a00;--mxa:#2a3060;--mxb:#0b0e22;--mxp:#2a1400}
+html[data-deck=cruiser] .mxk{--mxc:#2a2d33;--mxr:#ffb347;--mxa:#5a5f68;--mxb:#22252b;--mxp:#ffb347}
+html[data-deck=saga] .mxk{--mxc:#e8e6df;--mxr:#c9a43c;--mxa:#e6e6e4;--mxb:#9c9da0;--mxp:#2b2e36}
+html[data-deck=dots] .mxk{--mxc:#f4e6c8;--mxr:#2a1a10;--mxa:#5a3a24;--mxb:#0b0603;--mxp:#0b0603}
+html[data-deck=clock] .mxk{--mxc:#f6dc94;--mxr:#6e4c12;--mxa:#e2bf66;--mxb:#8c6420;--mxp:#1c2a5c}
+html[data-deck=pop] .mxk{--mxc:#e5383b;--mxr:#111;--mxa:#ffd400;--mxb:#c89c00;--mxp:#fff}
+html[data-deck=lux] .mxk{--mxc:#f6dc94;--mxr:#8a6420;--mxa:#e9c868;--mxb:#8a6a2a;--mxp:#3a2806}
+html[data-deck=croco] .mxk{--mxc:#d9b45a;--mxr:#6e4c12;--mxa:#1c3460;--mxb:#07122a;--mxp:#07122a}
+html[data-deck=surreal] .mxk{--mxc:#f3df9e;--mxr:#7a5a30;--mxa:#c9a368;--mxb:#6a4a22;--mxp:#2b1f12}
+html[data-deck=analyst] .mxk{--mxc:#f2dc98;--mxr:#6e4c12;--mxa:#d9b45a;--mxb:#7a5a20;--mxp:#2a1a0a}
+html[data-deck=code] .mxk{--mxc:#020603;--mxr:#3dff6a;--mxa:#103a1c;--mxb:#020603;--mxp:#3dff6a;--mxg:0 0 6px 1px rgba(61,255,106,.6)}
+html[data-deck=rail] .mxk{--mxc:#b3261e;--mxr:#e9c868;--mxa:#3a3a3a;--mxb:#0e0e0e;--mxp:#fff}
+html[data-deck=bau] .mxk{--mxc:#f2c418;--mxr:#d62718;--mxa:#333;--mxb:#111;--mxp:#111}
+html[data-deck=sub] .mxk{--mxc:#f6dc94;--mxr:#5a4214;--mxa:#e9c868;--mxb:#8a6a2a;--mxp:#1a2428}
+html[data-deck=bhn] .mxk{--mxc:#c9ccd1;--mxr:#050505;--mxa:#2a2a2a;--mxb:#050505;--mxp:#050505}
+html[data-deck=rosso] .mxk{--mxc:#ffd400;--mxr:#111;--mxa:#e0101e;--mxb:#7a0810;--mxp:#111}
+html[data-deck=bros] .mxk{--mxc:#ffd23f;--mxr:#7a3410;--mxa:#d0702e;--mxb:#7a3410;--mxp:#111}
+html[data-deck=amp] .mxk{--mxc:#2a2d33;--mxr:#2dff6a;--mxa:#5a5f68;--mxb:#22252b;--mxp:#2dff6a;--mxg:0 0 6px 1px rgba(45,255,106,.5)}
+html[data-deck=desert] .mxk{--mxc:#f6e2bf;--mxr:#9c6a3a;--mxa:#c99a62;--mxb:#7c4a26;--mxp:#5a3418}
+html[data-deck=brass] .mxk{--mxc:#e6e7ea;--mxr:#8a6a2a;--mxa:#e9c868;--mxb:#8a6a2a;--mxp:#222}
+html[data-deck=chrome] .mxk{--mxc:#f7f8fa;--mxr:#9aa0a8;--mxa:#ffffff;--mxb:#6a6e76;--mxp:#111}
+html[data-deck=piano] .mxk{--mxc:#111114;--mxr:#c9ccd1;--mxa:#3a3a3e;--mxb:#050507;--mxp:#fff}
+html[data-deck=burl] .mxk{--mxc:#e3c46e;--mxr:#6e4c12;--mxa:#8a4e22;--mxb:#4a2610;--mxp:#2a1608}
+html[data-deck=neon] .mxk{--mxc:#12001a;--mxr:#ff3fb4;--mxa:#3a1050;--mxb:#12001a;--mxp:#36f1ff;--mxg:0 0 6px 1px rgba(255,63,180,.6)}
+html[data-deck=opart] .mxk{--mxc:#f5f5f5;--mxr:#111;--mxa:#111;--mxb:#f5f5f5;--mxp:#e5484d}
+html[data-deck=psy] .mxk{--mxc:#ffd23f;--mxr:#3df2c8;--mxa:#ff4f9a;--mxb:#7b5cff;--mxp:#fff}
+html[data-deck=mod] .mxk{--mxc:#d81e2c;--mxr:#1d3f9e;--mxa:#f7f3ea;--mxb:#c9c2b0;--mxp:#f7f3ea}
+html[data-deck=flower] .mxk{--mxc:#5a3a1a;--mxr:#2f6b1f;--mxa:#ffd23f;--mxb:#d89a00;--mxp:#ffd23f}
+html[data-deck=pizza] .mxk{--mxc:#b0201e;--mxr:#f3d27a;--mxa:#e7b267;--mxb:#b8742e;--mxp:#f3d27a}
+html[data-deck=w95] .mxk{--mxc:#c3c3c3;--mxr:#808080;--mxa:#dfdfdf;--mxb:#808080;--mxp:#000080}
 html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,.7),0 2px 3px rgba(0,0,0,.5)}
 .mixf{display:grid;place-items:center;position:absolute;right:calc(var(--cuR) + 42px);bottom:var(--cuB);left:auto;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
   .cusf{display:grid;place-items:center;position:absolute;right:var(--cuR);bottom:var(--cuB);top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.deckn{display:none!important}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}
@@ -1590,7 +1627,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 432 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 433 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2735,7 +2772,8 @@ const CHANGES={
   429:['Timeless: beim Spielen sieht man das arbeitende Uhrwerk statt der Platte'],
   430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)'],
   431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig'],
-  432:['Submarine: Display läuft beim Spielen voll – Handy kippen zum Ausgießen']};
+  432:['Submarine: Display läuft beim Spielen voll – Handy kippen zum Ausgießen'],
+  433:['Lautstärkeregler passt jetzt zu jedem Plattenspieler']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
