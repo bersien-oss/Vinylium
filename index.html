@@ -1500,7 +1500,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 405 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 406 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2618,7 +2618,8 @@ const CHANGES={
   402:['Einstellungen: „Platte dreht“ heißt jetzt „Tempo“'],
   403:['Brothers klickt automatisch mit Chiptune, auch als Plattenspieler'],
   404:['Surreal: Teller und Rad richtig verformt, wie zerflossen','Neue Matte „Melting Clock“: zerfließende Uhr, Standard bei Surreal','Plattenspieler „Sci-Fi“ heißt jetzt „Metron“'],
-  405:['Neuer Look „Code Rain“ für Player und Plattenspieler','Im Player fallen nach 5 Sekunden Musik grüne Ziffern über das Display','Antippen oder Drehen blendet den Code-Regen aus']};
+  405:['Neuer Look „Code Rain“ für Player und Plattenspieler','Im Player fallen nach 5 Sekunden Musik grüne Ziffern über das Display','Antippen oder Drehen blendet den Code-Regen aus'],
+  406:['Einstellungen im Hochformat öffnen direkt bei „Player“']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4625,6 +4626,11 @@ function sheetChanged(id){
     const pn=sh.querySelector('.panel');if(pn)pn.scrollTop=0;
     // Albumansicht: „▶ Abspielen“ ist gleich markiert – Radmitte drücken spielt
     if(id==='view')setTimeout(()=>{if(topSheet()!==sh||$('dPlay').hidden)return;const it=itemsIn(sh),i=it.indexOf($('dPlay'));if(i>=0&&!sh.querySelector('.wsel')){navIdx.set(id,i);hl(it,i)}},60);
+    // v406 (user): Einstellungen im Hochformat öffnen direkt beim Abschnitt „Player“ (Kopfzeile oben, „Look“ markiert); nicht wenn ein gemerkter Zustand zurückgeholt wird
+    if(id==='cusS'&&!LANDQ.matches)setTimeout(()=>{if(topSheet()!==sh||sh.querySelector('.wsel'))return;const pn=sh.querySelector('.panel');if(!pn||pn.scrollTop>0)return;
+      const hd=[...sh.querySelectorAll('.menu.cusm>.pgh.sec')][1],lb=$('shell').closest('label');if(!hd||!lb)return;
+      const it=itemsIn(sh),i=it.indexOf(lb);if(i>=0){navIdx.set(id,i);hl(it,i)}
+      const f=fitRows(pn);if(f){const r=f.rows.indexOf(hd);if(r>=0)pn.scrollTop=Math.min(r,f.rows.length-f.N)*f.h}else pn.scrollTop=hd.offsetTop-(pn.querySelector(':scope>.ph')||{offsetHeight:0}).offsetHeight},40);
     if(id==='menuS'){prepareBackup().catch(()=>{});const it=itemsIn(sh);const i=Math.max(0,it.indexOf($({c:'vC',w:'vW'}[view])));navIdx.set(id,i);hl(it,i)}}
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
