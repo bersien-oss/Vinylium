@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Tempo": "Speed",
 "Plattentellermatte": "Platter mat",
 "Automatisch (passend zum Plattenspieler)": "Automatic (matches the turntable)",
 "Klick-Ton": "Click sound",
@@ -804,6 +805,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Tempo": "Prędkość",
 "Plattentellermatte": "Mata na talerz",
 "Automatisch (passend zum Plattenspieler)": "Automatycznie (pasuje do gramofonu)",
 "Klick-Ton": "Dźwięk kliknięcia",
@@ -1607,6 +1609,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Tempo": "Velocidad",
 "Plattentellermatte": "Alfombrilla del plato",
 "Automatisch (passend zum Plattenspieler)": "Automático (según el tocadiscos)",
 "Klick-Ton": "Sonido de clic",
@@ -2109,6 +2112,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Tempo": "Velocità",
 "Plattentellermatte": "Tappetino del piatto",
 "Automatisch (passend zum Plattenspieler)": "Automatico (adatto al giradischi)",
 "Klick-Ton": "Suono del clic",
@@ -2611,6 +2615,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Tempo": "Vitesse",
 "Plattentellermatte": "Couvre-plateau",
 "Automatisch (passend zum Plattenspieler)": "Automatique (selon la platine)",
 "Klick-Ton": "Son du clic",
@@ -3113,6 +3118,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Tempo": "Velocidade",
 "Plattentellermatte": "Tapete do prato",
 "Automatisch (passend zum Plattenspieler)": "Automático (conforme o gira-discos)",
 "Klick-Ton": "Som do clique",
@@ -3615,6 +3621,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Tempo": "Швидкість",
 "Plattentellermatte": "Мат для диска",
 "Automatisch (passend zum Plattenspieler)": "Автоматично (під програвач)",
 "Klick-Ton": "Звук клацання",

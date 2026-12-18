@@ -1393,7 +1393,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
 <div class="sheet" id="cusS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="cuT"><div class="panel">
   <div class="ph"><h2 id="cuT">Einstellungen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Aussehen</h4></div>
-  <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Platte dreht<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
+  <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Tempo<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
   <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label></div>
   <div class="card2" hidden style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
@@ -1480,7 +1480,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 401 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 402 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2594,7 +2594,8 @@ const CHANGES={
   398:['Versionshinweis: „Schließen“ steht genau mittig unter der letzten Zeile'],
   399:['Look-Liste endet mit Copper, G-Boy, „Eigene Farbe …“, danach deine gespeicherten Farben'],
   400:['Neue Matte „Starry Sky“: Sternenhimmel mit Raketen, UFOs und einem Satelliten, Standard bei Apollo'],
-  401:['Matte „Starry Sky“: Raketen und UFOs zwischen den Sternen, nur noch ein Satellit']};
+  401:['Matte „Starry Sky“: Raketen und UFOs zwischen den Sternen, nur noch ein Satellit'],
+  402:['Einstellungen: „Platte dreht“ heißt jetzt „Tempo“']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
