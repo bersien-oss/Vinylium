@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Infrarot": "Infrared",
 "Klassik": "Classic",
 "Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"This album is already on your wishlist. Add it anyway?",
   "Dieses Album steht schon auf der Wunschliste.": "This album is already on your wishlist.",
@@ -793,6 +794,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Infrarot": "Podczerwień",
 "Klassik": "Klasyk",
 "Dieses Album steht schon auf der Wunschliste. Trotzdem hinzufügen?":"Ten album jest już na liście życzeń. Dodać mimo to?",
   "Dieses Album steht schon auf der Wunschliste.": "Ten album jest już na liście życzeń.",
@@ -1585,6 +1587,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Infrarot": "Infrarrojo",
 "Klassik": "Clásico",
 "Menü": "Menú",
 "Alben löschen": "Eliminar álbumes",
@@ -2076,6 +2079,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Infrarot": "Infrarosso",
 "Klassik": "Classico",
 "Menü": "Menu",
 "Alben löschen": "Elimina album",
@@ -2567,6 +2571,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Infrarot": "Infrarouge",
 "Klassik": "Classique",
 "Menü": "Menu",
 "Alben löschen": "Supprimer des albums",
@@ -3058,6 +3063,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Infrarot": "Infravermelho",
 "Klassik": "Clássico",
 "Menü": "Menu",
 "Alben löschen": "Eliminar álbuns",
@@ -3549,6 +3555,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Infrarot": "Інфрачервоний",
 "Klassik": "Класик",
 "Menü": "Меню",
 "Alben löschen": "Видалити альбоми",
