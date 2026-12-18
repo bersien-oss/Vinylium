@@ -279,6 +279,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .grid.m-full .rec.dig .cov img,.grid.m-full .rec.wsh .cov img{filter:grayscale(.6) brightness(.6) contrast(.9)}
 .grid.m-full .rec.dig .cov .dgl,.grid.m-full .rec.wsh .cov .dgl.wl{display:flex!important;inset:0!important;left:0!important;top:0!important;padding:0!important;align-items:center;justify-content:center;background:none!important;box-shadow:none!important;border-radius:0!important;
   transform:rotate(-30deg);font:800 13cqmin/1 Archivo,system-ui,sans-serif!important;letter-spacing:.14em!important;color:rgba(255,255,255,.42)!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;pointer-events:none;white-space:nowrap}
+.navb[hidden]{display:block!important;visibility:hidden}
 /* ---------- Vinyl News ---------- */
 #newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
 .nwh{margin:4px 12px 8px;font-size:13px;color:var(--mut);text-align:left}
@@ -1042,7 +1043,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 338 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 339 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1432,7 +1433,7 @@ function openView(id){setTimeout(saveSpot,0);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<small>${s}</small></a>`).join('');
-  vavView(r);if(r.dig)vavCheck([r]);
+  vavView(r);if(r.dig||r.wish)vavCheck([r]);
   $('dM').hidden=!r.wish;$('dHv').hidden=!r.dig;
   open('view');pg1Fit();$('view').querySelector('.panel').scrollTop=0;setTimeout(()=>{pg1Fit();$('view').querySelector('.panel').scrollTop=0},80);
 }
@@ -1538,7 +1539,7 @@ function navHdr(){const sh=[...document.querySelectorAll('.sheet.open')].sort((a
     // „Jetzt läuft“: zeigt, woher das laufende Album stammt, und springt direkt dorthin
     delete b.dataset.go;delete b.dataset.rid;
     if(x.id==='nowS'){const r=spSt&&spRecOf(spSt.item);if(r){const v=r.dig?'d':r.wish?'w':'c';b.dataset.go=v;b.dataset.rid=r.id;prev=t(VNAME[v])}else if(window._nwT&&Date.now()-window._nwT<864e5){b.dataset.go='news';prev='Vinyl News'}}
-    b.textContent='‹ '+(prev||t('Zurück'))})}
+    b.textContent='‹ '+(prev||t('Zurück'));b.hidden=x.id==='menuS'})}// Hauptmenü = oberste Ebene: kein Rücklink
 function goOrigin(v,rid){[...document.querySelectorAll('.sheet.open')].forEach(x=>close(x.id));if(v==='news'){$('newsB').click();return}
   if(v==='c'&&land!==ALL)setLand(ALL);if(view!==v)setView(v);
   const i=listItems().findIndex(e=>e.dataset.id===rid);if(i>=0){sel=i;hlMain(true)}}
@@ -2021,7 +2022,8 @@ const CHANGES={
   335:['Rillenlicht: heller Streifen in der Mitte deutlich weicher'],
   336:['Plattenrand nach echten Maßen: schmaler glatter Rand, Einlaufrille mit Windungen'],
   337:['Platte größer: sie bedeckt den Teller fast ganz, auf allen Modellen gleich'],
-  338:['Wunschliste und Digital: kein Rahmen mehr, im Vollbild verblasstes Cover mit Wasserzeichen']};
+  338:['Wunschliste und Digital: kein Rahmen mehr, im Vollbild verblasstes Cover mit Wasserzeichen'],
+  339:['Hauptmenü ist die oberste Ebene: kein Rücklink, MENU tut dort nichts','Wunschliste: Hinweis „Auch als Vinyl erhältlich“ mit Kauflinks']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2892,10 +2894,10 @@ function bcLater(code){bcQueue(code);$('aStart').hidden=true;$('aBack').hidden=f
    Discogs-Suche nach einer Vinyl-Veröffentlichung, Ergebnis 14 Tage gemerkt; dezentes Symbol im Vollbild und ein Hinweis auf der Albumseite */
 var VAV=(()=>{try{return JSON.parse(LS.get('vin_vav')||'{}')}catch(e){return {}}})();
 var vavKey=r=>((r.artist||'')+'|'+(r.title||'')).toLowerCase();
-var vavHas=r=>!!(r&&r.dig&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
+var vavHas=r=>!!(r&&(r.dig||r.wish)&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
 var VAV_ICON='<i class="vav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="11" r="8" fill="#111" stroke="rgba(255,255,255,.85)" stroke-width="1.1"/><circle cx="10" cy="11" r="5.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/><circle cx="10" cy="11" r="2.3" fill="#e8e8ea"/><path d="M15.2 15.2h6.6l-.9 6.3h-4.8z" fill="#fff"/><path d="M16.8 15.2v-1a1.7 1.7 0 0 1 3.4 0v1" fill="none" stroke="#fff" stroke-width="1.1"/></svg></i>';
 var vavQ=[],vavRun=false;
-function vavCheck(list){if(!token())return;const now=Date.now();(list||[]).forEach(r=>{if(!r||!r.dig||!r.title||!r.artist)return;const c=VAV[vavKey(r)];if((!c||now-c.t>14*864e5)&&!vavQ.includes(r))vavQ.push(r)});if(!vavRun&&vavQ.length)vavPump()}
+function vavCheck(list){if(!token())return;const now=Date.now();(list||[]).forEach(r=>{if(!r||!(r.dig||r.wish)||!r.title||!r.artist)return;const c=VAV[vavKey(r)];if((!c||now-c.t>14*864e5)&&!vavQ.includes(r))vavQ.push(r)});if(!vavRun&&vavQ.length)vavPump()}
 async function vavPump(){vavRun=true;const W=ms=>new Promise(z=>setTimeout(z,ms));
   while(vavQ.length){const r=vavQ.shift();
     try{const q=await dgs('/database/search',{artist:r.artist,release_title:r.title,type:'release',format:'Vinyl',per_page:1});const v=!!(q&&q.results&&q.results.length);
@@ -4004,7 +4006,8 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}
+function menuBtn(){if(aoHide())return;if((topSheet()||{}).id==='menuS')return;// Hauptmenü ist die oberste Ebene: MENU tut dort nichts (wie beim iPod)
+  if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}
   // Querformat: MENU auf der Platte führt aus großem Cover / „Jetzt läuft“ direkt an den Anfang des Hauptmenüs (wie im Hochformat)
   // On Air mit Liedtext, Infos oder Titelliste (L, i, ☰): MENU klappt erst zurück zu On Air – in beiden Formaten
   if((topSheet()||{}).id==='nowS'&&backOn()&&$('nBig').hidden){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}
