@@ -271,6 +271,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .status{font-size:15px;margin:10px 0}
 
 #tkH{display:none!important}/* Titelliste ohne Zeile Album – Band: man sieht, wo man ist */
+#bkM.bkdue::after{content:attr(data-d);margin-left:auto;padding-left:10px;font-size:13px;color:var(--mut);font-weight:500}#bkM.bkdue::before{content:"";order:2;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);flex:none}
 /* ---------- Vinyl News ---------- */
 #newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
 .nwh{margin:4px 12px 8px;font-size:13px;color:var(--mut);text-align:left}
@@ -1027,7 +1028,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 331 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 332 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1999,7 +2000,8 @@ const CHANGES={
   328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus'],
   329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten'],
   330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner'],
-  331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band']};
+  331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band'],
+  332:['Backup-Erinnerung: kleiner Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist','Kein Sicherungs-Banner mehr in der Sammlung','Mitte lang drücken führt überall zu On Air']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3468,7 +3470,8 @@ function prepareBackup(){
 function bkDone(n){LS.set('vin_bkts',String(Date.now()));LS.set('vin_bkchg','0');bkCheck();bkStatus(t('{0} Platten gesichert.',n))}
 function bkStatus(extra){
   const ts=+LS.get('vin_bkts');
-  $('bkMsg').textContent=(extra?extra+' ':'')+(ts?t('Letzte Sicherung: {0}.',new Date(ts).toLocaleString(LOCALE,{dateStyle:'medium',timeStyle:'short'})):t('Noch keine Sicherung gemacht.'));
+  const dd=ts?Math.floor((Date.now()-ts)/864e5):0;
+  $('bkMsg').textContent=(extra?extra+' ':'')+(ts?(dd>30?t('Letzte Sicherung vor {0} Tagen.',dd):t('Letzte Sicherung: {0}.',new Date(ts).toLocaleString(LOCALE,{dateStyle:'medium',timeStyle:'short'}))):t('Noch keine Sicherung gemacht.'));
 }
 async function runBackup(){
   const ready=bkFile;
@@ -3487,7 +3490,8 @@ async function runBackup(){
 function bkCheck(){
   const chg=+LS.get('vin_bkchg')||0,ts=+LS.get('vin_bkts')||0,days=ts?Math.floor((Date.now()-ts)/864e5):null;
   const due=recs.length>0&&chg>0&&(ts?(days>=7||chg>=10):recs.length>=3);
-  $('bkHint').hidden=!due;
+  $('bkHint').hidden=true;// kein Banner mehr: dezenter Punkt an „Backup“ im Menü, wenn die letzte Sicherung über 30 Tage her ist
+  {const old=recs.length>=3&&(ts?days>30:true);$('bkM').classList.toggle('bkdue',old);$('bkM').dataset.d=old?(ts?t('vor {0} Tagen',days):t('noch nie')):''}
   if(due){$('bkHintT').textContent=ts?(days<=1?t(days===0?'Letzte Sicherung heute · {0} Änderungen seitdem':'Letzte Sicherung gestern · {0} Änderungen seitdem',chg):t('Letzte Sicherung vor {0} Tagen · {1} Änderungen seitdem',days,chg)):t('Noch keine Sicherung deiner Platten');
     if(days===0)$('bkHintT').textContent=t('{0} Änderungen seit der letzten Sicherung',chg);
     prepareBackup().catch(()=>{});}
@@ -4068,9 +4072,9 @@ document.querySelector('.batt').addEventListener('click',e=>{if(!document.docume
 /* Plattenmitte: kurz drücken = Start/Pause (in Menüs: auswählen) · lange drücken (0,5 s) = Albumseite des gezeigten bzw. laufenden Albums öffnen.
    Beim Halten füllt sich ein Ring um die Mitte; nach dem langen Druck löst das Loslassen nichts mehr aus. */
 {let t=0;const ok=$('wOk'),cl=()=>{clearTimeout(t);ok.classList.remove('okhold')};
-  const target=()=>{const sh=topSheet();if(sh)return null;/* nur in den Sammlungen; in On Air und Menüs passiert beim langen Druck nichts *//* immer zuerst das Album, das läuft bzw. auf dem Teller liegt */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&recs.some(r=>r.id===pr.id))return pr.id;if(platId&&recs.some(r=>r.id===platId))return platId;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}return null};
+  const target=()=>{const sh=topSheet();if(sh&&sh.id==='nowS')return null;/* überall (auch Menüs, Listen) → On Air des laufenden Albums; nur in On Air selbst passiert nichts */{const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(spSt&&spSt.item)return (pr&&pr.id)||platId||'_play';if(platId)return platId}if(sh)return null;/* immer zuerst das Album, das läuft bzw. auf dem Teller liegt */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&recs.some(r=>r.id===pr.id))return pr.id;if(platId&&recs.some(r=>r.id===platId))return platId;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}return null};
   ok.addEventListener('pointerdown',e=>{cl();window._okHeld=0;window._okDn=Date.now();window._okLong=0;if(e.button>0)return;const id=target();if(!id)return;ok.classList.add('okhold');
-    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();/* außerhalb von On Air: zu On Air des laufenden Albums; in On Air: Albumseite */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr||platId){spNowOpen();return}openView(id)},500)});
+    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();/* außerhalb von On Air: zu On Air des laufenden Albums; in On Air: Albumseite */if((spSt&&spSt.item)||platId){spNowOpen();return}openView(id)},500)});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>ok.addEventListener(n,e=>{cl();/* langer Druck ohne Ziel (On Air, Menüs): Loslassen löst nichts aus */if(n==='pointerup'&&window._okDn&&Date.now()-window._okDn>=500)window._okLong=Date.now();window._okDn=0;if(window._okHeld)setTimeout(()=>{if(window._okHeld&&Date.now()-window._okHeld>350)window._okHeld=0},450)}));ok.addEventListener('contextmenu',e=>e.preventDefault())}
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
