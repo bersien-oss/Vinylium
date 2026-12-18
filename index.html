@@ -1377,7 +1377,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 380 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 381 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2465,7 +2465,8 @@ const CHANGES={
   377:['Neuer Look „Pop Art“: Siebdruck-Kacheln, Rasterpunkte, Farbversatz','Als Gehäuse und als eigener Plattenspieler'],
   378:['Neue Looks „Luxus“ (Cognac-Leder, Naht, Palladium-Schloss) und „Berghain“ (Glanzleder, Schnalle, Kette)','Jeweils als Gehäuse und als Plattenspieler'],
   379:['Neuer Look „Rennrot“: Klarlack-Rot, gelbe Zierlinie, Lüftungsrippen','Ohne Platte zeigt der Teller eine Speichenfelge'],
-  380:['Spice: Gehäuse und Plattenspieler jetzt matt schwarz, die Platte bleibt weiß']};
+  380:['Spice: Gehäuse und Plattenspieler jetzt matt schwarz, die Platte bleibt weiß'],
+  381:['G-Boy steht jetzt ganz am Ende der Gehäuse-Liste','Beim Durchblättern wird G-Boy nicht live gezeigt, erst nach Bestätigen']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4488,7 +4489,7 @@ function openPicker(se,title,onPick){
   /* Plattenspieler/Gehäuse (user v366): beim Blättern mit dem Rad sofort live anzeigen, Mitte bestätigt; Zurück ohne Bestätigen = alter Wert */
   window.pickLive=null;pickOrig=null;open('pickS');
   const it=itemsIn($('pickS'));const i=Math.max(0,it.indexOf(cur));navIdx.set('pickS',i);hl(it,i,true);
-  if(!onPick&&LIVE_SEL.includes(se.id)){pickOrig={se,v:se.value};window.pickLive=v=>{if(se.value!==v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}}}
+  if(!onPick&&LIVE_SEL.includes(se.id)){pickOrig={se,v:se.value};window.pickLive=v=>{if(se.id==='shell'&&v==='gb')v=pickOrig?pickOrig.v:v;if(se.value!==v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}}}
 }
 const LIVE_SEL=['deckSel','shell','lyLookSel','tarmSel'];let pickOrig=null;
 document.addEventListener('click',e=>{
@@ -4657,7 +4658,7 @@ let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
 const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">'+LOOK_NAME.gb+'</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="pop">Pop Art</option><option value="lux">'+t('Luxus')+'</option><option value="bhn">'+LOOK_NAME.bhn+'</option><option value="rosso">'+t('Rennrot')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">'+LOOK_NAME.ir+'</option><option value="xray">'+t('Röntgen')+'</option><option value="dots">'+t('Tupfen')+'</option><option value="clock">'+t('Uhrwerk')+'</option><option value="pop">Pop Art</option><option value="lux">'+t('Luxus')+'</option><option value="bhn">'+LOOK_NAME.bhn+'</option><option value="rosso">'+t('Rennrot')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>'+'<option value="gb">'+LOOK_NAME.gb+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;
