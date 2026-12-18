@@ -1144,8 +1144,9 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=clock]:not(.norec) .tlw{display:block;position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s}
   html[data-deck=clock]:not(.norec) .tlw svg{width:100%;height:100%;display:block}
   .tlw .tg{animation:tgspin 14s linear infinite;animation-play-state:paused}
+  .tlw .tr1,.tlw .tr2{transform-origin:0px 0px;animation:tgspin 32s linear infinite reverse;animation-play-state:paused}.tlw .tr2{animation-duration:48s;animation-direction:normal}/* v431 (user): äußere Ringe kreisen gegenläufig */
   html.sp-play[data-deck=clock]:not(.norec):not(.flipping):not(.recmove):not(.recout) .tlw{opacity:1}
-  html.sp-play[data-deck=clock] .tlw .tg{animation-play-state:running}
+  html.sp-play[data-deck=clock] .tlw .tg,html.sp-play[data-deck=clock] .tlw .tr1,html.sp-play[data-deck=clock] .tlw .tr2{animation-play-state:running}
   html[data-deck=clock]:not(.norec) #grv,html[data-deck=clock]:not(.norec) #grvp,html[data-deck=clock]:not(.norec) .hub{transition:opacity 1.4s}
   html.sp-play[data-deck=clock]:not(.norec):not(.flipping):not(.recmove):not(.recout) #grv,html.sp-play[data-deck=clock]:not(.norec):not(.flipping):not(.recmove):not(.recout) #grvp{opacity:.1}
   html.sp-play[data-deck=clock]:not(.norec):not(.flipping):not(.recmove):not(.recout) .hub{opacity:.18}
@@ -1589,7 +1590,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 430 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 431 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2732,7 +2733,8 @@ const CHANGES={
   427:['Bauhaus und andere Plattenspieler: kein Bullauge mehr vom U-Boot'],
   428:['Neuer Player-Look Submarine: genietete Stahlplatten, Messing,Display halb mit Wasser, schwappt beim Neigen (Schalter Kippen)'],
   429:['Timeless: beim Spielen sieht man das arbeitende Uhrwerk statt der Platte'],
-  430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)']};
+  430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)'],
+  431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
