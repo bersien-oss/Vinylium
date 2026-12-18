@@ -1424,7 +1424,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 391 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 392 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2523,7 +2523,8 @@ const CHANGES={
   388:['Neuer Look „Croco“: tiefblaues Hochglanz-Kroko, Goldschloss, rote Kante','Als Gehäuse und als Plattenspieler'],
   389:['Querformat: nach dem Zahnrad verschwindet der Plattenstapel nicht mehr'],
   390:['„Eigene Farbe …“ steht jetzt fest ganz am Ende der Gehäuse-Liste','G-Boy direkt davor – auch wenn neue Looks dazukommen'],
-  391:['Einstellungen: jede Zeile leuchtet beim Drehen auf, auch die mit Schalter','Rad im Hochformat: mehr Drehweg pro Zeile, Ivory & Ebony mit farbigen Covern','„Neue Version“ in normaler Schrift, Looks mit „(Total)“ färben alles um']};
+  391:['Einstellungen: jede Zeile leuchtet beim Drehen auf, auch die mit Schalter','Rad im Hochformat: mehr Drehweg pro Zeile, Ivory & Ebony mit farbigen Covern','„Neue Version“ in normaler Schrift, Looks mit „(Total)“ färben alles um'],
+  392:['Vollbild ↕: vordere Platte kleiner, die Platten dahinter schauen in 3D heraus']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4216,12 +4217,14 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const l=listItems(),i=Math.max(0,Math.min(l.length-1,sel+(e.deltaX>0?1:-1)));if(i!==sel){sel=i;l.forEach((x,k)=>x.classList.toggle('wsel',k===i));updPos();fullTo(i)}},{passive:false});}
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
 {let fr=0;const CV=['--fx','--fr','--ff','--fz','--fo','--cx','--cy','--cs','--sx','--sy','--cr'];
+  /* v392 (user, ersetzt v353 „füllt das Display“): vordere Platte kleiner (CS0), damit man die Platten dahinter in 3D herausschauen sieht */
+  const CS0=.76;
   // Box (user v353: füllt das Display ganz aus): Cover stehen wie in einer Plattenkiste hintereinander; beim Blättern kippt das vordere nach vorn, die nächsten schauen oben heraus
   const crate=(g,w,L)=>{for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
       if(p<=-1.02||p>=5.02){st.setProperty('--fx',(-p*w).toFixed(1)+'px');st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
       st.setProperty('--fx',(-p*w).toFixed(1)+'px');
-      if(p<0){st.setProperty('--cx',(p*88).toFixed(1)+'deg');st.setProperty('--cy','0px');st.setProperty('--cs','1');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*3)).toFixed(3)+')')}
-      else{const q=Math.min(p,4.5);st.setProperty('--cx','0deg');st.setProperty('--cy',(-q*w*.045).toFixed(1)+'px');st.setProperty('--cs',(1-q*.035).toFixed(4));st.setProperty('--fz',String(20-Math.round(p*3)));
+      if(p<0){st.setProperty('--cx',(p*88).toFixed(1)+'deg');st.setProperty('--cy','0px');st.setProperty('--cs',String(CS0));st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*3)).toFixed(3)+')')}
+      else{const q=Math.min(p,4.5);st.setProperty('--cx','0deg');st.setProperty('--cy',(-q*w*.052).toFixed(1)+'px');st.setProperty('--cs',(CS0*(1-q*.045)).toFixed(4));st.setProperty('--fz',String(20-Math.round(p*3)));
         st.setProperty('--ff','brightness('+(1-Math.min(.6,q*.13)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
   // Querformat: Stapel auf dem Tisch, oberes Album wird seitlich weggeschoben
   const ROT=[-3,2.5,-1.5,3.5,-2.5,1.5,-3.5,2];
