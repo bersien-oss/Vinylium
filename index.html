@@ -1672,7 +1672,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 442 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 443 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2827,7 +2827,8 @@ const CHANGES={
   439:['Einstellungen im Hochformat: schneller hoch zu „Player“'],
   440:['Neigung: Richtung umgedreht (Wasser läuft jetzt zur richtigen Seite)'],
   441:['Pair: Player-Look und Plattenspieler wechseln zusammen (abschaltbar), Kombinationen speichern','Clockwork heißt jetzt Timeless · Neigung auch im Querformat','Papierboot gleitet zur tieferen Seite · Display füllt sich in ~25 s'],
-  442:['Pair-Schalter auch bei Plattenspieler › Modell · Spice hat einen eigenen Plattenspieler','Querformat: kein stehengebliebenes Wasser/Boot über dem Menü','Verbesserungen nach Prüfung: Pair-Vorschau, Neigungs-Knopf, Übersetzungen']};
+  442:['Pair-Schalter auch bei Plattenspieler › Modell · Spice hat einen eigenen Plattenspieler','Querformat: kein stehengebliebenes Wasser/Boot über dem Menü','Verbesserungen nach Prüfung: Pair-Vorschau, Neigungs-Knopf, Übersetzungen'],
+  443:['Ivory & Ebony, Spice, Ash: Teller ohne Dots, schlichter schwarzer Filz']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3022,7 +3023,7 @@ function sideLabel(it){const el=$('labS');if(!el)return;let s='';
 const MATS=[['leather','Leather'],['felt','Grey Felt'],['feltb','Black Felt'],['feltr','Red Felt'],['cork','Cork'],['rubber','Rubber Rings'],['acrc','Clear Acrylic'],['acrw','White Acrylic'],['acry','Yellow Acrylic'],['acrg','Green Acrylic'],['carbon','Carbon'],['cow','Cowhide'],['eye','Eye'],['wave','Waves'],['mandala','Mandala'],['stars','Starry Sky'],['mclock','Melting Clock'],['skel','Skeleton Clock'],['bau','Bauhaus']];
 const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',analyst:'feltr',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow'};
 window.__mats={MATS,DECK_MAT};// für die automatischen Tests
-function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
+function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;/* v443 (user): bei den Schwarz-Weiß-Looks (Ivory & Ebony, Spice, Ash) keine Muster-Matten wie Dots – schlichter schwarzer Filz, wenn Matte auf Automatisch */const sh=document.documentElement.dataset.shell;if((sh==='spice'||sh==='ir'||sh==='xray')&&/^(mandala|eye|cow|stars|wave|bau|skel|mclock|acr|carbon)/.test(DECK_MAT[document.documentElement.dataset.deck||'']||''))return 'feltb';return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
 function matSet(v){if(!MATS.some(m=>m[0]===v))v='';LS.set('vin_mat',v);const h=document.documentElement;h.classList.toggle('matset',!!v);if(v)h.dataset.mat=v;else delete h.dataset.mat;if($('matSel'))$('matSel').value=v;matDraw()}
 function matSVG(kind){const R=VR;let h=`<defs><radialGradient id="skg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#1c2c56"/><stop offset="1" stop-color="#050812"/></radialGradient><linearGradient id="skl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9ab4ff" stop-opacity=".12"/></linearGradient><radialGradient id="sp" cx="35%" cy="30%"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".6" stop-color="#9a9da4"/><stop offset="1" stop-color="#55585e"/></radialGradient>`;
   const felt=kind.startsWith('felt'),fc={felt:'#5d5f63',feltb:'#1d1d20',feltr:'#7c1f24'}[kind];
@@ -5271,7 +5272,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  window.__subAng=()=>ang;}
 /* v429 Timeless: Uhrwerk-SVG erst laden, wenn das Deck gewählt ist */
 {const H=document.documentElement,ld=()=>{const e=$('tlw');if(!e||e.firstChild||H.dataset.deck!=='clock')return;fetch('looks/timeless-works.svg').then(r=>r.text()).then(s=>{if(!e.firstChild)e.innerHTML=s}).catch(()=>{})};ld();new MutationObserver(ld).observe(H,{attributes:true,attributeFilter:['data-deck']})}
-function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v)}
+function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v);setTimeout(()=>{try{matDraw()}catch(_){}},0)}
 $('cuSave').onclick=()=>{
   const c=cfgOf($('shell').value);if(!c)return;
   const name=(prompt(t('Name für deine Farbe:'),t('Eigene Farbe {0}',saved.length+1))||'').trim();if(!name)return;
