@@ -76,6 +76,41 @@ html[data-shell=xray] .ipod>.screen .bar,html[data-shell=xray] .ipod>.screen .ph
 html[data-shell=xray] .ipod>.screen .batt{border-color:#e8f1fa}html[data-shell=xray] .ipod>.screen .batt::after{background:#e8f1fa}
 html[data-shell=xray] #irGlow.on{display:block}html[data-shell=xray] #irGlow b.l,html[data-shell=xray] #irGlow b.a{display:none!important}
 html[data-shell=xray] #irGlow b.m{opacity:1;background:radial-gradient(closest-side,rgba(215,232,250,.12),rgba(215,232,250,.09) 30%,rgba(215,232,250,0) 33%,rgba(215,232,250,0) 70%,rgba(215,232,250,.10) 72%,rgba(215,232,250,.10) 75%,rgba(215,232,250,0) 78%)}
+/* „Handheld“ (user v372): Taschenkonsole-Stil von 1989, eigenes Design ohne Marke: hellgraues Gehäuse, olivgrünes Pixel-Display mit 4 Grüntönen,
+   im Hochformat Steuerkreuz + A/B + Select/Start statt Klickrad; Pixelschrift VT323 (OFL, vendor/fonts) */
+@font-face{font-family:iNylPix;src:url(vendor/fonts/vt323-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212;font-display:swap}
+@font-face{font-family:iNylPix;src:url(vendor/fonts/vt323-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+html[data-shell=gb]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.48 0 0 0 0 0.44 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(165deg,#dcd9d1,#cbc8bf 55%,#c2bfb6);--shellc:#cfccc4;--edge:#a9a69e;background-blend-mode:multiply,normal}
+html[data-shell=gb] .ipod>.screen{background-color:#9aa46a;--bg:#d6d6d6;--card:#c6c6c6;--line:#8a8a8a;--ink:#1c1c1c;--mut:#5a5a5a;--acc:#2a2a2a;--main:#a0a0a0;--wht:#0c0c0c;font-family:iNylPix,ui-monospace,monospace;font-size-adjust:.6}
+html[data-shell=gb] .ipod>.screen>*{filter:grayscale(1) contrast(1.2) sepia(1) hue-rotate(22deg) saturate(1.5) brightness(.76)}
+html[data-shell=gb] .ipod>.screen::before{content:"";position:absolute;inset:0;z-index:100001;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(20,30,10,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(20,30,10,.07) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+html[data-shell=gb] .ipod>.screen::after{background:none;box-shadow:inset 0 0 0 7px #5e606b,inset 0 0 0 8px #474953,inset 0 9px 14px rgba(0,0,0,.25)}
+html[data-shell=gb] .ipod>.screen .bar,html[data-shell=gb] .ipod>.screen .ph{background:#bdbdbd;color:#1c1c1c;border-bottom-color:#8a8a8a}
+.gbpad{display:none}
+@media (orientation:portrait),(max-aspect-ratio:5/4){
+  html[data-shell=gb] .ipod>.wheelwrap{position:relative}
+  html[data-shell=gb] .ipod>.wheelwrap>.wheel,html[data-shell=gb] .ipod>.wheelwrap>.ttd{visibility:hidden}
+  html[data-shell=gb] .gbpad{display:block;visibility:visible;position:absolute;left:50%;top:50%;width:min(calc(100vw - 28px),400px);height:340px;transform:translate(-50%,-46%);z-index:5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .gbpad button{-webkit-tap-highlight-color:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+  .gbx{position:absolute;left:5%;top:14%;width:126px;height:126px}
+  .gbd{position:absolute;background:linear-gradient(#2c2d31,#18191c);box-shadow:0 3px 0 #0b0b0d,0 5px 8px rgba(0,0,0,.25)}
+  .gbd.u,.gbd.d{left:42px;width:42px;height:46px}.gbd.u{top:0;border-radius:6px 6px 0 0}.gbd.d{bottom:0;border-radius:0 0 6px 6px}
+  .gbd.l,.gbd.r{top:42px;width:46px;height:42px}.gbd.l{left:0;border-radius:6px 0 0 6px}.gbd.r{right:0;border-radius:0 6px 6px 0}
+  .gbc{position:absolute;left:38px;top:38px;width:50px;height:50px;background:#1f2023;pointer-events:none;box-shadow:0 3px 0 #0b0b0d}.gbc::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#18191b,#2b2c30)}
+  .gbd::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:6px solid transparent;opacity:.35}.gbd.u::after{border-bottom-color:#555;margin-top:8px}.gbd.d::after{border-top-color:#555;margin-bottom:8px}.gbd.l::after{border-right-color:#555;margin-left:8px}.gbd.r::after{border-left-color:#555;margin-right:8px}
+  .gbd:active,.gbd.dn{transform:translateY(2px);box-shadow:0 1px 0 #0b0b0d}
+  .gbab{position:absolute;right:3%;top:12%;width:172px;height:92px;transform:rotate(-24deg);border-radius:46px;background:rgba(0,0,0,.06);box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+  .gbb{position:absolute;top:10px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 42% 35%,#b23a61,#8a1f45 62%,#6d1636);box-shadow:0 4px 0 #4f0f27,0 6px 10px rgba(0,0,0,.28)}#gbB{left:8px}#gbA{right:8px}
+  .gbb:active,.gbb.dn{transform:translateY(3px);box-shadow:0 1px 0 #4f0f27}
+  .gbl{position:absolute;font:700 15px/1 'Arial Rounded MT Bold',system-ui,sans-serif;font-style:normal;color:#2f3a7a;letter-spacing:.08em;pointer-events:none}
+  .gbab .lb{left:38px;bottom:-22px}.gbab .la{right:38px;bottom:-22px}
+  .gbss{position:absolute;left:44%;bottom:24%;width:170px;height:60px;transform:translateX(-50%)}
+  .gbs{position:absolute;top:6px;width:58px;height:16px;border-radius:9px;transform:rotate(-24deg);background:linear-gradient(#8d8a86,#6c6965);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #4f4c48;outline:6px solid rgba(0,0,0,.05);outline-offset:3px}
+  #gbSel{left:12px}#gbSt{right:12px}.gbs:active,.gbs.dn{transform:rotate(-24deg) translateY(2px);box-shadow:0 0 0 #4f4c48}
+  .gbss .gbl{font-size:11px;bottom:4px;transform:rotate(-24deg)}.gbss .ls{left:14px}.gbss .lt{right:22px}
+  .gbsp{position:absolute;right:7%;bottom:2%;width:96px;height:62px;pointer-events:none}.gbsp b{position:absolute;bottom:0;width:7px;height:56px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.12));box-shadow:1px 0 0 rgba(255,255,255,.5);transform:rotate(-28deg);transform-origin:bottom}
+  .gbsp b:nth-child(1){left:6px}.gbsp b:nth-child(2){left:20px}.gbsp b:nth-child(3){left:34px}.gbsp b:nth-child(4){left:48px}.gbsp b:nth-child(5){left:62px}.gbsp b:nth-child(6){left:76px}
+}
 /* Wärme: eigene Ebene über dem Gerät (nicht invertiert), Sockel etwas grauer, damit Wärme heller leuchten kann */
 #irGlow{display:none;position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:screen}#irGlow b{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.45) 45%,rgba(255,255,255,0));transition:opacity 1.2s}
 html[data-shell=ir] #irGlow.on{display:block}#irGlow b.m{background:radial-gradient(closest-side,rgba(255,255,255,0) 74%,rgba(255,255,255,.5) 86%,rgba(255,255,255,0));opacity:0}html.sp-play #irGlow b.m{opacity:1}
@@ -1252,7 +1287,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 371 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 372 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1297,6 +1332,10 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="wb b" id="wPlus" tabindex="-1" aria-label="Start / Pause"><span class="pt">PLATTE +</span><svg class="ppi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6v12l8.5-6z"/><rect x="13.5" y="6" width="2.8" height="12" rx=".6"/><rect x="18.7" y="6" width="2.8" height="12" rx=".6"/></svg><svg class="tli" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg></button>
     <button class="hub" id="wOk" aria-label="Auswählen"><span class="lab" id="lab"><i class="labc" id="labC"><em class="labs" id="labS"></em></i><b>iNyl</b></span></button>
   </div>
+  <div class="gbpad" id="gbPad" aria-label="Steuerkreuz"><div class="gbx"><button class="gbd u" data-k="ArrowUp" aria-label="Hoch"></button><button class="gbd d" data-k="ArrowDown" aria-label="Runter"></button><button class="gbd l" data-k="ArrowLeft" aria-label="Zurück"></button><button class="gbd r" data-k="ArrowRight" aria-label="Auswählen"></button><i class="gbc"></i></div>
+    <div class="gbab"><button class="gbb" id="gbB" aria-label="Titelliste"></button><button class="gbb" id="gbA" aria-label="Bestätigen"></button><em class="gbl lb">B</em><em class="gbl la">A</em></div>
+    <div class="gbss"><button class="gbs" id="gbSel" aria-label="Menü"></button><button class="gbs" id="gbSt" aria-label="Start / Pause"></button><em class="gbl ls">SELECT</em><em class="gbl lt">START</em></div>
+    <i class="gbsp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
   <div class="ttd"><i class="nlglow" aria-hidden="true"></i><i class="nlrim" aria-hidden="true"></i><button type="button" class="nlamp" id="nLamp" aria-label="Plattenlicht"><b><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nlCapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9ca4"/><stop offset=".35" stop-color="#4a4c53"/><stop offset="1" stop-color="#16171a"/></linearGradient><mask id="nlM"><rect width="24" height="24" fill="#fff"/><circle cx="19.5" cy="19.5" r="9.5" fill="#000"/></mask><mask id="nlB"><rect width="24" height="24" fill="#000"/><circle cx="19.5" cy="19.5" r="9.5" fill="#fff"/></mask><mask id="nlB2"><rect width="24" height="24" fill="#000"/><circle cx="19.5" cy="19.5" r="9.05" fill="#fff"/></mask><radialGradient id="nlBG" cx=".72" cy=".72" r=".6"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffcf7a"/></radialGradient></defs><circle class="rim" cx="11" cy="11" r="11"/><circle class="well" cx="11" cy="11" r="9.6" mask="url(#nlB)"/><circle class="bulb" cx="11" cy="11" r="9.2" mask="url(#nlB2)"/><circle class="cap" cx="11" cy="11" r="9.6" mask="url(#nlM)"/></svg></b></button>
     <svg class="armbase" viewBox="-90 -90 180 180" aria-hidden="true"><defs><radialGradient id="abg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f2f3f6"/><stop offset=".55" stop-color="#b9bcc4"/><stop offset="1" stop-color="#7d8089"/></radialGradient></defs>
       <circle r="82" fill="url(#abg)" stroke="#5d6068" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><circle r="56" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/><circle r="44" fill="#c9ccd3" stroke="#80838b" stroke-width="2"/>
@@ -1519,6 +1558,14 @@ function eqPos(){const h=document.documentElement;if(h.dataset.shell!=='amp'||LA
   const dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),top=(dr&&dr.height)?dr.bottom:$('screen').getBoundingClientRect().bottom,w=wh.getBoundingClientRect(),r=ww.getBoundingClientRect(),gap=w.top-top;
   h.classList.toggle('noeq',gap<30);if(gap>=30)ww.style.setProperty('--eqY',Math.round(top+(gap-16)/2-r.top)+'px')}
 setInterval(()=>{if(!document.hidden)try{eqPos()}catch(_){}},700);
+/* Handheld (v372): Steuerkreuz ↑↓ blättern, → wählen, ← zurück; A bestätigt, B Titelliste (wie ☰), Select = MENU, Start = Start/Pause; Halten wiederholt */
+(()=>{const P=$('gbPad');if(!P)return;const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+  const act={gbA:()=>key('Enter'),gbB:()=>{tick();$('wPlus').click()},gbSel:()=>{tick();$('wMenu').click()},gbSt:()=>{tick();$('ssB').click()}};
+  let rt=0,ri=0;const stop=()=>{clearTimeout(rt);clearInterval(ri);P.querySelectorAll('.dn').forEach(x=>x.classList.remove('dn'))};
+  P.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();stop();b.classList.add('dn');haptic(8);
+    const k=b.dataset.k;if(k){if(k==='ArrowUp'||k==='ArrowDown')tick();key(k);if(k==='ArrowUp'||k==='ArrowDown')rt=setTimeout(()=>{ri=setInterval(()=>key(k),90)},420);return}
+    (act[b.id]||(()=>{}))()});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>P.addEventListener(n,stop));P.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});P.addEventListener('contextmenu',e=>e.preventDefault())})();
 /* Spice/Infrarot (v370): warme Teile – Lampe, Tonarmlager, laufender Motor unter dem Teller – glühen im Querformat */
 function irPos(){const g=$('irGlow');if(!g)return;const sh=document.documentElement.dataset.shell,xr=sh==='xray',on=(sh==='ir'||xr)&&LANDQ.matches;g.classList.toggle('on',on);if(!on)return;
   const put=(b,el,k)=>{if(!el){b.style.display='none';return}const r=el.getBoundingClientRect();if(!r.width){b.style.display='none';return}b.style.display='';const d=Math.max(r.width,r.height)*k;Object.assign(b.style,{left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',width:d+'px',height:d+'px'})};
@@ -2302,7 +2349,8 @@ const CHANGES={
   368:['Einstellungen in drei Bereichen: Plattenspieler, Player, Allgemein'],
   369:['Plattenspieler „Referenz“ heißt jetzt „Klassik“'],
   370:['Neuer Look „Spice“ wie eine Infrarotkamera: alles invertiert, schwarze Platte wird weiß','Warme Teile glühen: Lampe, Tonarmlager, laufender Motor','Auswahl: Einstellungen › Player › Farbe des Gehäuses'],
-  371:['Neuer Look „Röntgen“: Metall hell, Vinyl und Kunststoff durchscheinend','Gehäuse milchig mit feinen Innenteilen, Motor schimmert durch die Platte']};
+  371:['Neuer Look „Röntgen“: Metall hell, Vinyl und Kunststoff durchscheinend','Gehäuse milchig mit feinen Innenteilen, Motor schimmert durch die Platte'],
+  372:['Neuer Look „Handheld“: grünes Pixel-Display, Steuerkreuz statt Rad','A bestätigt, B Titelliste, Select = MENU, Start = Start/Pause']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4469,8 +4517,8 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(
 document.addEventListener('click',e=>{if(e.target.closest('#emptyAdd')){e.stopPropagation();tick();openAdd()}});
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['spice','ir','xray','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['spice','ir','xray','gb','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',gb:'#cfccc4',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -4494,7 +4542,7 @@ let saved=[];try{saved=JSON.parse(LS.get('vin_customs')||'[]')}catch(e){}
 const saveSaved=()=>LS.set('vin_customs',JSON.stringify(saved));
 const cfgOf=v=>v==='custom'?cu:(v&&v.startsWith('cu:')?(saved.find(x=>'cu:'+x.id===v)||{}).c:null);
 function buildSpecial(){
-  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">Spice</option><option value="xray">'+t('Röntgen')+'</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
+  $('spG').innerHTML='<option value="spice">'+t('Schwarz-Weiß')+'</option><option value="ir">Spice</option><option value="xray">'+t('Röntgen')+'</option><option value="gb">Handheld</option><option value="saga">'+t('Weltraumsaga')+'</option><option value="amp">Retro</option><option value="w95">Desktop 95</option><option value="gold">'+t('Gold')+'</option><option value="copper">'+t('Kupfer')+'</option>'+saved.map(x=>`<option value="cu:${esc(x.id)}">${esc(x.name)}</option>`).join('')+'<option value="custom">'+t('Eigene Farbe …')+'</option>';
 }
 function applyShell(v){
   const h=document.documentElement;

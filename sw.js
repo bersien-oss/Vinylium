@@ -1,8 +1,8 @@
 // iNyl – Offline-Speicher für die App selbst (nicht für Daten, die liegen in IndexedDB)
-const CACHE = 'inyl-v371';
+const CACHE = 'inyl-v372';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/zxing.min.js',
   './i18n.js', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png',
-  './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png'];
+  './icons/heal-2.png', './icons/heal-1.png', './icons/heal-0.png', './vendor/fonts/vt323-latin.woff2', './vendor/fonts/vt323-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
   // cache:'reload' umgeht den Browser-Cache, damit wirklich die neue Version gespeichert wird
