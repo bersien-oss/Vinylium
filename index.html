@@ -270,6 +270,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 .ri.add.wsel::after{background:#fff;color:var(--hl)}
 .status{font-size:15px;margin:10px 0}
 
+#tkH{display:none!important}/* Titelliste ohne Zeile Album – Band: man sieht, wo man ist */
 /* ---------- Vinyl News ---------- */
 #newsB .mv.dot::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--wht,#fff);vertical-align:1px}
 .nwh{margin:4px 12px 8px;font-size:13px;color:var(--mut);text-align:left}
@@ -1026,7 +1027,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 330 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 331 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1620,6 +1621,9 @@ $('sideX').onclick=e=>{e.stopPropagation();tick();sideHide()};
 /* Knistern der Auslaufrille: leises Rauschen, einzelne Knackser und das „Plopp“ bei jeder Umdrehung */
 let crSrc=null,crT=0;
 // Nadel setzt auf: leiser, dumpfer Schlag (tiefer Sinus, der schnell abklingt, plus etwas gefiltertes Rumpeln), selbst erzeugt
+/* iPhone: der Audio-Kontext wacht oft erst verzögert auf (z. B. neben Spotify). Vorher abwarten, sonst starten Nadel und Knistern gleichzeitig und das Knistern überdeckt den Aufsetzer. */
+function acReady(ms=1500){try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='running')return Promise.resolve();
+  return Promise.race([ac.resume().catch(()=>{}),new Promise(z=>setTimeout(z,ms))])}catch(e){return Promise.resolve()}}
 function needleDrop(){document.documentElement.dataset.nd=Date.now();try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
   const sr=ac.sampleRate,len=Math.round(sr*.3),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),cp=cartP(),f0=cp.f0;let ph=0,nz=0;
   for(let i=0;i<len;i++){const t=i/sr,f=f0+90*Math.exp(-t/.02);ph+=2*Math.PI*f/sr;nz=.8*nz+.2*(Math.random()*2-1);
@@ -1924,9 +1928,9 @@ async function leadWait(){const id=leadWait.id=(leadWait.id||0)+1,t0=Date.now(),
 async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   // 1. Platte läuft an  2. Tonarm schwenkt ein und senkt sich  3. etwa 3 Sekunden leises Knistern  4. das Lied beginnt
   if(window.dustNew&&!window._dustDone)dustNew();window._dustDone=false;
-  armHold=Date.now()+9000;h.classList.add('spinup');await W(900);
+  armHold=Date.now()+9000;h.classList.add('spinup');acReady(3000);await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
-  h.classList.remove('armlift');await W(180);needleDrop();await W(650);crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);
+  h.classList.remove('armlift');await W(180);await acReady();needleDrop();await W(650);await acReady();crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);
   // Knistern läuft weiter, bis Spotify wirklich spielt (spielt + Position läuft weiter), höchstens 20 s; Apple Music: wie bisher nach 3 s
   if(!amOn())leadWait();else crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
   clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout'))h.classList.remove('armin','spinup')},4000)}
@@ -1994,7 +1998,8 @@ const CHANGES={
   327:['ON AIR und Plattenmitte reagieren wieder (App schien eingefroren)','„Jetzt läuft“ heißt On Air, Fortschrittsbalken weiß','Mitte: hoch = Album öffnen, quer = Start/Pause, lang = On Air'],
   328:['Mond-Lampe: das Licht füllt das abgebissene Stück ganz aus'],
   329:['Mond-Lampe leuchtet nur nach vorn auf die Platte, nicht nach hinten'],
-  330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner']};
+  330:['Neu im Menü: Vinyl News, jedes Album lässt sich anhören','Platte dreht auf der Albumseite nicht mehr doppelt so schnell','Titelliste folgt dem Rad 1:1, Ring dünner'],
+  331:['MENU in On Air klappt Liedtext, Infos und Titelliste zurück','Immer erst Nadel-Drop, dann Knistern','Titelliste ohne Zeile Album – Band']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3976,6 +3981,8 @@ addEventListener('popstate',()=>{
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
 function menuBtn(){if(aoHide())return;if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}
   // Querformat: MENU auf der Platte führt aus großem Cover / „Jetzt läuft“ direkt an den Anfang des Hauptmenüs (wie im Hochformat)
+  // On Air mit Liedtext, Infos oder Titelliste (L, i, ☰): MENU klappt erst zurück zu On Air – in beiden Formaten
+  if((topSheet()||{}).id==='nowS'&&backOn()&&$('nBig').hidden){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}
   if(LANDQ.matches&&(!$('nBig').hidden||(topSheet()||{}).id==='nowS')){bigCov(false);if(window.srchMode){window.srchMode=false;kbSelSet(false);srchFromMenu=false;$('q').blur();if(!endSearch()&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input',{bubbles:true}))}render()}[...document.querySelectorAll('.sheet.open')].forEach(x=>{if(x.id!=='menuS')close(x.id)});if(!$('menuS').classList.contains('open'))open('menuS');else{$('menuS').style.zIndex=++zTop;sheetChanged('menuS')}return}
   if(!$('nBig').hidden){bigCov(false);return}if(scrubOn){scrubSet(false);return}if((topSheet()||{}).id==='nowS'&&backOn()){if(nMode==='tk'&&tkSel>=0){tkSel=-1;tkDraw();return}if(!$('lyEd').hidden){$('lyTx').blur();lyEdit(false);return}lyFlip(false);return}if(adj){setAdj(null);return}const sh=topSheet();
   // aus „Jetzt läuft“ führt MENU immer ins Hauptmenü – nicht schrittweise zurück durch alle offenen Fenster
