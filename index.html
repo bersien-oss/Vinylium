@@ -94,7 +94,7 @@ html[data-shell=gb] .ipod>.screen .bar,html[data-shell=gb] .ipod>.screen .ph{bac
 .gbpad{display:none}
 @media (orientation:portrait),(max-aspect-ratio:5/4){
   html[data-shell=gb] .ipod>.wheelwrap{position:relative}
-  html[data-shell=gb] .ipod>.wheelwrap>.wheel,html[data-shell=gb] .ipod>.wheelwrap>.ttd{visibility:hidden}
+  html[data-shell=gb]:not(.gbprev) .ipod>.wheelwrap>.wheel,html[data-shell=gb]:not(.gbprev) .ipod>.wheelwrap>.ttd{visibility:hidden}html.gbprev .gbpad{display:none!important}
   html[data-shell=gb] .gbpad{display:block;visibility:visible;position:absolute;left:var(--gbx,50%);top:var(--gby,50%);width:400px;height:340px;transform:translate(-50%,-50%) scale(var(--gbk,1));z-index:5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .gbpad button{-webkit-tap-highlight-color:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
   .gbx{position:absolute;left:22px;top:56px;width:126px;height:126px}
@@ -1540,7 +1540,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 414 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 415 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1931,7 +1931,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b&&b.
 /* ================= Sheets ================= */
 let zTop=20;
 const open=id=>{const el=$(id);window.liftReset&&liftReset();if(id!=='nowS'&&document.documentElement.classList.contains('bigon')){bigCov(false);if(id==='cusS')el.dataset.big='1'}else if(id==='cusS')delete el.dataset.big;if(!document.querySelector('.sheet.open'))zTop=20;el.style.zIndex=++zTop;el.classList.add('open');sheetChanged(id);armBack()};
-const close=id=>{if(id==='pickS'&&window.pickLive){window.pickLive=null;const o=pickOrig;pickOrig=null;if(o&&o.se.value!==o.v){o.se.value=o.v;o.se.dispatchEvent(new Event('change',{bubbles:true}))}}$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='nowS'||id==='pickS')window.listSnap=null;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
+const close=id=>{if(id==='pickS')document.documentElement.classList.remove('gbprev');if(id==='pickS'&&window.pickLive){window.pickLive=null;const o=pickOrig;pickOrig=null;if(o&&o.se.value!==o.v){o.se.value=o.v;o.se.dispatchEvent(new Event('change',{bubbles:true}))}}$(id).classList.remove('open');if(id==='nowS')delete $(id).dataset.fromPlus;if(id==='nowS'||id==='pickS')window.listSnap=null;if(id==='cusS'&&$(id).dataset.big){delete $(id).dataset.big;if(!document.querySelector('.sheet.open')&&spSt&&spSt.item)setTimeout(()=>bigCov(true),0)}// Zahnrad zu: großes Cover wie vorher
   ;if(id==='addS')stopCam();if(id==='view')saveSpot();sheetChanged();setTimeout(disarmBack,0)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s.id)}));
 
@@ -2667,7 +2667,8 @@ const CHANGES={
   411:['Berghain: die Deko-Kette neben dem Teller ist weg'],
   412:['Monaco: nur noch goldenes Metall','Monaco: der silberne Verschluss neben dem Teller ist weg'],
   413:['Analyst-Player: Damast-Tapete, Holzvertäfelung, goldener Bilderrahmen','Recamiere unter dem Rad, Pfeifenrauch beim Spielen'],
-  414:['Neuer Plattenspieler „Railway“: Lok fährt im Kreis, Tonarm ist eine Bahnschranke','Einstellungen: „Player“ steht jetzt ganz oben','Code Rain: Zeichen auf dem Gehäuse jetzt auch auf dem iPhone sichtbar']};
+  414:['Neuer Plattenspieler „Railway“: Lok fährt im Kreis, Tonarm ist eine Bahnschranke','Einstellungen: „Player“ steht jetzt ganz oben','Code Rain: Zeichen auf dem Gehäuse jetzt auch auf dem iPhone sichtbar'],
+  415:['G-Boy zeigt in der Look-Liste eine Vorschau, aktiv erst nach Bestätigen','Gold und Copper stehen jetzt nach G-Boy']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4758,14 +4759,14 @@ function openPicker(se,title,onPick){
       const b=document.createElement('button');b.type='button';b.className='mi';
       const t=document.createElement('span');t.textContent=o.textContent||'–';b.appendChild(t);
       if(o.selected){const k=document.createElement('span');k.className='ok';k.textContent='✓';b.appendChild(k);cur=b}
-      b._v=o.value;b.onclick=()=>{window.pickLive=null;pickOrig=null;close('pickS');if(onPick){onPick(o.value);return}if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
+      b._v=o.value;b.onclick=()=>{document.documentElement.classList.remove('gbprev');window.pickLive=null;pickOrig=null;close('pickS');if(onPick){onPick(o.value);return}if(se.value!==o.value){se.value=o.value;se.dispatchEvent(new Event('change',{bubbles:true}));se.dispatchEvent(new Event('input',{bubbles:true}))}};
       L.appendChild(b);
     }
   }
   /* Plattenspieler/Gehäuse (user v366): beim Blättern mit dem Rad sofort live anzeigen, Mitte bestätigt; Zurück ohne Bestätigen = alter Wert */
   window.pickLive=null;pickOrig=null;open('pickS');
   const it=itemsIn($('pickS'));const i=Math.max(0,it.indexOf(cur));navIdx.set('pickS',i);hl(it,i,true);
-  if(!onPick&&LIVE_SEL.includes(se.id)){pickOrig={se,v:se.value};window.pickLive=v=>{if(se.id==='shell'&&v==='gb')v=pickOrig?pickOrig.v:v;if(se.value!==v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}}}
+  if(!onPick&&LIVE_SEL.includes(se.id)){pickOrig={se,v:se.value};window.pickLive=v=>{/* v415 (user): G-Boy bekommt beim Markieren eine Vorschau (Farben, Display), aktiv mit Steuerkreuz erst nach Bestätigen */document.documentElement.classList.toggle('gbprev',se.id==='shell'&&v==='gb');if(se.value!==v){se.value=v;se.dispatchEvent(new Event('change',{bubbles:true}))}}}
 }
 const LIVE_SEL=['deckSel','matSel','shell','lyLookSel','tarmSel'];let pickOrig=null;
 document.addEventListener('click',e=>{
@@ -4939,7 +4940,7 @@ function buildSpecial(){
 }
 /* user v390: „Eigene Farbe“ ist IMMER der letzte Eintrag der Gehäuse-Liste, G-Boy direkt davor – egal welche Looks/Gruppen dazukommen */
 function shellTail(){const se=$('shell');if(!se)return;const sp=$('spG');if(sp&&se.lastElementChild!==sp)se.appendChild(sp);
-  const g=se.querySelector('option[value="gb"]'),c=se.querySelector('option[value="custom"]');if(g&&sp)sp.appendChild(g);if(c&&sp)sp.appendChild(c);/* v399 (user): gespeicherte eigene Farben stehen NACH „Eigene Farbe …“ */if(sp)se.querySelectorAll('option[value^="cu:"]').forEach(o=>sp.appendChild(o))}
+  const g=se.querySelector('option[value="gb"]'),c=se.querySelector('option[value="custom"]');if(g&&sp)sp.appendChild(g);/* v415 (user): Gold und Copper stehen nach G-Boy */['gold','copper'].forEach(v=>{const o=se.querySelector('option[value="'+v+'"]');if(o&&sp)sp.appendChild(o)});if(c&&sp)sp.appendChild(c);/* v399 (user): gespeicherte eigene Farben stehen NACH „Eigene Farbe …“ */if(sp)se.querySelectorAll('option[value^="cu:"]').forEach(o=>sp.appendChild(o))}
 function applyShell(v){
   const h=document.documentElement;
   const c=cfgOf(v);
