@@ -1079,6 +1079,15 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=bau] .wheel{box-shadow:0 0 0 3px #111,0 0 0 6px #d62718,0 0 0 8px #111,0 12px 26px rgba(0,0,0,.35),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.sp-play[data-deck=bau] .wheel{box-shadow:0 0 0 3px #111,0 0 0 6px #f2c418,0 0 0 8px #111,0 12px 26px rgba(0,0,0,.35),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html[data-deck=bau] .deckn{background:#111;color:#efe9dc;letter-spacing:.2em;font-family:Futura,'Century Gothic','Avenir Next',sans-serif}html[data-deck=bau] .mixf,html[data-deck=bau] .cusf{color:#111}
+  /* v423 Deck „Submarine“ (user): genietete Stahlplatten, Bullauge rechts vom Teller mit Wasser, das beim Kippen des Handys schwappt (Bewegungssensor, Schalter), Luftblasen; Messing-Beschläge */
+  html[data-deck=sub] .ipod>.wheelwrap{border-radius:18px;background:radial-gradient(circle at 50% 50%,#c9d3d6 0 1.3px,#4b5a60 1.6px,rgba(0,0,0,0) 2.2px) 0 0/22px 22px,linear-gradient(90deg,rgba(0,0,0,0) 0 calc(100% - 2px),rgba(0,0,0,.45) calc(100% - 2px)) 0 0/33.33% 100%,linear-gradient(rgba(0,0,0,0) 0 calc(100% - 2px),rgba(0,0,0,.45) calc(100% - 2px)) 0 0/100% 50%,linear-gradient(160deg,#5d7178,#33444b 45%,#24333a 70%,#3d5158);box-shadow:inset 0 0 0 3px #1a2428,inset 0 0 0 5px #8a6a2a,inset 0 0 0 6px #1a2428,0 12px 26px rgba(0,0,0,.5)}
+  html[data-deck=sub] .ldk{display:block;width:var(--ldkH,90px);height:var(--ldkH,90px);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0) 0 62%,#3a2806 62.5%,#e9c868 64%,#8a6420 70%,#f6dc94 76%,#6e4c12 82%,rgba(0,0,0,0) 83%);filter:drop-shadow(1px 3px 3px rgba(0,0,0,.6))}
+  html[data-deck=sub] .ldk canvas{position:absolute;left:18%;top:18%;width:64%;height:64%;border-radius:50%}
+  html[data-deck=sub] .ldk::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 22.5deg,rgba(0,0,0,0) 0 40deg,#d9b45a 40deg 42deg,rgba(0,0,0,0) 42deg 45deg);-webkit-mask:radial-gradient(circle,rgba(0,0,0,0) 0 77%,#000 77.5% 80%,rgba(0,0,0,0) 80.5%);mask:radial-gradient(circle,rgba(0,0,0,0) 0 77%,#000 77.5% 80%,rgba(0,0,0,0) 80.5%)}
+  html[data-deck=sub] .arm,html[data-deck=sub] .armbase,html[data-deck=sub] .tang{filter:url(#goldF) drop-shadow(4px 7px 5px rgba(0,0,0,.5))}
+  html[data-deck=sub] .wheel{box-shadow:0 0 0 2px #1a2428,0 0 0 5px #8a6a2a,0 0 0 6px #1a2428,0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html.sp-play[data-deck=sub] .wheel{box-shadow:0 0 0 2px #1a2428,0 0 0 5px #e9c868,0 0 0 6px #1a2428,0 0 12px 3px rgba(80,200,220,.25),0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=sub] .deckn{background:#1a2428;color:#e9c868;box-shadow:inset 0 0 0 1px #8a6a2a;letter-spacing:.16em}html[data-deck=sub] .mixf,html[data-deck=sub] .cusf{color:#e9c868}
   /* Croco (v388): Kroko-Sockel, rote Kante, goldenes Schloss rechts, Goldring */
   html[data-deck=croco] .ipod>.wheelwrap{border-radius:20px;background:linear-gradient(118deg,rgba(255,255,255,0) 22%,rgba(200,215,255,.16) 30%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 62%,rgba(200,215,255,.09) 68%,rgba(255,255,255,0) 74%),url(looks/croco-deck.jpg) center/cover no-repeat,#111940;background-blend-mode:screen,normal;outline:2px solid #b3122a;outline-offset:-8px;box-shadow:inset 0 0 0 1px #0a0f30,0 12px 26px rgba(0,0,10,.5)}
   html[data-deck=croco] .ldk{display:block;width:22px;height:44px;border-radius:3px;background:linear-gradient(160deg,#fff1b8,#d9ad48 40%,#f4d77e 60%,#9c7420);box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(110,80,20,.6)}html[data-deck=croco] .ldk::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:2px;background:linear-gradient(160deg,#fff1b8,#d9ad48 40%,#f4d77e 60%,#9c7420);box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 0 0 1px rgba(110,80,20,.7)}
@@ -1475,7 +1484,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   <div class="ph"><h2 id="cuT">Einstellungen</h2><button class="btn" id="cuX">‹ Zurück</button></div>
   <div class="card2" id="cusB"><h4>Aussehen</h4></div>
   <div class="card2" style="margin-top:12px"><h4>Drehtempo</h4><label class="chk">Tempo<select id="spdSel"><option value="calm">Ruhiger (halbes Tempo)</option><option value="real">Echt (33⅓ / 45 U/min)</option></select></label></div>
-  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label><label class="chk" id="blowL"><input type="checkbox" id="blowSet"> Dampf wegpusten (Mikrofon)</label></div>
+  <div class="card2" style="margin-top:12px"><h4>Klang</h4><label class="chk">Knistern<select id="crkSel"><option value="vinyl">Vinyl (einzelne Knackser)</option><option value="soft">Weich (Rascheln)</option></select></label><label class="chk"><input type="checkbox" id="leadSet"> Einlaufrille mit Knistern</label><label class="chk"><input type="checkbox" id="dustSet"> Staubige Platte</label><label class="chk" id="tiltL"><input type="checkbox" id="tiltSet"> Bullauge: Wasser mit Neigung (Sensor)</label><label class="chk" id="blowL"><input type="checkbox" id="blowSet"> Dampf wegpusten (Mikrofon)</label></div>
   <div class="card2" hidden style="margin-top:12px"><h4>Fokus</h4><label class="chk"><input type="checkbox" id="focSet"> Fokus – nur Plattenspieler und Cover, Bildschirm bleibt an</label><p class="note" id="focInfo">Die Mitteilungen des Handys kann iNyl als Web-App nicht selbst abschalten. Dafür am iPhone im Kontrollzentrum „Fokus“ › „Nicht stören“ wählen, am Android-Handy „Bitte nicht stören“.</p></div>
   <div class="card2" style="margin-top:12px" id="cusB2"><h4>Seitenwechsel</h4></div>
 </div></div>
@@ -1561,7 +1570,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 422 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 423 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1849,7 +1858,7 @@ addEventListener('resize',()=>setTimeout(gbFit,50));setInterval(()=>{if(!documen
 function ldFit(){const h=document.documentElement,w=$('wheel');if(!w)return;const a=w.getBoundingClientRect();srFit(a);if(h.dataset.shell==='pop'&&!LANDQ.matches){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect();h.style.setProperty('--popT',Math.round(Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0)+10)+'px')}
   if(!LANDQ.matches){const sb=parseFloat(getComputedStyle(h).getPropertyValue('--sb'))||0,gap=innerHeight-sb-a.bottom;h.style.setProperty('--whY',Math.round(a.top+a.height/2)+'px');h.style.setProperty('--whT',Math.round(a.top)+'px');h.classList.toggle('ldroom',gap>=40);h.style.setProperty('--ldY',Math.round(a.bottom+gap/2)+'px');return}
   const k=$('ldK'),ww=w.parentNode.getBoundingClientRect();if(!k||!getComputedStyle(k).display||getComputedStyle(k).display==='none')return;const x=(a.right+ww.right)/2-ww.left,cy=a.top+a.height/2-ww.top;
-  if(h.dataset.deck==='rail'){Object.assign(k.style,{left:ww.width-12-24+'px',top:cy+a.height*.12+'px'});return}if(h.dataset.deck==='bhn'||h.dataset.deck==='rosso'||h.dataset.deck==='bau'){const H=Math.round(a.height*.42),hw=h.dataset.deck==='rosso'?11:h.dataset.deck==='bau'?17:6;k.style.setProperty('--ldkH',H+'px');Object.assign(k.style,{left:x-hw+'px',top:cy-H/2+'px'})}else Object.assign(k.style,{left:x-12+'px',top:cy-20+'px'})}
+  if(h.dataset.deck==='sub'){const D=Math.round(Math.min(ww.right-a.right-14,a.height*.36));k.style.setProperty('--ldkH',D+'px');Object.assign(k.style,{left:x-D/2+'px',top:cy+a.height*.22-D/2+'px'});return}if(h.dataset.deck==='rail'){Object.assign(k.style,{left:ww.width-12-24+'px',top:cy+a.height*.12+'px'});return}if(h.dataset.deck==='bhn'||h.dataset.deck==='rosso'||h.dataset.deck==='bau'){const H=Math.round(a.height*.42),hw=h.dataset.deck==='rosso'?11:h.dataset.deck==='bau'?17:6;k.style.setProperty('--ldkH',H+'px');Object.assign(k.style,{left:x-hw+'px',top:cy-H/2+'px'})}else Object.assign(k.style,{left:x-12+'px',top:cy-20+'px'})}
 /* Surreal: Horizont zwischen Display und Rad; Tropfen hängen unten an der Platte (hinter dem Tellerrand hervor) */
 function srFit(a){const h=document.documentElement,on=h.dataset.shell==='surreal'||h.dataset.deck==='surreal';if(!on)return;const w=$('wheel'),ww=w.parentNode,d=ww.querySelector('.srd');
   if(!LANDQ.matches&&h.dataset.shell==='surreal'){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),top=Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0);const hz=top+(a.top-top)*.62,th=Math.min(48,hz-top-2);h.style.setProperty('--hzY',Math.round(hz)+'px');h.style.setProperty('--srTH',Math.round(th)+'px');h.classList.toggle('srtree',th>=26)}else h.style.removeProperty('--hzY');
@@ -2256,7 +2265,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',xray:'Ash (Total)',croco:'Croco',surreal:'Surreal',analyst:'Analyst',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['wood','Walnut'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Railway'],['bau',LOOK_NAME.bau],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Chrome Mass Drive'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['wood','Walnut'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Railway'],['bau',LOOK_NAME.bau],['sub','Submarine'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Chrome Mass Drive'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -2696,7 +2705,8 @@ const CHANGES={
   419:['Railway: Dampfpfiff beim Start der Platte','Railway: die Lok dampft, bis der Bildschirm im Nebel verschwindet – Antippen pustet ihn weg'],
   420:['Timeless-Teller neu: fotorealistisches Uhrwerk in Gold und Silber','Zahnräder in verschiedenen Größen greifen richtig ineinander, ohne Brücken'],
   421:['Railway: Dampf wegpusten per Mikrofon (Schalter unter Plattenspieler)'],
-  422:['Timeless-Teller nach deinem Vorbild: Goldrand mit Nieten, goldene römische Ziffern','Uhrwerk in Gold und Silber in der Mitte, ohne Zeiger']};
+  422:['Timeless-Teller nach deinem Vorbild: Goldrand mit Nieten, goldene römische Ziffern','Uhrwerk in Gold und Silber in der Mitte, ohne Zeiger'],
+  423:['Neuer Plattenspieler „Submarine“: genietete Stahlplatten, Messing','Bullauge mit Wasser, das beim Kippen des Handys schwappt (Schalter)']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2881,7 +2891,7 @@ function sideLabel(it){const el=$('labS');if(!el)return;let s='';
 /* v396 (user): Matten zur Auswahl (Einstellungen › Plattenspieler); Automatisch = passende Standardmatte des Plattenspielers.
    Seriöse Plattenspieler bekommen seriöse Matten, verspielte ulkige. Eigene Entwürfe, keine Marken/Logos/Bandmotive. */
 const MATS=[['leather','Leather'],['felt','Grey Felt'],['feltb','Black Felt'],['feltr','Red Felt'],['cork','Cork'],['rubber','Rubber Rings'],['acrc','Clear Acrylic'],['acrw','White Acrylic'],['acry','Yellow Acrylic'],['acrg','Green Acrylic'],['carbon','Carbon'],['cow','Cowhide'],['eye','Eye'],['wave','Waves'],['mandala','Mandala'],['stars','Starry Sky'],['mclock','Melting Clock'],['skel','Skeleton Clock']];
-const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',analyst:'feltr',code:'carbon',rail:'felt',bau:'acrw',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow'};
+const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',analyst:'feltr',code:'carbon',rail:'felt',bau:'acrw',sub:'wave',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow'};
 window.__mats={MATS,DECK_MAT};// für die automatischen Tests
 function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
 function matSet(v){if(!MATS.some(m=>m[0]===v))v='';LS.set('vin_mat',v);const h=document.documentElement;h.classList.toggle('matset',!!v);if(v)h.dataset.mat=v;else delete h.dataset.mat;if($('matSel'))$('matSel').value=v;matDraw()}
@@ -4217,7 +4227,7 @@ $('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin
 /* Drei Bereiche (user v368): Plattenspieler, Player (Gerät im Hochformat), Allgemein */
 (()=>{const P=$('cusS').querySelector('.panel'),old=[...P.querySelectorAll(':scope>.card2')].filter(c=>!c.hidden),el=id=>{const e=$(id);return e?(e.tagName==='BUTTON'?e:e.closest('label')):null};
   const mk=(h,ids)=>{const c=document.createElement('div');c.className='card2';c.innerHTML='<h4>'+esc(t(h))+'</h4>';ids.forEach(id=>{const x=el(id);if(x)c.appendChild(x)});return c};
-  const a=mk('Plattenspieler',['deckSel','matSel','tarmSel','cartSel','nadelSel','spdSel','crkSel','leadSet','dustSet','blowSet','flipSet','flipTest']),
+  const a=mk('Plattenspieler',['deckSel','matSel','tarmSel','cartSel','nadelSel','spdSel','crkSel','leadSet','dustSet','blowSet','tiltSet','flipSet','flipTest']),
     b=mk('Player',['shell','corner','lyLookSel']),c=mk('Allgemein',['langSel','clk','clkSnd','hap','lefty']),rest=document.createElement('div');rest.className='card2';rest.hidden=true;
   old.forEach(o=>{[...o.children].forEach(x=>{if(x.tagName!=='H4')rest.appendChild(x)});o.remove()});
   [a,b,c,rest].forEach(x=>P.appendChild(x))})();
@@ -5055,6 +5065,32 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  setInterval(()=>{const S=window.__steam&&__steam(),want=sw.checked&&H.dataset.deck==='rail'&&LANDQ.matches&&!document.hidden&&S&&(S.fog>.04||S.n>40);
    if(!want){if(st)stop();hot=0;return}if(!st){start();return}if(!an)return;an.getFloatFrequencyData(buf);
    if(__blowDetect(buf)){hot++;if(hot>=2){window.__steamBlow&&__steamBlow();hot=0}}else hot=0},90);}
+/* v423 Submarine (user): Wasser im Bullauge schwappt mit der Neigung des Handys (Bewegungssensor, Schalter; iOS fragt einmal), sonst sanftes Schaukeln; Luftblasen steigen beim Spielen */
+{const H=document.documentElement,k=$('ldK'),cv=document.createElement('canvas');k.appendChild(cv);const c=cv.getContext('2d'),sw=$('tiltSet'),L=$('tiltL');
+ sw.checked=LS.get('vin_tilt')==='1';const vis=()=>{L.hidden=H.dataset.deck!=='sub'};vis();new MutationObserver(vis).observe(H,{attributes:true,attributeFilter:['data-deck']});
+ let tgt=0,ang=0,vel=0,phase=0,B=[],raf=0,last=0,gx=0,gy=-1,haveS=false;
+ const onM=e=>{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180;
+   const x=g.x*Math.cos(o)+g.y*Math.sin(o),y=-g.x*Math.sin(o)+g.y*Math.cos(o);gx=x;gy=y;haveS=true;tgt=Math.atan2(-x,-y)*(navigator.userAgent.match(/Android/)?-1:1)};
+ const on=async()=>{try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');return}}addEventListener('devicemotion',onM)}catch(e){sw.checked=false;LS.set('vin_tilt','0')}};
+ sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked)on();else{removeEventListener('devicemotion',onM);haveS=false;tgt=0}};
+ if(sw.checked&&!(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'))on();
+ window.__subTilt=v=>{tgt=v;haveS=true};
+ const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+   if(H.dataset.deck!=='sub'||!LANDQ.matches||document.hidden){cancelAnimationFrame(raf);raf=0;return}
+   const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d);if(!W)return;if(cv.width!==W){cv.width=W;cv.height=W}
+   const play=H.classList.contains('sp-play');phase+=dt;const idle=haveS?0:Math.sin(phase*1.3)*(play?.12:.05);
+   const a=(haveS?tgt:0)+idle;vel+=((a-ang)*38-vel*3.2)*dt;ang+=vel*dt;
+   const R=W/2;c.clearRect(0,0,W,W);c.save();c.beginPath();c.arc(R,R,R,0,7);c.clip();
+   const g=c.createRadialGradient(R*.7,R*.6,R*.1,R,R,R*1.1);g.addColorStop(0,'#1b2a33');g.addColorStop(1,'#05090c');c.fillStyle=g;c.fillRect(0,0,W,W);
+   c.translate(R,R);c.rotate(ang);const lvl=R*.05,amp=R*.06*Math.min(1,Math.abs(vel)*1.5+.25);
+   c.beginPath();c.moveTo(-R*1.5,lvl);for(let x=-R*1.5;x<=R*1.5;x+=R/12)c.lineTo(x,lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35);c.lineTo(R*1.5,R*1.6);c.lineTo(-R*1.5,R*1.6);c.closePath();
+   const wg=c.createLinearGradient(0,lvl,0,R*1.4);wg.addColorStop(0,'rgba(70,200,215,.95)');wg.addColorStop(1,'rgba(8,60,90,.98)');c.fillStyle=wg;c.fill();
+   c.strokeStyle='rgba(210,250,255,.8)';c.lineWidth=d*1.2;c.beginPath();for(let x=-R*1.5;x<=R*1.5;x+=R/12){const y=lvl+Math.sin(x/R*3+phase*3)*amp+Math.sin(x/R*7-phase*4.6)*amp*.35;x===-R*1.5?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
+   if(play&&Math.random()<.35)B.push({x:(Math.random()-.5)*R*1.2,y:R*.95,r:(1+Math.random()*2.5)*d,v:(14+Math.random()*20)*d});
+   c.fillStyle='rgba(220,250,255,.55)';B=B.filter(b=>{b.y-=b.v*dt;b.x+=Math.sin(phase*4+b.y*.1)*.3*d;if(b.y<lvl)return false;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();return true});
+   c.restore();const hl=c.createLinearGradient(0,0,W,W);hl.addColorStop(0,'rgba(255,255,255,.28)');hl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=hl;c.beginPath();c.arc(R,R,R,0,7);c.fill()};
+ setInterval(()=>{if(!raf&&H.dataset.deck==='sub'&&LANDQ.matches&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}},500);
+ window.__subAng=()=>ang;}
 function setShell(v){$('shell').value=v;LS.set('vin_shell',v);syncCu();applyShell(v)}
 $('cuSave').onclick=()=>{
   const c=cfgOf($('shell').value);if(!c)return;

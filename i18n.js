@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Porthole: water follows tilt (sensor)",
 "Dampf wegpusten (Mikrofon)": "Blow away steam (microphone)",
 "Tempo": "Speed",
 "Plattentellermatte": "Platter mat",
@@ -806,6 +807,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Bulaj: woda podąża za nachyleniem (czujnik)",
 "Dampf wegpusten (Mikrofon)": "Zdmuchnij parę (mikrofon)",
 "Tempo": "Prędkość",
 "Plattentellermatte": "Mata na talerz",
@@ -1611,6 +1613,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Ojo de buey: el agua sigue la inclinación (sensor)",
 "Dampf wegpusten (Mikrofon)": "Soplar el vapor (micrófono)",
 "Tempo": "Velocidad",
 "Plattentellermatte": "Alfombrilla del plato",
@@ -2115,6 +2118,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Oblò: l’acqua segue l’inclinazione (sensore)",
 "Dampf wegpusten (Mikrofon)": "Soffia via il vapore (microfono)",
 "Tempo": "Velocità",
 "Plattentellermatte": "Tappetino del piatto",
@@ -2619,6 +2623,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Hublot : l’eau suit l’inclinaison (capteur)",
 "Dampf wegpusten (Mikrofon)": "Souffler la vapeur (micro)",
 "Tempo": "Vitesse",
 "Plattentellermatte": "Couvre-plateau",
@@ -3123,6 +3128,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Escotilha: a água segue a inclinação (sensor)",
 "Dampf wegpusten (Mikrofon)": "Soprar o vapor (microfone)",
 "Tempo": "Velocidade",
 "Plattentellermatte": "Tapete do prato",
@@ -3627,6 +3633,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Bullauge: Wasser mit Neigung (Sensor)": "Ілюмінатор: вода за нахилом (датчик)",
 "Dampf wegpusten (Mikrofon)": "Здути пару (мікрофон)",
 "Tempo": "Швидкість",
 "Plattentellermatte": "Мат для диска",
