@@ -496,7 +496,7 @@ html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .c
 .ph h2{margin:0;font-size:16px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .btn{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.28);color:#14151b;font-size:14px;flex:none}
 .menu{margin:-12px -12px 0;display:flex;flex-direction:column}
-.sheet .panel{overflow-x:hidden;overscroll-behavior-x:none}.mi.chk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box}.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 12px!important;margin:0!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}
+.sheet .panel{overflow-x:hidden;overscroll-behavior-x:none}.mi.chk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box}.panel.fit{padding-bottom:0!important;scroll-snap-type:y mandatory}#cusS .cusm .mi{font-size:16px;line-height:1.2;padding-top:0;padding-bottom:0}#cusS .cusm .mi select{max-width:60%;font-size:15px}#cusS .cusm .pgh.sec:first-child{margin-top:0}.panel.fit .menu>.pgh{height:var(--mih);margin:0!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;display:flex;align-items:center;flex:none;scroll-snap-align:start}.panel.fit .menu>.pgh.sec{padding:0 12px!important;margin:0!important}.panel.fit .menu>.mi{min-height:0;height:var(--mih);flex:none;box-sizing:border-box;scroll-snap-align:start}.panel.fit .menu~*{display:none}.menu>.pgh.vrow{justify-content:center;color:var(--mut);font-weight:400;opacity:.8;text-transform:none;letter-spacing:0}
 .mi{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--ink);font-size:18px;font-weight:600;text-align:start;cursor:pointer}
 button.mi::after{content:"›";font-size:22px;color:var(--mut)}#pL button.mi::after,#slpOff::after{content:none}
 .mi select{width:auto;max-width:62%;height:40px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:400;text-align:end;padding:0}
@@ -1025,10 +1025,49 @@ html[data-deck=mod] .mxk{--mxc:#d81e2c;--mxr:#1d3f9e;--mxa:#f7f3ea;--mxb:#c9c2b0
 html[data-deck=flower] .mxk{--mxc:#5a3a1a;--mxr:#2f6b1f;--mxa:#ffd23f;--mxb:#d89a00;--mxp:#ffd23f}
 html[data-deck=pizza] .mxk{--mxc:#b0201e;--mxr:#f3d27a;--mxa:#e7b267;--mxb:#b8742e;--mxp:#f3d27a}
 html[data-deck=w95] .mxk{--mxc:#c3c3c3;--mxr:#808080;--mxa:#dfdfdf;--mxb:#808080;--mxp:#000080}
+/* v434 (user): Versionsnummer auch auf der Rückseite des Plattenspielers – Typenschild wie bei echten Geräten */
+.tplate{position:absolute;left:14px;top:14px;padding:4px 8px 5px;border-radius:3px;background:linear-gradient(100deg,#d9dce1,#f4f5f7 40%,#b9bdc4 70%,#e6e8eb);box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.4);color:#2a2c30;font:600 8px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:left;text-transform:uppercase;pointer-events:none;white-space:pre}
+/* v434 (user „Ja“): Zahnrad-Knopf passt wie der Lautstärkeregler zum Look jedes Plattenspielers */
+html[data-deck=dj] .cusf{--gfa:#4a4a50;--gfb:#111114;--gfi:#fff;--gfr:#151517}
+html[data-deck=ref] .cusf{--gfa:#e6e7ea;--gfb:#9a9ea6;--gfi:#111;--gfr:#b9bcc2}
+html[data-deck=silver] .cusf{--gfa:#d8dce0;--gfb:#7f858d;--gfi:#c8102e;--gfr:#b9bcc2}
+html[data-deck=wood] .cusf{--gfa:#7d4a22;--gfb:#4e2c12;--gfi:#e3c46e;--gfr:#a8842e}
+html[data-deck=glass] .cusf{--gfa:rgba(255,255,255,.7);--gfb:rgba(160,190,186,.5);--gfi:#2b3a38;--gfr:rgba(220,240,236,.6)}
+html[data-deck=scifi] .cusf{--gfa:#12303a;--gfb:#061018;--gfi:#00e6ff;--gfr:#00e6ff;--mxg:0 0 6px 1px rgba(0,230,255,.7)}
+html[data-deck=astro] .cusf{--gfa:#2a3060;--gfb:#0b0e22;--gfi:#ffb840;--gfr:#c05a00}
+html[data-deck=cruiser] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#ffb347;--gfr:#ffb347}
+html[data-deck=saga] .cusf{--gfa:#e6e6e4;--gfb:#9c9da0;--gfi:#2b2e36;--gfr:#c9a43c}
+html[data-deck=dots] .cusf{--gfa:#5a3a24;--gfb:#0b0603;--gfi:#f4e6c8;--gfr:#2a1a10}
+html[data-deck=clock] .cusf{--gfa:#e2bf66;--gfb:#8c6420;--gfi:#1c2a5c;--gfr:#6e4c12}
+html[data-deck=pop] .cusf{--gfa:#ffd400;--gfb:#c89c00;--gfi:#111;--gfr:#111}
+html[data-deck=lux] .cusf{--gfa:#e9c868;--gfb:#8a6a2a;--gfi:#3a2806;--gfr:#8a6420}
+html[data-deck=croco] .cusf{--gfa:#1c3460;--gfb:#07122a;--gfi:#d9b45a;--gfr:#6e4c12}
+html[data-deck=surreal] .cusf{--gfa:#c9a368;--gfb:#6a4a22;--gfi:#f3df9e;--gfr:#7a5a30}
+html[data-deck=analyst] .cusf{--gfa:#d9b45a;--gfb:#7a5a20;--gfi:#2a1a0a;--gfr:#6e4c12}
+html[data-deck=code] .cusf{--gfa:#103a1c;--gfb:#020603;--gfi:#3dff6a;--gfr:#3dff6a;--mxg:0 0 6px 1px rgba(61,255,106,.6)}
+html[data-deck=rail] .cusf{--gfa:#3a3a3a;--gfb:#0e0e0e;--gfi:#fff;--gfr:#e9c868}
+html[data-deck=bau] .cusf{--gfa:#333;--gfb:#111;--gfi:#f2c418;--gfr:#d62718}
+html[data-deck=sub] .cusf{--gfa:#e9c868;--gfb:#8a6a2a;--gfi:#1a2428;--gfr:#5a4214}
+html[data-deck=bhn] .cusf{--gfa:#2a2a2a;--gfb:#050505;--gfi:#c9ccd1;--gfr:#050505}
+html[data-deck=rosso] .cusf{--gfa:#e0101e;--gfb:#7a0810;--gfi:#ffd400;--gfr:#111}
+html[data-deck=bros] .cusf{--gfa:#d0702e;--gfb:#7a3410;--gfi:#ffd23f;--gfr:#7a3410}
+html[data-deck=amp] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#2dff6a;--gfr:#2dff6a;--mxg:0 0 6px 1px rgba(45,255,106,.5)}
+html[data-deck=desert] .cusf{--gfa:#c99a62;--gfb:#7c4a26;--gfi:#f6e2bf;--gfr:#9c6a3a}
+html[data-deck=brass] .cusf{--gfa:#e9c868;--gfb:#8a6a2a;--gfi:#222;--gfr:#8a6a2a}
+html[data-deck=chrome] .cusf{--gfa:#ffffff;--gfb:#6a6e76;--gfi:#111;--gfr:#9aa0a8}
+html[data-deck=piano] .cusf{--gfa:#3a3a3e;--gfb:#050507;--gfi:#fff;--gfr:#c9ccd1}
+html[data-deck=burl] .cusf{--gfa:#8a4e22;--gfb:#4a2610;--gfi:#e3c46e;--gfr:#6e4c12}
+html[data-deck=neon] .cusf{--gfa:#3a1050;--gfb:#12001a;--gfi:#36f1ff;--gfr:#ff3fb4;--mxg:0 0 6px 1px rgba(255,63,180,.6)}
+html[data-deck=opart] .cusf{--gfa:#111;--gfb:#f5f5f5;--gfi:#f5f5f5;--gfr:#111}
+html[data-deck=psy] .cusf{--gfa:#ff4f9a;--gfb:#7b5cff;--gfi:#fff;--gfr:#3df2c8}
+html[data-deck=mod] .cusf{--gfa:#f7f3ea;--gfb:#c9c2b0;--gfi:#1d3f9e;--gfr:#1d3f9e}
+html[data-deck=flower] .cusf{--gfa:#ffd23f;--gfb:#d89a00;--gfi:#5a3a1a;--gfr:#2f6b1f}
+html[data-deck=pizza] .cusf{--gfa:#e7b267;--gfb:#b8742e;--gfi:#b0201e;--gfr:#f3d27a}
+html[data-deck=w95] .cusf{--gfa:#dfdfdf;--gfb:#808080;--gfi:#000080;--gfr:#808080}
 html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,.7),0 2px 3px rgba(0,0,0,.5)}
 .mixf{display:grid;place-items:center;position:absolute;right:calc(var(--cuR) + 42px);bottom:var(--cuB);left:auto;top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer}html[data-deck=silver] .mixf,html[data-deck=glass] .mixf,html[data-deck=pizza] .mixf,html[data-deck=mod] .mixf,html[data-deck=opart] .mixf{color:rgba(0,0,0,.5)}
   .cusf{display:grid;place-items:center;position:absolute;right:var(--cuR);bottom:var(--cuB);top:auto;z-index:7;border:0;background:transparent;color:rgba(255,255,255,.55);width:28px;height:28px;padding:0;border-radius:50%;cursor:pointer;transition:color .15s,transform .3s}.deckn{display:none!important}.cusf:hover,.cusf:active{color:rgba(255,255,255,.9);transform:rotate(45deg)}html[data-deck=silver] .cusf,html[data-deck=glass] .cusf,html[data-deck=pizza] .cusf,html[data-deck=mod] .cusf,html[data-deck=opart] .cusf{color:rgba(0,0,0,.5)}
-/* Zahnrad auf jedem Gehäuse gut sichtbar: kleiner dunkler Sockel mit hellem Rand (wie der Lautstärkeknopf) */.ipod .cusf{background:radial-gradient(circle at 35% 30%,#3a3b41,#141418 70%)!important;color:rgba(255,255,255,.92)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 0 0 3px rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.45)}
+/* Zahnrad auf jedem Gehäuse gut sichtbar: kleiner dunkler Sockel mit hellem Rand (wie der Lautstärkeknopf) */.ipod .cusf{background:radial-gradient(circle at 35% 30%,var(--gfa,#3a3b41),var(--gfb,#141418) 70%)!important;color:var(--gfi,rgba(255,255,255,.92))!important;box-shadow:0 0 0 1.5px var(--gfr,rgba(255,255,255,.7)),0 0 0 3px rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.45),var(--mxg,0 0 0 0 transparent)}
   html.mixon .ipod>.wheelwrap .wheel,html.mixon .ipod>.wheelwrap .ttd{visibility:hidden}
   html.mixon .mixp{display:flex}
   .mixp{position:absolute;inset:0;z-index:6;border-radius:inherit;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:inherit;--sk:radial-gradient(circle,#1d1d21 0 60%,#0c0c0e 61%,#18181b 70%,#060607);--cap:conic-gradient(from 20deg,#8f9298,#f4f5f7 9%,#9a9da3 22%,#e3e4e7 38%,#8f9298 50%,#f4f5f7 59%,#9a9da3 72%,#e3e4e7 88%,#8f9298);--ptr:#1b1b1e;--dot:#ececef;--lbl:rgba(255,255,255,.8)}
@@ -1627,7 +1666,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 433 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 434 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1699,7 +1738,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
   </div>
   <button class="mixf" id="mixF" type="button" tabindex="-1" aria-label="Lautstärke" title="Lautstärke"><i class="mxk" aria-hidden="true"><b></b></i></button>
   <button class="cusf" id="cusF" type="button" tabindex="-1" aria-label="Plattenspieler anpassen" title="Plattenspieler anpassen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
-  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span></div>
+  <div class="mixp" id="mixP"><div class="vk" id="vK" role="slider" aria-label="Lautstärke" aria-valuemin="0" aria-valuemax="100"><svg class="vks" id="vKs" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div class="vkc"></div><div class="vkr"><i></i></div></div><b class="vkl">VOLUME</b><span class="vkv" id="vKv"></span><span class="vkcs">COMING SOON</span><span class="tplate" id="tPlate" aria-hidden="true"></span></div>
 </div>
 </div>
 
@@ -2773,7 +2812,8 @@ const CHANGES={
   430:['Metron: leuchtend türkises, ungleichmäßiges Karo','Submarine: Papierboot schwimmt auf dem Wasser','Wasser folgt der echten Handyneigung (links/rechts kippen)'],
   431:['Timeless: äußere Ringe kreisen beim Spielen gegenläufig'],
   432:['Submarine: Display läuft beim Spielen voll – Handy kippen zum Ausgießen'],
-  433:['Lautstärkeregler passt jetzt zu jedem Plattenspieler']};
+  433:['Lautstärkeregler passt jetzt zu jedem Plattenspieler'],
+  434:['Versionsnummer: letzte Zeile in Einstellungen und Typenschild auf der Rückseite','Zahnrad passt jetzt zu jedem Plattenspieler','Neigung: Anzeige, ob der Sensor arbeitet']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'New version':L==='pl'?'Nowa wersja':'Neue Version',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -4306,7 +4346,10 @@ $('clkSnd').value=LS.get('vin_clksnd')||'';$('clkSnd').onchange=()=>{LS.set('vin
       if(x.tagName==='LABEL'){x.classList.add('mi');x.removeAttribute('style');if(!x.querySelector('input[type=checkbox]'))x.classList.remove('chk');const se=x.querySelector('select');if(se)se.removeAttribute('style')}
       else if(x.tagName==='BUTTON'){x.className='mi';x.removeAttribute('style')}
       M.appendChild(x)});c.remove()});
-  P.appendChild(M);P.appendChild(keep);const S=$('setS').querySelector('.panel');['stInfo'].forEach(id=>{const e=$(id);if(e)P.appendChild(e)});[...S.querySelectorAll(':scope>p.note')].forEach(e=>P.appendChild(e))})();
+  P.appendChild(M);P.appendChild(keep);const S=$('setS').querySelector('.panel');['stInfo'].forEach(id=>{const e=$(id);if(e)P.appendChild(e)});[...S.querySelectorAll(':scope>p.note')].forEach(e=>{/* v434 (user fand sie nicht): Versionsnummer als letzte Zeile der Liste – Notizen unter der Liste sind in der Zeilen-Ansicht ausgeblendet */if(/iNyl-Version/.test(e.textContent)){e.className='pgh vrow';e.removeAttribute('style');M.appendChild(e)}else P.appendChild(e)})})();
+/* v434 Typenschild auf der Rückseite: Modellname + Version */
+function tPlate(){const e=$('tPlate');if(!e)return;const v=(document.querySelector('.vrow')||{}).textContent||'',m=v.match(/Version\s*(\d+)\s*·\s*([\d.]+)/),d=DECKS.find(x=>x[0]===(document.documentElement.dataset.deck||''));e.textContent='iNyl  '+(d?d[1]:'')+'\nVersion '+(m?m[1]:'')+(m?'  ·  '+m[2]:'')}
+setTimeout(tPlate,0);new MutationObserver(tPlate).observe(document.documentElement,{attributes:true,attributeFilter:['data-deck']});
 function openConn(){$('tok').value=token();$('key').value=LS.get('vin_key');dgCheck();keyCheck();open('conS')}
 $('conM').onclick=openConn;
 /* Zustand des Players merken und genau so wiederherstellen (Zahnrad und ☰ schalten um):
@@ -5141,13 +5184,15 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  sw.checked=LS.get('vin_tilt')==='1';const vis=()=>{L.hidden=H.dataset.deck!=='sub'&&H.dataset.shell!=='sub'};vis();new MutationObserver(vis).observe(H,{attributes:true,attributeFilter:['data-deck','data-shell']});
  let tgt=0,ang=0,vel=0,phase=0,B=[],raf=0,last=0,gx=0,gy=-1,haveS=false;
  /* v431 (user: Wasser soll sich der echten Handyneigung anpassen, links/rechts kippen = Wasser kippt mit): deviceorientation (beta/gamma sind auf iOS und Android gleich definiert) → Schwerkraft im Gerät x=sinγ·cosβ, y=-sinβ, dann in Bildschirmkoordinaten. Liegt das Handy fast flach, zählt das seitliche Kippen trotzdem (Nenner mind. .4) */
- const onO=e=>{if(e.beta==null||e.gamma==null)return;const b=e.beta*Math.PI/180,gm=e.gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b);
+ const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;const b=e.beta*Math.PI/180,gm=e.gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b);
    const o=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);gx=x;gy=y;haveS=true;tgt=Math.atan2(-x,Math.max(-y,.4))};
  window.__subOri=(beta,gamma,oa)=>{const b=beta*Math.PI/180,gm=gamma*Math.PI/180,dx=Math.sin(gm)*Math.cos(b),dy=-Math.sin(b),o=(oa||0)*Math.PI/180,x=dx*Math.cos(o)+dy*Math.sin(o),y=-dx*Math.sin(o)+dy*Math.cos(o);return Math.atan2(-x,Math.max(-y,.4))};
  const needP=()=>window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
- const on=async()=>{try{if(needP()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');toast('Neigung: Zugriff auf Bewegungssensor nicht erlaubt');return}}removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO)}catch(e){/* ohne Fingertipp lehnt iOS ab – beim nächsten Tippen erneut */armTap()}};
+ /* v434 (user: Kippen geht am iPhone nicht): sichtbare Diagnose beim Einschalten + Erlaubnis zusätzlich beim nächsten Tippen holen, falls der Schalter-Weg von iOS nicht als Fingertipp zählt */
+ let evN=0,diagT=0;const diag=()=>{clearTimeout(diagT);const n0=evN;diagT=setTimeout(()=>{if(!sw.checked)return;if(evN>n0)toast('Neigung aktiv ✓ – Handy kippen');else toast(needP()?'Noch kein Sensorsignal – bitte einmal irgendwo tippen':'Kein Signal vom Bewegungssensor (Gerät hat evtl. keinen)')},2500)};
+ const on=async()=>{try{if(needP()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');toast('Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.');return}}removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}catch(e){toast('Neigung: bitte einmal auf den Bildschirm tippen, um den Sensor zu erlauben');armTap()}};
  const armTap=()=>{const f=()=>{removeEventListener('touchend',f,true);removeEventListener('click',f,true);if(sw.checked)on()};addEventListener('touchend',f,true);addEventListener('click',f,true)};
- sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked)on();else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
+ sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked){on();if(needP())armTap()}else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
  /* iOS fragt nur nach einem Fingertipp: war der Schalter schon an, beim ersten Tippen nach dem Start die Erlaubnis holen (vorher reagierte das Wasser nach Neustart gar nicht) */
  if(sw.checked){if(needP())armTap();else on()}
  window.__subTilt=v=>{tgt=v;haveS=true};
