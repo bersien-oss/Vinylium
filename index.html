@@ -424,6 +424,7 @@ details{margin-top:12px}
 .sideov .btn.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
 .sdisc{width:96px;height:96px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--acc) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#1b1b20 0 1px,#0b0b0e 1px 2.4px);box-shadow:0 0 0 2px #2a2a30;position:relative;animation:dspin 1.8s linear infinite}
 .sdisc i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#000}
+html:not(.runout) .sdisc{animation-play-state:paused}
 html.flipping .wheel .grv,html.flipping .wheel .hub{animation:recflip 1.3s cubic-bezier(.45,0,.25,1)}
 /* Dicke der Platte beim Umdrehen: Ober- und Unterseite liegen um die echte Stärke auseinander (12": ca. 1,8 mm bei 30,2 cm, 7": ca. 1,5 mm bei 17,5 cm) */
 html.flipping .wheel .grv{transform-style:preserve-3d}html.flipping .wheel .grv::before,html.flipping .wheel .grv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit}html.flipping .wheel .grv::before{transform:translateZ(var(--rt,1px))}html.flipping .wheel .grv::after{transform:translateZ(calc(-1*var(--rt,1px)))}
@@ -1045,7 +1046,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 340 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 341 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1621,12 +1622,19 @@ function sideShow(from,to){
   $('sideS').textContent=from?t('Die Nadel läuft in der Auslaufrille. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Die Nadel läuft in der Auslaufrille.');
   $('sideGo').textContent=from?t('Platte umdrehen'):t('Noch einmal von vorn');
   if(!$('nBig').hidden)bigCov(false);
-  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;crackle(true,undefined,true);runOut();
+  const o=$('sideOv');if(o.parentNode!==$('screen'))$('screen').appendChild(o);o.hidden=false;runOut.to=from?to:'';crackle(true,undefined,true);runOut();
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification($('sideT').textContent,{body:$('sideS').textContent,tag:'inyl-side',icon:'icons/icon-192.png'})).catch(()=>{})}
 function sideHide(){$('sideOv').hidden=true;crackle(false);const h=document.documentElement;if(h.classList.contains('runout'))h.classList.remove('runout','spinup','armin');if(armHold-Date.now()>36e5)armHold=0}
 /* Auslaufrille: Platte dreht weiter, die Nadel bleibt in der Endlosrille und klickt bei jeder Umdrehung – bis man umdreht oder wechselt */
 let sideShownAt=0;
-function runOut(){const h=document.documentElement;sideShownAt=Date.now();clearTimeout(window._liT);armHold=Date.now()+864e5;h.style.setProperty('--arm',(armDeg(1)+1.6).toFixed(2)+'deg');h.classList.remove('armpause');h.classList.add('runout','spinup','armin')}
+function runOut(){const h=document.documentElement;sideShownAt=Date.now();clearTimeout(window._liT);clearTimeout(window._roT);armHold=Date.now()+864e5;h.classList.remove('armpause');
+  if(h.classList.contains('norec')){crackle(false);h.classList.remove('runout','spinup','armin');return}
+  h.style.setProperty('--arm',(armDeg(1)+1.6).toFixed(2)+'deg');h.classList.add('runout','spinup','armin');
+  /* Endabschaltung wie beim Automatik-Spieler: ein paar Umdrehungen in der Auslaufrille, dann Arm hoch, zurück zur Stütze, Motor aus – der Teller steht */
+  const st=sideShownAt;window._roT=setTimeout(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));if(sideShownAt!==st||!h.classList.contains('runout'))return;
+    h.classList.add('armlift');await W(380);crackle(false);if(sideShownAt!==st||!h.classList.contains('runout'))return;
+    h.classList.remove('armin');await W(1100);h.classList.remove('armlift');if(sideShownAt!==st||!h.classList.contains('runout'))return;h.classList.remove('runout','spinup');
+    const to=runOut.to;$('sideS').textContent=to?t('Der Tonarm ist zurück, der Teller steht. Dreh die Platte um, dann geht es mit Seite {0} weiter.',to):t('Der Tonarm ist zurück, der Teller steht.')},4500)}
 function recThick(){const g=$('grv');if(!g)return;const w=g.offsetWidth||300,seven=String(VG.key||'').startsWith('7|');document.documentElement.style.setProperty('--rt',(w*(seven?1.5/175:1.8/302)/2).toFixed(2)+'px')}
 async function sideGo(){if(sideGo.busy)return;sideGo.busy=true;try{await sideRun()}finally{sideGo.busy=false}}
 async function sideRun(){const i=sideNext,x=i>=0?tkList[i]:null,h=document.documentElement,W=ms=>new Promise(r=>setTimeout(r,ms));$('sideOv').hidden=true;tick();setTimeout(sideHide,350);sideUser=Date.now();
@@ -2029,7 +2037,8 @@ const CHANGES={
   337:['Platte größer: sie bedeckt den Teller fast ganz, auf allen Modellen gleich'],
   338:['Wunschliste und Digital: kein Rahmen mehr, im Vollbild verblasstes Cover mit Wasserzeichen'],
   339:['Hauptmenü ist die oberste Ebene: kein Rücklink, MENU tut dort nichts','Wunschliste: Hinweis „Auch als Vinyl erhältlich“ mit Kauflinks'],
-  340:['Nach App-Wechsel kein falsches „Platte ist zu Ende“ mehr','Beim Umdrehen keine durchsichtigen Ringe mehr']};
+  340:['Nach App-Wechsel kein falsches „Platte ist zu Ende“ mehr','Beim Umdrehen keine durchsichtigen Ringe mehr'],
+  341:['Am Albumende kehrt der Arm zurück, der Teller bleibt stehen','„Auch als Vinyl erhältlich“ auch bei Titeln mit „(Mix)“, „Remaster“ usw.']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2902,11 +2911,15 @@ var vavKey=r=>((r.artist||'')+'|'+(r.title||'')).toLowerCase();
 var vavHas=r=>!!(r&&(r.dig||r.wish)&&typeof VAV==='object'&&VAV&&VAV[vavKey(r)]&&VAV[vavKey(r)].v);
 var VAV_ICON='<i class="vav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="11" r="8" fill="#111" stroke="rgba(255,255,255,.85)" stroke-width="1.1"/><circle cx="10" cy="11" r="5.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/><circle cx="10" cy="11" r="2.3" fill="#e8e8ea"/><path d="M15.2 15.2h6.6l-.9 6.3h-4.8z" fill="#fff"/><path d="M16.8 15.2v-1a1.7 1.7 0 0 1 3.4 0v1" fill="none" stroke="#fff" stroke-width="1.1"/></svg></i>';
 var vavQ=[],vavRun=false;
-function vavCheck(list){if(!token())return;const now=Date.now();(list||[]).forEach(r=>{if(!r||!(r.dig||r.wish)||!r.title||!r.artist)return;const c=VAV[vavKey(r)];if((!c||now-c.t>14*864e5)&&!vavQ.includes(r))vavQ.push(r)});if(!vavRun&&vavQ.length)vavPump()}
+/* Titel ohne Zusätze wie „(2026 Mix)", „- 2009 Remaster", „[Deluxe Edition]" – sonst findet Discogs die Vinyl-Pressung nicht */
+var VAV_X=/\b(mix|remix(ed)?|remaster(ed)?|deluxe|edition|version|anniversary|expanded|bonus|mono|stereo|super|special|collector'?s?|legacy|reissue|edit|\d{4})\b/i;
+function vavTitle(t){let s=String(t||'');for(let i=0;i<3;i++)s=s.replace(/\s*[\(\[]([^\)\]]*)[\)\]]\s*$/,(m,x)=>VAV_X.test(x)?'':m);s=s.replace(/\s+[-–—]\s+[^-–—]*$/,m=>VAV_X.test(m)?'':m).trim();return s||String(t||'').trim()}
+function vavCheck(list){if(!token())return;const now=Date.now();(list||[]).forEach(r=>{if(!r||!(r.dig||r.wish)||!r.title||!r.artist)return;const c=VAV[vavKey(r)];if((!c||now-c.t>(c.v?14:3)*864e5||(!c.v&&c.k!==2))&&!vavQ.includes(r))vavQ.push(r)});if(!vavRun&&vavQ.length)vavPump()}
 async function vavPump(){vavRun=true;const W=ms=>new Promise(z=>setTimeout(z,ms));
   while(vavQ.length){const r=vavQ.shift();
-    try{const q=await dgs('/database/search',{artist:r.artist,release_title:r.title,type:'release',format:'Vinyl',per_page:1});const v=!!(q&&q.results&&q.results.length);
-      VAV[vavKey(r)]={v,t:Date.now()};LS.set('vin_vav',JSON.stringify(VAV));if(v)vavMark(r)}
+    try{const ti=vavTitle(r.title),hit=q=>!!(q&&q.results&&q.results.length);let v=hit(await dgs('/database/search',{artist:r.artist,release_title:ti,type:'release',format:'Vinyl',per_page:1}));
+      if(!v){await W(1100);v=hit(await dgs('/database/search',{q:r.artist+' '+ti,type:'release',format:'Vinyl',per_page:1}))}
+      VAV[vavKey(r)]={v,t:Date.now(),k:2};LS.set('vin_vav',JSON.stringify(VAV));if(v)vavMark(r)}
     catch(e){if(/Zu viele|429/.test(e.message)){vavQ.unshift(r);await W(60000);continue}break}
     await W(1500)}
   vavRun=false}
