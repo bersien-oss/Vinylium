@@ -1665,7 +1665,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 437 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 438 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2815,7 +2815,8 @@ const CHANGES={
   434:['Versionsnummer: letzte Zeile in Einstellungen und Typenschild auf der Rückseite','Zahnrad passt jetzt zu jedem Plattenspieler','Neigung: Anzeige, ob der Sensor arbeitet'],
   435:['Typenschild auf der Rückseite wieder entfernt'],
   436:['Versionszeile ganz unten in den Einstellungen antippen: zeigt die Neuerungen'],
-  437:['Submarine: Knopf „Neigung erlauben“, bis der Sensor arbeitet','Display läuft erst voll, wenn der Sensor wirklich Signale liefert']};
+  437:['Submarine: Knopf „Neigung erlauben“, bis der Sensor arbeitet','Display läuft erst voll, wenn der Sensor wirklich Signale liefert'],
+  438:['Versionstafel: mit dem Rad ältere Versionen durchblättern']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -2826,7 +2827,14 @@ const CHANGES={
     {const ul=d.querySelector('.updl');if(ul){let k=1,fs=14;const un=d.querySelector('.updn'),uk=+(d.style.getPropertyValue('--uk')||1),mg=()=>{un.style.zoom=(uk*1.05*k).toFixed(3)};mg();/* zoom statt transform: das Layout schrumpft mit, nichts überlappt */const over=()=>{const kids=[...d.children].filter(e=>!e.classList.contains('updx')&&!e.classList.contains('updt')).map(e=>e.getBoundingClientRect()),D=d.getBoundingClientRect();return Math.min(...kids.map(x=>x.top))<D.top+4||Math.max(...kids.map(x=>x.bottom))>D.bottom-4-((d.querySelector('.updt')||{}).offsetHeight||0)*2.6};
       for(let i=0;i<20&&over();i++){if(fs>12.5)fs-=.5;else{k*=.9;fs=Math.max(10.5,fs-.3)}d.style.setProperty('--ukk',k.toFixed(3));mg();ul.style.fontSize=fs+'px';d.style.gap=Math.round(22*k)+'px'}}}
     /* v398 (user): „Schließen“ genau mittig zwischen letzter Zeile und Unterkante des Displays */
-    {const tt=d.querySelector('.updt'),ul=d.querySelector('.updl');if(tt&&ul){const place=()=>{tt.style.position='absolute';tt.style.left='0';tt.style.right='0';tt.style.textAlign='center';const D=d.getBoundingClientRect(),u=ul.getBoundingClientRect(),h=tt.getBoundingClientRect().height;tt.style.top=Math.round((u.bottom+D.bottom)/2-D.top-h/2)+'px'};place();requestAnimationFrame(place);setTimeout(place,400)}}
+    {const tt=d.querySelector('.updt'),ul=d.querySelector('.updl');if(tt&&ul){const place=()=>{tt.style.position='absolute';tt.style.left='0';tt.style.right='0';tt.style.textAlign='center';const D=d.getBoundingClientRect(),u=ul.getBoundingClientRect(),h=tt.getBoundingClientRect().height;tt.style.top=Math.round((u.bottom+D.bottom)/2-D.top-h/2)+'px'};place();d._place=place;requestAnimationFrame(place);setTimeout(place,400)}}
+    /* v438 (user): mit dem Rad (oder ↑↓) durch ältere Versionen blättern – Fallblatt-Zahl und Liste zeigen die jeweilige Version */
+    {let cur=NOW,hT=0;{const hh=d.querySelector('.updh');if(hh)hh.dataset.l=hh.textContent}const vs=Object.keys(CHANGES).map(Number).filter(v=>v<=NOW),minV=Math.min(...vs),len=String(NOW).length;
+     const flipTo=n=>{[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]===' '?'\u00a0':n[i]},250)})};
+     const setV=v=>{v=Math.max(minV,Math.min(NOW,v));while(v>minV&&v<NOW&&!CHANGES[v])v+=v<cur?-1:1;if(v===cur)return false;cur=v;flipTo(String(v).padStart(len,' '));const ul=d.querySelector('.updl');
+       if(ul){ul.innerHTML=(CHANGES[v]||[]).slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join('');/* nichts darf übers Display hinausragen */const D=d.getBoundingClientRect();let fs=parseFloat(getComputedStyle(ul).fontSize)||14;for(let i=0;i<12&&ul.lastElementChild&&ul.getBoundingClientRect().bottom>D.bottom-26&&fs>9;i++){fs-=.5;ul.style.fontSize=fs+'px'}}const hh=d.querySelector('.updh');if(hh)hh.textContent=v===NOW?hh.dataset.l||hh.textContent:'Version';if(hh&&!hh.dataset.l&&v!==NOW)0;if(d._place)d._place();return true};
+     window.updNav=dir=>{if(!d.isConnected||!d.querySelector('.updl')){window.updNav=null;return false}clearTimeout(hT);if(setV(cur-dir)){tick();try{flapSnd(120)}catch(e){}}hT=setTimeout(hide,60000);return true};
+     window.__updV=()=>cur}
     requestAnimationFrame(()=>d.classList.add('on'));
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
     setTimeout(hide,d.querySelector('.updl')?60000:4200)};
@@ -4839,7 +4847,7 @@ function sheetChanged(id){
 }
 /* Regler-Modus: Mitte auf einem Schieberegler, dann dreht das Rad den Wert */
 function setAdj(el){document.querySelectorAll('.rng.adj').forEach(x=>x.classList.remove('adj'));adj=el;if(el){const l=el.closest('.rng');if(l)l.classList.add('adj')}}
-function nav(d){
+function nav(d){if(window.updNav&&window.updNav(d))return;
   if(aoHide())return;
   if((topSheet()||{}).id==='nowS'){if(!backOn()){if(!scrubOn)scrubSet(true);scrubNav(d);return}if(lyOn()){lyUser=Date.now();$('lyr').closest('.nback').scrollTop+=d*44}else if(backOn()&&nMode==='in'){$('inf').closest('.nback').scrollTop+=d*44}else if(backOn())tkNav(d);return}
   if(adj&&(!document.contains(adj)||!visible(adj)))setAdj(null);
