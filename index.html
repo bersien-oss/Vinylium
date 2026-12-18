@@ -50,8 +50,8 @@ html[data-shell=lightgold]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://
    „Spice“ = Infrarot-Filmszene: nur Schwarz-Weiß-Töne, feine Schattierungen, matt (kein Glanz, keine Farbe), auch die Platte
    „Weltraumsaga“ = weiße Panzerplatten mit Fugen, Display als Sternenhimmel mit gelber Schrift */
 html[data-shell=spice]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(170deg,rgba(255,255,255,.05),transparent 40%),linear-gradient(160deg,#2b2b2b,#141414 55%,#1f1f1f);--shellc:#181818;--edge:#050505}
-html[data-shell=saga]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='1.5'%3E%3Cpath d='M0 60H140L170 30H330L360 60H500M0 150H90L120 180H380L410 150H500M140 60V150M360 60V150'/%3E%3C/g%3E%3Cg fill='%23000' fill-opacity='.18'%3E%3Ccircle cx='150' cy='70' r='2.5'/%3E%3Ccircle cx='350' cy='70' r='2.5'/%3E%3Ccircle cx='150' cy='140' r='2.5'/%3E%3Ccircle cx='350' cy='140' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#d9dadc,#f4f4f2 30%,#c9cacd 60%,#eeeeec);--shellc:#e8e8e6;--edge:#8a8b8f}
-html[data-shell=spice],html[data-shell=saga]{background-blend-mode:soft-light,normal,normal}
+html[data-shell=saga]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 435' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='.9'%3E%3Cpath d='M0 8H50L60 2H140L150 8H200'/%3E%3Cpath d='M9 8V427M191 8V427'/%3E%3Cpath d='M0 200H9L19 210H181L191 200H200'/%3E%3Cpath d='M0 427H40L50 433H150L160 427H200'/%3E%3Cpath d='M9 120H0M191 120H200M9 320H0M191 320H200'/%3E%3Cpath d='M60 2V0M140 2V0'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='.6'%3E%3Cpath d='M0 9H50L60 3H140L150 9H200'/%3E%3Cpath d='M0 201H9L19 211H181L191 201H200'/%3E%3C/g%3E%3Cg fill='%23000' fill-opacity='.28'%3E%3Ccircle cx='15' cy='15' r='1.6'/%3E%3Ccircle cx='185' cy='15' r='1.6'/%3E%3Ccircle cx='15' cy='420' r='1.6'/%3E%3Ccircle cx='185' cy='420' r='1.6'/%3E%3Ccircle cx='15' cy='216' r='1.3'/%3E%3Ccircle cx='185' cy='216' r='1.3'/%3E%3C/g%3E%3Cg fill='%232b2e36'%3E%3Crect x='72' y='204' width='14' height='4' rx='1'/%3E%3Crect x='90' y='204' width='20' height='4' rx='1'/%3E%3Crect x='114' y='204' width='14' height='4' rx='1'/%3E%3Crect x='3' y='140' width='3' height='40' rx='1'/%3E%3Crect x='194' y='140' width='3' height='40' rx='1'/%3E%3C/g%3E%3Cg fill='%23ffe81f'%3E%3Crect x='24' y='423' width='12' height='2.4' rx='1'/%3E%3Crect x='164' y='423' width='12' height='2.4' rx='1'/%3E%3Crect x='3' y='250' width='3' height='10' rx='1'/%3E%3Crect x='194' y='250' width='3' height='10' rx='1'/%3E%3C/g%3E%3Cg fill='%23c8382f' fill-opacity='.85'%3E%3Crect x='3' y='300' width='3' height='6' rx='1'/%3E%3Crect x='194' y='300' width='3' height='6' rx='1'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#d6d7da,#f5f5f3 30%,#c8c9cc 62%,#ededeb);--shellc:#e8e8e6;--edge:#8a8b8f}
+html[data-shell=spice]{background-blend-mode:soft-light,normal,normal}html[data-shell=saga]{background-blend-mode:normal,normal,normal;background-size:cover,100% 100%,100% 100%;background-position:center top}
 @media (orientation:portrait),(max-aspect-ratio:5/4){
   html[data-shell=spice] .ipod>.screen{--bg:#000;--card:#0c0c0c;--line:#2a2a2a;--ink:#e6e6e4;--mut:#8e8e8c;--acc:#cfcfcd;--main:#3b3b3b;--wht:#f0f0ee}
   html[data-shell=spice] .ipod>.screen>*,html[data-shell=spice] .ipod>.wheelwrap{filter:grayscale(1) contrast(1.08) brightness(.96)}
@@ -59,6 +59,7 @@ html[data-shell=spice],html[data-shell=saga]{background-blend-mode:soft-light,no
   html[data-shell=spice] .ipod>.screen .bar,html[data-shell=spice] .ipod>.screen .ph{background:linear-gradient(#2a2a2a,#161616);color:#e6e6e4;border-bottom-color:#3a3a3a}html[data-shell=spice] .ipod>.screen::after{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   html[data-shell=spice] .ipod>.screen .batt{border-color:#f4f4f4}html[data-shell=spice] .ipod>.screen .batt::after{background:#f4f4f4}
   html[data-shell=saga] .ipod>.screen{--bg:#02030a;--card:#0b0d18;--line:#1d2133;--ink:#ffe81f;--mut:#c9b84a;--wht:#ffe81f;--acc:#ffe81f;--main:#3d3608;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 33% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 86%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 8% 78%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 34%,rgba(255,255,255,.9) 50%,transparent 51%),#02030a}
+  html[data-shell=saga] .ipod>.wheelwrap .wheel{box-shadow:0 0 0 2px #15171c,0 0 0 4px #ffe81f,0 0 0 5px #1a1c20,0 10px 22px rgba(0,0,0,.4)}
   html[data-shell=saga] .ipod>.screen main,html[data-shell=saga] .ipod>.screen .panel{background:transparent}
   html[data-shell=saga] .ipod>.screen .bar,html[data-shell=saga] .ipod>.screen .ph{background:linear-gradient(#141826,#05060c);color:#ffe81f;border-bottom-color:#ffe81f55}
   html[data-shell=saga] .ipod>.screen .batt{border-color:#ffe81f}html[data-shell=saga] .ipod>.screen .batt::after{background:#ffe81f}
@@ -386,6 +387,7 @@ html.lystar .nback:has(#lyV:not([hidden])) #lyActs{position:absolute;left:0;righ
 .nheart.pop{transform:scale(1.35)}#nowS:has(.nflip.on) .nheart{display:none}#nowS:has(.nflip.on.ly) #nLy{display:block;color:var(--acc);background:var(--bg)}
 .nowp>.ncov{flex:1 1 0;min-height:110px;height:auto;width:auto;max-width:calc(100% - 72px);max-height:420px;}#nAr,#nAl{padding:0 46px;max-width:100%;box-sizing:border-box}.ncov{aspect-ratio:1;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}.ncov img{width:100%;height:100%;object-fit:cover;display:block}
 #nTr{font-size:18px;margin:8px 0 0;line-height:1.2}#nAr{margin:2px 0 0;font-weight:600;font-size:15px}#nAl{font-size:13px!important;margin-top:0!important}#nAl{margin:2px 0 0;color:var(--mut);font-size:14px}
+.nbar::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}.nbar{touch-action:none}.nbar.drag{height:12px!important;border-radius:6px}.nbar.drag::after{content:attr(data-t);position:absolute;left:clamp(40px,var(--tx,50%),calc(100% - 40px));top:18px;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.8);color:#fff;font:700 12px/1.2 system-ui;white-space:nowrap;z-index:5;pointer-events:none}
 .nbar{width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin-top:8px;overflow:visible;cursor:pointer;transition:height .2s;position:relative}.nowp.scrub .nbar{height:12px;border-radius:6px}.nowp.scrub #nA,.nowp.scrub #nSt{color:#fff;font-weight:700}.nbar i{display:block;height:100%;width:0;background:#fff;border-radius:inherit;position:relative}.nbar i::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}.nbar.bk i::after{display:none}
 .ntm{width:100%;display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .np{position:relative;width:min(180px,50%);margin:6px auto 16px}.dplay{display:flex;margin:-4px auto 14px;min-width:min(150px,44%);min-height:38px;padding:6px 18px;font-size:16px;justify-content:center;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}.dplay[hidden],.shops a[hidden]{display:none!important}
@@ -1175,7 +1177,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 357 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 358 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2201,7 +2203,8 @@ const CHANGES={
   354:['Plattenspieler „Astronomie“ heißt jetzt „Apollo“'],
   355:['Liedtext ohne Rücklink oben links – zurück mit MENU'],
   356:['Sternenflug: Text fließt gleichmäßig wie im Vorspann, spitzer nach hinten','Rücklink im Liedtext jetzt wirklich weg'],
-  357:['Neuer Plattenspieler „Weltraumsaga“ passend zum Gehäuse','Liedtext aufgeräumt: Knöpfe nur über ⋯ unten rechts','Sternenflug: Sterne fliegen mit, keine Helme mehr']};
+  357:['Neuer Plattenspieler „Weltraumsaga“ passend zum Gehäuse','Liedtext aufgeräumt: Knöpfe nur über ⋯ unten rechts','Sternenflug: Sterne fliegen mit, keine Helme mehr'],
+  358:['Fortschrittsbalken ziehen = im Song spulen','Gehäuse „Weltraumsaga“ mit Panzerplatten wie der Plattenspieler']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2310,7 +2313,7 @@ function spDraw(){const s=spSt,it=s&&s.item;
   if($('nCov').dataset.src!==src){$('nCov').dataset.src=src;$('nCov').innerHTML=src?`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">`:''}
   const dur=it?it.duration_ms:0,pos=s?Math.min(dur,(s.progress_ms||0)+(s.is_playing?Date.now()-s.at:0)):0;
   const sp=scrubOn&&dur?Math.min(dur,Math.max(0,scrubPos)):pos;
-  $('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
+  if(!window.spDragging)$('nPr').style.width=$('nPr2').style.width=dur?(sp/dur*100)+'%':'0';$('nA').textContent=it?fmtT(sp):'';$('nB').textContent=dur?'-'+fmtT(dur-sp):'';
   $('nSt').textContent=scrubOn?'⏪︎ ⏩︎':s?(s.is_playing?'▶':'❚❚')+(s.device&&s.device.name&&s.device.type!=='Smartphone'?' '+s.device.name:''):'';
   const ims=it&&it.album&&it.album.images||[],li=ims.slice().sort((a,b)=>(a.width||0)-(b.width||0)).find(x=>(x.width||300)>=200)||ims[0],lu=li?safeUrl(li.url):'';
   if(!window.platPend&&$('labC').dataset.u!==lu){$('labC').dataset.u=lu;$('labC').style.backgroundImage=lu?'url("'+lu.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!lu)}
@@ -2529,7 +2532,15 @@ function scrubNav(d){if(!spSt||!spSt.item)return;const now=Date.now(),dt=Math.ma
   clearTimeout(scrubT);clearTimeout(scrubEnd);scrubDirty=true;scrubT=setTimeout(()=>{scrubDirty=false;spSeek(scrubPos);clearTimeout(scrubEnd);scrubEnd=setTimeout(()=>scrubSet(false),150)},450);scrubEnd=setTimeout(()=>scrubSet(false),2000)}
 function nowOk(){if(scrubOn){clearTimeout(scrubT);if(scrubDirty){scrubDirty=false;spSeek(scrubPos)}scrubSet(false);return}
   spCmd('toggle')}
-$('nBar').addEventListener('click',e=>{e.stopPropagation();if(!spSt||!spSt.item)return;const b=$('nBar').getBoundingClientRect();spSeek((e.clientX-b.left)/b.width*spSt.item.duration_ms)});
+/* Fortschrittsbalken (On Air und Liedtext): tippen oder ziehen = spulen; beim Ziehen wird der Balken dick und zeigt die Zielzeit, losgelassen springt die Musik (und der Tonarm) dorthin */
+document.querySelectorAll('#nowS .nbar').forEach(bar=>{let drag=false,ms=0;
+  const at=e=>{const b=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*spSt.item.duration_ms};
+  const show=()=>{const d=spSt.item.duration_ms,w=(ms/d*100)+'%';$('nPr').style.width=$('nPr2').style.width=w;bar.dataset.t=fmtT(ms)+' / '+fmtT(d);bar.style.setProperty('--tx',w)};
+  bar.addEventListener('pointerdown',e=>{if(!spSt||!spSt.item)return;e.stopPropagation();e.preventDefault();drag=true;window.spDragging=true;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}ms=at(e);show()});
+  bar.addEventListener('pointermove',e=>{if(!drag)return;e.stopPropagation();ms=at(e);show()});
+  const end=e=>{if(!drag)return;drag=false;window.spDragging=false;bar.classList.remove('drag');delete bar.dataset.t;e.stopPropagation();tick();spSeek(ms)};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',e=>{drag=false;window.spDragging=false;bar.classList.remove('drag');delete bar.dataset.t});
+  bar.addEventListener('click',e=>e.stopPropagation())});
 async function spCmd(c){if(amOn())return amCmd(c);if(!spOn())return;
   try{if(c==='toggle'){const pl=!!(spSt&&spSt.is_playing);
       // sofort umschalten und den neuen Zustand ein paar Sekunden gegen veraltete Meldungen halten
