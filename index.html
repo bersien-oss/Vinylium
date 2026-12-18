@@ -47,16 +47,16 @@ html[data-shell=white]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.
 html[data-shell=sky]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#98b8d0 0%,#dcebf6 20%,#a6c5dc 38%,#cde1ef 55%,#93b2ca 78%,#b9d3e6 100%);--shellc:#b9d3e6;--edge:#5f7f97}
 html[data-shell=lightgold]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 46%,rgba(255,255,255,.28) 58%,rgba(255,255,255,0) 72%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#c8b48c 0%,#f4e8cf 20%,#d4c09a 38%,#ebdcbd 55%,#c1ad86 78%,#e3d2b0 100%);--shellc:#e3d2b0;--edge:#8a7a58}
 /* Pod-Looks (Hochformat-Gehäuse + Display), frei gestaltet, ohne Marken:
-   „Spice“ = Infrarot-Wüstenwelt: schwarzes Gehäuse mit feinem Korn, Display als Infrarotbild (schwarz-weiß, hart, Wärmeschimmer)
+   „Spice“ = Infrarot-Filmszene: nur Schwarz-Weiß-Töne, feine Schattierungen, matt (kein Glanz, keine Farbe), auch die Platte
    „Weltraumsaga“ = weiße Panzerplatten mit Fugen, Display als Sternenhimmel mit gelber Schrift */
-html[data-shell=spice]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% 108%,rgba(255,120,40,.22),transparent 60%),linear-gradient(160deg,#1c1a19,#070707 55%,#121010);--shellc:#0a0a0a;--edge:#000}
+html[data-shell=spice]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),linear-gradient(170deg,rgba(255,255,255,.05),transparent 40%),linear-gradient(160deg,#2b2b2b,#141414 55%,#1f1f1f);--shellc:#181818;--edge:#050505}
 html[data-shell=saga]{--shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='1.5'%3E%3Cpath d='M0 60H140L170 30H330L360 60H500M0 150H90L120 180H380L410 150H500M140 60V150M360 60V150'/%3E%3C/g%3E%3Cg fill='%23000' fill-opacity='.18'%3E%3Ccircle cx='150' cy='70' r='2.5'/%3E%3Ccircle cx='350' cy='70' r='2.5'/%3E%3Ccircle cx='150' cy='140' r='2.5'/%3E%3Ccircle cx='350' cy='140' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(172deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 74%),linear-gradient(115deg,#d9dadc,#f4f4f2 30%,#c9cacd 60%,#eeeeec);--shellc:#e8e8e6;--edge:#8a8b8f}
 html[data-shell=spice],html[data-shell=saga]{background-blend-mode:soft-light,normal,normal}
 @media (orientation:portrait),(max-aspect-ratio:5/4){
-  html[data-shell=spice] .ipod>.screen{--bg:#000;--card:#0c0c0c;--line:#2a2a2a;--ink:#f4f4f4;--mut:#9a9a9a;--acc:#ff7a2e;--main:#3b3b3b}
-  html[data-shell=spice] .ipod>.screen>*{filter:grayscale(1) contrast(1.35) brightness(1.05)}
-  html[data-shell=spice] .ipod>.screen::before{content:"";position:absolute;inset:0;z-index:100001;pointer-events:none;border-radius:inherit;background:radial-gradient(90% 70% at 50% 120%,rgba(255,110,30,.22),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
-  html[data-shell=spice] .ipod>.screen .bar,html[data-shell=spice] .ipod>.screen .ph{background:linear-gradient(#1a1a1a,#000);color:#f4f4f4;border-bottom-color:#333}
+  html[data-shell=spice] .ipod>.screen{--bg:#000;--card:#0c0c0c;--line:#2a2a2a;--ink:#e6e6e4;--mut:#8e8e8c;--acc:#cfcfcd;--main:#3b3b3b;--wht:#f0f0ee}
+  html[data-shell=spice] .ipod>.screen>*,html[data-shell=spice] .ipod>.wheelwrap{filter:grayscale(1) contrast(1.08) brightness(.96)}
+  html[data-shell=spice] .ipod>.screen::before{content:"";position:absolute;inset:0;z-index:100001;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
+  html[data-shell=spice] .ipod>.screen .bar,html[data-shell=spice] .ipod>.screen .ph{background:linear-gradient(#2a2a2a,#161616);color:#e6e6e4;border-bottom-color:#3a3a3a}html[data-shell=spice] .ipod>.screen::after{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   html[data-shell=spice] .ipod>.screen .batt{border-color:#f4f4f4}html[data-shell=spice] .ipod>.screen .batt::after{background:#f4f4f4}
   html[data-shell=saga] .ipod>.screen{--bg:#02030a;--card:#0b0d18;--line:#1d2133;--ink:#ffe81f;--mut:#c9b84a;--wht:#ffe81f;--acc:#ffe81f;--main:#3d3608;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 33% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 86%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 8% 78%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 34%,rgba(255,255,255,.9) 50%,transparent 51%),#02030a}
   html[data-shell=saga] .ipod>.screen main,html[data-shell=saga] .ipod>.screen .panel{background:transparent}
@@ -212,7 +212,7 @@ main.m-full .hint{display:none}
 .rec.lifted .cov{opacity:0}
 html.crate main.m-full #pgDots{position:relative;z-index:50}.wheel.droptgt{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 40px rgba(255,255,255,.35)!important}
 .grid.m-full .rec,.grid.m-full .rec img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 100%;transform:translateX(var(--fx,0px)) translateY(var(--cy,0px)) perspective(900px) rotateX(var(--cx,0deg)) scale(var(--cs,.8))}html.crate .grid.m-full .rec .rt{opacity:0}
+html.crate .grid.m-full .rec .cov,html.crate .grid.m-full .rec[style*="--fx"] .cov{transform-origin:50% 100%;transform:translateX(var(--fx,0px)) translateY(var(--cy,0px)) perspective(900px) rotateX(var(--cx,0deg)) scale(var(--cs,1))}html.crate .grid.m-full .rec .rt{opacity:0}
 .grid.m-full .rec .rt{flex:none;width:100%;text-align:center}
 .grid.m-full .rec h3{font-size:17px;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .grid.m-full .rec p{font-size:15px;color:var(--mut)!important}.grid.m-full .rec .yr{color:var(--wht)!important}
@@ -334,7 +334,7 @@ html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenl
 .lyed textarea{width:100%;min-height:220px;font-size:16px;line-height:1.4}
 .lysrc{margin:16px 0 0;text-align:center;font-size:11px;color:var(--mut)}
 /* Liedtext-Look „Infrarot": Wärmebild-Farben auf tiefem Violett */
-html.lyir .nback:has(#lyV:not([hidden])){background:radial-gradient(120% 80% at 50% 40%,#1a0630,#07020f 70%)}
+html.lyir .nback:has(#lyV:not([hidden])){background:radial-gradient(120% 80% at 50% 40%,#2a2a2a,#0b0b0b 70%)}
 html.lyir #lyr p{opacity:1;transition:color .6s,text-shadow .6s}
 html.lyir #lyr p.cur{transform:scale(1.04)}
 /* Liedtext-Look „Sternenflug": Text gleitet schräg in die Tiefe vor einem Sternenhimmel (eigene Gestaltung) */
@@ -1153,7 +1153,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 352 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 353 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2174,7 +2174,8 @@ const CHANGES={
   349:['Neuer Liedtext-Look „Spice“: Wärmebild-Farben','Auswahl unter Zahnrad › Liedtext-Look'],
   350:['Wunschliste zeigt den günstigsten Vinyl-Preis auf Discogs','Tonarm springt nicht mehr, wenn man während des Einlaufens dreht'],
   351:['Liedtext-Look „Infrarot“ heißt jetzt „Spice“','Knopf „Look“ unter dem Liedtext: Tippen wechselt den Look','Künstlerseite zeigt, welche Alben dir noch fehlen'],
-  352:['Neue Gehäuse-Looks „Spice“ (Infrarot) und „Weltraumsaga“','Auswahl: Einstellungen › Farbe des Gehäuses › Special']};
+  352:['Neue Gehäuse-Looks „Spice“ (Infrarot) und „Weltraumsaga“','Auswahl: Einstellungen › Farbe des Gehäuses › Special'],
+  353:['„Spice“ jetzt nur Schwarz-Weiß, fein schattiert und matt','Box-Ansicht füllt das Display ganz aus']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -2692,7 +2693,7 @@ function lyStarPos(y){const L=$('lyr'),box=$('lyV'),H=box.clientHeight||300;L.st
 function lyLookLbl(){const v=LS.get('vin_lystar')||'0';$('lyStB').textContent=t('Look')+': '+t(v==='1'?'✦ Sternenflug':v==='2'?'Spice':'Klassisch')+' ›'}
 /* Liedtext-Looks: 0 Klassisch, 1 Sternenflug, 2 Infrarot (Wärmebild: aktuelle Zeile glüht, vergangene kühlen ab) */
 function lyLookSet(v){const h=document.documentElement;h.classList.toggle('lyir',v==='2');if(v==='2'){LS.set('vin_lystar','2');h.classList.remove('lystar');lyLookLbl();lyStarPos(0);lyCur=-1;lyIr();if(spSt&&spSt.item)lySync(spSt.item,spPos())}else lyStarSet(v==='1')}
-function lyIr(){const on=LS.get('vin_lystar')==='2',ps=$('lyr').children,C=['#fff6c8','#ff8a00','#ff2d2d','#d4007a','#8a1fd6','#3a3cff'];for(let k=0;k<ps.length;k++){const d=lyCur<0?5:Math.min(5,Math.abs(k-lyCur));ps[k].style.color=on?C[d]:'';ps[k].style.textShadow=on?(d<3?'0 0 '+(14-d*4)+'px '+C[Math.min(5,d+1)]:'none'):''}}
+function lyIr(){const on=LS.get('vin_lystar')==='2',ps=$('lyr').children,C=['#f2f2f0','#bdbdbb','#8f8f8d','#6a6a69','#4e4e4d','#3a3a39'];for(let k=0;k<ps.length;k++){const d=lyCur<0?5:Math.min(5,Math.abs(k-lyCur));ps[k].style.color=on?C[d]:'';ps[k].style.textShadow=on?(d===0?'0 0 6px rgba(255,255,255,.25)':'none'):''}}
 function lyStarSet(on){LS.set('vin_lystar',on?'1':'0');document.documentElement.classList.remove('lyir');lyIr();document.documentElement.classList.toggle('lystar',on);lyLookLbl();lyCur=-1;lyStarPos(0);if(spSt&&spSt.item)lySync(spSt.item,spPos())}
 function lySync(it,pos){if(!lyOn())return;lyShow(it);
   if(lyStarOn()&&$('lyEd').hidden&&!lyLines.length&&$('lyr').classList.contains('plain')&&it&&it.duration_ms){const L=$('lyr');lyStarPos((L.scrollHeight||0)*Math.min(1,Math.max(0,pos/it.duration_ms)));return}
@@ -3832,12 +3833,12 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
     const l=listItems(),i=Math.max(0,Math.min(l.length-1,sel+(e.deltaX>0?1:-1)));if(i!==sel){sel=i;l.forEach((x,k)=>x.classList.toggle('wsel',k===i));updPos();fullTo(i)}},{passive:false});}
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
 {let fr=0;const CV=['--fx','--fr','--ff','--fz','--fo','--cx','--cy','--cs','--sx','--sy','--cr'];
-  // Stöbern: Cover stehen wie in einer Plattenkiste hintereinander; beim Blättern kippt das vordere nach vorn, die nächsten schauen oben heraus
+  // Box (user v353: füllt das Display ganz aus): Cover stehen wie in einer Plattenkiste hintereinander; beim Blättern kippt das vordere nach vorn, die nächsten schauen oben heraus
   const crate=(g,w,L)=>{for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
       if(p<=-1.02||p>=5.02){st.setProperty('--fx',(-p*w).toFixed(1)+'px');st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
       st.setProperty('--fx',(-p*w).toFixed(1)+'px');
-      if(p<0){st.setProperty('--cx',(p*88).toFixed(1)+'deg');st.setProperty('--cy','0px');st.setProperty('--cs','.8');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*3)).toFixed(3)+')')}
-      else{const q=Math.min(p,4.5);st.setProperty('--cx','0deg');st.setProperty('--cy',(-q*w*.045).toFixed(1)+'px');st.setProperty('--cs',(.8*(1-q*.035)).toFixed(4));st.setProperty('--fz',String(20-Math.round(p*3)));
+      if(p<0){st.setProperty('--cx',(p*88).toFixed(1)+'deg');st.setProperty('--cy','0px');st.setProperty('--cs','1');st.setProperty('--fz','30');st.setProperty('--ff','opacity('+Math.min(1,Math.max(0,(1+p)*3)).toFixed(3)+')')}
+      else{const q=Math.min(p,4.5);st.setProperty('--cx','0deg');st.setProperty('--cy',(-q*w*.045).toFixed(1)+'px');st.setProperty('--cs',(1-q*.035).toFixed(4));st.setProperty('--fz',String(20-Math.round(p*3)));
         st.setProperty('--ff','brightness('+(1-Math.min(.6,q*.13)).toFixed(3)+')'+(p>4?' opacity('+Math.max(0,(5-p)).toFixed(2)+')':''))}}};
   // Querformat: Stapel auf dem Tisch, oberes Album wird seitlich weggeschoben
   const ROT=[-3,2.5,-1.5,3.5,-2.5,1.5,-3.5,2];
