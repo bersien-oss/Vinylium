@@ -1,6 +1,7 @@
 // Übersetzungen der Oberfläche (Schlüssel = deutscher Text)
 window.VIN_I18N={
 "en": {
+"Rennrot": "Racing Red",
 "Luxus": "Luxury",
 "Uhrwerk": "Clockwork",
 "Tupfen": "Dots",
@@ -798,6 +799,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Sleep timer running: {0}"
 },
 "pl": {
+"Rennrot": "Wyścigowa czerwień",
 "Luxus": "Luksus",
 "Uhrwerk": "Mechanizm zegarka",
 "Tupfen": "Kropki",
@@ -1595,6 +1597,7 @@ window.VIN_I18N={
 "Sleep-Timer läuft: {0}": "Wyłącznik czasowy: {0}"
 },
 "es": {
+"Rennrot": "Rojo carreras",
 "Luxus": "Lujo",
 "Uhrwerk": "Relojería",
 "Tupfen": "Lunares",
@@ -2091,6 +2094,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify está frenando porque hubo demasiadas solicitudes. Vuelve a intentarlo en {0} segundos."
 },
 "it": {
+"Rennrot": "Rosso corsa",
 "Luxus": "Lusso",
 "Uhrwerk": "Meccanismo",
 "Tupfen": "Pois",
@@ -2587,6 +2591,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify sta rallentando perché ci sono state troppe richieste. Riprova tra {0} secondi."
 },
 "fr": {
+"Rennrot": "Rouge course",
 "Luxus": "Luxe",
 "Uhrwerk": "Mouvement",
 "Tupfen": "Pois",
@@ -3083,6 +3088,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "Spotify ralentit car il y a eu trop de requêtes. Réessaie dans {0} secondes."
 },
 "pt": {
+"Rennrot": "Vermelho corrida",
 "Luxus": "Luxo",
 "Uhrwerk": "Relojoaria",
 "Tupfen": "Bolinhas",
@@ -3579,6 +3585,7 @@ window.VIN_I18N={
 "Spotify bremst gerade, weil zu viele Anfragen kamen. Bitte in {0} Sekunden noch mal versuchen.": "O Spotify está a travar porque houve demasiados pedidos. Tenta de novo daqui a {0} segundos."
 },
 "uk": {
+"Rennrot": "Гоночний червоний",
 "Luxus": "Люкс",
 "Uhrwerk": "Годинниковий механізм",
 "Tupfen": "Горошок",
