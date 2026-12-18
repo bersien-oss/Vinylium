@@ -315,7 +315,7 @@ html[data-shell=astro] .ipod>.screen{--bg:#05071a;--card:#0d1236;--line:#1d2558;
 html[data-shell=rail]{--shell:url(looks/steam-shell.svg);--shellc:#0b2a1c;--edge:#3a2604;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=rail]{background:radial-gradient(90% 70% at 20% 10%,#2f7350,#174a32 35%,#0b2a1c 70%,#05140d)!important}}
 html[data-shell=rail] .ipod>.screen{--bg:#06140d;--card:#0c2418;--line:#1d3e2a;--ink:#f6ead0;--mut:#c4ad7c;--wht:#fff6dc;--acc:#e9c66a;--main:#123522;--link:#f6ead0;--hl:linear-gradient(180deg,#e9c66a,#a8782a)}
-html[data-shell=neon]{--shell:url(looks/neon-shell.svg);--shellc:#3b0a5e;--edge:#12002a;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+html[data-shell=neon]{--nzY:50vh;--nsH:120px;--shell:url(looks/neon-sun.svg) center calc(var(--nzY) - var(--nsH))/auto var(--nsH) no-repeat,url(looks/neon-floor.svg) 0 var(--nzY)/100% calc(100% - var(--nzY)) no-repeat,url(looks/neon-stars.svg) 0 0/200px 200px repeat,linear-gradient(180deg,#12002a 0%,#3b0a5e 40%,#9a1f7d 85%,#ff4f8b 100%) 0 0/100% var(--nzY) no-repeat;--shellc:#3b0a5e;--edge:#12002a;background-blend-mode:normal;background-position:center calc(var(--nzY) - var(--nsH)),0 var(--nzY),0 0,0 0;background-size:auto var(--nsH),100% calc(100% - var(--nzY)),200px 200px,100% var(--nzY);background-repeat:no-repeat,no-repeat,repeat,no-repeat}
 html[data-shell=neon] .ipod>.screen{--bg:#12001a;--card:#22052e;--line:#3a1050;--ink:#ffd1ee;--mut:#c78ad0;--wht:#fff;--acc:#36f1ff;--main:#3a1050;--link:#ffd1ee;--hl:linear-gradient(180deg,#ff3fb4,#b0207a)}
 html[data-shell=pizza]{--shell:repeating-linear-gradient(0deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),repeating-linear-gradient(90deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),linear-gradient(#f6f2ea,#f6f2ea);--shellc:#f6f2ea;--edge:#8a5a2b;background-blend-mode:normal}
 html[data-shell=pizza] .ipod>.screen{--bg:#fff8ec;--card:#f6ead2;--line:#e2c9a0;--ink:#3a1d0c;--mut:#8a5a2b;--wht:#2a1206;--acc:#b0201e;--main:#f3d27a;--link:#3a1d0c;--hl:linear-gradient(180deg,#d8402a,#a81e16);color-scheme:light}
@@ -1799,7 +1799,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 453 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 454 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2084,11 +2084,14 @@ function gbFit(){const P=$('gbPad');if(!P||document.documentElement.dataset.shel
   P.style.setProperty('--gbk',k.toFixed(3));P.style.setProperty('--gbx',(innerWidth/2-ww.left)+'px');P.style.setProperty('--gby',((top+bot)/2-ww.top)+'px')}
 addEventListener('resize',()=>setTimeout(gbFit,50));setInterval(()=>{if(!document.hidden)try{gbFit()}catch(_){}},800);
 /* Uhrwerk (v375): Räder-Ebene an die Platte anlegen (Platte = Kreis r 100 im Bild) */
-function ldFit(){const h=document.documentElement,w=$('wheel');if(!w)return;const a=w.getBoundingClientRect();srFit(a);if(h.dataset.shell==='pop'&&!LANDQ.matches){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect();h.style.setProperty('--popT',Math.round(Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0)+10)+'px')}
+function ldFit(){const h=document.documentElement,w=$('wheel');if(!w)return;const a=w.getBoundingClientRect();srFit(a);nzFit(a);if(h.dataset.shell==='pop'&&!LANDQ.matches){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect();h.style.setProperty('--popT',Math.round(Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0)+10)+'px')}
   if(!LANDQ.matches){const sb=parseFloat(getComputedStyle(h).getPropertyValue('--sb'))||0,gap=innerHeight-sb-a.bottom;h.style.setProperty('--whY',Math.round(a.top+a.height/2)+'px');h.style.setProperty('--whT',Math.round(a.top)+'px');h.classList.toggle('ldroom',gap>=40);h.style.setProperty('--ldY',Math.round(a.bottom+gap/2)+'px');return}
   const k=$('ldK'),ww=w.parentNode.getBoundingClientRect();if(!k||!getComputedStyle(k).display||getComputedStyle(k).display==='none')return;const x=(a.right+ww.right)/2-ww.left,cy=a.top+a.height/2-ww.top;
   if(h.dataset.deck==='sub'){const D=Math.round(Math.min(ww.right-a.right-14,a.height*.36));k.style.setProperty('--ldkH',D+'px');Object.assign(k.style,{left:x-D/2+'px',top:cy+a.height*.22-D/2+'px'});return}if(h.dataset.deck==='rail'){Object.assign(k.style,{left:ww.width-12-24+'px',top:cy+a.height*.12+'px'});return}if(h.dataset.deck==='bhn'||h.dataset.deck==='rosso'||h.dataset.deck==='bau'){const H=Math.round(a.height*.42),hw=h.dataset.deck==='rosso'?11:h.dataset.deck==='bau'?17:6;k.style.setProperty('--ldkH',H+'px');Object.assign(k.style,{left:x-hw+'px',top:cy-H/2+'px'})}else Object.assign(k.style,{left:x-12+'px',top:cy-20+'px'})}
 /* Surreal: Horizont zwischen Display und Rad; Tropfen hängen unten an der Platte (hinter dem Tellerrand hervor) */
+/* v454: Neon City – Horizont im Spalt zwischen Display/Punkten und Rad, Sonnenhöhe aus dem Spalt, damit die Sonne auf jedem Handy zu sehen ist */
+function nzFit(a){const h=document.documentElement;
+  if(!LANDQ.matches&&h.dataset.shell==='neon'){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),top=sc.bottom,gap=Math.max(10,a.top-top),hz=top+gap*.86;h.style.setProperty('--nzY',Math.round(hz)+'px');h.style.setProperty('--nsH',Math.round(Math.max(60,Math.min(170,gap*1.9)))+'px')}else{h.style.removeProperty('--nzY');h.style.removeProperty('--nsH')}}
 function srFit(a){const h=document.documentElement,on=h.dataset.shell==='surreal'||h.dataset.deck==='surreal';if(!on)return;const w=$('wheel'),ww=w.parentNode,d=ww.querySelector('.srd');
   if(!LANDQ.matches&&h.dataset.shell==='surreal'){const sc=$('screen').getBoundingClientRect(),dt=$('pgDots'),dr=dt&&getComputedStyle(dt).display!=='none'&&dt.getBoundingClientRect(),top=Math.max(sc.bottom,(dr&&dr.height)?dr.bottom:0);const hz=top+(a.top-top)*.62,th=Math.min(48,hz-top-2);h.style.setProperty('--hzY',Math.round(hz)+'px');h.style.setProperty('--srTH',Math.round(th)+'px');h.classList.toggle('srtree',th>=26)}else h.style.removeProperty('--hzY');
   if(!LANDQ.matches){const sc=$('screen').getBoundingClientRect();h.style.setProperty('--scB',Math.round(sc.bottom)+'px');h.style.setProperty('--scL',Math.round(sc.left)+'px')}
@@ -2965,7 +2968,8 @@ const CHANGES={
   450:['Railway heißt jetzt Steampunk: grüner Glanzlack, poliertes Messing, Kupferrohre','Die Lok fährt weiter im Kreis, jetzt im Steampunk-Stil, der Dampf bleibt','Statt Andreaskreuz ein Manometer, dessen Zeiger beim Spielen steigt'],
   451:['Ash: Aschenbecher aus dickem Glas mit Kerben, Sternschliff, Asche und ausgedrückter Kippe','Tonarm: schwarze Zigarettenspitze mit echter Zigarette (Filter, Papier, Asche, Glut)','Ash-Look + Ash-Plattenspieler: Zigarette bleibt farbig'],
   452:['Fehler behoben: heller Papierstreifen auf den Tonarmen fast aller Plattenspieler','Steampunk-Dampf verschwindet beim Wechsel, Glut glimmt nur beim Spielen','Markierte Zeile in mehreren Looks besser lesbar, Apollo mit Sternen'],
-  453:['Steampunk: schlanker Messingrahmen, Gleis und Lok berühren ihn nicht mehr']};
+  453:['Steampunk: schlanker Messingrahmen, Gleis und Lok berühren ihn nicht mehr'],
+  454:['Neon City: die Streifensonne steht auf jedem iPhone sichtbar zwischen Display und Rad']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
