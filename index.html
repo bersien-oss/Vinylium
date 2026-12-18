@@ -278,7 +278,7 @@ label.yr input{font-size:20px;font-weight:800;border-color:var(--acc)}
 /* v348 (Wunsch): Wunschliste im Vollbild mit dünnem grünem Rahmen, ohne Wasserzeichen */
 .grid.m-full .rec.dig .cov,.grid.m-full .rec.wsh .cov{outline:2px solid #1db954!important;outline-offset:-2px!important}
 .grid.m-full .rec.wsh .cov .dgl,.grid.m-full .rec.dig .cov .dgl{display:none!important}
-.vno{color:var(--mut);font-size:13px}
+.vno{color:var(--mut);font-size:13px}.dprice{margin:-2px 0 8px;font-size:13px}.dprice a{color:var(--wht);text-decoration:none;font-weight:600}
 .navb[hidden]{display:block!important;visibility:hidden}
 #screen:has(#sideOv:not([hidden])) .updw{display:none!important}/* nie zwei Meldungen übereinander */
 html.flipping .grvl,html.flipping .nlglow{visibility:hidden!important}/* Rillenlicht und Lichtschein drehen nicht mit: beim Umdrehen ausblenden */
@@ -1020,7 +1020,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
       <details class="howto cred" id="dCred"><summary>Rückseite: Credits</summary><div id="dCredB" class="credb"></div></details>
       <div class="shops" id="dOwn" style="margin-top:16px"><a class="spot" id="dSpot" target="_blank" rel="noopener">Spotify<small>anhören</small></a><a class="dgs" id="dDg" target="_blank" rel="noopener">Discogs<small>Pressung</small></a></div>
       <div class="shops svc" id="dSvc" style="margin-top:8px"><a class="am" id="sAm" target="_blank" rel="noopener">Apple Music</a><a class="dz" id="sDz" target="_blank" rel="noopener">Deezer</a><a class="sc" id="sSc" target="_blank" rel="noopener">SoundCloud</a><a class="bp" id="sBp" target="_blank" rel="noopener">Beatport</a></div>
-      <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:8px"><span id="dBuyT">Kaufen</span><small class="adl">Anzeige</small></h4><div class="shops" id="dShops"></div></div>
+      <div id="dBuy" hidden style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:8px"><span id="dBuyT">Kaufen</span><small class="adl">Anzeige</small></h4><p class="dprice" id="dPrice" hidden></p><div class="shops" id="dShops"></div></div>
       <div class="acts"><button class="btn pri" id="dE">Bearbeiten</button><button class="btn" id="dM" hidden>In die Sammlung</button><button class="btn" id="dHv" hidden>Als gekauft markieren</button><button class="btn del" id="dD">Löschen</button></div>
       <div class="spfix" id="dSpFix" hidden><button class="btn spfb" id="dSpFixB" type="button">Falsches Album? Spotify-Link einfügen</button><div id="dSpFixR" hidden><p class="note" id="dSpCur"></p><p class="note">In Spotify beim richtigen Album auf ··· → Teilen → Link kopieren tippen und den Link hier einfügen.</p><div class="row"><input class="in" id="dSpLink" placeholder="Spotify-Link zum Album" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dSpLinkS" type="button">Zuordnen</button></div></div></div>
     </div>
@@ -1134,7 +1134,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 349 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 350 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -1526,7 +1526,7 @@ function openView(id){setTimeout(saveSpot,0);
   $('dDg').href=r.discogsId?'https://www.discogs.com/release/'+e(r.discogsId):'https://www.discogs.com/search/?type=release&q='+e(q);
   $('dDg').querySelector('small').textContent=r.discogsId?t('deine Pressung'):t('suchen');
   $('dShops').innerHTML=shopLinks(q).map(([n,s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<small>${s}</small></a>`).join('');
-  vavView(r);if(r.dig||r.wish)vavCheck([r]);
+  vavView(r);if(r.dig||r.wish)vavCheck([r]);priceShow(r);
   $('dM').hidden=true;$('dHv').hidden=!r.wish;
   open('view');pg1Fit();$('view').querySelector('.panel').scrollTop=0;setTimeout(()=>{pg1Fit();$('view').querySelector('.panel').scrollTop=0},80);
 }
@@ -2058,6 +2058,8 @@ async function leadWait(){const id=leadWait.id=(leadWait.id||0)+1,t0=Date.now(),
     const p=st&&st.is_playing&&st.item?st.progress_ms|0:-1,alb=st&&st.item&&st.item.album&&st.item.album.uri;
     if(p>0&&last>=0&&p>last&&(!window.inylAlb||alb===window.inylAlb)){break}last=p}
   if(leadWait.id===id){crackle(false);leadWait.id++}}
+/* Drehen während der Einlaufrille: Tonarm-Winkel fürs neue Format neu berechnen, damit er nicht springt */
+addEventListener('resize',()=>{const h=document.documentElement;if(h.classList.contains('armin')&&h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&!h.classList.contains('armrest'))setTimeout(()=>h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg'),60)});
 async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   // 1. Platte läuft an  2. Tonarm schwenkt ein und senkt sich  3. etwa 3 Sekunden leises Knistern  4. das Lied beginnt
   if(window.dustNew&&!window._dustDone)dustNew();window._dustDone=false;
@@ -2150,7 +2152,8 @@ const CHANGES={
   346:['Vier neue Plattenspieler nach deinen Fotos','Silber-Messing, Chrom-Masselaufwerk, Klavierlack, Wurzelholz-Gold'],
   347:['Neue Plattenspieler „Flower Power“ und „Astronomie“','Start und Licht rasten hörbar ein','Ansicht „Plattenladen“ heißt jetzt „Box“'],
   348:['Digitale Sammlung und Wunschliste sind jetzt eine Wunschliste','Im Vollbild dünner grüner Rahmen statt Wasserzeichen','Filter „Nur digital“ und „Als Vinyl erhältlich“ unter Sortieren'],
-  349:['Neuer Liedtext-Look „Infrarot“: Wärmebild-Farben','Auswahl unter Zahnrad › Liedtext-Look']};
+  349:['Neuer Liedtext-Look „Infrarot“: Wärmebild-Farben','Auswahl unter Zahnrad › Liedtext-Look'],
+  350:['Wunschliste zeigt den günstigsten Vinyl-Preis auf Discogs','Tonarm springt nicht mehr, wenn man während des Einlaufens dreht']};
 {const NOW=+((document.querySelector('.note[data-noi18n]')||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   const show=()=>{const old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW));
     const L=(LS.get('vin_lang')||'de'),lab=L==='en'?'NEW VERSION':L==='pl'?'NOWA WERSJA':'NEUE VERSION',o=String(old).padStart(String(NOW).length,' '),cell=c=>'<span class="fp" data-c="'+c+'"><b>'+(c===' '?'&nbsp;':c)+'</b></span>';
@@ -3059,6 +3062,14 @@ async function vavPump(){vavRun=true;const W=ms=>new Promise(z=>setTimeout(z,ms)
     await W(1500)}
   vavRun=false}
 function vavMark(r){document.querySelectorAll('#grid .rec').forEach(b=>{if(b.dataset.id!==r.id)return;const c=b.querySelector('.cov');if(c&&!c.querySelector('.vav'))c.insertAdjacentHTML('beforeend',VAV_ICON)});if(current===r.id&&$('view').classList.contains('open')){vavView(r);pg1Fit()}}
+/* Wunschliste: günstigstes Vinyl-Angebot auf Discogs („ab 18,90 € · 12 Angebote“), 3 Tage gemerkt */
+var PRC=(()=>{try{return JSON.parse(LS.get('vin_price')||'{}')}catch(e){return {}}})();
+async function priceShow(r){const el=$('dPrice');if(!el)return;el.hidden=true;el.innerHTML='';if(!r||!r.wish||!token()||vavNo(r))return;const k=vavKey(r);let c=PRC[k];
+  if(!c||Date.now()-c.t>3*864e5){try{const q=await dgs('/database/search',{artist:r.artist,release_title:vavTitle(r.title),type:'release',format:'Vinyl',per_page:5});const rs=(q&&q.results)||[];let best=null;
+      for(const x of rs.slice(0,3)){try{const st=await dgs('/marketplace/stats/'+x.id,{curr_abbr:'EUR'});const lp=st&&st.lowest_price&&st.lowest_price.value;if(lp&&(!best||lp<best.p))best={p:lp,n:st.num_for_sale||0,id:x.id}}catch(e){}}
+      c=best?{...best,t:Date.now()}:{p:0,t:Date.now()};PRC[k]=c;LS.set('vin_price',JSON.stringify(PRC))}catch(e){return}}
+  if(current!==r.id||!c||!c.p)return;const eur=c.p.toLocaleString(LS.get('vin_lang')||'de',{style:'currency',currency:'EUR'});
+  el.innerHTML='<a href="https://www.discogs.com/sell/release/'+encodeURIComponent(c.id)+'" target="_blank" rel="noopener sponsored">'+esc(t('Auf Discogs ab {0}',eur))+(c.n?' · '+esc(t('{0} Angebote',String(c.n))):'')+'</a>';el.hidden=false;{const v=$('dVav');if(v&&!v.hidden&&vavHas(r)&&!v.querySelector('.vpr'))v.insertAdjacentHTML('beforeend','<span class="vpr"> · '+esc(t('ab {0}',eur))+'</span>')}try{pg1Fit()}catch(_){}}
 function vavView(r){const on=vavHas(r),no=!on&&vavNo(r),b=$('dVav');if(b){b.hidden=!on&&!no;b.innerHTML=on?VAV_ICON+'<span>'+esc(t('Auch als Vinyl erhältlich'))+'</span>':no?'<span class="vno">'+esc(t('Nur digital – keine Vinyl-Pressung gefunden'))+'</span>':''}
   $('dBuy').hidden=!(on||(r.wish&&!no));$('dBuyT').textContent=t(r.wish?'Kaufen':'Als Vinyl kaufen');$('dBuy').querySelector('.adl').textContent=t('Anzeige')}
 /* ================= Kauflinks und Partnerprogramme =================
