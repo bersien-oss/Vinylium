@@ -314,7 +314,7 @@ html[data-shell=astro]{--shell:radial-gradient(1px 1px at 8% 12%,#fff 50%,transp
 html[data-shell=astro] .ipod>.screen{--bg:#05071a;--card:#0d1236;--line:#1d2558;--ink:#e6e9ff;--mut:#8d95c8;--wht:#fff;--acc:#ffb840;--main:#141a44;--link:#e6e9ff;--hl:linear-gradient(180deg,#ff9a1a,#c05a00)}
 html[data-shell=rail]{--shell:url(looks/rail-deck.svg);--shellc:#2f5a22;--edge:#14280e;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=rail] .ipod>.screen{--bg:#13200f;--card:#1c2e16;--line:#2f4a24;--ink:#f4e9c8;--mut:#b9b088;--wht:#fffbea;--acc:#d42a2a;--main:#2a3f20;--link:#f4e9c8;--hl:linear-gradient(180deg,#8a5a2b,#5e3a18)}
-html[data-shell=neon]{--shell:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cg fill=%22%231a0b2e%22%3E%3Cpath d=%22M30 120 C33 90 36 70 44 52 l3 1 C40 72 38 92 37 120z%22/%3E%3Cpath d=%22M45 52 c-10-8-24-8-34-2 c12-2 22 0 32 6z M45 52 c-4-12-14-20-26-22 c10 6 17 13 22 24z M46 52 c6-11 17-17 30-16 c-11 4-20 10-26 19z M46 52 c11-4 23-1 31 8 c-10-5-20-6-29-4z M45 53 c-8 2-15 9-18 19 c6-8 12-12 19-15z%22/%3E%3Cpath d=%22M160 120 C158 96 156 80 150 64 l3-1 C160 80 163 96 166 120z%22/%3E%3Cpath d=%22M151 64 c-9-7-21-7-30-1 c11-2 20 0 29 6z M151 64 c-3-11-12-18-23-20 c9 5 15 12 20 22z M152 64 c6-10 16-15 27-14 c-10 3-18 9-23 17z M152 64 c10-3 21 0 28 8 c-9-5-18-6-26-4z%22/%3E%3Crect x=%220%22 y=%22112%22 width=%22200%22 height=%228%22/%3E%3C/g%3E%3C/svg%3E") bottom/100% auto no-repeat,linear-gradient(180deg,#2b0f4a 0%,#7a1f7a 40%,#ff4f8b 70%,#ffb347 100%);--shellc:#7a1f7a;--edge:#2b0f4a;background-blend-mode:normal}
+html[data-shell=neon]{--shell:url(looks/neon-shell.svg);--shellc:#3b0a5e;--edge:#12002a;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=neon] .ipod>.screen{--bg:#12001a;--card:#22052e;--line:#3a1050;--ink:#ffd1ee;--mut:#c78ad0;--wht:#fff;--acc:#36f1ff;--main:#3a1050;--link:#ffd1ee;--hl:linear-gradient(180deg,#ff3fb4,#b0207a)}
 html[data-shell=pizza]{--shell:repeating-linear-gradient(0deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),repeating-linear-gradient(90deg,rgba(200,32,42,.5) 0 24px,rgba(0,0,0,0) 24px 48px),linear-gradient(#f6f2ea,#f6f2ea);--shellc:#f6f2ea;--edge:#8a5a2b;background-blend-mode:normal}
 html[data-shell=pizza] .ipod>.screen{--bg:#fff8ec;--card:#f6ead2;--line:#e2c9a0;--ink:#3a1d0c;--mut:#8a5a2b;--wht:#2a1206;--acc:#b0201e;--main:#f3d27a;--link:#3a1d0c;--hl:linear-gradient(180deg,#d8402a,#a81e16);color-scheme:light}
@@ -1778,7 +1778,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 446 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 447 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2937,7 +2937,8 @@ const CHANGES={
   443:['Ivory & Ebony, Spice, Ash: Teller ohne Dots, schlichter schwarzer Filz'],
   444:['Ash: Plattenteller ist ein gläserner Aschenbecher, Tonarm eine qualmende Zigarette','Neue Plattenspieler: Ivory & Ebony (Elfenbein mit Tasten-Intarsie) und G-Boy','Pair findet jetzt auch zu diesen Looks den passenden Plattenspieler'],
   445:['Neue Player-Looks: Metron, Apollo, Railway, Neon City, Pizza','Mit Pair passt der Plattenspieler automatisch dazu'],
-  446:['Jeder Plattenspieler hat jetzt seinen Player-Look: gleiche Namen, gleiche Reihenfolge','„Kombination speichern …“ steht über „Kombination“','Fehler behoben: Uhrwerk schimmerte bei Op-Art/Psychedelic/Strawberry Mod durch']};
+  446:['Jeder Plattenspieler hat jetzt seinen Player-Look: gleiche Namen, gleiche Reihenfolge','„Kombination speichern …“ steht über „Kombination“','Fehler behoben: Uhrwerk schimmerte bei Op-Art/Psychedelic/Strawberry Mod durch'],
+  447:['Neon City Player neu: Streifensonne am Horizont, Neon-Gitterboden, keine Stacheldraht-Linien mehr']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
