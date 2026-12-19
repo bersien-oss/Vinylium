@@ -1910,7 +1910,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 499 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 500 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3130,7 +3130,8 @@ const CHANGES={
   496:['Calculator nach deinem Foto: schwarzes Gehäuse, Rippenleiste mit Schriftzug, gebürstetes Alu-Tastenfeld','Graugrünes LCD mit dickem schwarzem Rahmen, rote Tasten C und AC'],
   497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie'],
   498:['Nach dem Neustart liegt die zuletzt aufgelegte Platte wieder auf dem Teller, Start spielt genau an der Stelle weiter','Feste Reihenfolge beim Start: Platte sichtbar, dreht, Arm, Nadel, Knistern bis Spotify wirklich spielt','Braucht Spotify zu lange, stößt iNyl es einmal neu an und zeigt den Status'],
-  499:['Berghain-Smiley lässt sich schwerer abkratzen: mehrere Striche nötig, klebt etwas zurück, reißt ab, Kleberreste bleiben']};
+  499:['Berghain-Smiley lässt sich schwerer abkratzen: mehrere Striche nötig, klebt etwas zurück, reißt ab, Kleberreste bleiben'],
+  500:['Rockabilly-Querformat: 50er-Collage mit Diner, Jukebox, Telefon, Radio, Fernseher, Straßenkreuzer, Kleid, Neonschild, Limo und Pin-up']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
