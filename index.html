@@ -1886,7 +1886,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 489 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 490 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2585,6 +2585,8 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',xray:'Ash (Total)',croco:'Croco',surreal:'Surreal',analyst:'Analyst',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
 const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['xray','Ash'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
+/* v490 (user): Look-Listen alphabetisch (A–Z nach Namen), Studio bleibt als Standard oben, G-Boy wie bisher am Ende (danach Gold, Copper, Eigene Farbe) */
+{const st=DECKS.shift(),gb=DECKS.splice(DECKS.findIndex(d=>d[0]==='gb'),1)[0];DECKS.sort((x,y)=>String(x[1]).localeCompare(String(y[1]),'en',{sensitivity:'base'}));DECKS.unshift(st);DECKS.push(gb)}
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);setTimeout(()=>{try{ldFit()}catch(_){}},0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -3091,7 +3093,8 @@ const CHANGES={
   486:['Neuer Look Calculator: Taschenrechner mit Alu-Front, LCD-Display und Rechnertasten, Player und Plattenspieler'],
   487:['Neuer Look Rockabilly: schwarzer Lack, rote und weiße Nadelstreifen, Old-School-Tattoo-Motive','Neue Matte Rockabilly mit Herz, Anker, Dolch, Schwalbe und Sailor-Girl'],
   488:['Rockabilly-Matte: Motive auf den Diagonalen, Radsymbole bleiben frei'],
-  489:['Neuer Look „Fire Department“ (Player + Plattenspieler): roter Lack, Chrom, Riffelblech','Tonarm ist ein Schlauch mit Strahlrohr: beim Spielen spritzt Wasser auf die Platte, mit dem Finger wegwischen','Warnlicht statt Lampe (rot/blau, kreist über die Platte), kurze Sirene beim Start']};
+  489:['Neuer Look „Fire Department“ (Player + Plattenspieler): roter Lack, Chrom, Riffelblech','Tonarm ist ein Schlauch mit Strahlrohr: beim Spielen spritzt Wasser auf die Platte, mit dem Finger wegwischen','Warnlicht statt Lampe (rot/blau, kreist über die Platte), kurze Sirene beim Start'],
+  490:['Look-Listen alphabetisch sortiert (Studio oben, G-Boy, Gold, Copper und Eigene Farbe am Ende)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
