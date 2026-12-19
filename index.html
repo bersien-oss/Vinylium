@@ -423,6 +423,7 @@ html[data-shell=astro]{background-size:cover;background-repeat:no-repeat;backgro
 html[data-shell=pizza]{background-size:auto;background-repeat:repeat}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=burl]{background:radial-gradient(90% 70% at 25% 10%,#5a3812,#2a1806 55%,#140b03)!important}html[data-shell=piano]{background:radial-gradient(90% 70% at 25% 10%,#1c1d22,#0a0a0d 45%,#010102)!important}html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
 /* v468: helle Bild-Matten (Kuhfell, Perlmutt) – Radsymbole dunkel, sonst weiß auf weiß */html.norec[data-matk=cow][data-matk] .wb,html.norec[data-matk=pearl][data-matk] .wb{color:#16110d!important;text-shadow:0 0 3px #fff,0 0 8px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.6)!important}html.norec[data-matk=cow][data-matk] .wb svg,html.norec[data-matk=pearl][data-matk] .wb svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.8))!important}
+html.norec[data-matk=rock] .wb{color:#fff!important;text-shadow:0 0 2px #000,0 0 5px #000,0 0 10px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.8)!important}
 /* v472 (user): Mod ohne Erdbeeren, Querformat-Hintergrund weiß */@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=mod]{background:#fff!important}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:url(looks/berlin-land.jpg) center/cover no-repeat,#750787!important}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=chrome]{background:radial-gradient(90% 70% at 25% 10%,#fffdf7,#f1e8d4 50%,#d9cba9)!important}}
@@ -446,12 +447,13 @@ html.sp-play .ld-fire b{animation:fbar .9s steps(1) infinite}html.sp-play .ld-fi
 @keyframes fbar{0%{filter:brightness(2.2) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),0 0 10px 2px rgba(255,60,40,.75)}50%{filter:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=fire]{background:radial-gradient(ellipse 80% 70% at 30% 20%,#4a0a0c,#1a0405 70%,#0e0203)!important}}
 /* v487 (user): Rockabilly-Look 'rock' – schwarzer Lack, rote/weiße Nadelstreifen, eigene Old-School-Tattoo-Motive (looks/rock-*.svg, tests/rockgen.py), nur Rot/Weiß/Schwarz */
-html[data-shell=rock]{--shell:url(looks/rock-shell.svg);--shellc:#151313;--edge:#d4161e;background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;background-blend-mode:normal}
+html[data-shell=rock]{--shell:url(looks/rock-shell.webp);--shellc:#86dbd2;--edge:#e9edf2;background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;background-blend-mode:normal}
 html[data-shell=rock] .ipod>.screen{--bg:#0e0c0c;--card:#1a1616;--line:#2e2626;--ink:#f6f1e7;--mut:#b9aea4;--wht:#fff;--acc:#d4161e;--main:#241c1c;--link:#f6f1e7;--hl:linear-gradient(180deg,#e0242c,#a00e14)}
-@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=rock] .ipod>.screen{box-shadow:0 0 0 3px #f6f1e7,0 0 0 6px #d4161e,0 0 0 7px #000,0 8px 18px rgba(0,0,0,.5)}html[data-shell=rock] .wheel{box-shadow:0 0 0 3px #f6f1e7,0 0 0 7px #d4161e,0 0 0 8px #000,0 12px 22px rgba(0,0,0,.5)}
-  html[data-shell=rock] #lookDeco{display:block}html.ldroom[data-shell=rock] .ld-rock{display:block;position:absolute;left:50%;top:var(--ldY);height:min(78px,calc(100vh - var(--ldY) - var(--sb,0px) - 6px)*2 - 6px);aspect-ratio:400/80;transform:translate(-50%,-50%)}}
-.ld-rock{display:none;pointer-events:none;background:url(looks/rock-strip.svg) center/contain no-repeat}
-@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=rock]{background:url(looks/rock-flash.svg) center/cover no-repeat,#0b0a0a!important}}
+/* v492 (user): Rockabilly × 50er-Straßenkreuzer – Türkis-Lack, weißes Dach, Chrom; Display-Rahmen Chrom, Rad = Weißwandreifen mit Chromring */
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=rock] .ipod>.screen{box-shadow:0 0 0 2px #1a1d22,0 0 0 6px #dfe6ee,0 0 0 7px #5b6570,0 10px 20px rgba(0,40,40,.45)}html[data-shell=rock] .wheel{box-shadow:0 0 0 3px #cfd8e2,0 0 0 4px #5b6570,0 0 0 12px #f6f4ee,0 0 0 18px #141414,0 14px 26px rgba(0,40,40,.5)}
+  html[data-shell=rock] #lookDeco{display:block}html.ldroom[data-shell=rock] .ld-rock{display:block;position:absolute;left:50%;top:var(--ldY);height:min(70px,calc(100vh - var(--ldY) - var(--sb,0px) - 6px)*2 - 6px);aspect-ratio:400/80;transform:translate(-50%,-50%)}}
+.ld-rock{display:none;pointer-events:none;background:url(looks/rock-strip.webp) center/contain no-repeat}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=rock]{background:url(looks/rock-flash.webp) center/cover no-repeat,#0b0a0a!important}}
 /* v461 Zebra Player (looks/zebra-shell.svg) */
 html[data-shell=zebra]{--shell:url(looks/zebra-shell.jpg);--shellc:#f1e9d8;--edge:#0b0908;background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=zebra] .ipod>.screen{--bg:#0b0908;--card:#17140f;--line:#2e2a24;--ink:#f6efe0;--mut:#b5ab98;--wht:#fff;--acc:#f1e9d8;--main:#221e18;--link:#f6efe0;--hl:linear-gradient(180deg,#f6efe0,#d9cfbb)}
@@ -1159,7 +1161,7 @@ html[data-deck=cruiser] .mxk{--mxc:#2a2d33;--mxr:#ffb347;--mxa:#5a5f68;--mxb:#22
 html[data-deck=saga] .mxk{--mxc:#e8e6df;--mxr:#c9a43c;--mxa:#e6e6e4;--mxb:#9c9da0;--mxp:#2b2e36}
 html[data-deck=calc] .mxk{--mxc:#e0dcd2;--mxr:#26252a;--mxa:#8f8a80;--mxb:#3a3936;--mxp:#d8432c}
 html[data-deck=fire] .mxk{--mxc:#e9ecf1;--mxr:#b30b0c;--mxa:#ff3b30;--mxb:#3a0405;--mxp:#ffffff}
-html[data-deck=rock] .mxk{--mxc:#d4161e;--mxr:#f6f1e7;--mxa:#8e0b10;--mxb:#111;--mxp:#f6f1e7}
+html[data-deck=rock] .mxk{--mxc:#dfe6ee;--mxr:#4fafa7;--mxa:#d4161e;--mxb:#25746e;--mxp:#ffffff}
 html[data-deck=zebra] .mxk{--mxc:#f1e9d8;--mxr:#0b0908;--mxa:#2a2622;--mxb:#000;--mxp:#0b0908}
 html[data-deck=dots] .mxk{--mxc:#f4e6c8;--mxr:#2a1a10;--mxa:#5a3a24;--mxb:#0b0603;--mxp:#0b0603}
 html[data-deck=clock] .mxk{--mxc:#f6dc94;--mxr:#6e4c12;--mxa:#e2bf66;--mxb:#8c6420;--mxp:#1c2a5c}
@@ -1204,7 +1206,7 @@ html[data-deck=cruiser] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#ffb347;--gfr:#f
 html[data-deck=saga] .cusf{--gfa:#e6e6e4;--gfb:#9c9da0;--gfi:#2b2e36;--gfr:#c9a43c}
 html[data-deck=calc] .cusf{--gfa:#2e2d2b;--gfb:#141312;--gfi:#e0dcd2;--gfr:#8f8a80}
 html[data-deck=fire] .cusf{--gfa:#dfe2e8;--gfb:#7a7f88;--gfi:#b30b0c;--gfr:#fbfcfe}
-html[data-deck=rock] .cusf{--gfa:#1c1818;--gfb:#0b0a0a;--gfi:#f6f1e7;--gfr:#d4161e}
+html[data-deck=rock] .cusf{--gfa:#eef2f6;--gfb:#8a949f;--gfi:#25746e;--gfr:#f6f4ee}
 html[data-deck=zebra] .cusf{--gfa:#f1e9d8;--gfb:#8a8378;--gfi:#0b0908;--gfr:#0b0908}
 html[data-deck=dots] .cusf{--gfa:#5a3a24;--gfb:#0b0603;--gfi:#f4e6c8;--gfr:#2a1a10}
 html[data-deck=clock] .cusf{--gfa:#e2bf66;--gfb:#8c6420;--gfi:#1c2a5c;--gfr:#6e4c12}
@@ -1441,10 +1443,10 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=fire] .deckn{background:linear-gradient(180deg,#fbfcfe,#b8bdc6 45%,#eef0f4 55%,#8a8f99);color:#8e0607;font-weight:800;letter-spacing:.1em;box-shadow:0 0 0 1px #5a5e66}
   html[data-deck=fire] .mixf,html[data-deck=fire] .cusf{color:#fbfcfe}
   /* v487 Rockabilly-Plattenspieler */
-  html[data-deck=rock] .ipod>.wheelwrap{border-radius:16px;background:url(looks/rock-deck.svg) center/100% 100% no-repeat,#111;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 26px rgba(0,0,0,.55)}
-  html[data-deck=rock] .wheel{box-shadow:0 0 0 2px #000,0 0 0 4px #f6f1e7,0 0 0 7px #d4161e,0 12px 24px rgba(0,0,0,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
-  html[data-deck=rock] .deckn{background:#d4161e;color:#f6f1e7;font-family:Georgia,serif;font-style:italic;box-shadow:0 0 0 2px #f6f1e7}
-  html[data-deck=rock] .mixf,html[data-deck=rock] .cusf{color:#f6f1e7}
+  html[data-deck=rock] .ipod>.wheelwrap{border-radius:20px;background:url(looks/rock-deck.webp) center/100% 100% no-repeat,#4fafa7;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px rgba(0,30,30,.5)}
+  html[data-deck=rock] .wheel{box-shadow:0 0 0 2px #cfd8e2,0 0 0 3px #5b6570,0 0 0 9px #f6f4ee,0 0 0 13px #141414,0 12px 24px rgba(0,30,30,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=rock] .deckn{background:linear-gradient(180deg,#fbfdff,#c9d7e4 40%,#5b6570 50%,#bfae98 70%,#f4f3ef);color:#d4161e;font-family:Georgia,serif;font-style:italic;font-weight:700;box-shadow:0 0 0 1px #1a1d22}
+  html[data-deck=rock] .mixf,html[data-deck=rock] .cusf{color:#fff}
   /* v486 Calculator-Plattenspieler: Alu-Frontplatte, Solarzellen, Rand wie Rechnertasten */
   html[data-deck=calc] .ipod>.wheelwrap{border-radius:14px;background:url(looks/calc-deck.jpg) center/100% 100% no-repeat,#22211f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.5)}
   html[data-deck=calc] .wheel{box-shadow:0 0 0 3px #26252a,0 0 0 6px #e0dcd2,0 0 0 7px #8f8a80,0 12px 24px rgba(0,0,0,.45),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
@@ -1888,7 +1890,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 491 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 492 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3097,7 +3099,8 @@ const CHANGES={
   488:['Rockabilly-Matte: Motive auf den Diagonalen, Radsymbole bleiben frei'],
   489:['Neuer Look „Fire Department“ (Player + Plattenspieler): roter Lack, Chrom, Riffelblech','Tonarm ist ein Schlauch mit Strahlrohr: beim Spielen spritzt Wasser auf die Platte, mit dem Finger wegwischen','Warnlicht statt Lampe (rot/blau, kreist über die Platte), kurze Sirene beim Start'],
   490:['Look-Listen alphabetisch sortiert (Studio oben, G-Boy, Gold, Copper und Eigene Farbe am Ende)'],
-  491:['Fire Department: Feuer lodert langsam im Hintergrund, kräftiger Wasserstrahl, Warnlicht dreht langsamer und reicht nur bis zur Plattenmitte','Look-Listen: Eigene Farbe direkt nach Studio, danach alles A–Z (G-Boy unter G)']};
+  491:['Fire Department: Feuer lodert langsam im Hintergrund, kräftiger Wasserstrahl, Warnlicht dreht langsamer und reicht nur bis zur Plattenmitte','Look-Listen: Eigene Farbe direkt nach Studio, danach alles A–Z (G-Boy unter G)'],
+  492:['Rockabilly neu: 50er-Straßenkreuzer in Türkis mit weißem Dach, Chrom, Kühlergrill und Weißwand-Teller','Tattoo-Motive groß und wild wie ein Flash-Bogen, kecke Pin-ups (Matte und Querformat)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3351,7 +3354,7 @@ const MAT_X={
   mandala:R=>{let d='';const C=['#e9d9b8','#4f7fd0','#d9b36a','#9cc0ff','#e9d9b8','#2f5fb0'];for(let k=0;k<9;k++){const r=20+k*8.6,n=Math.round(2*Math.PI*r/7),c=C[k%C.length],s=1.6+k*.18;for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(k%2)*Math.PI/n;d+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${s.toFixed(2)}" fill="${c}"/>`}}
     return `<circle r="${R}" fill="#0d1a3a"/>${d}<circle r="17" fill="#060d22" stroke="#4f7fd0" stroke-width=".8"/><circle r="${R-.4}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/>`}};
 /* v465: fotorealistische Matten als Bild (Teller-Rand, Matte und Achse eingebacken, außen transparent) */
-const MAT_IMG={rock:'looks/rock-mat.svg',pearl:'looks/pearl-mat.webp',cow:'looks/cow-mat.webp'}/* v468: Kuhfell fotorealistisch (tests/furgen.py) */;
+const MAT_IMG={rock:'looks/rock-mat.webp',pearl:'looks/pearl-mat.webp',cow:'looks/cow-mat.webp'}/* v468: Kuhfell fotorealistisch (tests/furgen.py) */;
 function matDraw(){const k=matKind();document.documentElement.dataset.matk=k;if(matDraw.k===k)return;matDraw.k=k;document.documentElement.style.setProperty('--mat',MAT_IMG[k]?'url("'+new URL(MAT_IMG[k],location.href).href+'")':matSVG(k))}
 $('matSel').innerHTML='<option value="">'+esc(t('Automatisch (passend zum Plattenspieler)'))+'</option>'+MATS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
 $('matSel').onchange=()=>{matSet($('matSel').value);if(typeof comboMark==='function')comboMark()};matSet(LS.get('vin_mat')||'');
@@ -5359,7 +5362,7 @@ function wRev(){return LS.get('vin_wrev')==='1'}
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
 const CSS_SHELLS=['fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','xray','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','analyst','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={fire:'#b30b0c',rock:'#151313',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',analyst:'#2a160b',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const SHELL_META={fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',xray:'#0c141d',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',analyst:'#2a160b',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
