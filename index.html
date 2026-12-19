@@ -1815,7 +1815,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 466 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 467 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2997,7 +2997,8 @@ const CHANGES={
   463:['Chrome Mass Drive heißt jetzt Pearl: Perlmuttlack mit irisierendem Schimmer, Player und Plattenspieler'],
   464:['Piano Black: der Lackglanz wandert mit, wenn du das Handy bewegst (am Mac mit der Maus)','Die Frage nach der Neigung kommt dafür jetzt auch bei Piano Black'],
   465:['Pearl: Gehäuse wieder Chrom, nur der Plattenteller ist jetzt Perlmutt','Neue Matte „Mother of Pearl“ auch einzeln wählbar'],
-  466:['Apollo Player: fotorealistische Milchstraße mit Sternwolken, Staubbändern und Nebeln']};
+  466:['Apollo Player: fotorealistische Milchstraße mit Sternwolken, Staubbändern und Nebeln'],
+  467:['Pearl-Teller: silbergraues Perlmutt nach deinem Foto, wolkig mit dunklen Schlieren und Glanz','Piano Black: Glanz bewegt sich auch über 90° weiter, auch im Querformat','Piano Black Player: Schatten oben und Strich links entfernt']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5409,7 +5410,10 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    const rot=s=>{const f=s*o;return [dx*Math.cos(f)+dy*Math.sin(f),-dx*Math.sin(f)+dy*Math.cos(f)]};let A=rot(phS);const B=rot(-phS);if(-B[1]>-A[1]+.3){phS=-phS;A=B}
    gx=A[0];gy=A[1];return -Math.atan2(-A[0],Math.max(-A[1],.4))};
  const oAng=()=>(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0);
- const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;haveS=true;tgt=oriAng(e.beta,e.gamma,oAng());glSet(Math.max(-1,Math.min(1,tgt/.6)),Math.max(-1,Math.min(1,(LANDQ.matches?(Math.abs(e.gamma)-45):(e.beta-50))/35)))};
+ /* v467 (user: Glanz fror bei 90° ein): Schwerkraftvektor aus beta/gamma (stetig über ±90°), in Bildschirmachsen gedreht; Winkel periodisch auf -1…1 (Glanzband ist bei ±1 außerhalb, der Sprung ist unsichtbar) */
+ const glOri=(be,ga,sa)=>{const B=be*Math.PI/180,G=ga*Math.PI/180;let gx=Math.cos(B)*Math.sin(G),gy=Math.sin(B);const gz=Math.cos(B)*Math.cos(G),r=-sa*Math.PI/180,c=Math.cos(r),s=Math.sin(r);const sx=gx*c-gy*s,sy=gx*s+gy*c;
+   const ax=Math.atan2(sx,Math.hypot(sy,gz))*180/Math.PI,ay=Math.atan2(sy,gz)*180/Math.PI-45,wr=v=>{v=(v/70+1)%2;if(v<0)v+=2;return v-1};glSet(wr(ax),wr(ay))};window.__glOri=glOri;
+ const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;haveS=true;tgt=oriAng(e.beta,e.gamma,oAng());glOri(e.beta,e.gamma,oAng())};
  /* v464 (user: Piano Black – Glanz wandert mit der Handybewegung): --glx/--gly (-1…1) verschieben die Lackspiegelung; am Computer folgt sie der Maus */
  const glSet=(x,y)=>{if(H.dataset.shell!=='piano'&&H.dataset.deck!=='piano')return;H.style.setProperty('--glx',x.toFixed(3));H.style.setProperty('--gly',y.toFixed(3))};window.__glSet=glSet;
  addEventListener('pointermove',e=>{if(haveS||e.pointerType==='touch')return;glSet(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
