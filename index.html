@@ -360,7 +360,7 @@ html[data-shell=chrome] .ipod>.screen{--bg:#0d0e10;--card:#18191c;--line:#2c2e33
 html[data-shell=chrome] .ipod>.screen .mi.wsel,html[data-shell=chrome] .ipod>.screen .mi.wsel *{color:#111}
 html[data-shell=piano]{--shell:url(looks/piano-shell.svg);--shellc:#0a0a0b;--edge:#000;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=piano] .ipod>.screen{--bg:#050506;--card:#111113;--line:#222226;--ink:#f4f4f6;--mut:#9a9aa2;--wht:#fff;--acc:#fff;--main:#1b1b1e;--link:#f4f4f6;--hl:linear-gradient(180deg,#3a3a40,#1e1e22)}
-/* v460 (user): Burl & Gold Player im Gepardenlook (looks/cheetah-shell.svg, tests/cheetahgen.py); Rahmen und Rad bleiben Gold */html[data-shell=burl]{--shell:radial-gradient(90% 60% at 30% 15%,rgba(255,235,190,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,0,.25)),url(looks/cheetah-shell.svg);--shellc:#c98d3e;--edge:#3a1e08;background-size:100% 100%,100% 100%,280px 280px;background-repeat:no-repeat,no-repeat,repeat;background-blend-mode:normal}
+/* v460 (user): Burl & Gold Player im Leopardenlook (v462, user; looks/leopard-shell.svg, tests/leopardgen.py); Rahmen und Rad bleiben Gold */html[data-shell=burl]{--shell:radial-gradient(90% 60% at 30% 15%,rgba(255,235,190,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,0,.25)),url(looks/leopard-shell.svg);--shellc:#c98d3e;--edge:#3a1e08;background-size:100% 100%,100% 100%,340px 340px;background-repeat:no-repeat,no-repeat,repeat;background-blend-mode:normal}
 html[data-shell=burl] .ipod>.screen{--bg:#1c1208;--card:#2a1b0c;--line:#4a3214;--ink:#fbecd0;--mut:#c9a873;--wht:#fff6e0;--acc:#e6c062;--main:#3c2810;--link:#fbecd0;--hl:linear-gradient(180deg,#e0b850,#a8822a)}
 html[data-shell=burl] .ipod>.screen .mi.wsel,html[data-shell=burl] .ipod>.screen .mi.wsel *{color:#1c1208}
 html[data-shell=opart]{--shell:repeating-linear-gradient(135deg,#0a0a0a 0 14px,#f6f6f4 14px 28px);--shellc:#808080;--edge:#000;background-size:auto;background-repeat:repeat;background-blend-mode:normal}
@@ -1815,7 +1815,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 461 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 462 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2992,7 +2992,8 @@ const CHANGES={
   458:['Retro-Player: nach 5 s Musik ohne Bedienung erscheint ein LCD-Equalizer im Display, Tippen blendet ihn aus'],
   459:['Piano Black: tiefer Hochglanzlack mit Spiegelungen von Fenster und Licht, glänzende Lackkante'],
   460:['Burl & Gold Player: Gehäuse im Gepardenlook, goldener Rahmen bleibt'],
-  461:['Neuer Look Zebra: Player und Plattenspieler im Zebrafell','Piano Black Player dezenter: keine Glanzstreifen mehr, nur weicher Lackschimmer']};
+  461:['Neuer Look Zebra: Player und Plattenspieler im Zebrafell','Piano Black Player dezenter: keine Glanzstreifen mehr, nur weicher Lackschimmer'],
+  462:['Burl & Gold Player: Leopardenfell mit Rosetten statt Gepard']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
