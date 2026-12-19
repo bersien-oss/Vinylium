@@ -2132,7 +2132,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 520 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 521 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3392,7 +3392,8 @@ const CHANGES={
   517:['Racing Red: beim Start Zündschlüssel, Anlasser orgelt, Motor springt an und dreht kurz hoch (nur Querformat)'],
   518:['Neuer Look Violin: Gehäuse aus dunkel lackiertem, geflammtem Ahorn mit Einlage und F-Löchern','Querformat: helles Fichtenholz als Hintergrund','Kleine Geige, Bratsche und Cello – ihre Bögen streichen beim Spielen'],
   519:['Neuer Look Ringbahn: S-Bahn-Farben Ocker und Rot','Alle 27 Bahnhöfe von S41/S42 der Reihe nach rund um die Platte, ein kleiner Zug fährt beim Spielen und hält an jedem Bahnhof','Vor dem Nadelaufsetzen ein Drei-Ton-Türsignal (nur Querformat)'],
-  520:['Roulette-Look entfernt (Player und Plattenspieler); wer ihn gewählt hatte, bekommt wieder Studio']};
+  520:['Roulette-Look entfernt (Player und Plattenspieler); wer ihn gewählt hatte, bekommt wieder Studio'],
+  521:['On Air: Plattenmitte lange halten = Album komplett stoppen – Musik aus, Arm zurück, Platte in die Hülle, kein Fortsetzen-Punkt (wie nach dem App-Start)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3417,7 +3418,7 @@ const CHANGES={
   setTimeout(show,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(show,800)});window.updShow=()=>show(true)}
 /* v498 (user: „nach dem Neustart spielt Start irgendwas“): iNyl merkt sich die Platte auf dem Teller samt Song und Stelle (LS vin_resume).
    Nach dem Neustart liegt genau diese Platte pausiert auf dem Teller; Start macht dort weiter – egal, was Spotify sich gemerkt hat. */
-{let ready=false;const save=()=>{try{if(!ready||!spSt||!spSt.item||!platId)return;const pr=spRecOf(spSt.item);if(!pr||pr.id!==platId)return;
+{let ready=false;const save=()=>{try{if(!ready||!spSt||!spSt.item||!platId||window._full)return;const pr=spRecOf(spSt.item);if(!pr||pr.id!==platId)return;
    const ms=(spSt.progress_ms||0)+(spSt.is_playing?Date.now()-(spSt.at||Date.now()):0);LS.set('vin_resume',JSON.stringify({id:pr.id,t:spSt.item.uri,ms:Math.round(ms)}))}catch(e){}};
  setInterval(save,4000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  const restore=async()=>{let v;try{v=JSON.parse(LS.get('vin_resume')||'null')}catch(e){v=null}if(!v||!v.id)return;
@@ -3430,6 +3431,15 @@ const CHANGES={
 // Läuft gerade die Einlaufrille (Platte dreht an, Arm senkt sich, Knistern), ist der Plattenspieler beschäftigt
 window.inylAlb=LS.get('vin_inylalb')||'';
 function leadBusy(){const h=document.documentElement;return (h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&Date.now()-(window._spinAt||0)<25000)||(!!window.platPend&&!(spSt&&spSt.is_playing)&&Date.now()-(window.platGo||0)<15000)}
+/* v521 (user): In On Air die Plattenmitte lange halten = Album komplett stoppen, so als wäre die App gerade gestartet: Musik aus, Arm zurück auf die Stütze, Platte runter, Teller steht, On Air zu, kein Fortsetzen-Punkt (vin_resume gelöscht). Erst ein neues Abspielen legt wieder eine Platte auf */
+async function fullStop(){const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms)),tk=window._full=Date.now(),gone=()=>window._full!==tk;
+  try{leadWait.on=0;leadWait.id=(leadWait.id||0)+1}catch(_){}try{crackle(false)}catch(_){}try{if(typeof crSrc!=='undefined'&&crSrc){crSrc.stop();crSrc=null}}catch(_){}
+  if(spSt){spSt.is_playing=false;spSt.at=Date.now()}try{spApi('PUT','/me/player/pause').catch(()=>{})}catch(_){}try{spPlayUi()}catch(_){}
+  LS.set('vin_resume','');LS.set('vin_sppend','');window.platPend=null;
+  try{close('nowS')}catch(_){}
+  const down=h.classList.contains('armin')||h.classList.contains('armpause');if(down){h.classList.add('armlift');await W(350);if(gone())return}h.classList.add('armrest');await W(down?900:200);if(gone())return;h.classList.remove('armlift','armin','armpause','spinup');
+  h.classList.add('recmove','recout');await W(650);if(gone()){h.classList.remove('recmove');return}if(!$('nBig').hidden)bigCov(false);platId='';plMark();h.classList.remove('recmove');try{vinylDraw(null)}catch(_){}LS.set('vin_resume','');
+  toast(LANG==='en'?'Stopped – the record is back in its sleeve.':LANG==='pl'?'Zatrzymano – płyta wróciła do okładki.':'Gestoppt – die Platte ist zurück in der Hülle.');window.__fullStop=(window.__fullStop||0)+1}
 async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
   if(leadBusy()){toast(t('Einen Moment, die Platte läuft gerade an.'));return}
   const n=platSet.n=(platSet.n||0)+1;platSet.busy=n;window.platPend=r;window.platGo=0;const had=!quiet&&!h.classList.contains('norec'),pl=!!(spSt&&spSt.is_playing);
@@ -3454,7 +3464,7 @@ async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new P
   if(!quiet)toast(t('Die Platte liegt auf. Zum Abspielen Start drücken.'))}
 /* Start gedrückt, während die neue Platte noch aufgelegt wird: erst fertig auflegen lassen, dann geht es los */
 async function platWait(){const t0=Date.now();while(platSet.busy&&Date.now()-t0<4000)await new Promise(z=>setTimeout(z,80))}
-async function spPlay(r,o){const quiet=!!(o&&o.quiet);/* v498 (user): feste Reihenfolge – 1. Platte liegt sichtbar auf dem Teller, 2. dreht, 3. Arm schwenkt ein, 4. Nadel, 5. Knistern, 6. Spotify startet im Hintergrund */{const h=document.documentElement;if(r&&!window.platPend&&(h.classList.contains('norec')||h.classList.contains('recout')||platId!==r.id)){await platSet(r,covURL.get(r.id)||safeUrl(r.coverUrl)||'',true);await new Promise(z=>setTimeout(z,800))}}await platWait();if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
+async function spPlay(r,o){window._full=0;const quiet=!!(o&&o.quiet);/* v498 (user): feste Reihenfolge – 1. Platte liegt sichtbar auf dem Teller, 2. dreht, 3. Arm schwenkt ein, 4. Nadel, 5. Knistern, 6. Spotify startet im Hintergrund */{const h=document.documentElement;if(r&&!window.platPend&&(h.classList.contains('norec')||h.classList.contains('recout')||platId!==r.id)){await platSet(r,covURL.get(r.id)||safeUrl(r.coverUrl)||'',true);await new Promise(z=>setTimeout(z,800))}}await platWait();if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
   if(spHeld()){spErr({status:429});return}
   try{if(!quiet)toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);if(uri){window.inylAlb=uri;window.inylStart=Date.now();LS.set('vin_inylalb',uri)}
@@ -3669,7 +3679,7 @@ function vinylDraw(it){matDraw();document.documentElement.classList.toggle('nore
   spdSet(inch)}
 // Drehtempo der Platte auf dem Bildschirm: echt (33⅓ bzw. 45 U/min) oder ruhiger; das Spulen beim Drehen von Hand bleibt im echten Maßstab
 function spdSet(inch){if(inch==null)inch=spdSet.i||12;spdSet.i=inch;const f=LS.get('vin_spdf')==='real'?1:2;document.documentElement.style.setProperty('--spd',((inch===7?1.333:1.8)*f).toFixed(3)+'s')}
-function armSet(it,pos){addDraw(it);if(!it||!it.album||window.platPend)return;tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
+function armSet(it,pos){addDraw(it);if(!it||!it.album||window.platPend)return;if(window._full){if(spSt&&spSt.is_playing&&Date.now()-window._full>4000)window._full=0;else return}tkLoad(it);vinylDraw(it);sideLabel(it);if(Date.now()<armHold)return;let f=0;
   if(tkList.length){const ci=tkList.findIndex(x=>x.id===it.id||x.uri===it.uri||(x.name===it.name&&x.track_number===it.track_number));
     // nur die aktuelle Plattenseite zählt: erster Titel der Seite = ganz außen, letzter = ganz innen
     if(ci>=0)f=armF(it,ci,pos)}
@@ -5654,9 +5664,9 @@ document.querySelector('.batt').addEventListener('click',e=>{if(!document.docume
 /* Plattenmitte: kurz drücken = Start/Pause (in Menüs: auswählen) · lange drücken (0,5 s) = Albumseite des gezeigten bzw. laufenden Albums öffnen.
    Beim Halten füllt sich ein Ring um die Mitte; nach dem langen Druck löst das Loslassen nichts mehr aus. */
 {let t=0;const ok=$('wOk'),cl=()=>{clearTimeout(t);ok.classList.remove('okhold')};
-  const target=()=>{const sh=topSheet();if(sh&&sh.id==='nowS')return null;/* überall (auch Menüs, Listen) → On Air des laufenden Albums; nur in On Air selbst passiert nichts */{const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(spSt&&spSt.item)return (pr&&pr.id)||platId||'_play';if(platId)return platId}if(sh)return null;/* immer zuerst das Album, das läuft bzw. auf dem Teller liegt */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&recs.some(r=>r.id===pr.id))return pr.id;if(platId&&recs.some(r=>r.id===platId))return platId;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}return null};
+  const target=()=>{const sh=topSheet();/* v520 (user): in On Air lange halten = Album komplett stoppen */if(sh&&sh.id==='nowS')return ((spSt&&spSt.item)||platId)?'_stop':null;/* überall (auch Menüs, Listen) → On Air des laufenden Albums; nur in On Air selbst passiert nichts */{const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(spSt&&spSt.item)return (pr&&pr.id)||platId||'_play';if(platId)return platId}if(sh)return null;/* immer zuerst das Album, das läuft bzw. auf dem Teller liegt */const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&recs.some(r=>r.id===pr.id))return pr.id;if(platId&&recs.some(r=>r.id===platId))return platId;if(!sh){const el=listItems()[sel];if(el&&el.dataset.id&&recs.some(r=>r.id===el.dataset.id))return el.dataset.id}return null};
   ok.addEventListener('pointerdown',e=>{cl();window._okHeld=0;window._okDn=Date.now();window._okLong=0;if(e.button>0)return;const id=target();if(!id)return;ok.classList.add('okhold');
-    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();/* außerhalb von On Air: zu On Air des laufenden Albums; in On Air: Albumseite */if((spSt&&spSt.item)||platId){spNowOpen();return}openView(id)},500)});
+    t=setTimeout(()=>{ok.classList.remove('okhold');window._okHeld=Date.now();haptic(12);tick();if(id==='_stop'){fullStop();return}/* außerhalb von On Air: zu On Air des laufenden Albums; in On Air: Albumseite */if((spSt&&spSt.item)||platId){spNowOpen();return}openView(id)},500)});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>ok.addEventListener(n,e=>{cl();/* langer Druck ohne Ziel (On Air, Menüs): Loslassen löst nichts aus */if(n==='pointerup'&&window._okDn&&Date.now()-window._okDn>=500)window._okLong=Date.now();window._okDn=0;if(window._okHeld)setTimeout(()=>{if(window._okHeld&&Date.now()-window._okHeld>350)window._okHeld=0},450)}));ok.addEventListener('contextmenu',e=>e.preventDefault())}
 // Nur Ansichtswechsel schließen das Menü; Untermenüs legen sich darüber, damit MENU eine Ebene zurück führt
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button.mi');if(b&&/^(vC|vW|vD|vA)$/.test(b.id))toMain()});
