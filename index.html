@@ -360,7 +360,7 @@ html[data-shell=chrome] .ipod>.screen{--bg:#0d0e10;--card:#18191c;--line:#2c2e33
 html[data-shell=chrome] .ipod>.screen .mi.wsel,html[data-shell=chrome] .ipod>.screen .mi.wsel *{color:#111}
 html[data-shell=piano]{--shell:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.11) 49%,rgba(255,255,255,.03) 53%,rgba(255,255,255,0) 58%),url(looks/piano-shell.svg);--shellc:#0a0a0b;--edge:#000;background-size:300% 300%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:calc(50% - var(--glx,0)*45%) calc(50% - var(--gly,0)*35%),0 0;background-blend-mode:normal}
 html[data-shell=piano] .ipod>.screen{--bg:#050506;--card:#111113;--line:#222226;--ink:#f4f4f6;--mut:#9a9aa2;--wht:#fff;--acc:#fff;--main:#1b1b1e;--link:#f4f4f6;--hl:linear-gradient(180deg,#3a3a40,#1e1e22)}
-/* v460 (user): Burl & Gold Player im Leopardenlook (v462, user; looks/leopard-shell.svg, tests/leopardgen.py); Rahmen und Rad bleiben Gold */html[data-shell=burl]{--shell:radial-gradient(90% 60% at 30% 15%,rgba(255,235,190,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,0,.25)),url(looks/leopard-shell.svg);--shellc:#c98d3e;--edge:#3a1e08;background-size:100% 100%,100% 100%,340px 340px;background-repeat:no-repeat,no-repeat,repeat;background-blend-mode:normal}
+/* v460 (user): Burl & Gold Player im Leopardenlook (v468 fotorealistisch nach User-Foto: looks/leopard-shell.jpg, tests/furgen.py); Rahmen und Rad bleiben Gold */html[data-shell=burl]{--shell:radial-gradient(90% 60% at 30% 15%,rgba(255,235,190,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,0,.25)),url(looks/leopard-shell.jpg);--shellc:#c98d3e;--edge:#3a1e08;background-size:100% 100%,100% 100%,cover;background-repeat:no-repeat;background-position:center;background-blend-mode:normal}
 html[data-shell=burl] .ipod>.screen{--bg:#1c1208;--card:#2a1b0c;--line:#4a3214;--ink:#fbecd0;--mut:#c9a873;--wht:#fff6e0;--acc:#e6c062;--main:#3c2810;--link:#fbecd0;--hl:linear-gradient(180deg,#e0b850,#a8822a)}
 html[data-shell=burl] .ipod>.screen .mi.wsel,html[data-shell=burl] .ipod>.screen .mi.wsel *{color:#1c1208}
 html[data-shell=opart]{--shell:repeating-linear-gradient(135deg,#0a0a0a 0 14px,#f6f6f4 14px 28px);--shellc:#808080;--edge:#000;background-size:auto;background-repeat:repeat;background-blend-mode:normal}
@@ -400,8 +400,9 @@ html[data-shell=astro] .ipod>.screen{--hl:linear-gradient(180deg,#d9760a,#a04800
 html[data-shell=astro]{background-size:cover;background-repeat:no-repeat;background-position:center}
 html[data-shell=pizza]{background-size:auto;background-repeat:repeat}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=burl]{background:radial-gradient(90% 70% at 25% 10%,#5a3812,#2a1806 55%,#140b03)!important}html[data-shell=piano]{background:radial-gradient(90% 70% at 25% 10%,#1c1d22,#0a0a0d 45%,#010102)!important}html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
+/* v468: helle Bild-Matten (Kuhfell, Perlmutt) – Radsymbole dunkel, sonst weiß auf weiß */html.norec[data-matk=cow][data-matk] .wb,html.norec[data-matk=pearl][data-matk] .wb{color:#16110d!important;text-shadow:0 0 3px #fff,0 0 8px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.6)!important}html.norec[data-matk=cow][data-matk] .wb svg,html.norec[data-matk=pearl][data-matk] .wb svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.8))!important}
 /* v461 Zebra Player (looks/zebra-shell.svg) */
-html[data-shell=zebra]{--shell:url(looks/zebra-shell.svg);--shellc:#f1e9d8;--edge:#0b0908;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+html[data-shell=zebra]{--shell:url(looks/zebra-shell.jpg);--shellc:#f1e9d8;--edge:#0b0908;background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=zebra] .ipod>.screen{--bg:#0b0908;--card:#17140f;--line:#2e2a24;--ink:#f6efe0;--mut:#b5ab98;--wht:#fff;--acc:#f1e9d8;--main:#221e18;--link:#f6efe0;--hl:linear-gradient(180deg,#f6efe0,#d9cfbb)}
 html[data-shell=zebra] .ipod>.screen .mi.wsel,html[data-shell=zebra] .ipod>.screen .mi.wsel *{color:#0b0908}
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=zebra] .ipod>.screen{box-shadow:0 0 0 3px #0b0908,0 0 0 5px #f1e9d8,0 0 0 7px #0b0908,0 8px 18px rgba(0,0,0,.4)}html[data-shell=zebra] .wheel{box-shadow:0 0 0 3px #0b0908,0 0 0 6px #f1e9d8,0 0 0 8px #0b0908,0 12px 22px rgba(0,0,0,.45)}}
@@ -1377,7 +1378,7 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=clock] .mixf,html[data-deck=clock] .cusf{color:rgba(40,34,20,.75)}
   /* Tupfen (v374): Sockel mit Punktfeld, oranger Tellerring, warmes Glühen beim Spielen */
   /* v461 (user): Zebra – Plattenspieler im Zebrafell (looks/zebra-deck.svg, tests/zebragen.py) */
-  html[data-deck=zebra] .ipod>.wheelwrap{border-radius:16px;background:url(looks/zebra-deck.svg) center/100% 100% no-repeat,#f1e9d8;box-shadow:inset 0 0 0 1px #0b0908,inset 0 1px 0 rgba(255,255,255,.6),0 12px 26px rgba(0,0,0,.5)}
+  html[data-deck=zebra] .ipod>.wheelwrap{border-radius:16px;background:url(looks/zebra-deck.jpg) center/cover no-repeat,#f1e9d8;box-shadow:inset 0 0 0 1px #0b0908,inset 0 1px 0 rgba(255,255,255,.6),0 12px 26px rgba(0,0,0,.5)}
   html[data-deck=zebra] .wheel{box-shadow:0 0 0 2px #0b0908,0 0 0 4px #f1e9d8,0 0 0 6px #0b0908,0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html[data-deck=zebra] .deckn{background:#0b0908;color:#f1e9d8;box-shadow:inset 0 0 0 1px #f1e9d8;letter-spacing:.14em}
   html[data-deck=zebra] .mixf,html[data-deck=zebra] .cusf{color:#0b0908}
@@ -1815,7 +1816,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 467 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 468 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2998,7 +2999,8 @@ const CHANGES={
   464:['Piano Black: der Lackglanz wandert mit, wenn du das Handy bewegst (am Mac mit der Maus)','Die Frage nach der Neigung kommt dafür jetzt auch bei Piano Black'],
   465:['Pearl: Gehäuse wieder Chrom, nur der Plattenteller ist jetzt Perlmutt','Neue Matte „Mother of Pearl“ auch einzeln wählbar'],
   466:['Apollo Player: fotorealistische Milchstraße mit Sternwolken, Staubbändern und Nebeln'],
-  467:['Pearl-Teller: silbergraues Perlmutt nach deinem Foto, wolkig mit dunklen Schlieren und Glanz','Piano Black: Glanz bewegt sich auch über 90° weiter, auch im Querformat','Piano Black Player: Schatten oben und Strich links entfernt']};
+  467:['Pearl-Teller: silbergraues Perlmutt nach deinem Foto, wolkig mit dunklen Schlieren und Glanz','Piano Black: Glanz bewegt sich auch über 90° weiter, auch im Querformat','Piano Black Player: Schatten oben und Strich links entfernt'],
+  468:['Zebra fotorealistisch: echtes Fell mit Haarstruktur, Player und Plattenspieler','Burl & Gold Player: plüschiges Leopardenfell nach deinem Foto, mit heller Mittelbahn','Kuhfell-Matte fotorealistisch, Radsymbole darauf gut lesbar']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3252,8 +3254,8 @@ const MAT_X={
   mandala:R=>{let d='';const C=['#e9d9b8','#4f7fd0','#d9b36a','#9cc0ff','#e9d9b8','#2f5fb0'];for(let k=0;k<9;k++){const r=20+k*8.6,n=Math.round(2*Math.PI*r/7),c=C[k%C.length],s=1.6+k*.18;for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(k%2)*Math.PI/n;d+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${s.toFixed(2)}" fill="${c}"/>`}}
     return `<circle r="${R}" fill="#0d1a3a"/>${d}<circle r="17" fill="#060d22" stroke="#4f7fd0" stroke-width=".8"/><circle r="${R-.4}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/>`}};
 /* v465: fotorealistische Matten als Bild (Teller-Rand, Matte und Achse eingebacken, außen transparent) */
-const MAT_IMG={pearl:'looks/pearl-mat.webp'};
-function matDraw(){const k=matKind();if(matDraw.k===k)return;matDraw.k=k;document.documentElement.style.setProperty('--mat',MAT_IMG[k]?'url("'+new URL(MAT_IMG[k],location.href).href+'")':matSVG(k))}
+const MAT_IMG={pearl:'looks/pearl-mat.webp',cow:'looks/cow-mat.webp'}/* v468: Kuhfell fotorealistisch (tests/furgen.py) */;
+function matDraw(){const k=matKind();document.documentElement.dataset.matk=k;if(matDraw.k===k)return;matDraw.k=k;document.documentElement.style.setProperty('--mat',MAT_IMG[k]?'url("'+new URL(MAT_IMG[k],location.href).href+'")':matSVG(k))}
 $('matSel').innerHTML='<option value="">'+esc(t('Automatisch (passend zum Plattenspieler)'))+'</option>'+MATS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
 $('matSel').onchange=()=>{matSet($('matSel').value);if(typeof comboMark==='function')comboMark()};matSet(LS.get('vin_mat')||'');
 function vinylDraw(it){matDraw();document.documentElement.classList.toggle('norec',!(it&&it.album));const au=it&&it.album&&it.album.uri,pr=platId&&recs.find(x=>x.id===platId&&(x.spUri===au||'rec:'+x.id===au)),r=it?(pr||spRecOf(it)||recs.find(x=>'rec:'+x.id===au)):null,inch=vinylSize(r),gaps=vinylGaps(it),vc=r&&r.vcol||'';
