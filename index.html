@@ -1818,7 +1818,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 479 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 480 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3013,7 +3013,8 @@ const CHANGES={
   476:['Mod: Teller als Kokarde (blau, weiß, rot), Plattenspieler weiß mit roter Kante'],
   477:['Leopard neu: aus einzelnen Haaren gezeichnet, mit fransigen Fleckrändern und Haarspitzen','Berlin im Querformat: Hintergrund einfarbig Lila'],
   478:['Zebra und Kuhfell-Matte aus einzelnen Haaren gezeichnet, echte Fellstruktur'],
-  479:['Berlin im Querformat: Lila mit weichem Satinglanz und Licht von oben links']};
+  479:['Berlin im Querformat: Lila mit weichem Satinglanz und Licht von oben links'],
+  480:['Leopard: rundere Rosetten mit dickerem schwarzem Rand']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
