@@ -434,6 +434,22 @@ html[data-shell=calc] .ipod>.screen .mi.wsel,html[data-shell=calc] .ipod>.screen
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=calc] .ipod>.screen{box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 0 0 6px #2a2927,0 0 0 7px #11100f,0 0 0 8px rgba(255,255,255,.25)}html[data-shell=calc] .wheel{box-shadow:0 0 0 4px #e0dcd2,0 0 0 5px #8f8a80,0 0 0 9px #26252a,0 3px 0 9px #111,0 12px 22px rgba(0,0,0,.4)}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=calc]{background:radial-gradient(90% 70% at 25% 10%,#3a3936,#22211f 55%,#141312)!important}}
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=calc] #lookDeco{display:block}html.ldroom[data-shell=calc] .ld-calc{display:block;position:absolute;left:50%;top:var(--ldY);height:min(40px,calc(100vh - var(--ldY) - var(--sb,0px) - 6px)*2 - 6px);aspect-ratio:240/34;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}}.ld-calc{display:none;pointer-events:none}.ld-calc svg{display:block;width:100%;height:100%}
+/* v493 (user): Berghain – so dunkel wie möglich, alles schwarz; Schrift/Menüs/Labels nur dunkelgrau, kaum lesbar (wie Handy im Club), ausgewählte Zeile minimal heller.
+   Einzige Farbe: gelber Acid-Smiley-Aufkleber oben am Display, mit dem Finger abziehbar → darunter durchgestrichene Handykamera (#bhnStk) */
+html[data-shell=bhn]{--shell:radial-gradient(80% 40% at 30% 20%,rgba(255,255,255,.025),rgba(255,255,255,0) 70%),linear-gradient(#050505,#020202)!important;--shellc:#030303}
+html[data-shell=bhn] .ipod>.screen{--hl:linear-gradient(180deg,#46464b,#38383c);filter:grayscale(1) brightness(.3) contrast(1.05)}
+html[data-shell=bhn] .wb{color:#2e2e31!important;text-shadow:none!important}html[data-shell=bhn] .wb svg{filter:none!important;opacity:.55}
+html[data-shell=bhn] #lab{filter:grayscale(1) brightness(.22)}
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=bhn] .ld-st{border-color:#101012!important}html.ldroom[data-shell=bhn] .ld-ch,html.ldroom[data-shell=bhn] .ld-lk{display:none!important}
+  html[data-shell=bhn] .wheel{box-shadow:0 0 0 2px #000,0 0 0 3px #141416,0 10px 22px rgba(0,0,0,.8)!important}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=bhn]{background:#000!important}}
+html[data-deck=bhn] .arm{filter:brightness(.38)}html[data-deck=bhn] .deckn{color:#3a3a3d!important;box-shadow:inset 0 0 0 1px #1c1c1f!important}
+html[data-deck=bhn] .wheel{box-shadow:0 0 0 2px #000,0 0 0 3px #161618,0 12px 26px rgba(0,0,0,.7),inset 0 0 0 2px #151517,inset 0 0 0 7px #050506!important}
+html[data-deck=bhn] .mixf,html[data-deck=bhn] .cusf{color:#3a3a3d!important}html[data-deck=bhn] .nlamp{filter:brightness(.4)}
+html[data-shell=bhn] #pgDots i{background:#1a1a1c!important;box-shadow:none!important}html[data-shell=bhn] #pgDots i.on{background:#3a3a3d!important}
+#bhnStk,#bhnHit{display:none}
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=bhn] #bhnStk{display:block;position:fixed;z-index:40;pointer-events:none}html[data-shell=bhn] #bhnHit{display:block;position:fixed;z-index:41;border-radius:50%;touch-action:none;-webkit-tap-highlight-color:transparent}}
+html[data-shell=bhn] .sheet,html[data-shell=bhn] .panel{--hl:linear-gradient(180deg,#46464b,#38383c)}
 /* v489 (user): Feuerwehr-Look 'fire' „Fire Department“ – glänzend rot lackiertes Metall, Chrom, Riffelblech (looks/fire-*.svg, tests/firegen.py); kein echtes Wappen/Logo */
 html[data-shell=fire]{--shell:url(looks/fire-shell.svg);--shellc:#b30b0c;--edge:#e9ecf1;background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;background-blend-mode:normal}
 html[data-shell=fire] .ipod>.screen{--bg:#140707;--card:#200c0c;--line:#3a1818;--ink:#fbf4f2;--mut:#c9aaa6;--wht:#fff;--acc:#ff3b30;--main:#2a0f0f;--link:#fbf4f2;--hl:linear-gradient(180deg,#ff3b30,#b30b0c)}
@@ -1174,7 +1190,7 @@ html[data-deck=code] .mxk{--mxc:#020603;--mxr:#3dff6a;--mxa:#103a1c;--mxb:#02060
 html[data-deck=rail] .mxk{--mxc:#123522;--mxr:#e9c868;--mxa:#c49434;--mxb:#3a2604;--mxp:#fff2c0}
 html[data-deck=bau] .mxk{--mxc:#f2c418;--mxr:#d62718;--mxa:#333;--mxb:#111;--mxp:#111}
 html[data-deck=sub] .mxk{--mxc:#f6dc94;--mxr:#5a4214;--mxa:#e9c868;--mxb:#8a6a2a;--mxp:#1a2428}
-html[data-deck=bhn] .mxk{--mxc:#c9ccd1;--mxr:#050505;--mxa:#2a2a2a;--mxb:#050505;--mxp:#050505}
+html[data-deck=bhn] .mxk{--mxc:#2c2c2f;--mxr:#050505;--mxa:#1a1a1c;--mxb:#030303;--mxp:#0a0a0b}
 html[data-deck=rosso] .mxk{--mxc:#ffd400;--mxr:#111;--mxa:#e0101e;--mxb:#7a0810;--mxp:#111}
 html[data-deck=bros] .mxk{--mxc:#ffd23f;--mxr:#7a3410;--mxa:#d0702e;--mxb:#7a3410;--mxp:#111}
 html[data-deck=amp] .mxk{--mxc:#2a2d33;--mxr:#2dff6a;--mxa:#5a5f68;--mxb:#22252b;--mxp:#2dff6a;--mxg:0 0 6px 1px rgba(45,255,106,.5)}
@@ -1219,7 +1235,7 @@ html[data-deck=code] .cusf{--gfa:#103a1c;--gfb:#020603;--gfi:#3dff6a;--gfr:#3dff
 html[data-deck=rail] .cusf{--gfa:#c49434;--gfb:#3a2604;--gfi:#fff2c0;--gfr:#123522}
 html[data-deck=bau] .cusf{--gfa:#333;--gfb:#111;--gfi:#f2c418;--gfr:#d62718}
 html[data-deck=sub] .cusf{--gfa:#e9c868;--gfb:#8a6a2a;--gfi:#1a2428;--gfr:#5a4214}
-html[data-deck=bhn] .cusf{--gfa:#2a2a2a;--gfb:#050505;--gfi:#c9ccd1;--gfr:#050505}
+html[data-deck=bhn] .cusf{--gfa:#1c1c1e;--gfb:#040404;--gfi:#3a3a3d;--gfr:#030303}
 html[data-deck=rosso] .cusf{--gfa:#e0101e;--gfb:#7a0810;--gfi:#ffd400;--gfr:#111}
 html[data-deck=bros] .cusf{--gfa:#d0702e;--gfb:#7a3410;--gfi:#ffd23f;--gfr:#7a3410}
 html[data-deck=amp] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#2dff6a;--gfr:#2dff6a;--mxg:0 0 6px 1px rgba(45,255,106,.5)}
@@ -1890,7 +1906,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 492 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 493 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3100,7 +3116,8 @@ const CHANGES={
   489:['Neuer Look „Fire Department“ (Player + Plattenspieler): roter Lack, Chrom, Riffelblech','Tonarm ist ein Schlauch mit Strahlrohr: beim Spielen spritzt Wasser auf die Platte, mit dem Finger wegwischen','Warnlicht statt Lampe (rot/blau, kreist über die Platte), kurze Sirene beim Start'],
   490:['Look-Listen alphabetisch sortiert (Studio oben, G-Boy, Gold, Copper und Eigene Farbe am Ende)'],
   491:['Fire Department: Feuer lodert langsam im Hintergrund, kräftiger Wasserstrahl, Warnlicht dreht langsamer und reicht nur bis zur Plattenmitte','Look-Listen: Eigene Farbe direkt nach Studio, danach alles A–Z (G-Boy unter G)'],
-  492:['Rockabilly neu: 50er-Straßenkreuzer in Türkis mit weißem Dach, Chrom, Kühlergrill und Weißwand-Teller','Tattoo-Motive groß und wild wie ein Flash-Bogen, kecke Pin-ups (Matte und Querformat)']};
+  492:['Rockabilly neu: 50er-Straßenkreuzer in Türkis mit weißem Dach, Chrom, Kühlergrill und Weißwand-Teller','Tattoo-Motive groß und wild wie ein Flash-Bogen, kecke Pin-ups (Matte und Querformat)'],
+  493:['Berghain fast komplett schwarz, Schrift nur noch dunkelgrau','Gelber Smiley-Aufkleber oben am Display: mit dem Finger abziehen, Antippen klebt ihn wieder an']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5523,6 +5540,39 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
     const v=ac.createOscillator(),vg=ac.createGain();v.frequency.value=5.5;vg.gain.value=f*.006;v.connect(vg);vg.connect(o.frequency);gg.gain.value=g*.4;o.connect(gg);gg.connect(out);o.start(t);v.start(t);o.stop(t+3);v.stop(t+3)});
   const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.9;const ng=ac.createGain();ng.gain.value=.5;n.connect(bp);bp.connect(ng);ng.connect(out);n.start(t);n.stop(t+3);
   window.__whistle=(window.__whistle||0)+1}catch(e){}}
+/* v493 (user): Berghain-Aufkleber – gelber Acid-Smiley oben am Display, halb abgelöst. Mit dem Finger abziehen (die Ecke folgt dem Finger, Knick = Mittelsenkrechte),
+   darunter eine durchgestrichene Handykamera. Antippen klebt ihn wieder an. Nur Hochformat. */
+{const H=document.documentElement,cv=document.createElement('canvas'),hit=document.createElement('i');cv.id='bhnStk';hit.id='bhnHit';cv.setAttribute('aria-hidden','true');hit.setAttribute('aria-label','Aufkleber');document.body.append(cv,hit);
+ const R=19,S=R*9,c=cv.getContext('2d');let dp=1,F0=null,F=null,anim=0;const Cpt=()=>[S/2+R*.7071,S/2+R*.7071],init=()=>{const C=Cpt();return [C[0]-R*.55,C[1]-R*.55]};F=init();
+ const pos=()=>{const sc=document.querySelector('.ipod>.screen');if(!sc)return;const r=sc.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+R*.95;
+   Object.assign(cv.style,{left:cx-S/2+'px',top:cy-S/2+'px',width:S+'px',height:S+'px'});Object.assign(hit.style,{left:cx-R*1.3+'px',top:cy-R*1.3+'px',width:R*2.6+'px',height:R*2.6+'px'});
+   const d=Math.min(3,devicePixelRatio||1);if(d!==dp||cv.width!==S*d){dp=d;cv.width=cv.height=S*d}draw()};
+ const circle=()=>{c.beginPath();c.arc(S/2,S/2,R,0,Math.PI*2)};
+ const draw=()=>{if(getComputedStyle(cv).display==='none')return;c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,S,S);const o=S/2,C=Cpt();
+   // Kleberest + durchgestrichene Kamera
+   c.fillStyle='rgba(255,255,255,.05)';circle();c.fill();c.save();c.translate(o,o);c.strokeStyle='#8a8a8f';c.fillStyle='#8a8a8f';c.lineWidth=1.6;c.lineJoin='round';
+   c.beginPath();c.roundRect(-9,-5.5,18,12,2.5);c.stroke();c.beginPath();c.moveTo(-4,-5.5);c.lineTo(-2.5,-8);c.lineTo(2.5,-8);c.lineTo(4,-5.5);c.stroke();c.beginPath();c.arc(0,.5,3.6,0,7);c.stroke();
+   c.lineWidth=2;c.beginPath();c.moveTo(-11,9);c.lineTo(11,-10);c.stroke();c.restore();
+   const dx=C[0]-F[0],dy=C[1]-F[1],L=Math.hypot(dx,dy)||1e-3,nx=dx/L,ny=dy/L,mx=(C[0]+F[0])/2,my=(C[1]+F[1])/2;
+   const half=(side)=>{c.beginPath();const big=S*2;const px=-ny,py=nx;c.moveTo(mx+px*big,my+py*big);c.lineTo(mx-px*big,my-py*big);c.lineTo(mx-px*big+side*nx*big,my-py*big+side*ny*big);c.lineTo(mx+px*big+side*nx*big,my+py*big+side*ny*big);c.closePath()};
+   // aufgeklebter Teil
+   c.save();half(-1);c.clip();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=3;c.shadowOffsetY=1;const g=c.createRadialGradient(o-R*.35,o-R*.4,R*.1,o,o,R);g.addColorStop(0,'#fff27a');g.addColorStop(.55,'#ffd400');g.addColorStop(1,'#e8a800');c.fillStyle=g;circle();c.fill();c.shadowColor='transparent';
+   c.strokeStyle='rgba(120,80,0,.6)';c.lineWidth=.8;circle();c.stroke();
+   c.fillStyle='#111';c.beginPath();c.ellipse(o-R*.33,o-R*.2,R*.1,R*.22,0,0,7);c.fill();c.beginPath();c.ellipse(o+R*.33,o-R*.2,R*.1,R*.22,0,0,7);c.fill();
+   c.strokeStyle='#111';c.lineWidth=R*.1;c.lineCap='round';c.beginPath();c.arc(o,o+R*.02,R*.55,Math.PI*.18,Math.PI*.82);c.stroke();
+   c.lineWidth=R*.07;c.beginPath();c.moveTo(o-R*.62,o+R*.2);c.lineTo(o-R*.48,o+R*.34);c.moveTo(o+R*.62,o+R*.2);c.lineTo(o+R*.48,o+R*.34);c.stroke();
+   const gl=c.createRadialGradient(o-R*.4,o-R*.5,0,o-R*.4,o-R*.5,R*.7);gl.addColorStop(0,'rgba(255,255,255,.55)');gl.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gl;circle();c.fill();
+   // Schatten am Knick
+   const sg=c.createLinearGradient(mx,my,mx-nx*R*.5,my-ny*R*.5);sg.addColorStop(0,'rgba(0,0,0,.35)');sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;circle();c.fill();c.restore();
+   // abgezogener Teil: gespiegelt über den Knick, Rückseite (weißes Trägerpapier, leicht glänzend)
+   c.save();const a=1-2*nx*nx,b=-2*nx*ny,d=1-2*ny*ny,k=2*(mx*nx+my*ny);c.transform(a,b,b,d,k*nx,k*ny);half(1);c.clip();
+   c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=5;c.shadowOffsetX=-nx*3;c.shadowOffsetY=-ny*3+2;const g2=c.createLinearGradient(mx,my,mx+nx*R*1.4,my+ny*R*1.4);g2.addColorStop(0,'#cfccc2');g2.addColorStop(.35,'#f4f2ea');g2.addColorStop(1,'#dedbd2');c.fillStyle=g2;circle();c.fill();c.restore()};
+ let dr=null;hit.addEventListener('pointerdown',e=>{if(H.dataset.shell!=='bhn')return;e.preventDefault();e.stopPropagation();hit.setPointerCapture(e.pointerId);dr={x:e.clientX,y:e.clientY,f:F.slice(),m:0}});
+ hit.addEventListener('pointermove',e=>{if(!dr)return;e.stopPropagation();const ddx=e.clientX-dr.x,ddy=e.clientY-dr.y;dr.m=Math.max(dr.m,Math.hypot(ddx,ddy));const C=Cpt();let fx=dr.f[0]+ddx,fy=dr.f[1]+ddy;const vx=fx-C[0],vy=fy-C[1],l=Math.hypot(vx,vy),mxl=R*4;if(l>mxl){fx=C[0]+vx/l*mxl;fy=C[1]+vy/l*mxl}F=[fx,fy];draw()});
+ const up=e=>{if(!dr)return;e.stopPropagation();if(dr.m<5){const tgt=init(),st=F.slice(),t0=performance.now();cancelAnimationFrame(anim);const go=t=>{const k=Math.min(1,(t-t0)/320),q=1-Math.pow(1-k,3);F=[st[0]+(tgt[0]-st[0])*q,st[1]+(tgt[1]-st[1])*q];draw();if(k<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)}dr=null};
+ hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);hit.addEventListener('click',e=>e.stopPropagation());
+ addEventListener('resize',()=>setTimeout(pos,250));new MutationObserver(()=>setTimeout(pos,60)).observe(H,{attributes:true,attributeFilter:['data-shell']});setInterval(()=>{if(H.dataset.shell==='bhn')pos()},1500);setTimeout(pos,500);
+ window.__bhnStk=()=>({F:F.map(Math.round),C:Cpt().map(Math.round),disp:getComputedStyle(cv).display,hit:hit.getBoundingClientRect().toJSON()})}
 /* v489b (user): Fire Department – im Querformat lodert hinten langsam ein Feuer: weiche Flammen-Partikel (additiv), steigen langsam auf, flackern seitlich */
 {const H=document.documentElement,cv=document.createElement('canvas');cv.id='fdFire';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
  const c=cv.getContext('2d'),LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let P=[],last=0,W=0,Hh=0;
