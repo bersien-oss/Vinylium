@@ -389,6 +389,20 @@ html.norec[data-matk=rock] .wb{color:#fff!important;text-shadow:0 0 2px #000,0 0
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:url(looks/berlin-land.jpg) center/cover no-repeat,#750787!important}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=chrome]{background:radial-gradient(90% 70% at 25% 10%,#fffdf7,#f1e8d4 50%,#d9cba9)!important}}
 /* v486 (user): Taschenrechner-Look 'calc' „Calculator“ – dunkles Kunststoffgehäuse, gebürstete Alu-Frontplatte (looks/calc-*.jpg, tests/calcgen.py), Display als graugrünes LCD, Rad wie Rechnertasten */
+/* v508 Afterlife („Jenseits“, user): Gegenstück zu Berghain – alles grell, fast weiß überstrahlt, Licht am Ende des Tunnels (Ringe ziehen zur Plattenmitte), pulsierende Sonne mit Korona und Protuberanzen als Label; Animation nur beim Spielen, Texte bleiben lesbar */
+html[data-shell=after]{--shell:radial-gradient(120% 80% at 50% 62%,#ffffff,#fff8e6 45%,#f6e2b4 100%);--shellc:#fff8e6;--edge:#e9cf95;background-blend-mode:normal}
+html[data-shell=after] .ipod>.screen{--bg:#fffdf7;--card:#fff6e2;--line:#eedcb4;--ink:#3a2a10;--mut:#8a6a34;--wht:#2a1a04;--acc:#b07a10;--main:#fff3d6;--link:#9a6608;--hl:linear-gradient(180deg,#ffe7a0,#f2c45a);color-scheme:light}
+html[data-shell=after] .ipod>.screen .mi.wsel,html[data-shell=after] .ipod>.screen .mi.wsel *{color:#2a1a04}
+@media (orientation:portrait),(max-aspect-ratio:5/4){
+  html[data-shell=after] .ipod>.screen{box-shadow:0 0 0 1px rgba(200,160,80,.5),0 0 30px 8px rgba(255,255,255,.95),0 0 60px 20px rgba(255,236,190,.7)}
+  html[data-shell=after] .wheel{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 34px 10px rgba(255,255,255,.95),0 0 80px 24px rgba(255,228,160,.6)}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=after]{background:radial-gradient(90% 90% at 65% 50%,#ffffff,#fff6dc 50%,#f1d79c)!important}
+  html[data-deck=after] .ipod>.wheelwrap{border-radius:22px;background:radial-gradient(80% 80% at 45% 50%,#ffffff,#fff7e2 60%,#f4dfae);box-shadow:0 0 0 1px rgba(210,170,90,.6),0 0 40px 12px rgba(255,255,255,.95),0 0 90px 30px rgba(255,230,170,.55)}
+  html[data-deck=after] .wheel{box-shadow:0 0 0 2px #fff,0 0 30px 8px rgba(255,255,255,.95),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=after] .deckn{background:#fffdf7;color:#b07a10;letter-spacing:.14em;box-shadow:0 0 12px rgba(255,220,140,.9),0 0 0 1px #e9cf95}
+  html[data-deck=after] .mixf,html[data-deck=after] .cusf{color:#8a6a34}}
+#afBg{display:none;position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.afsun{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none}
 /* v507 Spielautomat (user): Walzen im Display – Start/Hebel → Albumcover drehen sich als drei Walzen → zufälliger Stopp → dieses Album läuft (normaler Startablauf). Rote Lackkabine, Chrom, Glühbirnen; kein Casino, kein Geld, keine Marke */
 html[data-shell=slot]{--shell:url(looks/slot-shell.svg);--shellc:#b30d16;--edge:#3a0206;background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;background-blend-mode:normal}
 html[data-shell=slot] .ipod>.screen{--bg:#1a0608;--card:#2a0a0e;--line:#4a1a1e;--ink:#fff4dc;--mut:#f0c890;--wht:#fffaf0;--acc:#ffd25a;--main:#3a0c10;--link:#ffd25a;--hl:linear-gradient(180deg,#ffd25a,#d98a10)}
@@ -1206,6 +1220,7 @@ html[data-deck=scifi] .mxk{--mxc:#06131a;--mxr:#00e6ff;--mxa:#12303a;--mxb:#0610
 html[data-deck=astro] .mxk{--mxc:#ffb840;--mxr:#c05a00;--mxa:#2a3060;--mxb:#0b0e22;--mxp:#2a1400}
 html[data-deck=cruiser] .mxk{--mxc:#2a2d33;--mxr:#ffb347;--mxa:#5a5f68;--mxb:#22252b;--mxp:#ffb347}
 html[data-deck=saga] .mxk{--mxc:#e8e6df;--mxr:#c9a43c;--mxa:#e6e6e4;--mxb:#9c9da0;--mxp:#2b2e36}
+html[data-deck=after] .mxk{--mxc:#fffdf7;--mxr:#e9cf95;--mxa:#ffe7a0;--mxb:#b07a10;--mxp:#ff9a2a}
 html[data-deck=slot] .mxk{--mxc:#ffe9a0;--mxr:#5a0606;--mxa:#f4f6f8;--mxb:#6b7078;--mxp:#e01818}
 html[data-deck=juke] .mxk{--mxc:#fffaf0;--mxr:#c41d1d;--mxa:#e9edf2;--mxb:#6b7078;--mxp:#ff5a3c}
 html[data-deck=calc] .mxk{--mxc:#e0dcd2;--mxr:#26252a;--mxa:#8f8a80;--mxb:#3a3936;--mxp:#d8432c}
@@ -1251,6 +1266,7 @@ html[data-deck=scifi] .cusf{--gfa:#12303a;--gfb:#061018;--gfi:#00e6ff;--gfr:#00e
 html[data-deck=astro] .cusf{--gfa:#2a3060;--gfb:#0b0e22;--gfi:#ffb840;--gfr:#c05a00}
 html[data-deck=cruiser] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#ffb347;--gfr:#ffb347}
 html[data-deck=saga] .cusf{--gfa:#e6e6e4;--gfb:#9c9da0;--gfi:#2b2e36;--gfr:#c9a43c}
+html[data-deck=after] .cusf{--gfa:#fff6e2;--gfb:#e9cf95;--gfi:#b07a10;--gfr:#ffffff}
 html[data-deck=slot] .cusf{--gfa:#ffd25a;--gfb:#d98a10;--gfi:#5a0606;--gfr:#f4f6f8}
 html[data-deck=juke] .cusf{--gfa:#e9edf2;--gfb:#6b7078;--gfi:#c41d1d;--gfr:#fffaf0}
 html[data-deck=calc] .cusf{--gfa:#2e2d2b;--gfb:#141312;--gfi:#e0dcd2;--gfr:#8f8a80}
@@ -1928,7 +1944,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 507 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 508 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2634,7 +2650,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',croco:'Croco',surreal:'Surreal',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['after','Afterlife'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
 /* v490/491 (user): Look-Listen alphabetisch (A–Z nach Namen, G-Boy unter G), Studio bleibt als Standard oben */
 {const st=DECKS.shift();DECKS.sort((x,y)=>String(x[1]).localeCompare(String(y[1]),'en',{sensitivity:'base'}));DECKS.unshift(st)}
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
@@ -3175,7 +3191,8 @@ const CHANGES={
   504:['Jede Sammlung merkt sich das zuletzt markierte Album, auch nach Neustart','MENU im Hauptmenü bringt dich direkt zurück zu diesem Album'],
   505:['Fire: Strahlrohr wieder zierlich, durchgehender klarer Wasserstrahl mit Glanzlinien und Gischt','Statt Blasen ein flacher, glänzender Wasserfilm auf der Platte','Das Cover des laufenden Albums brennt mit der Spielzeit langsam ab – am Ende verkohlt, beim nächsten Album wieder heil'],
   506:['Fire: das Cover brennt jetzt von der unteren linken Ecke aus unregelmäßig nach oben durch','Neuer Look Jukebox: Nussbaum, Chrom, leuchtende Farbröhren, Plattenmagazin, Greifarm legt die Platte auf','Jukebox: jedes Album hat einen Code (z. B. B3) – im Hochformat auf den Tasten eintippen, und es läuft'],
-  507:['Neuer Look Spielautomat: rote Lackkabine, Chrom, Lauflichter ums Display','Hebel ziehen (SPIN) oder Start ohne Platte: drei Walzen mit deinen Covern drehen, der Treffer wird gespielt']};
+  507:['Neuer Look Spielautomat: rote Lackkabine, Chrom, Lauflichter ums Display','Hebel ziehen (SPIN) oder Start ohne Platte: drei Walzen mit deinen Covern drehen, der Treffer wird gespielt'],
+  508:['Neuer Look Afterlife (Jenseits): alles hell und überstrahlt, Lichtstrahlen, Licht am Ende des Tunnels','Auf der Platte pulsiert eine Sonne mit Korona, Protuberanzen und Eruptionen – Bewegung nur beim Spielen']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3381,7 +3398,7 @@ function sideLabel(it){const el=$('labS');if(!el)return;let s='';
 /* v396 (user): Matten zur Auswahl (Einstellungen › Plattenspieler); Automatisch = passende Standardmatte des Plattenspielers.
    Seriöse Plattenspieler bekommen seriöse Matten, verspielte ulkige. Eigene Entwürfe, keine Marken/Logos/Bandmotive. */
 const MATS=[['leather','Leather'],['felt','Grey Felt'],['feltb','Black Felt'],['feltr','Red Felt'],['cork','Cork'],['rubber','Rubber Rings'],['acrc','Clear Acrylic'],['acrw','White Acrylic'],['acry','Yellow Acrylic'],['acrg','Green Acrylic'],['carbon','Carbon'],['cow','Cowhide'],['eye','Eye'],['wave','Waves'],['mandala','Mandala'],['stars','Starry Sky'],['mclock','Melting Clock'],['skel','Skeleton Clock'],['bau','Bauhaus'],['pearl','Mother of Pearl'],['rock','Rockabilly']];
-const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',rock:'rock',fire:'rubber'};
+const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',after:'acrw',rock:'rock',fire:'rubber'};
 window.__mats={MATS,DECK_MAT};// für die automatischen Tests
 function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;/* v443 (user): bei den Schwarz-Weiß-Looks (Ivory & Ebony, Spice, Ash) keine Muster-Matten wie Dots – schlichter schwarzer Filz, wenn Matte auf Automatisch */const sh=document.documentElement.dataset.shell;if((sh==='spice'||sh==='ir')&&/^(mandala|eye|cow|pearl|rock|stars|wave|bau|skel|mclock|acr|carbon)/.test(DECK_MAT[document.documentElement.dataset.deck||'']||''))return 'feltb';return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
 function matSet(v){if(!MATS.some(m=>m[0]===v))v='';LS.set('vin_mat',v);const h=document.documentElement;h.classList.toggle('matset',!!v);if(v)h.dataset.mat=v;else delete h.dataset.mat;if($('matSel'))$('matSel').value=v;matDraw()}
@@ -5448,8 +5465,8 @@ function wRev(){return LS.get('vin_wrev')==='1'}
 {const w=$('wrev');if(w){w.checked=wRev();w.onchange=()=>LS.set('vin_wrev',w.checked?'1':'0')}}
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['after','slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={after:'#fff8e6',slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -5710,6 +5727,33 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  window.waterWipe=e=>{if(!D.length||!live())return false;const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,g=-ang(),ca=Math.cos(g),sa=Math.sin(g),x=dx*ca-dy*sa,y=dx*sa+dy*ca;
    const n=D.length;D=D.filter(d=>Math.hypot(d.x-x,d.y-y)>.085+d.r);if(D.length===n)return false;draw();return true};
  window.__water=()=>D.length;window.__waterArea=()=>D.reduce((a,d)=>a+d.r*d.r*Math.PI,0)/(Math.PI*.25);window.__splash=()=>[P.length,R.length];addEventListener('resize',()=>setTimeout(draw,200))}
+/* v508 Afterlife: Hintergrund (Strahlen + Tunnelringe zur Plattenmitte) und Sonne mit Korona/Protuberanzen auf der Platte; bewegt sich nur beim Spielen */
+{const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
+ const bg=document.createElement('canvas');bg.id='afBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
+ const W=$('wheel'),sc=document.createElement('canvas');sc.className='afsun';sc.setAttribute('aria-hidden','true');W.appendChild(sc);
+ const on=()=>LQ.matches?H.dataset.deck==='after':H.dataset.shell==='after';
+ const onDeck=()=>LQ.matches?H.dataset.deck==='after':H.dataset.shell==='after';
+ let t=0,last=0,rings=[];for(let i=0;i<9;i++)rings.push(i/9);
+ const PR=[...Array(7)].map((_,i)=>({a:i/7*6.283+Math.random()*.5,h:.07+Math.random()*.12,w:.06+Math.random()*.07,ph:Math.random()*6}));let fl=null;
+ const frame=now=>{requestAnimationFrame(frame);const a=on(),pl=H.classList.contains('sp-play');
+   bg.style.display=a?'block':'none';sc.style.display=onDeck()&&!H.classList.contains('norec')?'block':'none';if(!a)return;
+   if(now-last<(pl?33:1000))return;const dt=Math.min(.1,(now-(last||now))/1000);last=now;if(pl)t+=dt;
+   const dp=Math.min(2,devicePixelRatio||1),w=Math.round(innerWidth*dp),h=Math.round(innerHeight*dp);if(bg.width!==w||bg.height!==h){bg.width=w;bg.height=h}
+   const c=bg.getContext('2d'),wr=W.getBoundingClientRect(),cx=(wr.left+wr.width/2)*dp,cy=(wr.top+wr.height/2)*dp,R=Math.hypot(w,h);
+   let g=c.createRadialGradient(cx,cy,0,cx,cy,R*.75);g.addColorStop(0,'#ffffff');g.addColorStop(.25,'#fffbef');g.addColorStop(.6,'#fbecc6');g.addColorStop(1,'#efd393');c.fillStyle=g;c.fillRect(0,0,w,h);
+   /* Strahlen */c.save();c.translate(cx,cy);c.rotate(t*.05);for(let i=0;i<28;i++){c.rotate(6.283/28);const gg=c.createLinearGradient(0,0,R*.7,0);gg.addColorStop(0,'rgba(255,255,255,.0)');gg.addColorStop(.2,'rgba(255,250,235,.55)');gg.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=gg;c.beginPath();c.moveTo(0,0);c.lineTo(R*.7,-R*.035);c.lineTo(R*.7,R*.035);c.closePath();c.fill()}c.restore();
+   /* Tunnel: Lichtringe ziehen zur Mitte */for(let i=0;i<rings.length;i++){if(pl){rings[i]-=dt*.09;if(rings[i]<0)rings[i]+=1}const f=rings[i],rr=Math.pow(f,1.8)*R*.62+wr.width*dp*.5;c.strokeStyle='rgba(255,255,255,'+(.15+.55*(1-f))+')';c.lineWidth=(2+10*(1-f))*dp;c.beginPath();c.ellipse(cx,cy,rr,rr*.92,0,0,6.283);c.stroke()}
+   g=c.createRadialGradient(cx,cy,wr.width*dp*.3,cx,cy,wr.width*dp*1.1);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+   /* Sonne auf der Platte */if(sc.style.display==='none')return;const pw=Math.round(wr.width*dp);if(!pw)return;if(sc.width!==pw){sc.width=sc.height=pw}const s=sc.getContext('2d'),m=pw/2,sr=pw*.155,pu=1+(pl?.06*Math.sin(t*2.2)+.03*Math.sin(t*5.3):0);s.clearRect(0,0,pw,pw);
+   /* Überstrahlung der ganzen Platte */g=s.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(255,248,225,.28)');g.addColorStop(1,'rgba(255,240,210,.12)');s.fillStyle=g;s.beginPath();s.arc(m,m,m,0,6.283);s.fill();
+   /* Korona */g=s.createRadialGradient(m,m,sr*.8,m,m,sr*2.6*pu);g.addColorStop(0,'rgba(255,236,170,.95)');g.addColorStop(.35,'rgba(255,210,110,.45)');g.addColorStop(1,'rgba(255,200,90,0)');s.fillStyle=g;s.beginPath();s.arc(m,m,sr*2.6*pu,0,6.283);s.fill();
+   /* Protuberanzen: glühende Bögen am Rand */s.lineCap='round';for(const q of PR){const a0=q.a+t*.02,hh=sr*q.h*(1+.35*Math.sin(t*1.3+q.ph)),ww=q.w;const x1=m+Math.cos(a0-ww)*sr,y1=m+Math.sin(a0-ww)*sr,x2=m+Math.cos(a0+ww)*sr,y2=m+Math.sin(a0+ww)*sr,xc=m+Math.cos(a0)*(sr+hh*2),yc=m+Math.sin(a0)*(sr+hh*2);
+     s.strokeStyle='rgba(255,120,40,.45)';s.lineWidth=sr*.09;s.beginPath();s.moveTo(x1,y1);s.quadraticCurveTo(xc,yc,x2,y2);s.stroke();s.strokeStyle='rgba(255,220,140,.8)';s.lineWidth=sr*.05;s.stroke()}
+   /* Eruption ab und zu */if(pl&&!fl&&Math.random()<.01)fl={a:Math.random()*6.283,t:0,p:[...Array(40)].map(()=>({v:.3+Math.random()*.7,d:(Math.random()-.5)*.35}))};
+   if(fl){fl.t+=dt;for(const q of fl.p){const d=sr+q.v*fl.t*sr*1.8,x=m+Math.cos(fl.a+q.d*fl.t)*d,y=m+Math.sin(fl.a+q.d*fl.t)*d;s.fillStyle='rgba(255,'+Math.round(180-fl.t*60)+',60,'+Math.max(0,.9-fl.t*.45)+')';s.beginPath();s.arc(x,y,sr*.025*(1+fl.t*.5),0,6.283);s.fill()}if(fl.t>2)fl=null}
+   /* Sonnenscheibe mit Randverdunklung und Granulation */g=s.createRadialGradient(m-sr*.2,m-sr*.2,0,m,m,sr*pu);g.addColorStop(0,'#fffdf0');g.addColorStop(.55,'#ffe58a');g.addColorStop(.85,'#ffb43a');g.addColorStop(1,'#ff8a1a');s.fillStyle=g;s.beginPath();s.arc(m,m,sr*pu,0,6.283);s.fill();
+   s.globalAlpha=.18;for(let i=0;i<60;i++){const a=i*2.39996+t*.03,d=Math.sqrt((i+.5)/60)*sr*.92*pu;s.fillStyle=i%2?'#fff6c8':'#ff9a2a';s.beginPath();s.arc(m+Math.cos(a)*d,m+Math.sin(a)*d,sr*.09,0,6.283);s.fill()}s.globalAlpha=1};
+ requestAnimationFrame(frame);window.__af=()=>[getComputedStyle(bg).display,getComputedStyle(sc).display]}
 /* v507 Spielautomat: Start (ohne Platte) oder Hebel → drei Walzen mit Albumcovern im Display, zufälliger Stopp, dann läuft das Album mit dem normalen Startablauf */
 {const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)'),act=()=>LQ.matches?H.dataset.deck==='slot':H.dataset.shell==='slot';
  const bl=document.createElement('div');bl.id='slBulbs';bl.setAttribute('aria-hidden','true');document.body.appendChild(bl);
