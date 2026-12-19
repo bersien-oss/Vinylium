@@ -389,6 +389,33 @@ html.norec[data-matk=rock] .wb{color:#fff!important;text-shadow:0 0 2px #000,0 0
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:url(looks/berlin-land.jpg) center/cover no-repeat,#750787!important}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=chrome]{background:radial-gradient(90% 70% at 25% 10%,#fffdf7,#f1e8d4 50%,#d9cba9)!important}}
 /* v486 (user): Taschenrechner-Look 'calc' „Calculator“ – dunkles Kunststoffgehäuse, gebürstete Alu-Frontplatte (looks/calc-*.jpg, tests/calcgen.py), Display als graugrünes LCD, Rad wie Rechnertasten */
+/* v512 Erde (user): Erde dreht sich beim Spielen, Wolken, Meeresglanz, Tag/Nacht mit Stadtlichtern; Sonne = Lampe oben links; Wetter-Knopf Sonne/Regen/Schnee; Klima: heizt sich beim Spielen auf, Polkappen schmelzen; „Save the Planet“ gut sichtbar */
+html[data-shell=earth]{--shell:var(--eaSky,linear-gradient(180deg,#2668be,#96c8f0));--shellc:#4a8ad0;--edge:#123056;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+html[data-shell=earth] .ipod>.screen{--bg:#08111e;--card:#0f1c2e;--line:#22344c;--ink:#eef5ff;--mut:#a9c0dc;--wht:#ffffff;--acc:#7fd18b;--main:#14233a;--link:#9fe0a8;--hl:linear-gradient(180deg,#5fbf6e,#2e8a44)}
+@media (orientation:portrait),(max-aspect-ratio:5/4){
+  html[data-shell=earth] .ipod>.screen{box-shadow:0 0 0 2px #06101c,0 0 0 4px #e8f2ff,0 10px 24px rgba(0,20,50,.5)}
+  html[data-shell=earth] .wheel{box-shadow:0 0 0 2px #020610,0 0 0 5px #0a1428,0 0 30px 8px rgba(120,180,255,.35),0 12px 26px rgba(0,20,50,.55);background:#020610}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=earth]{background:var(--eaSky,linear-gradient(180deg,#2668be,#96c8f0)) center/cover no-repeat,#2668be!important}
+  html[data-deck=earth] .ipod>.wheelwrap{border-radius:18px;background:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 82% 14%,#fff,transparent),radial-gradient(1px 1px at 90% 78%,#cfe0ff,transparent),radial-gradient(1px 1px at 6% 86%,#fff,transparent),radial-gradient(1.4px 1.4px at 70% 92%,#fff,transparent),linear-gradient(160deg,#0c1a30,#050b16 60%,#0a1424);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 26px rgba(0,10,30,.6)}
+  html[data-deck=earth] .wheel{box-shadow:0 0 0 2px #020610,0 0 0 4px #1c3050,0 0 26px 6px rgba(120,180,255,.3),0 12px 24px rgba(0,0,0,.5);background:#020610}
+  html[data-deck=earth] .deckn{background:#0f1c2e;color:#9fe0a8;letter-spacing:.14em;box-shadow:0 0 0 1px #2e8a44}
+  html[data-deck=earth] .mixf,html[data-deck=earth] .cusf{color:#eef5ff}}
+.eaov{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1;display:none}
+html:is([data-deck=earth],[data-shell=earth]):not(.norec):not(.recout):not(.flipping) .eaov{display:block}
+html:is([data-deck=earth],[data-shell=earth]):not(.norec) .eaov~.hub,html:is([data-deck=earth],[data-shell=earth]):not(.norec) #lab{opacity:0}
+#eaSky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:none}
+html:is([data-shell=earth],[data-deck=earth]):is([data-eawx=rain],[data-eawx=snow]) #eaSky{display:block}
+#eaBar{display:none;position:fixed;z-index:30;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(6,16,30,.72);box-shadow:0 0 0 1px rgba(127,209,139,.55),0 4px 12px rgba(0,0,0,.35);color:#fff;font:800 13px/1 system-ui,-apple-system,Helvetica,sans-serif;letter-spacing:.12em;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#eaBar .eat{color:#9fe0a8;text-shadow:0 0 8px rgba(127,209,139,.6)}
+#eaBar.hot .eat{color:#ffb37a;text-shadow:0 0 8px rgba(255,120,60,.7)}
+#eaT{font:700 11px/1 system-ui,-apple-system,Helvetica,sans-serif;letter-spacing:.04em;color:#ffd2a8;min-width:44px}
+#eaWx{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f0a020 70%,#b86a08);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.5)}
+#eaWx[data-wx=rain]{background:radial-gradient(circle at 35% 30%,#c4d2e2,#62748a 70%,#34404e)}
+#eaWx[data-wx=snow]{background:radial-gradient(circle at 35% 30%,#ffffff,#c8d8ec 70%,#8aa2c0);color:#2a4a70}
+@media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=earth] #eaBar{display:flex;left:50%;top:var(--ldY);transform:translate(-50%,-50%)}
+  html[data-shell=earth]:not(.ldroom) #eaBar{top:auto;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;padding:4px;flex-direction:column;gap:4px;border-radius:14px;font-size:9px}
+  html[data-shell=earth]:not(.ldroom) #eaBar .eat{white-space:normal;width:5.2em;text-align:center;line-height:1.15}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-deck=earth] #eaBar{display:flex;left:10px;bottom:calc(6px + env(safe-area-inset-bottom));font-size:11px;padding:3px 10px 3px 3px}html[data-deck=earth] #eaWx{width:24px;height:24px;font-size:14px}}
 /* v511 Saturn (user): Rillen = Ringe, Label = Planet, echte Farben (Butterscotch, Beige, Ocker, Blassgold, cremige Bänder), fotorealistisch – Blick von oben auf den Nordpol; Gehäuse = Wolkenbänder aus der Nähe */
 html[data-shell=saturn]{--shell:var(--saBg,linear-gradient(180deg,#e9d39c,#c8955a 30%,#e2c890 55%,#bf8f52 80%,#dcc08a));--shellc:#d3a967;--edge:#5a3f1c;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=saturn] .ipod>.screen{--bg:#15110b;--card:#211a10;--line:#3e3220;--ink:#f6ecd6;--mut:#d2bd94;--wht:#fffaf0;--acc:#f0d49a;--main:#2a2014;--link:#f0d49a;--hl:linear-gradient(180deg,#f0d9a6,#c99a58)}
@@ -1272,6 +1299,7 @@ html[data-deck=scifi] .mxk{--mxc:#06131a;--mxr:#00e6ff;--mxa:#12303a;--mxb:#0610
 html[data-deck=astro] .mxk{--mxc:#ffb840;--mxr:#c05a00;--mxa:#2a3060;--mxb:#0b0e22;--mxp:#2a1400}
 html[data-deck=cruiser] .mxk{--mxc:#2a2d33;--mxr:#ffb347;--mxa:#5a5f68;--mxb:#22252b;--mxp:#ffb347}
 html[data-deck=saga] .mxk{--mxc:#e8e6df;--mxr:#c9a43c;--mxa:#e6e6e4;--mxb:#9c9da0;--mxp:#2b2e36}
+html[data-deck=earth] .mxk{--mxc:#e8f2ff;--mxr:#0f1c2e;--mxa:#7fd18b;--mxb:#1c3050;--mxp:#ffffff}
 html[data-deck=saturn] .mxk{--mxc:#f0dcae;--mxr:#2a2014;--mxa:#c99a58;--mxb:#6a4a20;--mxp:#fffaf0}
 html[data-deck=moon] .mxk{--mxc:#e8e6dc;--mxr:#1b1c1f;--mxa:#b4b4ae;--mxb:#5a5a56;--mxp:#ffffff}
 html[data-deck=birth] .mxk{--mxc:#ffe0e4;--mxr:#5a0812;--mxa:#e8a0a8;--mxb:#9a1a2a;--mxp:#ff6a80}
@@ -1321,6 +1349,7 @@ html[data-deck=scifi] .cusf{--gfa:#12303a;--gfb:#061018;--gfi:#00e6ff;--gfr:#00e
 html[data-deck=astro] .cusf{--gfa:#2a3060;--gfb:#0b0e22;--gfi:#ffb840;--gfr:#c05a00}
 html[data-deck=cruiser] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#ffb347;--gfr:#ffb347}
 html[data-deck=saga] .cusf{--gfa:#e6e6e4;--gfb:#9c9da0;--gfi:#2b2e36;--gfr:#c9a43c}
+html[data-deck=earth] .cusf{--gfa:#4a8ad0;--gfb:#123056;--gfi:#0f1c2e;--gfr:#9fe0a8}
 html[data-deck=saturn] .cusf{--gfa:#e9d39c;--gfb:#8a6430;--gfi:#2a2014;--gfr:#fff4dc}
 html[data-deck=moon] .cusf{--gfa:#c9c7bf;--gfb:#5a5a56;--gfi:#1b1c1f;--gfr:#f2f2ee}
 html[data-deck=birth] .cusf{--gfa:#e8a0a8;--gfb:#9a1a2a;--gfi:#3a0610;--gfr:#ffe0e4}
@@ -2002,7 +2031,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 511 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 512 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2708,7 +2737,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',croco:'Croco',surreal:'Surreal',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['after','Afterlife'],['birth','Birth'],['moon','Moon'],['saturn','Saturn'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['after','Afterlife'],['birth','Birth'],['moon','Moon'],['saturn','Saturn'],['earth','Earth'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
 /* v490/491 (user): Look-Listen alphabetisch (A–Z nach Namen, G-Boy unter G), Studio bleibt als Standard oben */
 {const st=DECKS.shift();DECKS.sort((x,y)=>String(x[1]).localeCompare(String(y[1]),'en',{sensitivity:'base'}));DECKS.unshift(st)}
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
@@ -3253,7 +3282,8 @@ const CHANGES={
   508:['Neuer Look Afterlife (Jenseits): alles hell und überstrahlt, Lichtstrahlen, Licht am Ende des Tunnels','Auf der Platte pulsiert eine Sonne mit Korona, Protuberanzen und Eruptionen – Bewegung nur beim Spielen'],
   509:['Neuer Look Birth (Geburt): die Platte wird zum Mutterkuchen mit Adern, in der Mitte ein Keimling in der Fruchtblase','Gehäuse als warme Membran mit Gefäßen; beim Spielen pulsiert alles im Herzschlag'],
   510:['Neuer Look Moon: Gehäuse = Mondoberfläche (Regolith)','Plattenteller = Mond als Kugel, dreht beim Spielen und läuft durch die Mondphasen','Licht kommt von der Lampe oben links (Sonne)'],
-  511:['Neuer Look Saturn: Blick von oben auf den Nordpol, die Ringe liegen auf den Rillen und drehen mit','In der Mitte der Planet mit cremigen Bändern und dem Sechseck am Pol, Schatten fällt auf die Ringe','Gehäuse = Wolkenbänder aus der Nähe']};
+  511:['Neuer Look Saturn: Blick von oben auf den Nordpol, die Ringe liegen auf den Rillen und drehen mit','In der Mitte der Planet mit cremigen Bändern und dem Sechseck am Pol, Schatten fällt auf die Ringe','Gehäuse = Wolkenbänder aus der Nähe'],
+  512:['Neuer Look Earth: echte Erde (NASA Blue Marble), dreht beim Spielen, Wolken, Meeresglanz, Stadtlichter auf der Nachtseite','Wetter-Knopf: Sonne › Regen › Schnee, mit Regen/Schnee über dem Gehäuse','Klima: beim Spielen heizt sich die Erde auf, Polkappen schmelzen – „Save the Planet“ mit Temperatur']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3459,7 +3489,7 @@ function sideLabel(it){const el=$('labS');if(!el)return;let s='';
 /* v396 (user): Matten zur Auswahl (Einstellungen › Plattenspieler); Automatisch = passende Standardmatte des Plattenspielers.
    Seriöse Plattenspieler bekommen seriöse Matten, verspielte ulkige. Eigene Entwürfe, keine Marken/Logos/Bandmotive. */
 const MATS=[['leather','Leather'],['felt','Grey Felt'],['feltb','Black Felt'],['feltr','Red Felt'],['cork','Cork'],['rubber','Rubber Rings'],['acrc','Clear Acrylic'],['acrw','White Acrylic'],['acry','Yellow Acrylic'],['acrg','Green Acrylic'],['carbon','Carbon'],['cow','Cowhide'],['eye','Eye'],['wave','Waves'],['mandala','Mandala'],['stars','Starry Sky'],['mclock','Melting Clock'],['skel','Skeleton Clock'],['bau','Bauhaus'],['pearl','Mother of Pearl'],['rock','Rockabilly']];
-const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',after:'acrw',birth:'feltr',moon:'feltb',saturn:'feltb',rock:'rock',fire:'rubber'};
+const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',after:'acrw',birth:'feltr',moon:'feltb',saturn:'feltb',earth:'feltb',rock:'rock',fire:'rubber'};
 window.__mats={MATS,DECK_MAT};// für die automatischen Tests
 function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;/* v443 (user): bei den Schwarz-Weiß-Looks (Ivory & Ebony, Spice, Ash) keine Muster-Matten wie Dots – schlichter schwarzer Filz, wenn Matte auf Automatisch */const sh=document.documentElement.dataset.shell;if((sh==='spice'||sh==='ir')&&/^(mandala|eye|cow|pearl|rock|stars|wave|bau|skel|mclock|acr|carbon)/.test(DECK_MAT[document.documentElement.dataset.deck||'']||''))return 'feltb';return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
 function matSet(v){if(!MATS.some(m=>m[0]===v))v='';LS.set('vin_mat',v);const h=document.documentElement;h.classList.toggle('matset',!!v);if(v)h.dataset.mat=v;else delete h.dataset.mat;if($('matSel'))$('matSel').value=v;matDraw()}
@@ -5526,8 +5556,8 @@ function wRev(){return LS.get('vin_wrev')==='1'}
 {const w=$('wrev');if(w){w.checked=wRev();w.onchange=()=>LS.set('vin_wrev',w.checked?'1':'0')}}
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['saturn','moon','birth','after','slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={saturn:'#d3a967',moon:'#8d8d8a',birth:'#7a1020',after:'#fff8e6',slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['earth','saturn','moon','birth','after','slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={earth:'#2668be',saturn:'#d3a967',moon:'#8d8d8a',birth:'#7a1020',after:'#fff8e6',slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -5788,6 +5818,63 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  window.waterWipe=e=>{if(!D.length||!live())return false;const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,g=-ang(),ca=Math.cos(g),sa=Math.sin(g),x=dx*ca-dy*sa,y=dx*sa+dy*ca;
    const n=D.length;D=D.filter(d=>Math.hypot(d.x-x,d.y-y)>.085+d.r);if(D.length===n)return false;draw();return true};
  window.__water=()=>D.length;window.__waterArea=()=>D.reduce((a,d)=>a+d.r*d.r*Math.PI,0)/(Math.PI*.25);window.__splash=()=>[P.length,R.length];addEventListener('resize',()=>setTimeout(draw,200))}
+/* v512 Erde: Tagseite aus NASA Blue Marble Next Generation (gemeinfrei, NASA Earth Observatory; über das Paket basemap-data), Wolken, Stadtlichter und Eis werden im Gerät erzeugt. Sonne = Lampe oben links (feste Richtung), die Erde dreht sich beim Spielen darunter. Wetter-Knopf: Sonne › Regen › Schnee. Klima: beim Spielen heizt sich die Erde langsam auf (wärmere Farben, Polkappen schmelzen), in Pausen kühlt sie langsam ab */
+{const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let rs=9;const rnd=()=>(rs=(rs*1664525+1013904223)>>>0)/4294967296;
+ const vn=(w,h,gx,gy)=>{const v=[];for(let i=0;i<(gx+1)*(gy+1);i++)v.push(rnd());const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const fx=x/w*gx,fy=y/h*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=v[iy*(gx+1)+ix],b=v[iy*(gx+1)+((ix+1)%gx)],c=v[(iy+1)*(gx+1)+ix],d=v[(iy+1)*(gx+1)+((ix+1)%gx)];o[y*w+x]=(a*(1-sx)+b*sx)*(1-sy)+(c*(1-sx)+d*sx)*sy}return o};
+ const TW=1024,TH=512,CW=512,CH=256;let D=null,OC=null,ICE=null,LI=null,SNZ=null,CL=null,clMode=-1;
+ const WX=['sun','rain','snow'],WXI={sun:'☀︎',rain:'☂︎',snow:'❄︎'};let wx=+(LS.get('vin_eawx')||0)%3,heat=+(LS.get('vin_eaheat')||0)||0;
+ const prep=im=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');g.drawImage(im,0,0,TW,TH);D=g.getImageData(0,0,TW,TH).data;OC=new Uint8Array(TW*TH);ICE=new Uint8Array(TW*TH);LI=new Float32Array(TW*TH);
+   for(let i=0;i<TW*TH;i++){const r=D[i*4],gg=D[i*4+1],b=D[i*4+2];if(b>r+10&&b>gg)OC[i]=1;else if(r>165&&gg>165&&b>165&&Math.max(r,gg,b)-Math.min(r,gg,b)<40)ICE[i]=1}
+   /* Stadtlichter: Land zwischen 55°S und 65°N, an Küsten dichter, in Wüsten/Eis kaum */rs=21;const n1=vn(TW,TH,60,30),n2=vn(TW,TH,240,120);SNZ=vn(TW,TH,48,24);
+   for(let y=2;y<TH-2;y++){const lat=90-y/TH*180;if(lat>65||lat<-55)continue;for(let x=0;x<TW;x++){const i=y*TW+x;if(OC[i]||ICE[i])continue;const r=D[i*4],gg=D[i*4+1];const desert=r>150&&gg>110?.25:1;let coast=0;for(const o of [-3,3,-3*TW,3*TW])if(OC[(i+o+TW*TH)%(TW*TH)])coast=1;
+     const v=(n1[i]*.6+n2[i]*.4)*(1+coast*.7)*desert;if(v>.62)LI[i]=Math.min(1,(v-.62)*4)}}};
+ const clouds=()=>{rs=31+wx*7;clMode=wx;CL=new Float32Array(CW*CH);const a=vn(CW,CH,8,4),b=vn(CW,CH,24,12),c=vn(CW,CH,64,32),wa=vn(CW,CH,6,3);const cyc=[];if(wx===1)for(let k=0;k<6;k++)cyc.push([rnd()*CW,CH*(.2+rnd()*.6),18+rnd()*22,rnd()<.5?1:-1]);
+   const th=wx===1?.36:wx===2?.44:.52;
+   for(let y=0;y<CH;y++){const lat=90-y/CH*180,belt=.08*Math.cos(lat*Math.PI/30);for(let x=0;x<CW;x++){let sx=x,sy=y;for(const [cx,cy,r,dir] of cyc){let dx=((x-cx+CW*1.5)%CW)-CW/2,dy=y-cy,d=Math.hypot(dx,dy);if(d<r*2.2){const ang=dir*2.6*(1-d/(r*2.2))**2,ca=Math.cos(ang),sa=Math.sin(ang);sx=cx+dx*ca-dy*sa;sy=cy+dx*sa+dy*ca}}
+     sx=((sx|0)%CW+CW)%CW;sy=Math.max(0,Math.min(CH-1,sy|0));const i=sy*CW+sx,w=wa[y*CW+x];let v=a[i]*.5+b[i]*.3+c[i]*.2+belt+(w-.5)*.15;
+     for(const [cx,cy,r] of cyc){const dx=((x-cx+CW*1.5)%CW)-CW/2,d=Math.hypot(dx,y-cy)/r;if(d<1.6)v+=.22*(1-d/1.6)-(d<.18?.3:0)}
+     CL[y*CW+x]=Math.max(0,Math.min(1,(v-th)/(wx===1?.22:.28)))}}};
+ const W=$('wheel'),cv=document.createElement('canvas');cv.className='eaov';cv.setAttribute('aria-hidden','true');W.insertBefore(cv,W.children[2]||null);
+ const sky=document.createElement('canvas');sky.id='eaSky';sky.setAttribute('aria-hidden','true');document.body.insertBefore(sky,document.body.firstChild);
+ const bar=document.createElement('div');bar.id='eaBar';bar.innerHTML='<button type="button" id="eaWx" aria-label="Wetter"></button><span class="eat">SAVE THE PLANET</span><b id="eaT"></b>';document.body.appendChild(bar);
+ const wb=$('eaWx'),eaT=$('eaT');const wxShow=()=>{wb.textContent=WXI[WX[wx]];wb.dataset.wx=WX[wx];H.dataset.eawx=WX[wx]};wxShow();
+ wb.addEventListener('pointerdown',e=>e.stopPropagation());wb.onclick=e=>{e.stopPropagation();haptic(4);latch('lamp');wx=(wx+1)%3;LS.set('vin_eawx',wx);wxShow();CL=null;skyUp(1);rend()};
+ const AX=23.4*Math.PI/180,Px=Math.sin(AX),Py=-Math.cos(AX),E1x=Math.cos(AX),E1y=Math.sin(AX),L0=[-.56,-.46,.69],Ln=Math.hypot(...L0),L=L0.map(v=>v/Ln),Hv=[L[0],L[1],L[2]+1],Hn=Math.hypot(...Hv),HH=Hv.map(v=>v/Hn);
+ let S=0,img=null,lon0=0,last=0,sn=wx===2?1:0;
+ const rend=()=>{if(!D)return;if(!CL||clMode!==wx)clouds();const r=W.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),s=Math.min(360,Math.round(r.width*dp));if(!s)return;if(s!==S){S=s;cv.width=cv.height=s;img=cv.getContext('2d').createImageData(s,s)}
+   const a=img.data,R=s/2,RE=R*.9,h=Math.min(1,Math.max(0,heat)),iceN=58+h*28-sn*14,iceS=-(62+h*24-sn*10),snowL=48-sn*20,clo=lon0*1.25,
+     atm=[120+h*135,170-h*60,255-h*190];
+   for(let y=0;y<s;y++){const py=(y+.5-R);for(let x=0;x<s;x++){const k=(y*s+x)*4,px=(x+.5-R),dd=Math.hypot(px,py);
+     if(dd>RE){/* Atmosphäre als Saum */const t=(dd-RE)/(R*.07);if(t<1){const day=Math.max(0,-(px*L[0]+py*L[1])/dd*.8+.35),al=(1-t)*(1-t)*.8*Math.min(1,day+.1);a[k]=atm[0];a[k+1]=atm[1];a[k+2]=atm[2];a[k+3]=al*255}else a[k+3]=0;continue}
+     const nx=px/RE,ny=py/RE,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny)),sl=nx*Px+ny*Py,lat=Math.asin(Math.max(-1,Math.min(1,sl))),la=lat*57.3,e1=nx*E1x+ny*E1y,lon=Math.atan2(e1,nz)+lon0;
+     const u=((lon/6.283+.5)%1+1)%1,v=.5-lat/Math.PI,tx=Math.min(TW-1,u*TW|0),ty=Math.min(TH-1,v*TH|0),i=ty*TW+tx;let cr=D[i*4],cg=D[i*4+1],cb=D[i*4+2];const oc=OC[i];
+     /* Eis: schmilzt mit der Wärme, wächst bei Schnee */if(ICE[i]&&(la<iceN&&la>iceS)){if(oc||la>70&&!(tx>320&&tx<470)){cr=12;cg=30;cb=70}else{cr=118;cg=104;cb=86}}
+     if(!ICE[i]&&!oc&&(la>snowL+SNZ[i]*14||la<-snowL-4-SNZ[i]*10)&&sn>.05){const q=Math.min(1,sn*1.2);cr+=(236-cr)*q;cg+=(240-cg)*q;cb+=(246-cb)*q}
+     if(!ICE[i]&&!oc&&sn>.05&&la>iceN-6){cr+=(236-cr)*sn;cg+=(240-cg)*sn;cb+=(246-cb)*sn}
+     /* Wärme: Land brauner/röter, Meer wärmer */if(h>0){if(oc){cg+=h*8;cb-=h*18;cr+=h*10}else{cr+=h*30;cg-=h*12;cb-=h*18}}
+     const ci=((((lon+clo)/6.283+.5)%1+1)%1*CW|0)%CW,cj=Math.min(CH-1,v*CH|0),cl=CL[cj*CW+ci]*(wx===1?.95:.8);
+     const d=nx*L[0]+ny*L[1]+nz*L[2],sm=Math.min(1,Math.max(0,(d+.08)/.22)),dif=Math.max(0,d)*1.05+.08,spec=oc?Math.pow(Math.max(0,nx*HH[0]+ny*HH[1]+nz*HH[2]),70)*1.4*(1-cl):0,limb=.78+.22*nz;
+     let R2=(cr*dif*limb+255*spec)*(1-cl)+cl*(wx===1?205:238)*dif,G2=(cg*dif*limb+240*spec)*(1-cl)+cl*(wx===1?208:240)*dif,B2=(cb*dif*limb+220*spec)*(1-cl)+cl*(wx===1?215:246)*dif;
+     /* Nacht: Stadtlichter, Wolken dämpfen */const nt=1-sm,li=LI[i]*nt*(1-cl*.8);R2=R2*sm+cr*.03*nt+li*255;G2=G2*sm+cg*.03*nt+li*190;B2=B2*sm+cb*.05*nt+li*90;
+     /* Atmosphäre am Rand */const rim=Math.pow(1-nz,3)*.75*Math.min(1,sm+.15);R2+=(atm[0]-R2)*rim;G2+=(atm[1]-G2)*rim;B2+=(atm[2]-B2)*rim;
+     a[k]=R2;a[k+1]=G2;a[k+2]=B2;a[k+3]=255}}
+   cv.getContext('2d').putImageData(img,0,0)};
+ /* Himmel fürs Gehäuse: je nach Wetter, mit wachsender Wärme dunstig-orange */let skK='';const skyUp=f=>{if(H.dataset.shell!=='earth'&&H.dataset.deck!=='earth')return;const h=Math.min(1,Math.max(0,heat)),k=wx+':'+(h*10|0);if(!f&&skK===k)return;skK=k;
+   const mix=(a,b,t)=>a.map((v,j)=>Math.round(v+(b[j]-v)*t)),hot=[[214,120,64],[238,178,104]],base=wx===1?[[58,66,78],[120,128,138]]:wx===2?[[150,166,186],[226,232,240]]:[[38,104,190],[150,200,240]],t=h*(wx===2?.3:wx===1?.3:.7),c1=mix(base[0],hot[0],t),c2=mix(base[1],hot[1],t);
+   H.style.setProperty('--eaSky','linear-gradient(180deg,rgb('+c1+'),rgb('+c2+'))');H.style.setProperty('--eaTop','rgb('+c1+')')};
+ /* Teilchen über dem Gehäuse: Regen schräg, Schnee treibt, Sonne flimmert bei Hitze */const P=[];let pw=0,ph=0;
+ const sk=()=>{const g=sky.getContext('2d');if(pw!==innerWidth||ph!==innerHeight){pw=innerWidth;ph=innerHeight;sky.width=pw;sky.height=ph}g.clearRect(0,0,pw,ph);const n=wx===1?140:wx===2?110:0;while(P.length<n)P.push({x:Math.random()*pw,y:Math.random()*ph,v:.6+Math.random()*.8,r:1+Math.random()*2.2,p:Math.random()*6});P.length=Math.min(P.length,n);
+   if(wx===1){g.strokeStyle='rgba(210,225,240,.55)';g.lineWidth=1.2;g.beginPath();for(const q of P){q.y+=14*q.v;q.x-=3.5*q.v;if(q.y>ph){q.y=-12;q.x=Math.random()*pw*1.2}g.moveTo(q.x,q.y);g.lineTo(q.x+3.5,q.y-14)}g.stroke()}
+   else if(wx===2){g.fillStyle='rgba(255,255,255,.9)';for(const q of P){q.y+=1.4*q.v;q.p+=.03;q.x+=Math.sin(q.p)*.7;if(q.y>ph){q.y=-4;q.x=Math.random()*pw}g.beginPath();g.arc(q.x,q.y,q.r,0,6.283);g.fill()}}};
+ const on=()=>(H.dataset.deck==='earth'&&LQ.matches)||(H.dataset.shell==='earth'&&!LQ.matches),anyE=()=>H.dataset.shell==='earth'||H.dataset.deck==='earth';
+ let saveT=0;const loop=now=>{requestAnimationFrame(loop);const pl=H.classList.contains('sp-play');const dt=Math.min(.25,(now-(last||now))/1000);
+   if(!anyE()){last=now;return}if(pl)heat=Math.min(1,heat+dt/1500);else heat=Math.max(0,heat-dt/3000);sn+=((wx===2?1:0)-sn)*Math.min(1,dt*.25);
+   if(now-saveT>4000){saveT=now;LS.set('vin_eaheat',heat.toFixed(4));skyUp();eaT.textContent='+'+(heat*2.4).toFixed(1).replace('.',T_DEC())+' °C';bar.classList.toggle('hot',heat>.5)}
+   if(wx)sk();if(!on()){last=now;return}if(now-last<(pl?80:1200))return;last=now;if(pl)lon0+=dt*.22;rend()};
+ const T_DEC=()=>LANG==='en'?'.':',';
+ const im=new Image();im.onload=()=>{prep(im);rend()};const load=()=>{if(!D&&!im.src&&anyE())im.src='looks/earth-day.jpg'};
+ new MutationObserver(()=>{load();skyUp(1);S=0;if(!wx)sky.getContext('2d').clearRect(0,0,sky.width,sky.height);rend()}).observe(H,{attributes:true,attributeFilter:['data-shell','data-deck']});addEventListener('resize',()=>setTimeout(()=>{S=0;rend()},200));setTimeout(()=>{load();skyUp(1)},300);requestAnimationFrame(loop);
+ window.__earth=(set)=>{if(set&&'heat' in set){heat=set.heat;skyUp(1);rend()}if(set&&'wx' in set){wx=set.wx;wxShow();CL=null;sn=wx===2?1:0;skyUp(1);rend()}return [getComputedStyle(cv).display,!!D,wx,+heat.toFixed(3),getComputedStyle(bar).display]}}
 /* v511 Saturn: Blick von oben auf den Nordpol (wie die Raumsonden-Bilder): Ringe C, B, Cassini-Teilung, A mit Encke-Lücke und F-Ring liegen auf den Rillen und drehen mit der Platte (feine Speichen zeigen die Drehung), in der Mitte der Planet mit Bändern in Butterscotch, Beige, Ocker, Blassgold und Creme, am Pol das Sechseck; Licht von der Lampe oben links, Nachtseite unten rechts, Planetenschatten fällt auf die Ringe. Gehäuse = Wolkenbänder aus der Nähe */
 {const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let rs=3;const rnd=()=>(rs=(rs*1664525+1013904223)>>>0)/4294967296;
  const vn=(w,h,gx,gy)=>{const v=[];for(let i=0;i<(gx+1)*(gy+1);i++)v.push(rnd());const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const fx=x/w*gx,fy=y/h*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=v[iy*(gx+1)+ix],b=v[iy*(gx+1)+((ix+1)%gx)],c=v[(iy+1)*(gx+1)+ix],d=v[(iy+1)*(gx+1)+((ix+1)%gx)];o[y*w+x]=(a*(1-sx)+b*sx)*(1-sy)+(c*(1-sx)+d*sx)*sy}return o};
