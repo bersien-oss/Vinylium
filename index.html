@@ -1799,7 +1799,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 454 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 455 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2969,7 +2969,8 @@ const CHANGES={
   451:['Ash: Aschenbecher aus dickem Glas mit Kerben, Sternschliff, Asche und ausgedrückter Kippe','Tonarm: schwarze Zigarettenspitze mit echter Zigarette (Filter, Papier, Asche, Glut)','Ash-Look + Ash-Plattenspieler: Zigarette bleibt farbig'],
   452:['Fehler behoben: heller Papierstreifen auf den Tonarmen fast aller Plattenspieler','Steampunk-Dampf verschwindet beim Wechsel, Glut glimmt nur beim Spielen','Markierte Zeile in mehreren Looks besser lesbar, Apollo mit Sternen'],
   453:['Steampunk: schlanker Messingrahmen, Gleis und Lok berühren ihn nicht mehr'],
-  454:['Neon City: die Streifensonne steht auf jedem iPhone sichtbar zwischen Display und Rad']};
+  454:['Neon City: die Streifensonne steht auf jedem iPhone sichtbar zwischen Display und Rad'],
+  455:['Steampunk: der Dampf steigt jetzt aus dem Schornstein der fahrenden Lok']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5316,10 +5317,10 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  let P=[],fog=0,raf=0,last=0,blow=0;
  const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);cv._d=d};size();addEventListener('resize',size);
  ['pointerdown','touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>{if(P.length||fog>.02)blow=performance.now()},{capture:true,passive:true}));
- const puff=(x,y)=>P.push({x,y,r:6+Math.random()*6,vx:(Math.random()-.5)*.5,vy:-.25-Math.random()*.5,a:.5+Math.random()*.25,g:.25+Math.random()*.3});
+ const puff=(x,y)=>P.push({x,y,r:(2+Math.random()*2)*(cv._d||1),vx:(Math.random()-.5)*.3,vy:-.15-Math.random()*.3,a:.55+Math.random()*.25,g:.1+Math.random()*.12});
  const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-last<40)return;const dt=Math.min(.2,(ts-last)/1000);last=ts;
    const play=H.classList.contains('sp-play')&&H.dataset.deck==='rail'&&LANDQ.matches&&!document.hidden,blowing=ts-blow<1400,d=cv._d;
-   if(play&&!blowing){const l=document.querySelector('.rllo');if(l){const b=l.getBoundingClientRect();if(b.width)for(let k=0;k<2;k++)puff((b.left+b.width/2)*d,(b.top+b.height/2)*d)}fog=Math.min(.9,fog+dt/75)}
+   if(play&&!blowing){/* v455 (user: Dampf kommt nicht aus der Lok): Quelle = Schornstein (.rllo i sitzt darauf), nicht die Mitte der Lok */const l=document.querySelector('.rllo i')||document.querySelector('.rllo');if(l){const b=l.getBoundingClientRect();if(b.width)for(let k=0;k<2;k++)puff((b.left+b.width/2)*d,(b.top+b.height/2)*d)}fog=Math.min(.9,fog+dt/75)}
    else fog=Math.max(0,fog-dt*(blowing?1.6:.12));
    /* v452 (Review): anderer Plattenspieler/Hochformat → Dampf sofort weg; Pause → Wolken lösen sich schneller auf */
    if(H.dataset.deck!=='rail'||!LANDQ.matches){P=[];fog=0}
