@@ -1910,7 +1910,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 498 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 499 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3129,7 +3129,8 @@ const CHANGES={
   495:['Fire Department: dicker Wasserstrahl aus dem Strahlrohr direkt auf die Platte','Warnlicht: die rot-blaue Kuppel dreht sich mit dem Lichtkegel'],
   496:['Calculator nach deinem Foto: schwarzes Gehäuse, Rippenleiste mit Schriftzug, gebürstetes Alu-Tastenfeld','Graugrünes LCD mit dickem schwarzem Rahmen, rote Tasten C und AC'],
   497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie'],
-  498:['Nach dem Neustart liegt die zuletzt aufgelegte Platte wieder auf dem Teller, Start spielt genau an der Stelle weiter','Feste Reihenfolge beim Start: Platte sichtbar, dreht, Arm, Nadel, Knistern bis Spotify wirklich spielt','Braucht Spotify zu lange, stößt iNyl es einmal neu an und zeigt den Status']};
+  498:['Nach dem Neustart liegt die zuletzt aufgelegte Platte wieder auf dem Teller, Start spielt genau an der Stelle weiter','Feste Reihenfolge beim Start: Platte sichtbar, dreht, Arm, Nadel, Knistern bis Spotify wirklich spielt','Braucht Spotify zu lange, stößt iNyl es einmal neu an und zeigt den Status'],
+  499:['Berghain-Smiley lässt sich schwerer abkratzen: mehrere Striche nötig, klebt etwas zurück, reißt ab, Kleberreste bleiben']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5567,7 +5568,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
 /* v493 (user): Berghain-Aufkleber – gelber Acid-Smiley oben am Display, halb abgelöst. Mit dem Finger abziehen (die Ecke folgt dem Finger, Knick = Mittelsenkrechte),
    darunter eine durchgestrichene Handykamera. Antippen klebt ihn wieder an. Nur Hochformat. */
 {const H=document.documentElement,cv=document.createElement('canvas'),hit=document.createElement('i');cv.id='bhnStk';hit.id='bhnHit';cv.setAttribute('aria-hidden','true');hit.setAttribute('aria-label','Aufkleber');document.body.append(cv,hit);
- const R=19,S=R*9,c=cv.getContext('2d');let dp=1,F0=null,F=null,anim=0;const Cpt=()=>[S/2+R*.7071,S/2+R*.7071],init=()=>{const C=Cpt();return [C[0]-R*.55,C[1]-R*.55]};F=init();
+ const R=19,S=R*9,c=cv.getContext('2d'),GL=[];for(let i=0;i<34;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*R*.92;GL.push([Math.cos(a)*rr,Math.sin(a)*rr,.6+Math.random()*2.4,(.05+Math.random()*.16).toFixed(2),Math.random()*3])}let dp=1,F0=null,F=null,anim=0;const Cpt=()=>[S/2+R*.7071,S/2+R*.7071],init=()=>{const C=Cpt();return [C[0]-R*.55,C[1]-R*.55]};F=init();
  const pos=()=>{const sc=document.querySelector('.ipod>.screen');if(!sc)return;const r=sc.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+R*.95;
    Object.assign(cv.style,{left:cx-S/2+'px',top:cy-S/2+'px',width:S+'px',height:S+'px'});Object.assign(hit.style,{left:cx-R*1.3+'px',top:cy-R*1.3+'px',width:R*2.6+'px',height:R*2.6+'px'});
    const d=Math.min(3,devicePixelRatio||1);if(d!==dp||cv.width!==S*d){dp=d;cv.width=cv.height=S*d}draw()};
@@ -5577,6 +5578,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    c.fillStyle='rgba(255,255,255,.05)';circle();c.fill();c.save();c.translate(o,o);c.strokeStyle='#8a8a8f';c.fillStyle='#8a8a8f';c.lineWidth=1.6;c.lineJoin='round';
    c.beginPath();c.roundRect(-9,-5.5,18,12,2.5);c.stroke();c.beginPath();c.moveTo(-4,-5.5);c.lineTo(-2.5,-8);c.lineTo(2.5,-8);c.lineTo(4,-5.5);c.stroke();c.beginPath();c.arc(0,.5,3.6,0,7);c.stroke();
    c.lineWidth=2;c.beginPath();c.moveTo(-11,9);c.lineTo(11,-10);c.stroke();c.restore();
+   /* v499: Kleberreste */for(const g of GL){c.fillStyle='rgba(235,232,215,'+g[3]+')';c.beginPath();c.ellipse(o+g[0],o+g[1],g[2],g[2]*.7,g[4],0,7);c.fill()}
    const dx=C[0]-F[0],dy=C[1]-F[1],L=Math.hypot(dx,dy)||1e-3,nx=dx/L,ny=dy/L,mx=(C[0]+F[0])/2,my=(C[1]+F[1])/2;
    const half=(side)=>{c.beginPath();const big=S*2;const px=-ny,py=nx;c.moveTo(mx+px*big,my+py*big);c.lineTo(mx-px*big,my-py*big);c.lineTo(mx-px*big+side*nx*big,my-py*big+side*ny*big);c.lineTo(mx+px*big+side*nx*big,my+py*big+side*ny*big);c.closePath()};
    // aufgeklebter Teil
@@ -5590,10 +5592,11 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    const sg=c.createLinearGradient(mx,my,mx-nx*R*.5,my-ny*R*.5);sg.addColorStop(0,'rgba(0,0,0,.35)');sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;circle();c.fill();c.restore();
    // abgezogener Teil: gespiegelt über den Knick, Rückseite (weißes Trägerpapier, leicht glänzend)
    c.save();const a=1-2*nx*nx,b=-2*nx*ny,d=1-2*ny*ny,k=2*(mx*nx+my*ny);c.transform(a,b,b,d,k*nx,k*ny);half(1);c.clip();
+   /* v499: zieht man weit, reißt der abgelöste Teil ab – nur ein Streifen am Knick bleibt hängen, mit gezackter Rissante */if(L/2>R*1.25){const TL=R*1.25,px=-ny,py=nx;c.beginPath();c.moveTo(mx+px*S,my+py*S);c.lineTo(mx-px*S,my-py*S);for(let q=-S;q<=S;q+=4){const j=TL+((q*7919)%5+5)%5*1.2-2;c.lineTo(mx+px*q+nx*j,my+py*q+ny*j)}c.closePath();c.clip()}
    c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=5;c.shadowOffsetX=-nx*3;c.shadowOffsetY=-ny*3+2;const g2=c.createLinearGradient(mx,my,mx+nx*R*1.4,my+ny*R*1.4);g2.addColorStop(0,'#cfccc2');g2.addColorStop(.35,'#f4f2ea');g2.addColorStop(1,'#dedbd2');c.fillStyle=g2;circle();c.fill();c.restore()};
  let dr=null;hit.addEventListener('pointerdown',e=>{if(H.dataset.shell!=='bhn')return;e.preventDefault();e.stopPropagation();hit.setPointerCapture(e.pointerId);dr={x:e.clientX,y:e.clientY,f:F.slice(),m:0}});
- hit.addEventListener('pointermove',e=>{if(!dr)return;e.stopPropagation();const ddx=e.clientX-dr.x,ddy=e.clientY-dr.y;dr.m=Math.max(dr.m,Math.hypot(ddx,ddy));const C=Cpt();let fx=dr.f[0]+ddx,fy=dr.f[1]+ddy;const vx=fx-C[0],vy=fy-C[1],l=Math.hypot(vx,vy),mxl=R*4;if(l>mxl){fx=C[0]+vx/l*mxl;fy=C[1]+vy/l*mxl}F=[fx,fy];draw()});
- const up=e=>{if(!dr)return;e.stopPropagation();if(dr.m<5){const tgt=init(),st=F.slice(),t0=performance.now();cancelAnimationFrame(anim);const go=t=>{const k=Math.min(1,(t-t0)/320),q=1-Math.pow(1-k,3);F=[st[0]+(tgt[0]-st[0])*q,st[1]+(tgt[1]-st[1])*q];draw();if(k<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)}dr=null};
+ hit.addEventListener('pointermove',e=>{if(!dr)return;e.stopPropagation();const ddx=e.clientX-dr.x,ddy=e.clientY-dr.y;dr.m=Math.max(dr.m,Math.hypot(ddx,ddy));const C=Cpt();/* v499 (user): schwer abzukratzen – Widerstand, je Kratzbewegung nur ein Stück */const st=Math.min(R*.7,Math.hypot(ddx,ddy)*.35),dl=Math.hypot(ddx,ddy)||1;let fx=dr.f[0]+ddx/dl*st,fy=dr.f[1]+ddy/dl*st;const vx=fx-C[0],vy=fy-C[1],l=Math.hypot(vx,vy),mxl=R*4;if(l>mxl){fx=C[0]+vx/l*mxl;fy=C[1]+vy/l*mxl}F=[fx,fy];if(!dr.hp&&st>R*.6){dr.hp=1;try{haptic(6)}catch(e){}}draw()});
+ const up=e=>{if(!dr)return;e.stopPropagation();if(dr.m>=5){/* klebt ein Stück zurück */const C=Cpt(),d0=Math.hypot(dr.f[0]-C[0],dr.f[1]-C[1]),d1=Math.hypot(F[0]-C[0],F[1]-C[1]);if(d1>d0){const k=(d0+(d1-d0)*.75)/d1;F=[C[0]+(F[0]-C[0])*k,C[1]+(F[1]-C[1])*k];draw()}}if(dr.m<5){const tgt=init(),st=F.slice(),t0=performance.now();cancelAnimationFrame(anim);const go=t=>{const k=Math.min(1,(t-t0)/320),q=1-Math.pow(1-k,3);F=[st[0]+(tgt[0]-st[0])*q,st[1]+(tgt[1]-st[1])*q];draw();if(k<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)}dr=null};
  hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);hit.addEventListener('click',e=>e.stopPropagation());
  addEventListener('resize',()=>setTimeout(pos,250));new MutationObserver(()=>setTimeout(pos,60)).observe(H,{attributes:true,attributeFilter:['data-shell']});setInterval(()=>{if(H.dataset.shell==='bhn')pos()},1500);setTimeout(pos,500);
  window.__bhnStk=()=>({F:F.map(Math.round),C:Cpt().map(Math.round),disp:getComputedStyle(cv).display,hit:hit.getBoundingClientRect().toJSON()})}
