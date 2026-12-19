@@ -312,7 +312,7 @@ html[data-shell=code] .ipod>.screen .batt{border-color:#3dff6a}html[data-shell=c
 /* v445 (user: zu jedem Plattenspieler ein passender Player-Look) – Paket 1: Metron, Apollo, Railway, Neon City, Pizza. Gleiche IDs wie die Plattenspieler, damit Pair sie findet */
 html[data-shell=scifi]{--shell:radial-gradient(70% 40% at 50% 30%,rgba(0,240,255,.14),rgba(0,240,255,0) 70%),url(looks/metron-deck.svg);--shellc:#020a0e;--edge:#00343c;background-size:100% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-blend-mode:normal,normal}
 html[data-shell=scifi] .ipod>.screen{--bg:#020c10;--card:#06181e;--line:#0b3a44;--ink:#bff8ff;--mut:#5fb8c4;--wht:#e8feff;--acc:#00e6ff;--main:#06303a;--link:#bff8ff;--hl:linear-gradient(180deg,#00b8cc,#00788a)}
-html[data-shell=astro]{--shell:radial-gradient(1px 1px at 8% 12%,#fff 50%,transparent 51%) 0 0/97px 89px,radial-gradient(1px 1px at 63% 37%,rgba(255,255,255,.8) 50%,transparent 51%) 0 0/97px 89px,radial-gradient(1.5px 1.5px at 31% 71%,#fff 50%,transparent 51%) 0 0/131px 113px,radial-gradient(1px 1px at 82% 84%,rgba(255,255,255,.7) 50%,transparent 51%) 0 0/131px 113px,radial-gradient(60% 50% at 85% 15%,rgba(120,60,200,.35),transparent 70%),radial-gradient(50% 45% at 10% 90%,rgba(30,90,200,.35),transparent 70%),linear-gradient(160deg,#0b1030,#05060f);--shellc:#0b1030;--edge:#05060f;background-blend-mode:normal}
+/* v466 (user): Apollo Player mit fotorealistischer Milchstraße (looks/astro-shell.jpg, tests/milkyway.py) */html[data-shell=astro]{--shell:url(looks/astro-shell.jpg);--shellc:#0b1030;--edge:#05071a;background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=astro] .ipod>.screen{--bg:#05071a;--card:#0d1236;--line:#1d2558;--ink:#e6e9ff;--mut:#8d95c8;--wht:#fff;--acc:#ffb840;--main:#141a44;--link:#e6e9ff;--hl:linear-gradient(180deg,#ff9a1a,#c05a00)}
 html[data-shell=rail]{--shell:url(looks/steam-shell.svg);--shellc:#0b2a1c;--edge:#3a2604;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=rail]{background:radial-gradient(90% 70% at 20% 10%,#2f7350,#174a32 35%,#0b2a1c 70%,#05140d)!important}}
@@ -397,7 +397,7 @@ html[data-shell=xray][data-deck=xray] .ipod>.wheelwrap{filter:none}
 .ipod>.screen .mi.wsel .mv{color:inherit}
 html[data-shell=rail] .ipod>.screen .mi.wsel,html[data-shell=rail] .ipod>.screen .mi.wsel *,html[data-shell=wood] .ipod>.screen .mi.wsel,html[data-shell=wood] .ipod>.screen .mi.wsel *,html[data-shell=brass] .ipod>.screen .mi.wsel,html[data-shell=brass] .ipod>.screen .mi.wsel *,html[data-shell=studio] .ipod>.screen .mi.wsel,html[data-shell=studio] .ipod>.screen .mi.wsel *{color:#1a1206}
 html[data-shell=astro] .ipod>.screen{--hl:linear-gradient(180deg,#d9760a,#a04800)}html[data-shell=cruiser] .ipod>.screen{--hl:linear-gradient(180deg,#c87a10,#8e5006)}html[data-shell=scifi] .ipod>.screen{--hl:linear-gradient(180deg,#008a9a,#005866)}
-html[data-shell=astro]{background-size:97px 89px,97px 89px,131px 113px,131px 113px,100% 100%,100% 100%,100% 100%;background-repeat:repeat,repeat,repeat,repeat,no-repeat,no-repeat,no-repeat}
+html[data-shell=astro]{background-size:cover;background-repeat:no-repeat;background-position:center}
 html[data-shell=pizza]{background-size:auto;background-repeat:repeat}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=burl]{background:radial-gradient(90% 70% at 25% 10%,#5a3812,#2a1806 55%,#140b03)!important}html[data-shell=piano]{background:radial-gradient(90% 70% at 25% 10%,#1c1d22,#0a0a0d 45%,#010102)!important}html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
 /* v461 Zebra Player (looks/zebra-shell.svg) */
@@ -1815,7 +1815,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 465 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 466 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2996,7 +2996,8 @@ const CHANGES={
   462:['Burl & Gold Player: Leopardenfell mit Rosetten statt Gepard'],
   463:['Chrome Mass Drive heißt jetzt Pearl: Perlmuttlack mit irisierendem Schimmer, Player und Plattenspieler'],
   464:['Piano Black: der Lackglanz wandert mit, wenn du das Handy bewegst (am Mac mit der Maus)','Die Frage nach der Neigung kommt dafür jetzt auch bei Piano Black'],
-  465:['Pearl: Gehäuse wieder Chrom, nur der Plattenteller ist jetzt Perlmutt','Neue Matte „Mother of Pearl“ auch einzeln wählbar']};
+  465:['Pearl: Gehäuse wieder Chrom, nur der Plattenteller ist jetzt Perlmutt','Neue Matte „Mother of Pearl“ auch einzeln wählbar'],
+  466:['Apollo Player: fotorealistische Milchstraße mit Sternwolken, Staubbändern und Nebeln']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
