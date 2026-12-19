@@ -358,7 +358,7 @@ html[data-shell=brass] .ipod>.screen{--bg:#f7f7f5;--card:#fff;--line:#d9d6cc;--i
 html[data-shell=chrome]{--shell:url(looks/pearl-shell.svg);--shellc:#f1ece6;--edge:#b9b2c2;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=chrome] .ipod>.screen{--bg:#0d0e10;--card:#18191c;--line:#2c2e33;--ink:#f1f2f4;--mut:#9ea2a9;--wht:#fff;--acc:#dfe3e8;--main:#25272b;--link:#f1f2f4;--hl:linear-gradient(180deg,#e6e9ed,#9aa0a8)}
 html[data-shell=chrome] .ipod>.screen .mi.wsel,html[data-shell=chrome] .ipod>.screen .mi.wsel *{color:#111}
-html[data-shell=piano]{--shell:url(looks/piano-shell.svg);--shellc:#0a0a0b;--edge:#000;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+html[data-shell=piano]{--shell:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.11) 49%,rgba(255,255,255,.03) 53%,rgba(255,255,255,0) 58%),url(looks/piano-shell.svg);--shellc:#0a0a0b;--edge:#000;background-size:300% 300%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:calc(50% - var(--glx,0)*45%) calc(50% - var(--gly,0)*35%),0 0;background-blend-mode:normal}
 html[data-shell=piano] .ipod>.screen{--bg:#050506;--card:#111113;--line:#222226;--ink:#f4f4f6;--mut:#9a9aa2;--wht:#fff;--acc:#fff;--main:#1b1b1e;--link:#f4f4f6;--hl:linear-gradient(180deg,#3a3a40,#1e1e22)}
 /* v460 (user): Burl & Gold Player im Leopardenlook (v462, user; looks/leopard-shell.svg, tests/leopardgen.py); Rahmen und Rad bleiben Gold */html[data-shell=burl]{--shell:radial-gradient(90% 60% at 30% 15%,rgba(255,235,190,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(40,20,0,.25)),url(looks/leopard-shell.svg);--shellc:#c98d3e;--edge:#3a1e08;background-size:100% 100%,100% 100%,340px 340px;background-repeat:no-repeat,no-repeat,repeat;background-blend-mode:normal}
 html[data-shell=burl] .ipod>.screen{--bg:#1c1208;--card:#2a1b0c;--line:#4a3214;--ink:#fbecd0;--mut:#c9a873;--wht:#fff6e0;--acc:#e6c062;--main:#3c2810;--link:#fbecd0;--hl:linear-gradient(180deg,#e0b850,#a8822a)}
@@ -1424,7 +1424,7 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=chrome] .arm,html[data-deck=chrome] .armbase,html[data-deck=chrome] .tang{filter:brightness(.5) contrast(1.3) drop-shadow(4px 7px 5px rgba(0,0,0,.35))}
   html[data-deck=chrome] .lamp{box-shadow:0 0 0 3px #8e9298}
   /* Klavierlack: tiefschwarzer Hochglanz mit Spiegelung, grauer Filz */
-  html[data-deck=piano] .ipod>.wheelwrap{background:url(looks/piano-deck.svg) center/100% 100% no-repeat,#020203;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px #000,0 12px 26px rgba(0,0,0,.55);border-radius:6px;--edge:linear-gradient(90deg,#000,#2a2a2e 45%,#050506)}
+  html[data-deck=piano] .ipod>.wheelwrap{background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.16) 49%,rgba(255,255,255,.04) 53%,rgba(255,255,255,0) 58%) calc(50% - var(--glx,0)*45%) calc(50% - var(--gly,0)*35%)/300% 300% no-repeat,url(looks/piano-deck.svg) center/100% 100% no-repeat,#020203;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px #000,0 12px 26px rgba(0,0,0,.55);border-radius:6px;--edge:linear-gradient(90deg,#000,#2a2a2e 45%,#050506)}
   html[data-deck=piano] .wheel{box-shadow:0 0 0 2px #5c5f66,0 0 0 5px #c7cacf,0 0 0 6px #6a6d74,0 12px 24px rgba(0,0,0,.6),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.norec[data-deck=piano] .grv{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Cdefs%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%221.6%22 numOctaves=%222%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .21 0 0 0 .55 0%22/%3E%3C/filter%3E%3C/defs%3E %3Ccircle r=%22100%22 fill=%22%233a3b3f%22/%3E%3Ccircle r=%22100%22 filter=%22url%28%23n%29%22/%3E%3Ccircle r=%2299.4%22 fill=%22none%22 stroke=%22%23202124%22 stroke-width=%221.2%22/%3E%3Ccircle r=%223.2%22 fill=%22%23d9dbe0%22 stroke=%22%2355575c%22 stroke-width=%22.5%22/%3E%3C/svg%3E")!important}
   /* Wurzelholz-Gold: Wurzelholzrahmen, vergoldete Deckplatte, Goldrand am Teller */
@@ -1817,7 +1817,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 463 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 464 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2996,7 +2996,8 @@ const CHANGES={
   460:['Burl & Gold Player: Gehäuse im Gepardenlook, goldener Rahmen bleibt'],
   461:['Neuer Look Zebra: Player und Plattenspieler im Zebrafell','Piano Black Player dezenter: keine Glanzstreifen mehr, nur weicher Lackschimmer'],
   462:['Burl & Gold Player: Leopardenfell mit Rosetten statt Gepard'],
-  463:['Chrome Mass Drive heißt jetzt Pearl: Perlmuttlack mit irisierendem Schimmer, Player und Plattenspieler']};
+  463:['Chrome Mass Drive heißt jetzt Pearl: Perlmuttlack mit irisierendem Schimmer, Player und Plattenspieler'],
+  464:['Piano Black: der Lackglanz wandert mit, wenn du das Handy bewegst (am Mac mit der Maus)','Die Frage nach der Neigung kommt dafür jetzt auch bei Piano Black']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5398,7 +5399,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
 {const H=document.documentElement,k=$('ldK'),cv=document.createElement('canvas');k.appendChild(cv);const c=cv.getContext('2d'),sw=$('tiltSet'),L=$('tiltL');
  const wv=document.createElement('canvas');wv.id='subWater';wv.setAttribute('aria-hidden','true');$('screen').appendChild(wv);const wc=wv.getContext('2d');let WB=[];
  const dkOn=()=>H.dataset.deck==='sub'&&LANDQ.matches,shOn=()=>H.dataset.shell==='sub'&&!LANDQ.matches;
- sw.checked=LS.get('vin_tilt')==='1';const vis=()=>{L.hidden=H.dataset.deck!=='sub'&&H.dataset.shell!=='sub'};vis();new MutationObserver(vis).observe(H,{attributes:true,attributeFilter:['data-deck','data-shell']});
+ sw.checked=LS.get('vin_tilt')==='1';const vis=()=>{L.hidden=!['sub','piano'].includes(H.dataset.deck)&&!['sub','piano'].includes(H.dataset.shell)};vis();new MutationObserver(vis).observe(H,{attributes:true,attributeFilter:['data-deck','data-shell']});
  let tgt=0,ang=0,vel=0,phase=0,B=[],raf=0,last=0,gx=0,gy=-1,haveS=false;
  /* v431 (user: Wasser soll sich der echten Handyneigung anpassen, links/rechts kippen = Wasser kippt mit): deviceorientation (beta/gamma sind auf iOS und Android gleich definiert) → Schwerkraft im Gerät x=sinγ·cosβ, y=-sinβ, dann in Bildschirmkoordinaten. Liegt das Handy fast flach, zählt das seitliche Kippen trotzdem (Nenner mind. .4) */
  /* v441 (user: im Querformat geht die Neigung nicht): Drehrichtung des Bildschirmwinkels ist je Gerät/Browser verschieden – es wird die Richtung genommen, bei der die Schwerkraft zum unteren Bildschirmrand zeigt (so hält man das Handy), mit Hysterese. Hochformat unverändert (v440-Vorzeichen) */
@@ -5406,14 +5407,17 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
    const rot=s=>{const f=s*o;return [dx*Math.cos(f)+dy*Math.sin(f),-dx*Math.sin(f)+dy*Math.cos(f)]};let A=rot(phS);const B=rot(-phS);if(-B[1]>-A[1]+.3){phS=-phS;A=B}
    gx=A[0];gy=A[1];return -Math.atan2(-A[0],Math.max(-A[1],.4))};
  const oAng=()=>(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0);
- const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;haveS=true;tgt=oriAng(e.beta,e.gamma,oAng())};
+ const onO=e=>{if(e.beta==null||e.gamma==null)return;evN++;haveS=true;tgt=oriAng(e.beta,e.gamma,oAng());glSet(Math.max(-1,Math.min(1,tgt/.6)),Math.max(-1,Math.min(1,(LANDQ.matches?(Math.abs(e.gamma)-45):(e.beta-50))/35)))};
+ /* v464 (user: Piano Black – Glanz wandert mit der Handybewegung): --glx/--gly (-1…1) verschieben die Lackspiegelung; am Computer folgt sie der Maus */
+ const glSet=(x,y)=>{if(H.dataset.shell!=='piano'&&H.dataset.deck!=='piano')return;H.style.setProperty('--glx',x.toFixed(3));H.style.setProperty('--gly',y.toFixed(3))};window.__glSet=glSet;
+ addEventListener('pointermove',e=>{if(haveS||e.pointerType==='touch')return;glSet(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
  window.__subOri=(beta,gamma,oa)=>oriAng(beta,gamma,oa);
  const needP=()=>window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
  /* v434 (user: Kippen geht am iPhone nicht): sichtbare Diagnose beim Einschalten + Erlaubnis zusätzlich beim nächsten Tippen holen, falls der Schalter-Weg von iOS nicht als Fingertipp zählt */
  let evN=0,diagT=0;const diag=()=>{clearTimeout(diagT);const n0=evN;diagT=setTimeout(()=>{if(!sw.checked)return;if(evN>n0)toast(t('Neigung aktiv ✓ – Handy kippen'));else toast(t(needP()?'Noch kein Sensorsignal – bitte einmal irgendwo tippen':'Kein Signal vom Bewegungssensor (Gerät hat evtl. keinen)'))},2500)};
  const on=async()=>{try{if(needP()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){sw.checked=false;LS.set('vin_tilt','0');tDenied=true;toast(t('Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.'));return}}removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}catch(e){toast(t('Neigung: bitte einmal auf den Bildschirm tippen, um den Sensor zu erlauben'));armTap()}};
  let armF=null;const disarm=()=>{if(armF){removeEventListener('touchend',armF,true);removeEventListener('click',armF,true);armF=null}};
- /* v448 (user): nur nach der Neigung fragen, wenn ein Submarine-Look (Player oder Plattenspieler) aktiv ist – sonst bleibt der Tipp unbeachtet */const subOn=()=>H.dataset.deck==='sub'||H.dataset.shell==='sub';window.__tiltAsked=0;
+ /* v448 (user): nur nach der Neigung fragen, wenn ein Submarine-Look (Player oder Plattenspieler) aktiv ist – sonst bleibt der Tipp unbeachtet */const subOn=()=>H.dataset.deck==='sub'||H.dataset.shell==='sub'||H.dataset.deck==='piano'||H.dataset.shell==='piano';window.__tiltAsked=0;
  const armTap=()=>{disarm();const f=e=>{if(e&&e.target&&e.target.id==='tiltAsk')return;if(!subOn())return;disarm();if(sw.checked){window.__tiltAsked++;on()}};armF=f;addEventListener('touchend',f,true);addEventListener('click',f,true)};
  sw.onchange=()=>{LS.set('vin_tilt',sw.checked?'1':'0');if(sw.checked){on();if(needP())armTap()}else{removeEventListener('deviceorientation',onO);haveS=false;tgt=0}};
  /* iOS fragt nur nach einem Fingertipp: war der Schalter schon an, beim ersten Tippen nach dem Start die Erlaubnis holen (vorher reagierte das Wasser nach Neustart gar nicht) */
@@ -5422,7 +5426,7 @@ function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new
  const nb=document.createElement('button');nb.type='button';nb.id='tiltAsk';nb.textContent='💧 '+t('Neigung erlauben');document.body.appendChild(nb);
  const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
  let tDenied=false,tNoSig=false;/* Review v442: Knopf nur, solange sinnvoll – nicht wenn Schalter aus, abgelehnt oder nach Erlaubnis kein Sensor da ist; sitzt unten im Display (Hochformat) bzw. am Bullauge, verdeckt keine Kopfzeile */
- const nbVis=()=>{const want=touch&&!evN&&!tDenied&&!tNoSig&&LS.get('vin_tilt')!=='0'&&((H.dataset.deck==='sub'&&LANDQ.matches)||(H.dataset.shell==='sub'&&!LANDQ.matches));nb.classList.toggle('on',!!want);if(want){if(LANDQ.matches){const k=$('ldK').getBoundingClientRect();nb.style.left=Math.round(k.left+k.width/2)+'px';nb.style.top=Math.round(Math.max(8,k.top-46))+'px'}else{const s=$('screen').getBoundingClientRect();nb.style.left=Math.round(s.left+s.width/2)+'px';nb.style.top=Math.round(s.bottom-54)+'px'}}};setInterval(nbVis,700);
+ const nbVis=()=>{const want=touch&&!evN&&!tDenied&&!tNoSig&&LS.get('vin_tilt')!=='0'&&((['sub','piano'].includes(H.dataset.deck)&&LANDQ.matches)||(['sub','piano'].includes(H.dataset.shell)&&!LANDQ.matches));nb.classList.toggle('on',!!want);if(want){if(LANDQ.matches){const k=(H.dataset.deck==='sub'?$('ldK'):document.querySelector('.ipod>.wheelwrap')).getBoundingClientRect();nb.style.left=Math.round(k.left+k.width/2)+'px';nb.style.top=Math.round(Math.max(8,k.top-46))+'px'}else{const s=$('screen').getBoundingClientRect();nb.style.left=Math.round(s.left+s.width/2)+'px';nb.style.top=Math.round(s.bottom-54)+'px'}}};setInterval(nbVis,700);
  nb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();disarm();sw.checked=true;LS.set('vin_tilt','1');setTimeout(()=>{if(!evN){tNoSig=true;nbVis()}},4000);
    if(needP()){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}else{tDenied=true;sw.checked=false;LS.set('vin_tilt','0');toast(t('Bewegungssensor abgelehnt. iPhone merkt sich das: App vom Home-Bildschirm löschen und neu hinzufügen, dann erneut einschalten.'))}}).catch(err=>toast(t('Sensor-Fehler: {0}',String(err&&err.message||err))))}
    else{removeEventListener('deviceorientation',onO);addEventListener('deviceorientation',onO);diag()}nbVis()},true);
