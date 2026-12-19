@@ -1855,7 +1855,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 503 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 504 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2192,9 +2192,10 @@ function updBar(){const g=$('genre').value;
   const parts=view==='w'?[t('Wunschliste')]:view==='d'?[t('Digitale Sammlung')]:view==='a'?[t(window.srchMode?'Sammlung durchsuchen':'Gesamte Sammlung')]:(land!==ALL?[dispLand(land)]:[]);if(g)parts.push(g);
   /* kein Titel in den Sammlungen – man sieht, wo man ist; nur beim Durchsuchen */$('barT').textContent=window.srchMode?t('Sammlung durchsuchen'):'';void parts;
   const so=$('sort').selectedOptions[0];$('sortV').textContent=[so?so.textContent:'',g,land!==ALL&&view==='c'?dispLand(land):''].filter(Boolean).join(' · ')}
-const setView=v=>{if(v==='l')v='c';if(v==='d')v='w';
+const setView=v=>{if(v==='l')v='c';if(v==='d')v='w';let selBy={};try{selBy=JSON.parse(LS.get('vin_selby')||'{}')||{}}catch(_){}
   if(land!==ALL&&!landsList().some(x=>x[0]===land)){land=ALL;LS.set('vin_land',land)}
-  view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');$('vD').setAttribute('aria-pressed',v==='d');$('vA').setAttribute('aria-pressed',v==='a');render();updBar()};
+  view=v;sel=0;LS.set('vin_view',v);$('vC').setAttribute('aria-pressed',v==='c');$('vW').setAttribute('aria-pressed',v==='w');$('vD').setAttribute('aria-pressed',v==='d');$('vA').setAttribute('aria-pressed',v==='a');render();updBar();
+  /* v504 (user): pro Sammlung das zuletzt markierte Album merken (auch über Neustart) – beim Wiedereintritt steht die Auswahl wieder dort */{const id=selBy[v],i=id?listItems().findIndex(e=>e.dataset.id===id):-1;if(i>0){sel=i;render();try{hlMain(true)}catch(_){}}}};
 function setLand(l){land=l;LS.set('vin_land',land);setView('c')}
 /* Sortieren: eine Liste mit den Abschnitten SORTIEREN, GENRE und LAND */
 function openSortPick(){
@@ -3097,7 +3098,8 @@ const CHANGES={
   500:['Rockabilly-Querformat: 50er-Collage mit Diner, Jukebox, Telefon, Radio, Fernseher, Straßenkreuzer, Kleid, Neonschild, Limo und Pin-up'],
   501:['Versionstafel: jeder Druck aufs Rad (Mitte, MENU, ⏮/⏭, ☰, Start) schließt sie, ohne etwas anderes auszulösen'],
   502:['Spotify-Suche robuster: mehrere Suchformen, bei Fehlern sagt die Meldung jetzt den Grund','Hochformat: kein Nadel-Drop, kein Knistern, kein Seitenende-Stopp – die Musik läuft einfach weiter','Zurück aus Spotify: der Tonarm bleibt auf der Platte, kein neuer Start','Looks Analyst und Ash entfernt'],
-  503:['Fire Department: fetter Strahl flutet die Platte – glänzende Pfützen, Spritzer, Wasser läuft über den Rand','Tonarm-Ende ist jetzt ein großes Strahlrohr mit Messingkupplung, Griff und Düse']};
+  503:['Fire Department: fetter Strahl flutet die Platte – glänzende Pfützen, Spritzer, Wasser läuft über den Rand','Tonarm-Ende ist jetzt ein großes Strahlrohr mit Messingkupplung, Griff und Düse'],
+  504:['Jede Sammlung merkt sich das zuletzt markierte Album, auch nach Neustart','MENU im Hauptmenü bringt dich direkt zurück zu diesem Album']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5006,7 +5008,7 @@ function hlMain(scroll){const l=listItems();if(!l.length){sel=0;return}sel=Math.
 /* Zuletzt gewähltes Album und offene Detailansicht merken – beim Neustart dorthin zurück */
 let spotReady=false;
 const SPOT_SHEETS=['view','menuS','setS','pickS'];
-function saveSpot(){if(!spotReady)return;const el=listItems()[sel];
+function saveSpot(){if(!spotReady)return;const el=listItems()[sel];if(el&&el.dataset.id&&!window.srchMode){try{const m=JSON.parse(LS.get('vin_selby')||'{}')||{};if(m[view]!==el.dataset.id){m[view]=el.dataset.id;LS.set('vin_selby',JSON.stringify(m))}}catch(_){}}
   // offene Ebenen in ihrer Reihenfolge (Album, Menü, Einstellungen, Sortieren); Formulare werden nicht wiederhergestellt
   const sh=[...document.querySelectorAll('.sheet.open')].filter(x=>SPOT_SHEETS.includes(x.id)&&(x.id!=='pickS'||x.dataset.kind==='sort')).sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
   const top=sh[sh.length-1];
@@ -5269,7 +5271,7 @@ addEventListener('popstate',()=>{
   close(sh.id);if(topSheet())armBack();
 });
 function disarmBack(){if(!popSkip&&!topSheet()&&history.state&&history.state.vin){popSkip=true;history.back()}}
-function menuBtn(){if(aoHide())return;if((topSheet()||{}).id==='menuS')return;// Hauptmenü ist die oberste Ebene: MENU tut dort nichts (wie beim iPod)
+function menuBtn(){if(aoHide())return;/* v504 (user, ersetzt v339): MENU im Hauptmenü führt zurück zum zuletzt angesehenen Album – Menü zu, die Sammlung steht an derselben Stelle */if((topSheet()||{}).id==='menuS'){close('menuS');try{hlMain(true)}catch(_){}return}
   if(!$('sideOv').hidden){sideHide();return}if(!$('nLinkP').hidden){nLink(false);return}
   // Querformat: MENU auf der Platte führt aus großem Cover / „Jetzt läuft“ direkt an den Anfang des Hauptmenüs (wie im Hochformat)
   // On Air mit Liedtext, Infos oder Titelliste (L, i, ☰): MENU klappt erst zurück zu On Air – in beiden Formaten
