@@ -389,6 +389,25 @@ html.norec[data-matk=rock] .wb{color:#fff!important;text-shadow:0 0 2px #000,0 0
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:url(looks/berlin-land.jpg) center/cover no-repeat,#750787!important}}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=chrome]{background:radial-gradient(90% 70% at 25% 10%,#fffdf7,#f1e8d4 50%,#d9cba9)!important}}
 /* v486 (user): Taschenrechner-Look 'calc' „Calculator“ – dunkles Kunststoffgehäuse, gebürstete Alu-Frontplatte (looks/calc-*.jpg, tests/calcgen.py), Display als graugrünes LCD, Rad wie Rechnertasten */
+/* v509 Birth („Geburt“, user: Plattenspieler = Mutterkuchen, dazu Gebärmutter): stilisiert und organisch-abstrakt – warmes Rot, Adern, feucht glänzend, pulsiert im Herzschlag beim Spielen, in der Mitte ein Keimling in der Fruchtblase. Keine anatomisch-explizite Darstellung */
+html[data-shell=birth]{--shell:var(--biBg,radial-gradient(80% 60% at 50% 60%,#c8384a,#7a1020 60%,#3a0610));--shellc:#7a1020;--edge:#2a040a;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
+html[data-shell=birth] .ipod>.screen{--bg:#2a0a10;--card:#3a1018;--line:#5a2028;--ink:#ffeef0;--mut:#f2b8c0;--wht:#fff6f6;--acc:#ffb3c0;--main:#4a1420;--link:#ffb3c0;--hl:linear-gradient(180deg,#e85a70,#b02a40)}
+@media (orientation:portrait),(max-aspect-ratio:5/4){
+  html[data-shell=birth] .ipod>.screen{box-shadow:0 0 0 2px #3a0610,0 0 0 4px #e8a0a8,0 0 26px 6px rgba(255,120,130,.35),0 10px 24px rgba(0,0,0,.5)}
+  html[data-shell=birth] .wheel{box-shadow:0 0 0 2px #3a0610,0 0 0 5px #d86a78,0 0 30px 8px rgba(255,110,120,.4),0 12px 26px rgba(0,0,0,.5)}
+  html.sp-play[data-shell=birth] .wheel{animation:bibeat 1.6s ease-in-out infinite}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=birth]{background:var(--biBg,#5a0a18) center/cover no-repeat,#5a0a18!important}
+  html[data-deck=birth] .ipod>.wheelwrap{border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:radial-gradient(70% 70% at 45% 40%,#d8505e,#9a1a2a 55%,#5a0812);box-shadow:inset 0 0 40px rgba(60,0,10,.7),inset 8px 10px 30px rgba(255,190,190,.25),0 0 40px rgba(255,90,110,.35),0 14px 30px rgba(0,0,0,.5)}
+  html.sp-play[data-deck=birth] .ipod>.wheelwrap{animation:bibeat 1.6s ease-in-out infinite}
+  html[data-deck=birth] .wheel{box-shadow:0 0 0 2px #3a0610,0 0 0 5px #e8a0a8,0 0 24px rgba(255,120,130,.5),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
+  html[data-deck=birth] .deckn{background:#3a0610;color:#ffb3c0;letter-spacing:.14em;box-shadow:0 0 0 1px #e8a0a8}
+  html[data-deck=birth] .mixf,html[data-deck=birth] .cusf{color:#ffe0e4}}
+@keyframes bibeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.018)}22%{transform:scale(1.006)}30%{transform:scale(1.014)}}
+.biov{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1;display:none;animation:dspin var(--spd,1.8s) linear infinite paused}
+html.sp-play .biov,html.spinup .biov{animation-play-state:running}
+.biemb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none}
+html.sp-play .biemb{animation:biemb 1.6s ease-in-out infinite}@keyframes biemb{0%,40%,100%{filter:brightness(1)}10%{filter:brightness(1.25)}30%{filter:brightness(1.15)}}
+html:is([data-deck=birth],[data-shell=birth]):not(.norec):not(.recout):not(.flipping) .biov,html:is([data-deck=birth],[data-shell=birth]):not(.norec):not(.recout):not(.flipping) .biemb{display:block}
 /* v508 Afterlife („Jenseits“, user): Gegenstück zu Berghain – alles grell, fast weiß überstrahlt, Licht am Ende des Tunnels (Ringe ziehen zur Plattenmitte), pulsierende Sonne mit Korona und Protuberanzen als Label; Animation nur beim Spielen, Texte bleiben lesbar */
 html[data-shell=after]{--shell:radial-gradient(120% 80% at 50% 62%,#ffffff,#fff8e6 45%,#f6e2b4 100%);--shellc:#fff8e6;--edge:#e9cf95;background-blend-mode:normal}
 html[data-shell=after] .ipod>.screen{--bg:#fffdf7;--card:#fff6e2;--line:#eedcb4;--ink:#3a2a10;--mut:#8a6a34;--wht:#2a1a04;--acc:#b07a10;--main:#fff3d6;--link:#9a6608;--hl:linear-gradient(180deg,#ffe7a0,#f2c45a);color-scheme:light}
@@ -1220,6 +1239,7 @@ html[data-deck=scifi] .mxk{--mxc:#06131a;--mxr:#00e6ff;--mxa:#12303a;--mxb:#0610
 html[data-deck=astro] .mxk{--mxc:#ffb840;--mxr:#c05a00;--mxa:#2a3060;--mxb:#0b0e22;--mxp:#2a1400}
 html[data-deck=cruiser] .mxk{--mxc:#2a2d33;--mxr:#ffb347;--mxa:#5a5f68;--mxb:#22252b;--mxp:#ffb347}
 html[data-deck=saga] .mxk{--mxc:#e8e6df;--mxr:#c9a43c;--mxa:#e6e6e4;--mxb:#9c9da0;--mxp:#2b2e36}
+html[data-deck=birth] .mxk{--mxc:#ffe0e4;--mxr:#5a0812;--mxa:#e8a0a8;--mxb:#9a1a2a;--mxp:#ff6a80}
 html[data-deck=after] .mxk{--mxc:#fffdf7;--mxr:#e9cf95;--mxa:#ffe7a0;--mxb:#b07a10;--mxp:#ff9a2a}
 html[data-deck=slot] .mxk{--mxc:#ffe9a0;--mxr:#5a0606;--mxa:#f4f6f8;--mxb:#6b7078;--mxp:#e01818}
 html[data-deck=juke] .mxk{--mxc:#fffaf0;--mxr:#c41d1d;--mxa:#e9edf2;--mxb:#6b7078;--mxp:#ff5a3c}
@@ -1266,6 +1286,7 @@ html[data-deck=scifi] .cusf{--gfa:#12303a;--gfb:#061018;--gfi:#00e6ff;--gfr:#00e
 html[data-deck=astro] .cusf{--gfa:#2a3060;--gfb:#0b0e22;--gfi:#ffb840;--gfr:#c05a00}
 html[data-deck=cruiser] .cusf{--gfa:#5a5f68;--gfb:#22252b;--gfi:#ffb347;--gfr:#ffb347}
 html[data-deck=saga] .cusf{--gfa:#e6e6e4;--gfb:#9c9da0;--gfi:#2b2e36;--gfr:#c9a43c}
+html[data-deck=birth] .cusf{--gfa:#e8a0a8;--gfb:#9a1a2a;--gfi:#3a0610;--gfr:#ffe0e4}
 html[data-deck=after] .cusf{--gfa:#fff6e2;--gfb:#e9cf95;--gfi:#b07a10;--gfr:#ffffff}
 html[data-deck=slot] .cusf{--gfa:#ffd25a;--gfb:#d98a10;--gfi:#5a0606;--gfr:#f4f6f8}
 html[data-deck=juke] .cusf{--gfa:#e9edf2;--gfb:#6b7078;--gfi:#c41d1d;--gfr:#fffaf0}
@@ -1944,7 +1965,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 508 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 509 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2650,7 +2671,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',croco:'Croco',surreal:'Surreal',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['after','Afterlife'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Black Wood'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Ivory'],['piano','Ebony'],['burl','Leo'],['neon','Neon City'],['opart','Op-Art'],['psy','Berlin'],['mod','Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['calc','Calculator'],['juke','Jukebox'],['slot','Spielautomat'],['after','Afterlife'],['birth','Birth'],['rock','Rockabilly'],['fire','Fire Department'],['gb','G-Boy']];
 /* v490/491 (user): Look-Listen alphabetisch (A–Z nach Namen, G-Boy unter G), Studio bleibt als Standard oben */
 {const st=DECKS.shift();DECKS.sort((x,y)=>String(x[1]).localeCompare(String(y[1]),'en',{sensitivity:'base'}));DECKS.unshift(st)}
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
@@ -3192,7 +3213,8 @@ const CHANGES={
   505:['Fire: Strahlrohr wieder zierlich, durchgehender klarer Wasserstrahl mit Glanzlinien und Gischt','Statt Blasen ein flacher, glänzender Wasserfilm auf der Platte','Das Cover des laufenden Albums brennt mit der Spielzeit langsam ab – am Ende verkohlt, beim nächsten Album wieder heil'],
   506:['Fire: das Cover brennt jetzt von der unteren linken Ecke aus unregelmäßig nach oben durch','Neuer Look Jukebox: Nussbaum, Chrom, leuchtende Farbröhren, Plattenmagazin, Greifarm legt die Platte auf','Jukebox: jedes Album hat einen Code (z. B. B3) – im Hochformat auf den Tasten eintippen, und es läuft'],
   507:['Neuer Look Spielautomat: rote Lackkabine, Chrom, Lauflichter ums Display','Hebel ziehen (SPIN) oder Start ohne Platte: drei Walzen mit deinen Covern drehen, der Treffer wird gespielt'],
-  508:['Neuer Look Afterlife (Jenseits): alles hell und überstrahlt, Lichtstrahlen, Licht am Ende des Tunnels','Auf der Platte pulsiert eine Sonne mit Korona, Protuberanzen und Eruptionen – Bewegung nur beim Spielen']};
+  508:['Neuer Look Afterlife (Jenseits): alles hell und überstrahlt, Lichtstrahlen, Licht am Ende des Tunnels','Auf der Platte pulsiert eine Sonne mit Korona, Protuberanzen und Eruptionen – Bewegung nur beim Spielen'],
+  509:['Neuer Look Birth (Geburt): die Platte wird zum Mutterkuchen mit Adern, in der Mitte ein Keimling in der Fruchtblase','Gehäuse als warme Membran mit Gefäßen; beim Spielen pulsiert alles im Herzschlag']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3398,7 +3420,7 @@ function sideLabel(it){const el=$('labS');if(!el)return;let s='';
 /* v396 (user): Matten zur Auswahl (Einstellungen › Plattenspieler); Automatisch = passende Standardmatte des Plattenspielers.
    Seriöse Plattenspieler bekommen seriöse Matten, verspielte ulkige. Eigene Entwürfe, keine Marken/Logos/Bandmotive. */
 const MATS=[['leather','Leather'],['felt','Grey Felt'],['feltb','Black Felt'],['feltr','Red Felt'],['cork','Cork'],['rubber','Rubber Rings'],['acrc','Clear Acrylic'],['acrw','White Acrylic'],['acry','Yellow Acrylic'],['acrg','Green Acrylic'],['carbon','Carbon'],['cow','Cowhide'],['eye','Eye'],['wave','Waves'],['mandala','Mandala'],['stars','Starry Sky'],['mclock','Melting Clock'],['skel','Skeleton Clock'],['bau','Bauhaus'],['pearl','Mother of Pearl'],['rock','Rockabilly']];
-const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',after:'acrw',rock:'rock',fire:'rubber'};
+const DECK_MAT={'':'rubber',dj:'feltb',ref:'leather',silver:'felt',wood:'cork',glass:'acrc',scifi:'carbon',astro:'stars',cruiser:'carbon',saga:'felt',dots:'mandala',clock:'skel',pop:'eye',lux:'leather',croco:'leather',surreal:'mclock',code:'carbon',rail:'felt',bau:'bau',sub:'wave',ir:'feltb',spice:'leather',gb:'rubber',bhn:'leather',rosso:'carbon',bros:'acrg',amp:'rubber',w95:'felt',desert:'cork',brass:'leather',chrome:'acrw',piano:'acrc',burl:'cork',neon:'acry',opart:'eye',psy:'mandala',mod:'cow',flower:'wave',pizza:'cow',zebra:'feltb',calc:'rubber',juke:'feltr',slot:'feltr',after:'acrw',birth:'feltr',rock:'rock',fire:'rubber'};
 window.__mats={MATS,DECK_MAT};// für die automatischen Tests
 function matKind(){const v=LS.get('vin_mat')||'';if(MATS.some(m=>m[0]===v))return v;/* v443 (user): bei den Schwarz-Weiß-Looks (Ivory & Ebony, Spice, Ash) keine Muster-Matten wie Dots – schlichter schwarzer Filz, wenn Matte auf Automatisch */const sh=document.documentElement.dataset.shell;if((sh==='spice'||sh==='ir')&&/^(mandala|eye|cow|pearl|rock|stars|wave|bau|skel|mclock|acr|carbon)/.test(DECK_MAT[document.documentElement.dataset.deck||'']||''))return 'feltb';return DECK_MAT[document.documentElement.dataset.deck||'']||'leather'}
 function matSet(v){if(!MATS.some(m=>m[0]===v))v='';LS.set('vin_mat',v);const h=document.documentElement;h.classList.toggle('matset',!!v);if(v)h.dataset.mat=v;else delete h.dataset.mat;if($('matSel'))$('matSel').value=v;matDraw()}
@@ -5465,8 +5487,8 @@ function wRev(){return LS.get('vin_wrev')==='1'}
 {const w=$('wrev');if(w){w.checked=wRev();w.onchange=()=>LS.set('vin_wrev',w.checked?'1':'0')}}
 function toMain(){if($('menuS').classList.contains('open'))close('menuS')}
 /* Gehäusefarben: handgemischte (CSS) und berechnete aus Grundfarbe */
-const CSS_SHELLS=['after','slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
-const SHELL_META={after:'#fff8e6',slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
+const CSS_SHELLS=['birth','after','slot','juke','fire','rock','calc','zebra','cruiser','desert','brass','chrome','piano','burl','opart','psy','mod','flower','studio','dj','ref','glass','scifi','astro','rail','neon','pizza','sub','ir','gb','dots','clock','pop','lux','bhn','rosso','bros','croco','surreal','code','bau','saga','amp','w95','silver','black','gold','copper','glacier','burgundy','orange','deepblue','lavender','mist','sage','white','sky','lightgold'];
+const SHELL_META={birth:'#7a1020',after:'#fff8e6',slot:'#b30d16',juke:'#6a3a1a',fire:'#b30b0c',rock:'#86dbd2',calc:'#b9bdc3',zebra:'#f1e9d8',cruiser:'#1e2840',desert:'#e3ae6e',brass:'#d8dbdf',chrome:'#f6efdf',piano:'#0a0a0b',burl:'#c98d3e',opart:'#808080',psy:'#ffed00',mod:'#fbf6ea',flower:'#f58424',studio:'#222327',dj:'#2b2c30',ref:'#111111',wood:'#5a3a20',glass:'#c6e0df',scifi:'#020a0e',astro:'#0b1030',rail:'#0b2a1c',neon:'#3b0a5e',pizza:'#f6f2ea',sub:'#3a4c53',silver:'#c9ccd1',black:'#2a2b30',gold:'#d6b762',copper:'#c47a52',glacier:'#b3cde4',burgundy:'#6e2633',spice:'#0a0a0a',ir:'#e9e8e4',gb:'#cfccc4',dots:'#0b0603',clock:'#d8cfbb',pop:'#fbf7ee',lux:'#b86226',bhn:'#111113',rosso:'#c10f27',bros:'#5c94fc',croco:'#151d50',surreal:'#c4a36c',code:'#04170b',bau:'#efe9dc',saga:'#e8e8e6',amp:'#25282f',w95:'#c3c3c3',orange:'#e8803c',deepblue:'#3a4866',lavender:'#d3c4e5',mist:'#aec3df',sage:'#b6c5a9',white:'#ececea',sky:'#c6dcec',lightgold:'#e8d9ba'};
 const SHELL_BASE={p18black:'#2b2c30',p18silver:'#d6d8db',p17silver:'#d9dadd',airblack:'#26272b',airwhite:'#ecedea',i17black:'#2c2d30',e17black:'#25262a',e17white:'#efefed',e17pink:'#efd3d2',
   tiblack:'#3b3b3d',tiwhite:'#e3e1dc',tinatural:'#bab4a8',tidesert:'#c8ad91',i16black:'#2f3034',i16white:'#eeeeec',i16pink:'#f0b6c8',i16teal:'#8ec3bd',i16ultra:'#7181d8',e16black:'#212226',e16white:'#ebebe9'};
 const NOISE=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")`,NONE='linear-gradient(transparent,transparent)';
@@ -5727,6 +5749,37 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  window.waterWipe=e=>{if(!D.length||!live())return false;const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,g=-ang(),ca=Math.cos(g),sa=Math.sin(g),x=dx*ca-dy*sa,y=dx*sa+dy*ca;
    const n=D.length;D=D.filter(d=>Math.hypot(d.x-x,d.y-y)>.085+d.r);if(D.length===n)return false;draw();return true};
  window.__water=()=>D.length;window.__waterArea=()=>D.reduce((a,d)=>a+d.r*d.r*Math.PI,0)/(Math.PI*.25);window.__splash=()=>[P.length,R.length];addEventListener('resize',()=>setTimeout(draw,200))}
+/* v509 Birth: Mutterkuchen-Scheibe mit Adern (dreht mit der Platte, Rillen scheinen durch), Keimling in der Fruchtblase in der Mitte, Gehäuse als warme, gefaltete Membran mit Gefäßen – alles einmal erzeugt und zwischengespeichert */
+{const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let rs=7;const rnd=()=>(rs=(rs*1664525+1013904223)>>>0)/4294967296;
+ const vein=(c,x,y,a,len,w,depth,col,hi)=>{const seg=6;let px=x,py=y;for(let i=0;i<seg;i++){a+=(rnd()-.5)*.5;const nx=px+Math.cos(a)*len/seg,ny=py+Math.sin(a)*len/seg,ww=w*(1-i/seg*.5);c.strokeStyle=col;c.lineWidth=ww;c.beginPath();c.moveTo(px,py);c.lineTo(nx,ny);c.stroke();if(hi){c.strokeStyle=hi;c.lineWidth=ww*.3;c.beginPath();c.moveTo(px-ww*.15,py-ww*.15);c.lineTo(nx-ww*.15,ny-ww*.15);c.stroke()}
+   if(depth>0&&rnd()<.42)vein(c,nx,ny,a+(rnd()<.5?-1:1)*(.5+rnd()*.5),len*.55,ww*.6,depth-1,col,hi);px=nx;py=ny}};
+ const disc=S=>{rs=11;const cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d'),m=S/2,R=S/2;c.lineCap='round';
+   let g=c.createRadialGradient(m,m,R*.1,m,m,R);g.addColorStop(0,'#b8303e');g.addColorStop(.6,'#8e1626');g.addColorStop(.95,'#6a0c1a');g.addColorStop(1,'rgba(90,8,20,0)');c.fillStyle=g;c.beginPath();c.arc(m,m,R,0,6.283);c.fill();
+   /* Lappen (Kotyledonen) */for(let i=0;i<34;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*R*.85,x=m+Math.cos(a)*d,y=m+Math.sin(a)*d,r=R*(.08+rnd()*.1);g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rnd()<.5?'rgba(200,60,75,.45)':'rgba(70,6,16,.35)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
+   /* Gefäße strahlen von der Mitte aus */for(let i=0;i<9;i++){const a=i/9*6.283+rnd()*.3;vein(c,m+Math.cos(a)*R*.17,m+Math.sin(a)*R*.17,a,R*.8,R*.035,3,'rgba(70,6,30,.85)','rgba(255,150,170,.35)')}
+   for(let i=0;i<7;i++){const a=rnd()*6.283;vein(c,m+Math.cos(a)*R*.2,m+Math.sin(a)*R*.2,a+.3,R*.7,R*.02,3,'rgba(40,20,90,.55)','rgba(170,150,255,.25)')}
+   /* Rillen scheinen durch: Mitte etwas offener */c.globalCompositeOperation='destination-out';g=c.createRadialGradient(m,m,0,m,m,R);g.addColorStop(0,'rgba(0,0,0,.25)');g.addColorStop(.6,'rgba(0,0,0,.18)');g.addColorStop(1,'rgba(0,0,0,.05)');c.fillStyle=g;c.fillRect(0,0,S,S);c.globalCompositeOperation='source-over';return cv};
+ const embryo=(cv,S)=>{cv.width=cv.height=S;const c=cv.getContext('2d'),m=S/2,r=S*.15;
+   /* nasser Glanz (fest im Raum) */let g=c.createLinearGradient(0,0,S,S);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.35,'rgba(255,255,255,0)');g.addColorStop(.8,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,220,230,.12)');c.fillStyle=g;c.beginPath();c.arc(m,m,m,0,6.283);c.fill();
+   /* Fruchtblase */g=c.createRadialGradient(m-r*.3,m-r*.35,r*.1,m,m,r);g.addColorStop(0,'rgba(255,240,235,.55)');g.addColorStop(.7,'rgba(255,190,190,.35)');g.addColorStop(1,'rgba(255,150,160,.6)');c.fillStyle=g;c.beginPath();c.arc(m,m,r,0,6.283);c.fill();c.strokeStyle='rgba(255,230,235,.8)';c.lineWidth=r*.04;c.stroke();
+   /* Keimling: stilisierte, eingerollte Form (Kopf + gebogener Körper), weich leuchtend */c.save();c.translate(m,m);c.rotate(-.5);c.fillStyle='rgba(255,214,206,.95)';c.shadowColor='rgba(255,200,190,.9)';c.shadowBlur=r*.35;
+   c.beginPath();c.arc(-r*.12,-r*.28,r*.32,0,6.283);c.fill();
+   c.beginPath();c.moveTo(r*.12,-r*.38);c.bezierCurveTo(r*.62,-r*.25,r*.62,r*.35,r*.15,r*.52);c.bezierCurveTo(-r*.08,r*.62,-r*.3,r*.45,-r*.22,r*.28);c.bezierCurveTo(-r*.02,r*.32,r*.2,r*.22,r*.22,0);c.bezierCurveTo(r*.22,-r*.12,r*.05,-r*.15,-r*.02,-r*.05);c.closePath();c.fill();
+   c.shadowBlur=0;c.fillStyle='rgba(120,40,50,.5)';c.beginPath();c.arc(-r*.2,-r*.3,r*.05,0,6.283);c.fill();c.restore();
+   g=c.createRadialGradient(m-r*.45,m-r*.5,0,m-r*.45,m-r*.5,r*.3);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(m-r*.45,m-r*.5,r*.3,0,6.283);c.fill()};
+ const wall=(w,h)=>{rs=23;const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.lineCap='round';
+   let g=c.createRadialGradient(w/2,h*.62,0,w/2,h*.62,Math.max(w,h)*.8);g.addColorStop(0,'#e0606e');g.addColorStop(.35,'#a82234');g.addColorStop(.75,'#5e0a1a');g.addColorStop(1,'#2e030b');c.fillStyle=g;c.fillRect(0,0,w,h);
+   /* weiche Falten der Membran */for(let i=0;i<26;i++){const x=rnd()*w,y=rnd()*h,rx=w*(.15+rnd()*.35),ry=rx*(.25+rnd()*.4);c.save();c.translate(x,y);c.rotate(rnd()*3);g=c.createRadialGradient(0,-ry*.3,0,0,0,rx);g.addColorStop(0,'rgba(255,170,180,.16)');g.addColorStop(.6,'rgba(255,140,150,.05)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.scale(1,ry/rx);c.beginPath();c.arc(0,0,rx,0,6.283);c.fill();c.restore()}
+   /* Gefäße vom Rand */for(let i=0;i<14;i++){const side=i%4,x=side===0?0:side===1?w:rnd()*w,y=side===2?0:side===3?h:rnd()*h,a=Math.atan2(h*.6-y,w/2-x)+(rnd()-.5)*.8;vein(c,x,y,a,Math.min(w,h)*.55,Math.min(w,h)*.014,3,'rgba(70,6,28,.5)','rgba(255,150,170,.2)')}
+   return cv.toDataURL('image/jpeg',.86)};
+ const W=$('wheel'),ov=document.createElement('canvas');ov.className='biov';ov.setAttribute('aria-hidden','true');W.insertBefore(ov,W.children[2]||null);const em=document.createElement('canvas');em.className='biemb';em.setAttribute('aria-hidden','true');W.appendChild(em);
+ let dS=0,dImg=null,wK='';
+ const upd=()=>{const on=H.dataset.deck==='birth'&&LQ.matches||H.dataset.shell==='birth'&&!LQ.matches,sh=H.dataset.shell==='birth';
+   if(sh){const k=innerWidth+'x'+innerHeight;if(wK!==k){wK=k;const dp=Math.min(2,devicePixelRatio||1);H.style.setProperty('--biBg','url('+wall(Math.round(innerWidth*dp*.6),Math.round(innerHeight*dp*.6))+')')}}
+   if(!on){ov.style.visibility=em.style.visibility='hidden';return}ov.style.visibility=em.style.visibility='';
+   const r=W.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),S=Math.round(r.width*dp);if(!S)return;if(S!==dS){dS=S;dImg=disc(S);ov.width=ov.height=S;ov.getContext('2d').drawImage(dImg,0,0);embryo(em,S)}};
+ new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['data-shell','data-deck']});addEventListener('resize',()=>setTimeout(upd,150));setTimeout(upd,500);
+ window.__birth=()=>[getComputedStyle(ov).display,ov.style.visibility,!!getComputedStyle(H).getPropertyValue('--biBg')]}
 /* v508 Afterlife: Hintergrund (Strahlen + Tunnelringe zur Plattenmitte) und Sonne mit Korona/Protuberanzen auf der Platte; bewegt sich nur beim Spielen */
 {const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
  const bg=document.createElement('canvas');bg.id='afBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
