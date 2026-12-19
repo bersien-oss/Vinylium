@@ -402,7 +402,7 @@ html[data-shell=pizza]{background-size:auto;background-repeat:repeat}
 @media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=burl]{background:radial-gradient(90% 70% at 25% 10%,#5a3812,#2a1806 55%,#140b03)!important}html[data-shell=piano]{background:radial-gradient(90% 70% at 25% 10%,#1c1d22,#0a0a0d 45%,#010102)!important}html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
 /* v468: helle Bild-Matten (Kuhfell, Perlmutt) – Radsymbole dunkel, sonst weiß auf weiß */html.norec[data-matk=cow][data-matk] .wb,html.norec[data-matk=pearl][data-matk] .wb{color:#16110d!important;text-shadow:0 0 3px #fff,0 0 8px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.6)!important}html.norec[data-matk=cow][data-matk] .wb svg,html.norec[data-matk=pearl][data-matk] .wb svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.8))!important}
 /* v472 (user): Mod ohne Erdbeeren, Querformat-Hintergrund weiß */@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=mod]{background:#fff!important}}
-@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:#750787!important}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=psy]{background:url(looks/berlin-land.jpg) center/cover no-repeat,#750787!important}}
 /* v461 Zebra Player (looks/zebra-shell.svg) */
 html[data-shell=zebra]{--shell:url(looks/zebra-shell.jpg);--shellc:#f1e9d8;--edge:#0b0908;background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=zebra] .ipod>.screen{--bg:#0b0908;--card:#17140f;--line:#2e2a24;--ink:#f6efe0;--mut:#b5ab98;--wht:#fff;--acc:#f1e9d8;--main:#221e18;--link:#f6efe0;--hl:linear-gradient(180deg,#f6efe0,#d9cfbb)}
@@ -1818,7 +1818,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 478 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 479 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3012,7 +3012,8 @@ const CHANGES={
   475:['Berlin: wehende Regenbogenfahne aus glänzendem Satin, weht beim Abspielen im Hochformat'],
   476:['Mod: Teller als Kokarde (blau, weiß, rot), Plattenspieler weiß mit roter Kante'],
   477:['Leopard neu: aus einzelnen Haaren gezeichnet, mit fransigen Fleckrändern und Haarspitzen','Berlin im Querformat: Hintergrund einfarbig Lila'],
-  478:['Zebra und Kuhfell-Matte aus einzelnen Haaren gezeichnet, echte Fellstruktur']};
+  478:['Zebra und Kuhfell-Matte aus einzelnen Haaren gezeichnet, echte Fellstruktur'],
+  479:['Berlin im Querformat: Lila mit weichem Satinglanz und Licht von oben links']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
