@@ -2132,7 +2132,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 521 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 522 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3393,7 +3393,8 @@ const CHANGES={
   518:['Neuer Look Violin: Gehäuse aus dunkel lackiertem, geflammtem Ahorn mit Einlage und F-Löchern','Querformat: helles Fichtenholz als Hintergrund','Kleine Geige, Bratsche und Cello – ihre Bögen streichen beim Spielen'],
   519:['Neuer Look Ringbahn: S-Bahn-Farben Ocker und Rot','Alle 27 Bahnhöfe von S41/S42 der Reihe nach rund um die Platte, ein kleiner Zug fährt beim Spielen und hält an jedem Bahnhof','Vor dem Nadelaufsetzen ein Drei-Ton-Türsignal (nur Querformat)'],
   520:['Roulette-Look entfernt (Player und Plattenspieler); wer ihn gewählt hatte, bekommt wieder Studio'],
-  521:['On Air: Plattenmitte lange halten = Album komplett stoppen – Musik aus, Arm zurück, Platte in die Hülle, kein Fortsetzen-Punkt (wie nach dem App-Start)']};
+  521:['On Air: Plattenmitte lange halten = Album komplett stoppen – Musik aus, Arm zurück, Platte in die Hülle, kein Fortsetzen-Punkt (wie nach dem App-Start)'],
+  522:['Nach dem Öffnen der App springt der Plattenstapel auf das Album, das auf dem Teller liegt']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3425,8 +3426,8 @@ const CHANGES={
    const r=recs.find(x=>x.id===v.id);if(!r)return;if(window.platPend)return;
    const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&pr.id===r.id)return;/* Spotify steht noch auf genau dieser Platte → Start macht dort ohnehin weiter */
    platSet.restoring=1;try{await platSet(r,covURL.get(r.id)||safeUrl(r.coverUrl)||'',true)}finally{platSet.restoring=0}window._resume=v};
- let tries=0;const wait=()=>{tries++;if(recs.length&&(spSt!==null||tries>8||!spOn()))restore().finally(()=>{ready=true});else if(tries<20)setTimeout(wait,700);else ready=true};setTimeout(wait,2500);
- window.__resume=()=>({ls:LS.get('vin_resume'),pend:!!window.platPend,plat:platId,rs:window._resume||null})}
+ let tries=0;const wait=()=>{tries++;if(recs.length&&(spSt!==null||tries>8||!spOn()))restore().finally(()=>{ready=true;/* v522 (user): beim Start springt der Stapel auf das Album, das auf dem Teller liegt */setTimeout(()=>{try{const id=platId||(window.platPend&&window.platPend.id);if(!id||window.srchMode)return;const i=listItems().findIndex(e=>e.dataset.id===id);if(i>=0&&i!==sel){sel=i;hlMain(true);window.__stackJump=id}}catch(_){}},350)});else if(tries<20)setTimeout(wait,700);else ready=true};setTimeout(wait,2500);
+ window.__stackSel=()=>{try{const e=listItems()[sel];return e&&e.dataset.id}catch(_){return null}};window.__resume=()=>({ls:LS.get('vin_resume'),pend:!!window.platPend,plat:platId,rs:window._resume||null})}
 // Album auf den Teller legen: es liegt nur da, bis Start gedrückt wird (läuft gerade etwas, wird es angehalten und der Arm geht zur Stütze)
 // Läuft gerade die Einlaufrille (Platte dreht an, Arm senkt sich, Knistern), ist der Plattenspieler beschäftigt
 window.inylAlb=LS.get('vin_inylalb')||'';
