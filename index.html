@@ -1816,7 +1816,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 469 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 470 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2514,7 +2514,7 @@ function crackle(on,vol,endless){clearTimeout(crT);document.documentElement.data
 /* Plattenspieler-Modell fürs Querformat */
 /* Eigennamen der Looks an EINER Stelle (leicht änderbar, z. B. vor dem Verkauf) */
 const LOOK_NAME={sub:'Submarine',ir:'Spice (Total)',gb:'G-Boy (Total)',bhn:'Berghain',xray:'Ash (Total)',croco:'Croco',surreal:'Surreal',analyst:'Analyst',code:'Code Rain',bau:'Bauhaus'}/* v391 (user): Looks, die die ganze App umfärben, tragen „(Total)“ */;
-const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Classic'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['spice','Ivory & Ebony'],['xray','Ash'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Pearl'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['gb','G-Boy']];
+const DECKS=[['','Studio'],['dj','DJ-Deck'],['ref','Ebony'],['silver','Hi-Fi Silver'],['glass','Glass'],['scifi','Metron'],['astro','Apollo'],['cruiser','Star Cruiser'],['saga','Space Saga'],['dots','Dots'],['clock','Timeless'],['pop','Pop Art'],['lux','Monaco'],['croco',LOOK_NAME.croco],['surreal',LOOK_NAME.surreal],['analyst',LOOK_NAME.analyst],['code',LOOK_NAME.code],['rail','Steampunk'],['bau',LOOK_NAME.bau],['sub','Submarine'],['ir','Spice'],['spice','Ivory & Ebony'],['xray','Ash'],['bhn',LOOK_NAME.bhn],['rosso','Racing Red'],['bros','Brothers'],['amp','Retro'],['w95','Desktop 95'],['desert','Desert'],['brass','Silver & Brass'],['chrome','Pearl'],['piano','Piano Black'],['burl','Burl & Gold'],['neon','Neon City'],['opart','Op-Art'],['psy','Psychedelic'],['mod','Strawberry Mod'],['flower','Flower Power'],['pizza','Pizza'],['zebra','Zebra'],['gb','G-Boy']];
 /* Modell-Liste immer aus DECKS bauen, damit neue Plattenspieler auch auswählbar sind */
 $('deckSel').innerHTML=DECKS.map(d=>`<option value="${d[0]}">${esc(t(d[1]))}</option>`).join('');
 function setDeck(v){if(!DECKS.some(d=>d[0]===v))v='';setTimeout(matDraw,0);setTimeout(()=>{try{ldFit()}catch(_){}},0);LS.set('vin_deck',v);if(v)document.documentElement.dataset.deck=v;else delete document.documentElement.dataset.deck;$('deckSel').value=v;$('deckT').textContent=t(DECKS.find(d=>d[0]===v)[1])}
@@ -3001,7 +3001,8 @@ const CHANGES={
   466:['Apollo Player: fotorealistische Milchstraße mit Sternwolken, Staubbändern und Nebeln'],
   467:['Pearl-Teller: silbergraues Perlmutt nach deinem Foto, wolkig mit dunklen Schlieren und Glanz','Piano Black: Glanz bewegt sich auch über 90° weiter, auch im Querformat','Piano Black Player: Schatten oben und Strich links entfernt'],
   468:['Zebra fotorealistisch: echtes Fell mit Haarstruktur, Player und Plattenspieler','Burl & Gold Player: plüschiges Leopardenfell nach deinem Foto, mit heller Mittelbahn','Kuhfell-Matte fotorealistisch, Radsymbole darauf gut lesbar'],
-  469:['Walnut entfernt, wer ihn hatte, bekommt Studio','Classic Player: echtes schwarz gebeiztes Eschenholz statt Vorhang-Streifen']};
+  469:['Walnut entfernt, wer ihn hatte, bekommt Studio','Classic Player: echtes schwarz gebeiztes Eschenholz statt Vorhang-Streifen'],
+  470:['Classic heißt jetzt Ebony, als Player und Plattenspieler']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
