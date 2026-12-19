@@ -308,7 +308,7 @@ html[data-shell=code] .ipod>.screen .batt{border-color:#3dff6a}html[data-shell=c
 #codeRain{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#000}
 #codeRain.on{opacity:1;pointer-events:auto}
 /* v458 (user): Retro-Player – nach 5 s Wiedergabe ohne Eingabe erscheint ein LCD-Equalizer im Display, Tippen blendet aus */
-#ampEq{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#030603}#ampEq.on{opacity:1;pointer-events:auto}#ampEq.eat{pointer-events:auto}#codeRain.eat{pointer-events:auto}
+#gbBlk{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#9bbc0f;image-rendering:pixelated}#gbBlk.on{opacity:1;pointer-events:auto}#gbBlk.eat{pointer-events:auto}#ampEq{position:absolute;inset:0;width:100%;height:100%;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .8s;background:#030603}#ampEq.on{opacity:1;pointer-events:auto}#ampEq.eat{pointer-events:auto}#codeRain.eat{pointer-events:auto}
 /* v445 (user: zu jedem Plattenspieler ein passender Player-Look) – Paket 1: Metron, Apollo, Railway, Neon City, Pizza. Gleiche IDs wie die Plattenspieler, damit Pair sie findet */
 html[data-shell=scifi]{--shell:radial-gradient(70% 40% at 50% 30%,rgba(0,240,255,.14),rgba(0,240,255,0) 70%),url(looks/metron-deck.svg);--shellc:#020a0e;--edge:#00343c;background-size:100% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-blend-mode:normal,normal}
 html[data-shell=scifi] .ipod>.screen{--bg:#020c10;--card:#06181e;--line:#0b3a44;--ink:#bff8ff;--mut:#5fb8c4;--wht:#e8feff;--acc:#00e6ff;--main:#06303a;--link:#bff8ff;--hl:linear-gradient(180deg,#00b8cc,#00788a)}
@@ -1819,7 +1819,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 484 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 485 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2093,7 +2093,7 @@ function eqPos(){const h=document.documentElement;if(h.dataset.shell!=='amp'||LA
 setInterval(()=>{if(!document.hidden)try{eqPos()}catch(_){}},700);
 /* Handheld (v372): Steuerkreuz ↑↓ blättern, → wählen, ← zurück; A bestätigt, B Titelliste (wie ☰), Select = MENU, Start = Start/Pause; Halten wiederholt */
 (()=>{const P=$('gbPad');if(!P)return;const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
-  const act={gbA:()=>key('Enter'),gbB:()=>{tick();$('wPlus').click()},gbSel:()=>{tick();$('wMenu').click()},gbSt:()=>{tick();$('ssB').click()}};
+  const act={gbA:()=>key('Enter'),gbB:()=>{tick();if(window.__blkPlay&&window.__blkPlay())return key(' ');$('wPlus').click()},gbSel:()=>{tick();if(window.__blkPlay&&window.__blkPlay())return key('Escape');$('wMenu').click()},gbSt:()=>{tick();$('ssB').click()}};
   let rt=0,ri=0;const stop=()=>{clearTimeout(rt);clearInterval(ri);P.querySelectorAll('.dn').forEach(x=>x.classList.remove('dn'))};
   P.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();stop();b.classList.add('dn');haptic(8);
     const k=b.dataset.k;if(k){if(k==='ArrowUp'||k==='ArrowDown')tick();key(k);if(k==='ArrowUp'||k==='ArrowDown')rt=setTimeout(()=>{ri=setInterval(()=>key(k),90)},420);return}
@@ -3019,7 +3019,8 @@ const CHANGES={
   481:['Burl & Gold heißt jetzt Leo'],
   482:['Ebony heißt jetzt Black Wood'],
   483:['Piano Black heißt jetzt Ebony','Pearl heißt jetzt Ivory: glänzender Elfenbeinlack wie weiße Klaviertasten, Glanz folgt der Neigung','Alter Look Ivory (Schwarz-Weiß) und sein Liedtext-Look entfernt'],
-  484:['Leo Plattenspieler: Gehäuse im Leopardenfell wie der Player, mit Goldrahmen']};
+  484:['Leo Plattenspieler: Gehäuse im Leopardenfell wie der Player, mit Goldrahmen'],
+  485:['G-Boy: nach 5 s Musik läuft „Blocks“ im Display, fallende Steine in Grün','Mit „SPIELEN“ selbst spielen: Steuerkreuz schiebt, A dreht, B lässt fallen, Select beendet']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5377,6 +5378,61 @@ function syncCu(){const c=cfgOf($('shell').value);if(!c)return;for(const id in F
    const ok=H.dataset.shell==='amp'&&play&&!document.hidden&&!H.classList.contains('runout')&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches&&!document.querySelector('.updw.on');
    if(!ok){hide();return}if(!on&&now-playSince>=5000&&now-lastIn>=5000)show()},400);
  window.__ampEq=()=>on;}
+/* v485 (user): G-Boy „Blocks“ – nach 5 s Wiedergabe ohne Eingabe läuft im Display ein selbstspielendes Fallende-Blöcke-Spiel (eigene Umsetzung, 4 Grüntöne, keine fremden Namen/Logos/Musik). Nur Hochformat, Tippen blendet aus und wird verschluckt */
+{const H=document.documentElement,cv=document.createElement('canvas');cv.id='gbBlk';cv.setAttribute('aria-hidden','true');$('screen').appendChild(cv);const c=cv.getContext('2d');
+ const C=['#9bbc0f','#8bac0f','#306230','#0f380f'],GW=10,GH=18,P=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[2,0],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
+ let g,cur,tgt,clr=null,clrT=0,score=0,lines=0,play=false,over=0,dropT=0,soft=false,best=+(LS.get('vin_blkbest')||0),nxt=Math.floor(Math.random()*7),btn=null,on=false,raf=0,last=0,lastIn=Date.now(),playSince=0,eatT=0,stepT=0;
+ const rot=(b,r)=>{let o=b;for(let k=0;k<r;k++)o=o.map(([x,y])=>[-y,x]);const mx=Math.min(...o.map(q=>q[0])),my=Math.min(...o.map(q=>q[1]));return o.map(([x,y])=>[x-mx,y-my])};
+ const fits=(b,x,y)=>b.every(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&X<GW&&Y<GH&&(Y<0||!g[Y][X])});
+ const reset=()=>{g=[...Array(GH)].map(()=>Array(GW).fill(0));score=0;lines=0};const bestUp=()=>{if(play&&score>best){best=score;LS.set('vin_blkbest',String(best))}};
+ const plan=b=>{let best=null;for(let r=0;r<4;r++){const s=rot(b,r),w=Math.max(...s.map(q=>q[0]))+1;for(let x=0;x<=GW-w;x++){let y=-2;if(!fits(s,x,y))continue;while(fits(s,x,y+1))y++;
+     const t=g.map(row=>row.slice());s.forEach(([dx,dy])=>{if(y+dy>=0)t[y+dy][x+dx]=1});let full=0,holes=0,agg=0,bump=0,hs=[];
+     for(let Y=0;Y<GH;Y++)if(t[Y].every(v=>v))full++;
+     for(let X=0;X<GW;X++){let top=GH;for(let Y=0;Y<GH;Y++)if(t[Y][X]){top=Y;break}hs.push(GH-top);for(let Y=top+1;Y<GH;Y++)if(!t[Y][X])holes++}
+     agg=hs.reduce((a,b)=>a+b,0);for(let X=0;X<GW-1;X++)bump+=Math.abs(hs[X]-hs[X+1]);
+     const sc=.76*full-.51*agg-.36*holes-.18*bump+Math.random()*.3;if(!best||sc>best.sc)best={sc,r,x}}}return best};
+ const spawn=()=>{const k=nxt;nxt=Math.floor(Math.random()*P.length);const b=P[k],pl=play?{r:0,x:3}:plan(b);if(!pl){reset();return spawn()}cur={b:rot(b,0),base:b,r:0,x:3,y:-2,col:1+(k%3)};tgt=pl;if(play&&!fits(cur.b,cur.x,cur.y)){bestUp();over=performance.now();cur=null}};
+ const step=()=>{if(over){if(performance.now()-over>2200){over=0;reset();spawn()}return}if(clr){if(performance.now()-clrT>420){clr.forEach(Y=>{g.splice(Y,1);g.unshift(Array(GW).fill(0))});lines+=clr.length;score+=[0,40,100,300,1200][clr.length]*(1+(lines/10|0));bestUp();clr=null;spawn()}return}
+   if(!cur){spawn();if(!cur)return}if(play){const now=performance.now(),iv=soft?40:Math.max(90,620-(lines/10|0)*60);if(now-dropT<iv)return;dropT=now;if(soft)score++}else if(cur.r!==tgt.r){const nb=rot(cur.base,cur.r+1);if(fits(nb,cur.x,cur.y)){cur.r++;cur.b=nb}else cur.r=tgt.r,cur.b=rot(cur.base,tgt.r)}
+   else if(cur.x!==tgt.x){const nx=cur.x+Math.sign(tgt.x-cur.x);if(fits(cur.b,nx,cur.y))cur.x=nx}
+   if(fits(cur.b,cur.x,cur.y+1)){cur.y++;return}
+   if(cur.y<0&&cur.b.some(([,dy])=>cur.y+dy<0)){if(play){bestUp();over=performance.now();cur=null;return}reset();cur=null;return}
+   cur.b.forEach(([dx,dy])=>{g[cur.y+dy][cur.x+dx]=cur.col});cur=null;const f=[];for(let Y=0;Y<GH;Y++)if(g[Y].every(v=>v))f.push(Y);if(f.length){clr=f;clrT=performance.now()}else spawn()};
+ const size=()=>{const b=$('screen').getBoundingClientRect(),d=2;cv.width=Math.max(1,Math.round(b.width*d));cv.height=Math.max(1,Math.round(b.height*d))};
+ const cell=(x,y,s,ox,oy,k)=>{c.fillStyle=C[3];c.fillRect(ox+x*s,oy+y*s,s-1,s-1);c.fillStyle=C[k===1?1:k===2?0:2];c.fillRect(ox+x*s+s*.18,oy+y*s+s*.18,s*.64-1,s*.64-1);if(k===3){c.fillStyle=C[3];c.fillRect(ox+x*s+s*.36,oy+y*s+s*.36,s*.28,s*.28)}};
+ const draw=ts=>{raf=requestAnimationFrame(draw);if(ts-stepT>(clr?60:play?16:110)){stepT=ts;step()}if(ts-last<33)return;last=ts;const W=cv.width,Hh=cv.height;c.fillStyle=C[0];c.fillRect(0,0,W,Hh);
+   const s=Math.floor(Math.min((Hh*.9)/GH,(W*.62)/GW)),bw=s*GW,bh=s*GH,ox=Math.round(W*.06),oy=Math.round((Hh-bh)/2);
+   c.fillStyle=C[1];c.fillRect(ox-s*.3,oy-s*.3,bw+s*.6,bh+s*.6);c.fillStyle=C[0];c.fillRect(ox,oy,bw,bh);
+   for(let Y=0;Y<GH;Y++)for(let X=0;X<GW;X++){const v=g[Y][X];if(!v)continue;if(clr&&clr.includes(Y)&&Math.floor(ts/90)%2)continue;cell(X,Y,s,ox,oy,v)}
+   if(cur)cur.b.forEach(([dx,dy])=>{if(cur.y+dy>=0)cell(cur.x+dx,cur.y+dy,s,ox,oy,cur.col)});
+   const tx=ox+bw+s*1.2,fs=Math.round(s*1.15);c.fillStyle=C[3];c.font=fs+"px 'VT323',ui-monospace,monospace";c.textBaseline='top';c.textAlign='left';
+   c.fillText('SCORE',tx,oy);c.fillText(String(score).padStart(6,'0'),tx,oy+fs*1.1);c.fillText('LINES',tx,oy+fs*2.8);c.fillText(String(lines),tx,oy+fs*3.9);
+   c.fillText('NEXT',tx,oy+fs*5.6);c.fillStyle=C[2];c.fillRect(tx,oy+fs*6.8,s*3.2,s*3.2);c.fillStyle=C[0];c.fillRect(tx+s*.25,oy+fs*6.8+s*.25,s*2.7,s*2.7);
+   P[nxt].forEach(([dx,dy])=>cell(dx,dy,Math.floor(s*.6),tx+s*.45,oy+fs*6.8+s*.9,1+(nxt%3)));
+   c.fillStyle=C[3];c.fillText('BEST',tx,oy+fs*10.6);c.fillText(String(best).padStart(6,'0'),tx,oy+fs*11.7);
+   if(!play){btn={x:tx,y:oy+bh-fs*1.9,w:W-tx-W*.05,h:fs*1.7};c.fillStyle=C[3];c.fillRect(btn.x,btn.y,btn.w,btn.h);c.fillStyle=C[0];c.textAlign='center';c.fillText('SPIELEN',btn.x+btn.w/2,btn.y+fs*.3);c.textAlign='left'}
+   else if(over){c.fillStyle=C[3];c.fillRect(ox,oy+bh*.4,bw,bh*.16);c.fillStyle=C[0];c.textAlign='center';c.fillText('GAME OVER',ox+bw/2,oy+bh*.44);c.textAlign='left'}
+   else{c.fillStyle=C[2];c.fillText('SELECT',tx,oy+bh-fs*2.1);c.fillText('= ENDE',tx,oy+bh-fs*1.1)}};
+ const show=()=>{if(on)return;on=true;play=false;over=0;size();reset();cur=null;clr=null;cv.classList.add('on');last=0;raf=requestAnimationFrame(draw)};
+ const hide=()=>{if(!on)return;on=false;play=false;soft=false;cv.classList.remove('on');cancelAnimationFrame(raf);cv.classList.add('eat');clearTimeout(eatT);eatT=setTimeout(()=>cv.classList.remove('eat'),450)};
+ const inBtn=(cx,cy)=>{if(!btn)return false;const r=cv.getBoundingClientRect(),x=(cx-r.left)*cv.width/r.width,y=(cy-r.top)*cv.height/r.height;return x>=btn.x&&x<=btn.x+btn.w&&y>=btn.y-8&&y<=btn.y+btn.h+8};
+ const start=()=>{play=true;over=0;soft=false;reset();cur=null;clr=null;spawn();dropT=performance.now();lastIn=Date.now()};
+ /* Spielmodus: Steuerkreuz links/rechts schiebt, hoch oder A dreht, runter fällt schneller, B lässt fallen, Select beendet; Start bleibt Play/Pause der Musik */
+ addEventListener('keydown',e=>{if(!on||!play)return;const k=e.key;lastIn=Date.now();
+   if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();hide();return}
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(k))return;e.preventDefault();e.stopImmediatePropagation();if(!cur||over||clr)return;
+   if(k==='ArrowLeft'||k==='ArrowRight'){const nx=cur.x+(k==='ArrowLeft'?-1:1);if(fits(cur.b,nx,cur.y))cur.x=nx}
+   else if(k==='ArrowUp'||k==='Enter'){const nb=rot(cur.base,cur.r+1);for(const kx of [0,-1,1,-2,2])if(fits(nb,cur.x+kx,cur.y)){cur.r++;cur.b=nb;cur.x+=kx;break}}
+   else if(k==='ArrowDown'){soft=true;clearTimeout(start.st);start.st=setTimeout(()=>{soft=false},140)}
+   else if(k===' '){let n=0;while(fits(cur.b,cur.x,cur.y+1)){cur.y++;n++}score+=n*2;dropT=0}},{capture:true});
+ cv.addEventListener('pointerdown',e=>{if(!on||play||!inBtn(e.clientX,e.clientY))return;e.preventDefault();e.stopImmediatePropagation();tick();start()});
+ ['pointerdown','touchstart','wheel','keydown'].forEach(n=>addEventListener(n,ev=>{lastIn=Date.now();if(play)return;if(on&&ev.target===cv&&(n==='pointerdown'||n==='touchstart')){const t=ev.touches?ev.touches[0]:ev;if(inBtn(t.clientX,t.clientY))return}hide()},{capture:true,passive:true}));
+ addEventListener('resize',()=>{if(on)size()});
+ setInterval(()=>{const now=Date.now(),pl=H.classList.contains('sp-play');if(!pl)playSince=0;else if(!playSince)playSince=now;
+   if(on&&play&&H.dataset.shell==='gb'&&!document.hidden&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches)return;
+   const ok=H.dataset.shell==='gb'&&pl&&!document.hidden&&!H.classList.contains('runout')&&matchMedia('(orientation:portrait),(max-aspect-ratio:5/4)').matches&&!document.querySelector('.updw.on');
+   if(!ok){hide();return}if(!on&&now-playSince>=5000&&now-lastIn>=5000)show()},400);
+ window.__gbBlk=()=>on;window.__blkPlay=()=>on&&play;window.__blkStart=()=>{if(on)start()};window.__blkState=()=>({score,lines,best,cur:cur&&{x:cur.x,y:cur.y,r:cur.r}});}
 /* v419 Railway (user): beim Start der Platte pfeift die Dampflok (eigener Synth-Klang, nur mit Klick-Tönen an); beim Spielen baut sich Dampf auf, bis man den Bildschirm kaum noch sieht. Berühren/Wischen/Taste pustet ihn weg, die Bedienung reagiert trotzdem */
 function rlWhistle(){if(!clickOn())return;try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
   const t=ac.currentTime+.05,out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.11,t+.12);out.gain.setValueAtTime(.11,t+1.25);out.gain.linearRampToValueAtTime(.07,t+1.5);out.gain.linearRampToValueAtTime(.11,t+1.6);out.gain.setValueAtTime(.11,t+2.3);out.gain.exponentialRampToValueAtTime(.0005,t+2.9);out.connect(ac.destination);
