@@ -1589,7 +1589,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <button class="mi" id="vA" aria-pressed="false">Gesamte Sammlung<span class="mv" id="nA"></span></button>
     <button class="mi" id="sortB">Sortieren<span class="mv" id="sortV"></span></button>
     <div hidden><select id="sort" aria-label="Sortierung"><option value="new">Zuletzt hinzugefügt</option><option value="artist">Interpret A–Z</option><option value="title">Titel A–Z</option><option value="year">Erscheinungsjahr</option><option value="rating">Bewertung</option><option value="land">Nach Land</option></select><select id="genre" aria-label="Genre"><option value="">Alle Genres</option></select></div>
-    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="full">Vollbild ↔</option><option value="crate">Vollbild ↕</option><option value="grid">Raster</option><option value="list">Liste</option></select></label>
+    <label class="mi">Ansicht<select id="vmode" aria-label="Ansicht"><option value="full">Vollbild ↔</option><option value="crate">Box</option><option value="grid">Raster</option><option value="list">Liste</option></select></label>
     <button class="mi" id="delB">Alben löschen</button>
     <button class="mi" id="slpB" hidden>Sleep-Timer<span class="mv" id="slpV"></span></button>
     <button class="mi" id="bkM">Backup</button>
@@ -1799,7 +1799,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 456 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 457 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2971,7 +2971,8 @@ const CHANGES={
   453:['Steampunk: schlanker Messingrahmen, Gleis und Lok berühren ihn nicht mehr'],
   454:['Neon City: die Streifensonne steht auf jedem iPhone sichtbar zwischen Display und Rad'],
   455:['Steampunk: der Dampf steigt jetzt aus dem Schornstein der fahrenden Lok'],
-  456:['Code Rain Player: Gehäuse jetzt tief dunkelgrün']};
+  456:['Code Rain Player: Gehäuse jetzt tief dunkelgrün'],
+  457:['Ansicht „Vollbild ↕“ heißt jetzt „Box“ und füllt das Display mehr aus']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -4723,7 +4724,7 @@ $('grid').addEventListener('touchstart',fsStop,{passive:true});
 /* Umblättern im Vollbild: beim Wischen bleibt jedes Cover am Platz, das obere klappt um die linke Kante weg */
 {let fr=0;const CV=['--fx','--fr','--ff','--fz','--fo','--cx','--cy','--cs','--sx','--sy','--cr'];
   /* v392 (user, ersetzt v353 „füllt das Display“): vordere Platte kleiner (CS0), damit man die Platten dahinter in 3D herausschauen sieht */
-  const CS0=.76;
+  const CS0=.88;/* v457 (user: Box füllt das Display mehr aus) */
   // Box (user v353: füllt das Display ganz aus): Cover stehen wie in einer Plattenkiste hintereinander; beim Blättern kippt das vordere nach vorn, die nächsten schauen oben heraus
   const crate=(g,w,L)=>{for(const el of g.children){if(!el.classList.contains('rec'))continue;const p=(el.offsetLeft-L)/w,st=el.style;
       if(p<=-1.02||p>=5.02){st.setProperty('--fx',(-p*w).toFixed(1)+'px');st.setProperty('--ff','opacity(0)');st.setProperty('--fz','0');continue}
