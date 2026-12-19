@@ -501,6 +501,7 @@ html:is([data-shell=earth],[data-deck=earth]):is([data-eawx=rain],[data-eawx=sno
 #eaBar.hot .eat{color:#ffb37a;text-shadow:0 0 8px rgba(255,120,60,.7)}
 #eaT{font:700 11px/1 system-ui,-apple-system,Helvetica,sans-serif;letter-spacing:.04em;color:#ffd2a8;min-width:44px}
 #eaWx{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f0a020 70%,#b86a08);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.5)}
+#eaWx{position:relative}#eaWx.live::after{content:'';position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 1.5px #12202e}#eaT i{font-style:normal;color:#ff8a5c;font-size:.85em;margin-left:3px}
 #eaWx[data-wx=rain]{background:radial-gradient(circle at 35% 30%,#c4d2e2,#62748a 70%,#34404e)}
 #eaWx[data-wx=snow]{background:radial-gradient(circle at 35% 30%,#ffffff,#c8d8ec 70%,#8aa2c0);color:#2a4a70}
 @media (orientation:portrait),(max-aspect-ratio:5/4){html[data-shell=earth] #eaBar{display:flex;left:50%;top:var(--ldY);transform:translate(-50%,-50%)}
@@ -2132,7 +2133,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 522 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 523 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3394,7 +3395,8 @@ const CHANGES={
   519:['Neuer Look Ringbahn: S-Bahn-Farben Ocker und Rot','Alle 27 Bahnhöfe von S41/S42 der Reihe nach rund um die Platte, ein kleiner Zug fährt beim Spielen und hält an jedem Bahnhof','Vor dem Nadelaufsetzen ein Drei-Ton-Türsignal (nur Querformat)'],
   520:['Roulette-Look entfernt (Player und Plattenspieler); wer ihn gewählt hatte, bekommt wieder Studio'],
   521:['On Air: Plattenmitte lange halten = Album komplett stoppen – Musik aus, Arm zurück, Platte in die Hülle, kein Fortsetzen-Punkt (wie nach dem App-Start)'],
-  522:['Nach dem Öffnen der App springt der Plattenstapel auf das Album, das auf dem Teller liegt']};
+  522:['Nach dem Öffnen der App springt der Plattenstapel auf das Album, das auf dem Teller liegt'],
+  523:['Erde: echtes Wetter von deinem Ort (Regen, Schnee, Sonne)','Temperatur echt, plus Erwärmung beim Hören','Wetter-Knopf: Live › Sonne › Regen › Schnee']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -6136,8 +6138,21 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  const W=$('wheel'),cv=document.createElement('canvas');cv.className='eaov';cv.setAttribute('aria-hidden','true');W.insertBefore(cv,W.children[2]||null);
  const sky=document.createElement('canvas');sky.id='eaSky';sky.setAttribute('aria-hidden','true');document.body.insertBefore(sky,document.body.firstChild);
  const bar=document.createElement('div');bar.id='eaBar';bar.innerHTML='<button type="button" id="eaWx" aria-label="Wetter"></button><span class="eat">SAVE THE PLANET</span><b id="eaT"></b>';document.body.appendChild(bar);
- const wb=$('eaWx'),eaT=$('eaT');const wxShow=()=>{wb.textContent=WXI[WX[wx]];wb.dataset.wx=WX[wx];H.dataset.eawx=WX[wx]};wxShow();
- wb.addEventListener('pointerdown',e=>e.stopPropagation());wb.onclick=e=>{e.stopPropagation();haptic(4);latch('lamp');wx=(wx+1)%3;LS.set('vin_eawx',wx);wxShow();CL=null;skyUp(1);rend()};
+ const wb=$('eaWx'),eaT=$('eaT');let live=LS.get('vin_eawxl')!=='0',wd=null;try{wd=JSON.parse(LS.get('vin_eawxd')||'null')}catch(e){}if(live&&wd&&wd.wx!=null)wx=wd.wx;
+ const wxShow=()=>{wb.textContent=WXI[WX[wx]];wb.dataset.wx=WX[wx];wb.classList.toggle('live',live);H.dataset.eawx=WX[wx];tShow()};
+ /* v523 echtes Wetter (Open-Meteo, ohne Schlüssel): Standort wird nur gefragt, wenn der Erde-Look aktiv ist; ohne Erlaubnis ungefährer Ort aus der Zeitzone (z. B. Europe/Berlin → Berlin), sonst bleibt das letzte Wetter */
+ const T_DEC=()=>LANG==='en'?'.':',';
+ const tShow=()=>{const dec=T_DEC(),hw=(heat*2.4).toFixed(1).replace('.',dec);if(live&&wd&&wd.temp!=null){eaT.innerHTML=(wd.temp+heat*2.4).toFixed(1).replace('.',dec)+' °C'+(heat>.02?' <i>+'+hw+'</i>':'');eaT.title=(wd.place||'')}else{eaT.textContent='+'+hw+' °C';eaT.title=''}};
+ const wmo=c=>(c>=71&&c<=77)||c===85||c===86?2:(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95?1:0;
+ let wxBusy=0,geoAsk=0;const tzCity=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const c=z.split('/').pop().replace(/_/g,' ');return /^[A-Za-z .'-]{3,}$/.test(c)&&!/^(UTC|GMT|Etc)/.test(z)?c:''}catch(e){return ''}};
+ const pos=()=>new Promise(res=>{if(LS.get('vin_eageo')==='no'||!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>{LS.set('vin_eageo','ok');res({lat:p.coords.latitude,lon:p.coords.longitude,place:''})},er=>{if(er&&er.code===1)LS.set('vin_eageo','no');res(null)},{maximumAge:30*60000,timeout:12000,enableHighAccuracy:false})});
+ const wxGet=async f=>{if(!live||wxBusy||!anyE())return;if(!f&&wd&&Date.now()-wd.t<15*60000)return;wxBusy=1;try{let at=await pos();
+   if(!at){const c=tzCity();if(c){const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name='+encodeURIComponent(c))).json();const r=g&&g.results&&g.results[0];if(r)at={lat:r.latitude,lon:r.longitude,place:r.name}}}
+   if(!at)return;const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+at.lat.toFixed(2)+'&longitude='+at.lon.toFixed(2)+'&current=temperature_2m,weather_code&timezone=auto')).json();const cu=j&&j.current;if(!cu)return;
+   wd={t:Date.now(),code:cu.weather_code,temp:+cu.temperature_2m,place:at.place||'',wx:wmo(cu.weather_code)};LS.set('vin_eawxd',JSON.stringify(wd));window.__eaWxN=(window.__eaWxN||0)+1;
+   if(live&&wd.wx!==wx){wx=wd.wx;CL=null;skyUp(1);rend()}wxShow()}catch(e){}finally{wxBusy=0}};
+ wxShow();setInterval(()=>wxGet(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxGet()});
+ wb.addEventListener('pointerdown',e=>e.stopPropagation());wb.onclick=e=>{e.stopPropagation();haptic(4);latch('lamp');if(live){live=0;wx=0}else if(wx<2)wx++;else{live=1;if(wd&&wd.wx!=null)wx=wd.wx}LS.set('vin_eawxl',live?'1':'0');if(!live)LS.set('vin_eawx',wx);wxShow();CL=null;skyUp(1);rend();if(live){toast('Wetter: echt, live'+(wd&&wd.place?' ('+wd.place+')':''));wxGet(1)}else toast('Wetter: '+['Sonne','Regen','Schnee'][wx]+' (fest)')};
  const AX=23.4*Math.PI/180,Px=Math.sin(AX),Py=-Math.cos(AX),E1x=Math.cos(AX),E1y=Math.sin(AX),L0=[-.56,-.46,.69],Ln=Math.hypot(...L0),L=L0.map(v=>v/Ln),Hv=[L[0],L[1],L[2]+1],Hn=Math.hypot(...Hv),HH=Hv.map(v=>v/Hn);
  let S=0,img=null,lon0=0,last=0,sn=wx===2?1:0;
  const rend=()=>{if(!D)return;if(!CL||clMode!==wx)clouds();const r=W.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),s=Math.min(360,Math.round(r.width*dp));if(!s)return;if(s!==S){S=s;cv.width=cv.height=s;img=cv.getContext('2d').createImageData(s,s)}
@@ -6168,12 +6183,11 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  const on=()=>(H.dataset.deck==='earth'&&LQ.matches)||(H.dataset.shell==='earth'&&!LQ.matches),anyE=()=>H.dataset.shell==='earth'||H.dataset.deck==='earth';
  let saveT=0;const loop=now=>{requestAnimationFrame(loop);const pl=H.classList.contains('sp-play');const dt=Math.min(.25,(now-(last||now))/1000);
    if(!anyE()){last=now;return}if(pl)heat=Math.min(1,heat+dt/1500);else heat=Math.max(0,heat-dt/3000);sn+=((wx===2?1:0)-sn)*Math.min(1,dt*.25);
-   if(now-saveT>4000){saveT=now;LS.set('vin_eaheat',heat.toFixed(4));skyUp();eaT.textContent='+'+(heat*2.4).toFixed(1).replace('.',T_DEC())+' °C';bar.classList.toggle('hot',heat>.5)}
+   if(now-saveT>4000){saveT=now;LS.set('vin_eaheat',heat.toFixed(4));skyUp();tShow();bar.classList.toggle('hot',heat>.5)}
    if(wx)sk();if(!on()){last=now;return}if(now-last<(pl?80:1200))return;last=now;if(pl)lon0+=dt*.22;rend()};
- const T_DEC=()=>LANG==='en'?'.':',';
- const im=new Image();im.onload=()=>{prep(im);rend()};const load=()=>{if(!D&&!im.src&&anyE())im.src='looks/earth-day.jpg'};
+ const im=new Image();im.onload=()=>{prep(im);rend()};const load=()=>{if(anyE())wxGet();if(!D&&!im.src&&anyE())im.src='looks/earth-day.jpg'};
  new MutationObserver(()=>{load();skyUp(1);S=0;if(!wx)sky.getContext('2d').clearRect(0,0,sky.width,sky.height);rend()}).observe(H,{attributes:true,attributeFilter:['data-shell','data-deck']});addEventListener('resize',()=>setTimeout(()=>{S=0;rend()},200));setTimeout(()=>{load();skyUp(1)},300);requestAnimationFrame(loop);
- window.__earth=(set)=>{if(set&&'heat' in set){heat=set.heat;skyUp(1);rend()}if(set&&'wx' in set){wx=set.wx;wxShow();CL=null;sn=wx===2?1:0;skyUp(1);rend()}return [getComputedStyle(cv).display,!!D,wx,+heat.toFixed(3),getComputedStyle(bar).display]}}
+ window.__earth=(set)=>{if(set&&'heat' in set){heat=set.heat;skyUp(1);rend()}if(set&&'wx' in set){live=0;wx=set.wx;wxShow();CL=null;sn=wx===2?1:0;skyUp(1);rend()}return [getComputedStyle(cv).display,!!D,wx,+heat.toFixed(3),getComputedStyle(bar).display,live,wd,eaT.textContent]}}
 /* v511 Saturn: Blick von oben auf den Nordpol (wie die Raumsonden-Bilder): Ringe C, B, Cassini-Teilung, A mit Encke-Lücke und F-Ring liegen auf den Rillen und drehen mit der Platte (feine Speichen zeigen die Drehung), in der Mitte der Planet mit Bändern in Butterscotch, Beige, Ocker, Blassgold und Creme, am Pol das Sechseck; Licht von der Lampe oben links, Nachtseite unten rechts, Planetenschatten fällt auf die Ringe. Gehäuse = Wolkenbänder aus der Nähe */
 {const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let rs=3;const rnd=()=>(rs=(rs*1664525+1013904223)>>>0)/4294967296;
  const vn=(w,h,gx,gy)=>{const v=[];for(let i=0;i<(gx+1)*(gy+1);i++)v.push(rnd());const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const fx=x/w*gx,fy=y/h*gy,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=v[iy*(gx+1)+ix],b=v[iy*(gx+1)+((ix+1)%gx)],c=v[(iy+1)*(gx+1)+ix],d=v[(iy+1)*(gx+1)+((ix+1)%gx)];o[y*w+x]=(a*(1-sx)+b*sx)*(1-sy)+(c*(1-sx)+d*sx)*sy}return o};
