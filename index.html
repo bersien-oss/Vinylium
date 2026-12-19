@@ -358,7 +358,7 @@ html[data-shell=brass] .ipod>.screen{--bg:#f7f7f5;--card:#fff;--line:#d9d6cc;--i
 html[data-shell=chrome]{--shell:linear-gradient(180deg,#f9fafb 0%,#c6cad0 18%,#fdfdfe 30%,#8d939b 46%,#e9ecef 58%,#b4b9c0 74%,#f4f5f7 88%,#a3a8af 100%);--shellc:#d3d6da;--edge:#6a7078;background-size:100% 100%;background-repeat:repeat;background-blend-mode:normal}
 html[data-shell=chrome] .ipod>.screen{--bg:#0d0e10;--card:#18191c;--line:#2c2e33;--ink:#f1f2f4;--mut:#9ea2a9;--wht:#fff;--acc:#dfe3e8;--main:#25272b;--link:#f1f2f4;--hl:linear-gradient(180deg,#e6e9ed,#9aa0a8)}
 html[data-shell=chrome] .ipod>.screen .mi.wsel,html[data-shell=chrome] .ipod>.screen .mi.wsel *{color:#111}
-html[data-shell=piano]{--shell:linear-gradient(125deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.16) 31%,rgba(255,255,255,.03) 36%,rgba(255,255,255,0) 40%),radial-gradient(70% 35% at 30% 8%,rgba(255,255,255,.12),transparent 70%),linear-gradient(180deg,#121214,#030304);--shellc:#0a0a0b;--edge:#000;background-size:100% 100%,100% 100%,100% 100%;background-repeat:repeat;background-blend-mode:normal}
+html[data-shell=piano]{--shell:url(looks/piano-shell.svg);--shellc:#0a0a0b;--edge:#000;background-size:100% 100%;background-repeat:no-repeat;background-blend-mode:normal}
 html[data-shell=piano] .ipod>.screen{--bg:#050506;--card:#111113;--line:#222226;--ink:#f4f4f6;--mut:#9a9aa2;--wht:#fff;--acc:#fff;--main:#1b1b1e;--link:#f4f4f6;--hl:linear-gradient(180deg,#3a3a40,#1e1e22)}
 html[data-shell=burl]{--shell:linear-gradient(180deg,rgba(255,220,160,.14),rgba(0,0,0,.2)),url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27500%27 height=%27500%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.035 0.03%27 numOctaves=%275%27 seed=%2721%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .30  0 0 0 0 .14  0 0 0 0 .04  0 0 -2.2 0 1.55%27/%3E%3C/filter%3E%3Crect width=%27100%%27 height=%27100%%27 filter=%27url(%23g)%27/%3E%3C/svg%3E") 0 0/500px 500px,linear-gradient(#a0622a,#6e3c14);--shellc:#8a4f1e;--edge:#3a1e08;background-size:100% 100%,500px 500px,100% 100%;background-repeat:repeat;background-blend-mode:normal,normal,normal}
 html[data-shell=burl] .ipod>.screen{--bg:#1c1208;--card:#2a1b0c;--line:#4a3214;--ink:#fbecd0;--mut:#c9a873;--wht:#fff6e0;--acc:#e6c062;--main:#3c2810;--link:#fbecd0;--hl:linear-gradient(180deg,#e0b850,#a8822a)}
@@ -399,7 +399,7 @@ html[data-shell=rail] .ipod>.screen .mi.wsel,html[data-shell=rail] .ipod>.screen
 html[data-shell=astro] .ipod>.screen{--hl:linear-gradient(180deg,#d9760a,#a04800)}html[data-shell=cruiser] .ipod>.screen{--hl:linear-gradient(180deg,#c87a10,#8e5006)}html[data-shell=scifi] .ipod>.screen{--hl:linear-gradient(180deg,#008a9a,#005866)}
 html[data-shell=astro]{background-size:97px 89px,97px 89px,131px 113px,131px 113px,100% 100%,100% 100%,100% 100%;background-repeat:repeat,repeat,repeat,repeat,no-repeat,no-repeat,no-repeat}
 html[data-shell=pizza]{background-size:auto;background-repeat:repeat}
-@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){html[data-shell=piano]{background:radial-gradient(90% 70% at 25% 10%,#1c1d22,#0a0a0d 45%,#010102)!important}html[data-shell=neon]{background:linear-gradient(180deg,#12002a,#3b0a5e 60%,#9a1f7d)!important}html[data-shell=scifi]{background:radial-gradient(80% 60% at 30% 20%,#06303a,#020a0e 70%)!important}}
 /* v428 „Submarine“ Player (user: U-Boot-Look auch im Hochformat; Display halb mit Wasser gefüllt, schwappt mit der Neigung): genietete Stahlplatten (looks/sub-shell.svg, tests/subgen.py), Messing-Rahmen, Wasser-Canvas #subWater im Display */
 html[data-shell=sub]{--shell:url(looks/sub-shell.svg);--shellc:#3a4c53;--edge:#141d21;background-size:240px 180px;background-repeat:repeat;background-blend-mode:normal}
 html[data-shell=sub] .ipod>.screen{--bg:#07131a;--card:#0d1f28;--line:#1d3a46;--ink:#e6f4f6;--mut:#8fb3bb;--wht:#fff;--acc:#e9c868;--main:#123241;--link:#e6f4f6;--hl:linear-gradient(180deg,#b8913c,#8a6a2a)}
@@ -1408,7 +1408,7 @@ html.mixon .mxk{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 3px rgba(255,214,120,
   html[data-deck=chrome] .arm,html[data-deck=chrome] .armbase,html[data-deck=chrome] .tang{filter:brightness(.5) contrast(1.3) drop-shadow(4px 7px 5px rgba(0,0,0,.35))}
   html[data-deck=chrome] .lamp{box-shadow:0 0 0 3px #8e9298}
   /* Klavierlack: tiefschwarzer Hochglanz mit Spiegelung, grauer Filz */
-  html[data-deck=piano] .ipod>.wheelwrap{background:linear-gradient(155deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.04) 22%,transparent 23%),linear-gradient(200deg,transparent 60%,rgba(255,255,255,.07) 61%,transparent 75%),linear-gradient(#0d0d0f,#050506);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px #000,0 12px 26px rgba(0,0,0,.55);border-radius:6px;--edge:linear-gradient(90deg,#000,#2a2a2e 45%,#050506)}
+  html[data-deck=piano] .ipod>.wheelwrap{background:url(looks/piano-deck.svg) center/100% 100% no-repeat,#020203;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px #000,0 12px 26px rgba(0,0,0,.55);border-radius:6px;--edge:linear-gradient(90deg,#000,#2a2a2e 45%,#050506)}
   html[data-deck=piano] .wheel{box-shadow:0 0 0 2px #5c5f66,0 0 0 5px #c7cacf,0 0 0 6px #6a6d74,0 12px 24px rgba(0,0,0,.6),inset 0 0 0 2px #303038,inset 0 0 0 7px #0a0a0c}
   html.norec[data-deck=piano] .grv{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22%3E%3Cdefs%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%221.6%22 numOctaves=%222%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .21 0 0 0 .55 0%22/%3E%3C/filter%3E%3C/defs%3E %3Ccircle r=%22100%22 fill=%22%233a3b3f%22/%3E%3Ccircle r=%22100%22 filter=%22url%28%23n%29%22/%3E%3Ccircle r=%2299.4%22 fill=%22none%22 stroke=%22%23202124%22 stroke-width=%221.2%22/%3E%3Ccircle r=%223.2%22 fill=%22%23d9dbe0%22 stroke=%22%2355575c%22 stroke-width=%22.5%22/%3E%3C/svg%3E")!important}
   /* Wurzelholz-Gold: Wurzelholzrahmen, vergoldete Deckplatte, Goldrand am Teller */
@@ -1801,7 +1801,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 458 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 459 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2975,7 +2975,8 @@ const CHANGES={
   455:['Steampunk: der Dampf steigt jetzt aus dem Schornstein der fahrenden Lok'],
   456:['Code Rain Player: Gehäuse jetzt tief dunkelgrün'],
   457:['Ansicht „Vollbild ↕“ heißt jetzt „Box“ und füllt das Display mehr aus'],
-  458:['Retro-Player: nach 5 s Musik ohne Bedienung erscheint ein LCD-Equalizer im Display, Tippen blendet ihn aus']};
+  458:['Retro-Player: nach 5 s Musik ohne Bedienung erscheint ein LCD-Equalizer im Display, Tippen blendet ihn aus'],
+  459:['Piano Black: tiefer Hochglanzlack mit Spiegelungen von Fenster und Licht, glänzende Lackkante']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
