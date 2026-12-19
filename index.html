@@ -2123,7 +2123,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 516 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 517 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3379,7 +3379,8 @@ const CHANGES={
   513:['Neuer Look Football: Rasen mit Mähstreifen, Plattenteller = Mittelkreis, in der Mitte ein klassischer Ball, der mit der Platte rollt','Gehäuse = Spielfeld mit Mittelkreis um das Rad und Tor unten','Anpfiff-Pfiff beim Start (nur Querformat)'],
   514:['Neuer Look Disco: Platte und Teller sind eine Discokugel aus Spiegelplättchen, die sich beim Spielen dreht','Das Licht der Lampe oben links blitzt auf den Plättchen, Lichtpunkte wandern über das Gehäuse','Hintergrund = weiche bunte Unschärfe-Lichter'],
   515:['Neuer Look Roulette: Plattenteller = Roulettekessel auf grünem Filz','DREHEN (oder Start ohne Platte), dann mit dem Finger anschubsen – das Tempo folgt dem Finger','Die Kugel fällt in ein Fach, dann läuft ein zufälliges Album mit dem normalen Startablauf'],
-  516:['Neuer Look Route 66: tiefroter Candy-Lack mit Chrom, Plattenteller = Tacho mit gewölbtem Glas, die Nadel fährt beim Spielen','Tonarm = Chrom-Auspuff mit leichtem schwarzem Rauch','Beim Start ein tiefes V2-Blubbern (nur Querformat)']};
+  516:['Neuer Look Route 66: tiefroter Candy-Lack mit Chrom, Plattenteller = Tacho mit gewölbtem Glas, die Nadel fährt beim Spielen','Tonarm = Chrom-Auspuff mit leichtem schwarzem Rauch','Beim Start ein tiefes V2-Blubbern (nur Querformat)'],
+  517:['Racing Red: beim Start Zündschlüssel, Anlasser orgelt, Motor springt an und dreht kurz hoch (nur Querformat)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5914,6 +5915,20 @@ function fdSiren(){if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='
  window.waterWipe=e=>{if(!D.length||!live())return false;const r=W.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.width,g=-ang(),ca=Math.cos(g),sa=Math.sin(g),x=dx*ca-dy*sa,y=dx*sa+dy*ca;
    const n=D.length;D=D.filter(d=>Math.hypot(d.x-x,d.y-y)>.085+d.r);if(D.length===n)return false;draw();return true};
  window.__water=()=>D.length;window.__waterArea=()=>D.reduce((a,d)=>a+d.r*d.r*Math.PI,0)/(Math.PI*.25);window.__splash=()=>[P.length,R.length];addEventListener('resize',()=>setTimeout(draw,200))}
+/* v517 Racing Red (user): beim Start Zündschlüssel drehen (zwei metallische Klicks), Anlasser orgelt, Motor springt an, kurz hochdrehen, dann Leerlauf ausklingen – alles selbst erzeugt, nur Querformat, nur mit Klick-Ton */
+{const H=document.documentElement;
+ const ign=()=>{if(!clickOn()||!LANDQ.matches)return;try{if(!ac||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+   const t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=.14;out.connect(ac.destination);
+   const click=(t,f)=>{const o=ac.createOscillator(),g=ac.createGain(),b=ac.createBiquadFilter();o.type='square';o.frequency.value=f;b.type='highpass';b.frequency.value=1500;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(b);b.connect(g);g.connect(out);o.start(t);o.stop(t+.04)};
+   click(t0,2300);click(t0+.07,3100);click(t0+.32,2600);
+   /* Anlasser: Surren + Kompressionsstöße */const ts=t0+.4,st=ac.createOscillator(),sg=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();st.type='sawtooth';st.frequency.value=150;lf.type='sine';lf.frequency.value=6.5;lg.gain.value=.12;lf.connect(lg);lg.connect(sg.gain);sg.gain.setValueAtTime(.18,ts);sg.gain.setValueAtTime(.18,ts+.85);sg.gain.exponentialRampToValueAtTime(.0001,ts+1);
+   const sb=ac.createBiquadFilter();sb.type='bandpass';sb.frequency.value=420;sb.Q.value=1.4;st.connect(sb);sb.connect(sg);sg.connect(out);st.start(ts);lf.start(ts);st.stop(ts+1.02);lf.stop(ts+1.02);
+   /* Motor: zwei verstimmte Sägezähne durch Tiefpass, Drehzahl springt hoch und fällt auf Leerlauf */const te=ts+.9,lp=ac.createBiquadFilter(),eg=ac.createGain();lp.type='lowpass';lp.Q.value=4;lp.frequency.setValueAtTime(400,te);lp.frequency.linearRampToValueAtTime(2400,te+.35);lp.frequency.exponentialRampToValueAtTime(700,te+1.3);
+   eg.gain.setValueAtTime(.0001,te);eg.gain.exponentialRampToValueAtTime(.32,te+.06);eg.gain.setValueAtTime(.32,te+.5);eg.gain.exponentialRampToValueAtTime(.16,te+1.3);eg.gain.setValueAtTime(.16,te+2.1);eg.gain.exponentialRampToValueAtTime(.0001,te+2.8);lp.connect(eg);eg.connect(out);
+   [[1,.5],[1.006,.35],[.5,.5]].forEach(([m,g])=>{const o=ac.createOscillator(),og=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(55*m,te);o.frequency.exponentialRampToValueAtTime(230*m,te+.38);o.frequency.exponentialRampToValueAtTime(62*m,te+1.25);o.frequency.setValueAtTime(62*m,te+2.8);
+     const j=ac.createOscillator(),jg=ac.createGain();j.frequency.value=9;jg.gain.value=3*m;j.connect(jg);jg.connect(o.frequency);og.gain.value=g;o.connect(og);og.connect(lp);o.start(te);j.start(te);o.stop(te+2.85);j.stop(te+2.85)});
+   window.__ign=(window.__ign||0)+1}catch(e){}};
+ let was=false;new MutationObserver(()=>{const s=H.classList.contains('spinup');if(s&&!was&&H.dataset.deck==='rosso')ign();was=s}).observe(H,{attributes:true,attributeFilter:['class']})}
 /* v516 Route 66: Tacho als Plattenteller (gewölbtes Glas, Nadel steigt beim Start und pendelt beim Fahren um die Reisegeschwindigkeit), Tonarm = Chrom-Auspuff mit leichtem schwarzem Rauch, Gehäuse = tiefroter Candy-Lack mit Metallic-Flitter und dezentem Highway-Schild; beim Start ein tiefes V2-Blubbern (selbst erzeugt, nur Querformat) */
 {const H=document.documentElement,LQ=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');let rs=66;const rnd=()=>(rs=(rs*1664525+1013904223)>>>0)/4294967296;
  const A0=-2.36,A1=2.36,VMAX=120,ang=v=>A0+(A1-A0)*v/VMAX;
