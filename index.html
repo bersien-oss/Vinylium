@@ -1910,7 +1910,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 497 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 498 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2739,7 +2739,7 @@ $('ssB').onclick=async e=>{e.stopPropagation();haptic(4);latch('start');if(!spOn
     h.classList.add('armin');await new Promise(z=>setTimeout(z,1300));setTimeout(()=>h.classList.remove('armin'),6000)};
   if(leadBusy()){tick();return}
   if(window.platPend){await platWait();const r=window.platPend;if(!r)return;window.platGo=Date.now();if(LS.get('vin_leadin')==='0'){h.classList.remove('armrest');await armIn(0);if(clickOn())needleDrop()}spPlay(r);return}
-  if(spSt&&spSt.item){spCmd('toggle');return}
+  if(spSt&&spSt.item){const pr=spRecOf(spSt.item);if(!pl&&pr&&(h.classList.contains('norec')||h.classList.contains('recout'))){window._resume={id:pr.id,t:spSt.item.uri,ms:spSt.progress_ms|0};spPlay(pr);return}spCmd('toggle');return}
   const el=listItems()[sel],r=el&&recs.find(x=>x.id===el.dataset.id);if(!r){toast(t('Wähle zuerst ein Album aus.'));return}
   if(LS.get('vin_leadin')==='0')await armIn(0);spPlay(r)};
 setDeck(LS.get('vin_deck'));
@@ -2878,11 +2878,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spResume()
 /* Einlaufrille: Tonarm setzt außen auf, ein paar Sekunden leises Knistern (passend zur Nadel), dann beginnt das erste Lied */
 // Einlaufknistern erst beenden, wenn Spotify das Album hörbar spielt: zwei Abfragen hintereinander mit laufender Position
 async function leadWait(){const id=leadWait.id=(leadWait.id||0)+1,t0=Date.now(),W=ms=>new Promise(z=>setTimeout(z,ms));let last=-1;
+  let told=0,re=0,ok=false;
   while(leadWait.id===id&&Date.now()-t0<20000){await W(450);if(leadWait.id!==id)return;
+    if(!told&&Date.now()-t0>4000){told=1;toast(t('Spotify startet …'))}
+    if(!re&&Date.now()-t0>8000&&window._replay){re=1;window.__replays=(window.__replays||0)+1;const dv=LS.get('vin_spdev');spApi('PUT','/me/player/play'+(dv?'?device_id='+encodeURIComponent(dv):''),window._replay).catch(()=>{})}
     let st=null;try{st=await spApi('GET','/me/player')}catch(e){break}
     const p=st&&st.is_playing&&st.item?st.progress_ms|0:-1,alb=st&&st.item&&st.item.album&&st.item.album.uri;
-    if(p>0&&last>=0&&p>last&&(!window.inylAlb||alb===window.inylAlb)){break}last=p}
-  if(leadWait.id===id){crackle(false);leadWait.id++}}
+    if(p>0&&last>=0&&p>last&&(!window.inylAlb||alb===window.inylAlb)){ok=true;break}last=p}
+  if(leadWait.id===id){crackle(false);leadWait.id++;if(!ok&&Date.now()-t0>=19000)toast(t('Spotify spielt noch nicht. Öffne Spotify kurz und drücke dann noch einmal Start.'))}}
 /* Drehen während der Einlaufrille: Tonarm-Winkel fürs neue Format neu berechnen, damit er nicht springt */
 addEventListener('resize',()=>{const h=document.documentElement;if(h.classList.contains('armin')&&h.classList.contains('spinup')&&!h.classList.contains('sp-play')&&!h.classList.contains('runout')&&!h.classList.contains('armrest'))setTimeout(()=>h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg'),60)});
 async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.documentElement,W=ms=>new Promise(z=>setTimeout(z,ms));
@@ -2890,9 +2893,9 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
   if(window.dustNew&&!window._dustDone)dustNew();window._dustDone=false;
   armHold=Date.now()+9000;h.classList.add('spinup');acReady(3000);await W(900);
   h.style.setProperty('--arm',(armDeg(0)-1.5).toFixed(2)+'deg');h.classList.add('armin','armlift');await W(1450);
-  h.classList.remove('armlift');await W(180);await acReady();needleDrop();await W(650);await acReady();crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));await W(3000);
-  // Knistern läuft weiter, bis Spotify wirklich spielt (spielt + Position läuft weiter), höchstens 20 s; Apple Music: wie bisher nach 3 s
-  if(!amOn())leadWait();else crackle(false);if(window.dustHum)setTimeout(dustHum,2500);
+  h.classList.remove('armlift');await W(180);await acReady();needleDrop();await W(650);await acReady();crackle(true,.45+(window.dustLvl?dustLvl()*.45:0));
+  /* v498 (user): Spotify sucht/lädt schon parallel; den Song erst anstoßen, wenn das Knistern läuft – das Knistern läuft dann, bis Spotify wirklich spielt, und geht nahtlos in den Song über */
+  if(!amOn()){await W(1200);leadWait()}else{await W(3000);crackle(false)}if(window.dustHum)setTimeout(dustHum,2500);
   clearTimeout(window._liT);window._liT=setTimeout(()=>{if(!h.classList.contains('runout'))h.classList.remove('armin','spinup')},4000)}
 /* Staubige Platte: Staub liegt am Rand (Einlaufrille), mit dem Finger wegwischen; solange Staub drauf ist, knistert es leise mit */
 {const W=$('wheel'),cv=document.createElement('canvas');cv.className='dustc';cv.setAttribute('aria-hidden','true');W.insertBefore(cv,W.children[1]||null);
@@ -3125,7 +3128,8 @@ const CHANGES={
   494:['Rockabilly ruhiger: einfarbiger Lack, nur wenige große Motive (Herz mit Messer, Tropfen, Pin-up)'],
   495:['Fire Department: dicker Wasserstrahl aus dem Strahlrohr direkt auf die Platte','Warnlicht: die rot-blaue Kuppel dreht sich mit dem Lichtkegel'],
   496:['Calculator nach deinem Foto: schwarzes Gehäuse, Rippenleiste mit Schriftzug, gebürstetes Alu-Tastenfeld','Graugrünes LCD mit dickem schwarzem Rahmen, rote Tasten C und AC'],
-  497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie']};
+  497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie'],
+  498:['Nach dem Neustart liegt die zuletzt aufgelegte Platte wieder auf dem Teller, Start spielt genau an der Stelle weiter','Feste Reihenfolge beim Start: Platte sichtbar, dreht, Arm, Nadel, Knistern bis Spotify wirklich spielt','Braucht Spotify zu lange, stößt iNyl es einmal neu an und zeigt den Status']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -3148,6 +3152,17 @@ const CHANGES={
     setTimeout(()=>{const n=String(NOW);[...d.querySelectorAll('.sbig .fp')].forEach((el,i)=>{if(el.dataset.c===n[i])return;el.dataset.c=n[i];el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl');setTimeout(()=>{el.firstChild.textContent=n[i]},250)});try{flapSnd(500)}catch(e){}},900);
     d._ht=setTimeout(hide,d.querySelector('.updl')?60000:4200)};
   setTimeout(show,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(show,800)});window.updShow=()=>show(true)}
+/* v498 (user: „nach dem Neustart spielt Start irgendwas“): iNyl merkt sich die Platte auf dem Teller samt Song und Stelle (LS vin_resume).
+   Nach dem Neustart liegt genau diese Platte pausiert auf dem Teller; Start macht dort weiter – egal, was Spotify sich gemerkt hat. */
+{let ready=false;const save=()=>{try{if(!ready||!spSt||!spSt.item||!platId)return;const pr=spRecOf(spSt.item);if(!pr||pr.id!==platId)return;
+   const ms=(spSt.progress_ms||0)+(spSt.is_playing?Date.now()-(spSt.at||Date.now()):0);LS.set('vin_resume',JSON.stringify({id:pr.id,t:spSt.item.uri,ms:Math.round(ms)}))}catch(e){}};
+ setInterval(save,4000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ const restore=async()=>{let v;try{v=JSON.parse(LS.get('vin_resume')||'null')}catch(e){v=null}if(!v||!v.id)return;
+   const r=recs.find(x=>x.id===v.id);if(!r)return;if(window.platPend)return;
+   const pr=spSt&&spSt.item&&spRecOf(spSt.item);if(pr&&pr.id===r.id)return;/* Spotify steht noch auf genau dieser Platte → Start macht dort ohnehin weiter */
+   platSet.restoring=1;try{await platSet(r,covURL.get(r.id)||safeUrl(r.coverUrl)||'',true)}finally{platSet.restoring=0}window._resume=v};
+ let tries=0;const wait=()=>{tries++;if(recs.length&&(spSt!==null||tries>8||!spOn()))restore().finally(()=>{ready=true});else if(tries<20)setTimeout(wait,700);else ready=true};setTimeout(wait,2500);
+ window.__resume=()=>({ls:LS.get('vin_resume'),pend:!!window.platPend,plat:platId,rs:window._resume||null})}
 // Album auf den Teller legen: es liegt nur da, bis Start gedrückt wird (läuft gerade etwas, wird es angehalten und der Arm geht zur Stütze)
 // Läuft gerade die Einlaufrille (Platte dreht an, Arm senkt sich, Knistern), ist der Plattenspieler beschäftigt
 window.inylAlb=LS.get('vin_inylalb')||'';
@@ -3168,7 +3183,7 @@ async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new P
   const c=$('labC');c.dataset.u=src;c.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'';$('lab').classList.toggle('hasc',!!src);
   if(window.labReset)labReset();h.classList.remove('norec');void h.offsetWidth;h.classList.add('recmove');h.classList.remove('recout');
   setTimeout(()=>{if(n===platSet.n)h.classList.remove('recmove')},750);
-  platId=r.id;plMark();
+  platId=r.id;plMark();if(!platSet.restoring)LS.set('vin_resume',JSON.stringify({id:r.id,t:'',ms:0}));
   // Farbe der Pressung bei älteren Discogs-Alben einmal nachladen
   if(r.discogsId&&!r.vcol&&!r.vcolChk){(async()=>{try{const d=await dgs('/releases/'+r.discogsId);r.vcol=vcolFromDiscogs(d&&d.formats);r.vcolChk=1;await dbPut(r);if(window.platPend===r){VG.key='';vinylDraw({album:{uri:r.spUri||('rec:'+r.id),name:r.title||''}})}}catch(e){}})()}
   if(window.dustNew){dustNew();window._dustDone=true}
@@ -3176,10 +3191,11 @@ async function platSet(r,src,quiet){const h=document.documentElement,W=ms=>new P
   if(!quiet)toast(t('Die Platte liegt auf. Zum Abspielen Start drücken.'))}
 /* Start gedrückt, während die neue Platte noch aufgelegt wird: erst fertig auflegen lassen, dann geht es los */
 async function platWait(){const t0=Date.now();while(platSet.busy&&Date.now()-t0<4000)await new Promise(z=>setTimeout(z,80))}
-async function spPlay(r){await platWait();if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
+async function spPlay(r){/* v498 (user): feste Reihenfolge – 1. Platte liegt sichtbar auf dem Teller, 2. dreht, 3. Arm schwenkt ein, 4. Nadel, 5. Knistern, 6. Spotify startet im Hintergrund */{const h=document.documentElement;if(r&&!window.platPend&&(h.classList.contains('norec')||h.classList.contains('recout')||platId!==r.id)){await platSet(r,covURL.get(r.id)||safeUrl(r.coverUrl)||'',true);await new Promise(z=>setTimeout(z,800))}}await platWait();if(window.platPend){window.platGo=Date.now();document.documentElement.classList.remove('armrest')}if(amOn()){window.platPend=null;await leadIn();return amPlay(r)}
   if(spHeld()){spErr({status:429});return}
   try{toast('Suche das Album auf Spotify …');
     const uri=await spFindAlbum(r);if(uri){window.inylAlb=uri;window.inylStart=Date.now();LS.set('vin_inylalb',uri)}
+    const rs=uri&&window._resume&&window._resume.id===r.id&&window._resume.t?window._resume:null;window._resume=null;const pb=u=>{const b=rs?{context_uri:u,offset:{uri:rs.t},position_ms:Math.max(0,(rs.ms|0)-1500)}:{context_uri:u};window._replay=b;return b};
     if(!uri){window.platGo=0;npForce=0;spPlayUi();toast('Album auf Spotify nicht gefunden. Du kannst es per Spotify-Link selbst zuordnen.');if(current===r.id&&$('view').classList.contains('open')){$('dSpFixR').hidden=false;spCurShow()}return}
     const li=leadIn();
     const dv=await spApi('GET','/me/player/devices'),ds=(dv&&dv.devices)||[];
@@ -3190,19 +3206,19 @@ async function spPlay(r){await platWait();if(window.platPend){window.platGo=Date
     spDiag=ds.length?ds.map(x=>(x.name.length>18?x.name.slice(0,8)+'…':x.name)+' ('+x.type+(x.is_active?', aktiv':'')+')').join(', '):'keine Geräte';
     // Handy fehlt in der Liste: Spotify ohne Gerätewahl bitten – es nimmt dann das zuletzt aktive (meist das Handy).
     // Nur wenn kein fremdes Gerät gerade aktiv ist, sonst würde dort gespielt.
-    if(!d&&!ds.some(x=>x.is_active)){try{await li;await spApi('PUT','/me/player/play',{context_uri:uri});
+    if(!d&&!ds.some(x=>x.is_active)){try{await li;await spApi('PUT','/me/player/play',pb(uri));
       if(!await spRunning(uri)){spWake(r,uri);return}
       const w=npForce?Math.max(0,1100-(Date.now()-npForce)):0;setTimeout(()=>spNowOpen(true),w);return}catch(e){spDiag+=' · Fehler '+(e.status||'?')}}
     if(!d){spWake(r,uri);return}
     await li;
-    if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});
+    if(d)await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),pb(uri));
     else{// Handy nicht in der Liste: mehrmals still versuchen (Übertragen weckt Spotify oft), erst dann Bescheid geben
       let ok=false;
       for(let k=0;k<4&&!ok;k++){
         if(k){await new Promise(z=>setTimeout(z,1500));
           try{const v=await spApi('GET','/me/player/devices'),p=((v&&v.devices)||[]).find(x=>/smartphone/i.test(x.type));if(p)did=p.id}catch(e){}}
         try{if(k===1)await spApi('PUT','/me/player',{device_ids:[did],play:false});
-          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),{context_uri:uri});ok=true}catch(e){spErrN=e.status||'?';if(e.status===429)break}}
+          await spApi('PUT','/me/player/play?device_id='+encodeURIComponent(did),pb(uri));ok=true}catch(e){spErrN=e.status||'?';if(e.status===429)break}}
       if(!ok&&spErrN&&spDiag.indexOf('Fehler '+spErrN)<0)spDiag+=' · Fehler '+spErrN;
       if(!ok){spWake(r,uri);return}
       LS.set('vin_spdev',did)}
