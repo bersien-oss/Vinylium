@@ -1910,7 +1910,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 500 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 501 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2932,6 +2932,13 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
 // Stichpunkte der übersprungenen Versionen, neueste zuerst, höchstens 4
 function updList(old,now){const P=[];for(let v=now;v>old&&P.length<3;v--)(CHANGES[v]||[]).forEach(x=>{if(P.length<3)P.push(x)});
   return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}/* v497 (user): kein „Schließen“ mehr – die Tafel schließt mit einem Druck auf die Mitte des Rads (oder Antippen) */
+
+/* v501 (user): solange die Versionstafel zu sehen ist, schließt JEDER Druck aufs Rad (Mitte, MENU, ⏮/⏭, ☰/▶❚❚, Start) sie – ohne die eigentliche Funktion. Drehen blättert weiter. */
+{const sel='#wOk,#wMenu,#wPrev,#wNext,#wPlus,#ssB,.wb';let eat=0;
+ const open=()=>{const uw=document.querySelector('.updw');return uw&&uw.classList.contains('on')?uw:null};
+ document.addEventListener('pointerdown',e=>{const uw=open();if(!uw||!e.target.closest||!e.target.closest(sel))return;eat=Date.now();e.stopImmediatePropagation();e.preventDefault()},true);
+ document.addEventListener('pointerup',e=>{if(!eat||Date.now()-eat>3000)return;e.stopImmediatePropagation();e.preventDefault()},true);
+ document.addEventListener('click',e=>{if(!eat||Date.now()-eat>3000)return;if(!e.target.closest||!e.target.closest(sel))return;eat=0;e.stopImmediatePropagation();e.preventDefault();const uw=open();if(uw){tick();uw.click()}},true)}
 /* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
 /* Was ist neu – bei jedem Release ergänzen (kurz, einfach, höchstens 4 Punkte je Version) */
 const CHANGES={
@@ -3131,7 +3138,8 @@ const CHANGES={
   497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie'],
   498:['Nach dem Neustart liegt die zuletzt aufgelegte Platte wieder auf dem Teller, Start spielt genau an der Stelle weiter','Feste Reihenfolge beim Start: Platte sichtbar, dreht, Arm, Nadel, Knistern bis Spotify wirklich spielt','Braucht Spotify zu lange, stößt iNyl es einmal neu an und zeigt den Status'],
   499:['Berghain-Smiley lässt sich schwerer abkratzen: mehrere Striche nötig, klebt etwas zurück, reißt ab, Kleberreste bleiben'],
-  500:['Rockabilly-Querformat: 50er-Collage mit Diner, Jukebox, Telefon, Radio, Fernseher, Straßenkreuzer, Kleid, Neonschild, Limo und Pin-up']};
+  500:['Rockabilly-Querformat: 50er-Collage mit Diner, Jukebox, Telefon, Radio, Fernseher, Straßenkreuzer, Kleid, Neonschild, Limo und Pin-up'],
+  501:['Versionstafel: jeder Druck aufs Rad (Mitte, MENU, ⏮/⏭, ☰, Start) schließt sie, ohne etwas anderes auszulösen']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5895,7 +5903,7 @@ $('hap').checked=hapOn();$('hap').onchange=()=>{LS.set('vin_hap',$('hap').checke
     const [id,fn]=deg>=-135&&deg<-45?['wMenu',menuBtn]:deg>=-45&&deg<45?['wNext',()=>skip(1)]:deg>=45&&deg<135?['wPlus',wBottom]:['wPrev',()=>skip(-1)];
     /* nur Tipps nahe am Symbol zählen (gut 44 pt Trefferfläche), die übrige Platte bleibt Drehfläche */
     const b=$(id),br=b.getBoundingClientRect(),hr=Math.max(26,Math.hypot(br.width,br.height)/2+6);if(Math.hypot(e.clientX-br.left-br.width/2,e.clientY-br.top-br.height/2)>hr)return;
-    b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();fn();
+    b.classList.add('pz');setTimeout(()=>b.classList.remove('pz'),150);tick();/* v501: Versionstafel offen → nur schließen */{const uw=document.querySelector('.updw');if(uw&&uw.classList.contains('on')){uw.click();return}}fn();
   };
   onP('pointerup',end);onP('pointercancel',end);
   // iOS verliert manchmal den Finger (kein pointerup): dann trotzdem sauber beenden, sonst bleibt das Cover zwischen zwei Alben stehen
