@@ -1906,7 +1906,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 493 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 494 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -3117,7 +3117,8 @@ const CHANGES={
   490:['Look-Listen alphabetisch sortiert (Studio oben, G-Boy, Gold, Copper und Eigene Farbe am Ende)'],
   491:['Fire Department: Feuer lodert langsam im Hintergrund, kräftiger Wasserstrahl, Warnlicht dreht langsamer und reicht nur bis zur Plattenmitte','Look-Listen: Eigene Farbe direkt nach Studio, danach alles A–Z (G-Boy unter G)'],
   492:['Rockabilly neu: 50er-Straßenkreuzer in Türkis mit weißem Dach, Chrom, Kühlergrill und Weißwand-Teller','Tattoo-Motive groß und wild wie ein Flash-Bogen, kecke Pin-ups (Matte und Querformat)'],
-  493:['Berghain fast komplett schwarz, Schrift nur noch dunkelgrau','Gelber Smiley-Aufkleber oben am Display: mit dem Finger abziehen, Antippen klebt ihn wieder an']};
+  493:['Berghain fast komplett schwarz, Schrift nur noch dunkelgrau','Gelber Smiley-Aufkleber oben am Display: mit dem Finger abziehen, Antippen klebt ihn wieder an'],
+  494:['Rockabilly ruhiger: einfarbiger Lack, nur wenige große Motive (Herz mit Messer, Tropfen, Pin-up)']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
