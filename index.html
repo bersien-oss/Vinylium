@@ -1910,7 +1910,7 @@ html.sp-play:not([data-deck=dj]):not([data-deck=scifi]):not([data-deck=neon]) .l
     <label class="chk"><input type="checkbox" id="hap"> Haptisches Feedback</label>
     <label class="chk"><input type="checkbox" id="lefty"> Rad links (Linkshänder)</label><label class="chk"><input type="checkbox" id="wrev"> Rad-Drehrichtung umkehren</label></div>
   <p class="note" id="stInfo" style="margin-top:12px"></p>
-  <p class="note" data-noi18n>iNyl-Version 496 · 18.12.2026</p>
+  <p class="note" data-noi18n>iNyl-Version 497 · 18.12.2026</p>
 </div></div>
 
 <div class="sheet" id="nowS" data-nav="mixed" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="panel">
@@ -2928,7 +2928,7 @@ async function leadIn(){if(LS.get('vin_leadin')==='0')return;const h=document.do
 
 // Stichpunkte der übersprungenen Versionen, neueste zuerst, höchstens 4
 function updList(old,now){const P=[];for(let v=now;v>old&&P.length<3;v--)(CHANGES[v]||[]).forEach(x=>{if(P.length<3)P.push(x)});
-  return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="updt">'+esc(t('Schließen'))+'</p>':''}
+  return P.length?'<ul class="updl">'+P.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}/* v497 (user): kein „Schließen“ mehr – die Tafel schließt mit einem Druck auf die Mitte des Rads (oder Antippen) */
 /* Neue Version: einmal anzeigen, wie die Fallblatt-Tafel des Sleep-Timers (alte Nummer klappt einmal auf die neue um) */
 /* Was ist neu – bei jedem Release ergänzen (kurz, einfach, höchstens 4 Punkte je Version) */
 const CHANGES={
@@ -3124,7 +3124,8 @@ const CHANGES={
   493:['Berghain fast komplett schwarz, Schrift nur noch dunkelgrau','Gelber Smiley-Aufkleber oben am Display: mit dem Finger abziehen, Antippen klebt ihn wieder an'],
   494:['Rockabilly ruhiger: einfarbiger Lack, nur wenige große Motive (Herz mit Messer, Tropfen, Pin-up)'],
   495:['Fire Department: dicker Wasserstrahl aus dem Strahlrohr direkt auf die Platte','Warnlicht: die rot-blaue Kuppel dreht sich mit dem Lichtkegel'],
-  496:['Calculator nach deinem Foto: schwarzes Gehäuse, Rippenleiste mit Schriftzug, gebürstetes Alu-Tastenfeld','Graugrünes LCD mit dickem schwarzem Rahmen, rote Tasten C und AC']};
+  496:['Calculator nach deinem Foto: schwarzes Gehäuse, Rippenleiste mit Schriftzug, gebürstetes Alu-Tastenfeld','Graugrünes LCD mit dickem schwarzem Rahmen, rote Tasten C und AC'],
+  497:['Versionstafel ohne „Schließen“: Druck auf die Radmitte schließt sie']};
 {const NOW=+(([...document.querySelectorAll('[data-noi18n]')].find(e=>/iNyl-Version/.test(e.textContent))||{}).textContent||'').replace(/\D*(\d+).*/s,'$1')||0;
   /* v436 (user: wo nachschlagen?): Zeile „iNyl-Version …“ ganz unten in den Einstellungen antippen = Tafel mit den letzten Änderungen erneut zeigen */
   const show=force=>{let old=+(LS.get('vin_seenv')||0);if(!NOW)return;if(force===true){old=NOW-1;const q=document.querySelector('.updw');if(q)q.remove()}else{if(!old||old>=NOW){if(old!==NOW)LS.set('vin_seenv',String(NOW));return}LS.set('vin_seenv',String(NOW))}
@@ -5196,7 +5197,7 @@ function nav(d){if(window.updNav&&window.updNav(d))return;
   hl(list,i,true);if(i!==cur)tick();
 }
 function kbSelSet(v){window.kbSel=v;const k=document.querySelector('.kbsw');if(k)k.classList.toggle('wsel',v);$('tools').classList.toggle('kbsel',v);if(v)listItems().forEach(e=>e.classList.remove('wsel'))}
-function choose(){
+function choose(){{const uw=document.querySelector(".updw.on");if(uw){uw.click();return}}
   if(aoHide())return;
   if(!topSheet()&&window.kbSel){const k=$('qKb');k.checked=!k.checked;k.dispatchEvent(new Event('change'));return}
   if(!topSheet()&&$('emptyAdd')&&!$('empty').hidden){tick();openAdd();return}
@@ -5369,7 +5370,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{const i=document.querySe
   const up=()=>{const l=Math.round(b.level*100);i.style.width=Math.max(8,l)+'%';i.style.background=l<=20&&!b.charging?'#e5484d':'#2fbf4a'};
   up();b.addEventListener('levelchange',up);b.addEventListener('chargingchange',up)}).catch(()=>{});
 function spinSec(){return 3}
-document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>wBottom();$('wOk').onclick=()=>{if(window._okHeld){window._okHeld=0;return}if(window._okLong&&Date.now()-window._okLong<700){window._okLong=0;return}tick();choose()};
+document.querySelector('.batt').addEventListener('click',e=>{if(!document.documentElement.classList.contains('sp-play'))return;e.stopPropagation();tick();spNowOpen()});$('addOk').onclick=aoHide;$('wMenu').onclick=menuBtn;$('wPrev').onclick=()=>skip(-1);$('wNext').onclick=()=>skip(1);$('wPlus').onclick=()=>wBottom();$('wOk').onclick=()=>{{const uw=document.querySelector('.updw');if(uw&&uw.classList.contains('on')){tick();uw.click();return}}if(window._okHeld){window._okHeld=0;return}if(window._okLong&&Date.now()-window._okLong<700){window._okLong=0;return}tick();choose()};
 // Hochformat: Mitte gedrückt halten = Titelliste der aufgelegten Platte (wie das Kontextmenü beim Klickrad)
 /* Plattenmitte: kurz drücken = Start/Pause (in Menüs: auswählen) · lange drücken (0,5 s) = Albumseite des gezeigten bzw. laufenden Albums öffnen.
    Beim Halten füllt sich ein Ring um die Mitte; nach dem langen Druck löst das Loslassen nichts mehr aus. */
